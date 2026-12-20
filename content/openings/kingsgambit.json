@@ -1,0 +1,336 @@
+{
+  "id": "kingsgambit",
+  "name": "King’s Gambit",
+  "side": "w",
+  "eco": "C30–C39",
+  "group": "e4",
+  "family": "1.e4 e5",
+  "level": "Intermediate",
+  "styles": [
+    "Gambit",
+    "Aggressive"
+  ],
+  "popularity": 19,
+  "intro": 3,
+  "summary": "The romantic’s weapon: give a pawn on move two, rip open the f-file and hunt the king. Sound enough for club play and great fun.",
+  "plan": "2.f4 offers a pawn to deflect Black’s e5 pawn so you can build the ideal e4 + d4 centre and open the f-file. Accept it and you get the initiative; decline it and you still get a fighting position. Knowing the key ideas (Nf3 to stop ...Qh4+, h4 against ...g5, Bxf4 to regain the pawn) matters more than memorizing deep lines.",
+  "ideas": [
+    "Nf3 early stops the annoying ...Qh4+.",
+    "h4 undermines Black’s ...g5 pawn chain.",
+    "Regain the f4 pawn with Bxf4 when it’s safe.",
+    "The open f-file and Bc4 make f7 a permanent target."
+  ],
+  "lines": [
+    {
+      "id": "kieseritzky-3-g5-4-h4",
+      "name": "Kieseritzky: 3...g5 4.h4",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "You’re a pawn down but Black’s kingside is full of holes.",
+      "plan": "You’re a pawn down but Black’s kingside is full of holes. Finish with Nd2 (to challenge the e4 knight) and long castling, then target the g4 and h-pawns.",
+      "moves": [
+        {
+          "san": "e4",
+          "note": "Take the centre."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4",
+          "note": "The King’s Gambit! Offer a pawn to deflect e5 and open the f-file."
+        },
+        {
+          "san": "exf4",
+          "note": "Black accepts."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop and stop ...Qh4+, the move that makes the gambit dangerous for you."
+        },
+        {
+          "san": "g5",
+          "note": "Black defends the extra pawn with another pawn."
+        },
+        {
+          "san": "h4",
+          "note": "Hit the g5 pawn immediately to break up Black’s kingside chain."
+        },
+        {
+          "san": "g4",
+          "note": "Black kicks your knight."
+        },
+        {
+          "san": "Ne5",
+          "note": "The Kieseritzky: the knight jumps to a strong central square, eyeing g4 and f7."
+        },
+        {
+          "san": "Nf6",
+          "note": "Solid: counterattack e4 and guard h5."
+        },
+        {
+          "san": "d4",
+          "note": "Build the centre and open your bishop’s path to f4."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nd3",
+          "note": "Retreat, but keep the knight pointed at f4."
+        },
+        {
+          "san": "Nxe4",
+          "note": "Black grabs another pawn."
+        },
+        {
+          "san": "Bxf4",
+          "note": "Regain the f4 pawn with a lead in development and pressure on the loose kingside."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "c3",
+          "note": "Secure d4 and prepare Qe2."
+        },
+        {
+          "san": "Qe7"
+        },
+        {
+          "san": "Qe2",
+          "note": "Meet the queen on the e-file; Nd2 comes next."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "fischer-defence-3-d6",
+      "name": "Fischer Defence: 3...d6",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Play Bxf4 (after Nh3 or Ne2), Nc3 and Bc4 or Bd3.",
+      "plan": "Play Bxf4 (after Nh3 or Ne2), Nc3 and Bc4 or Bd3. You get a big centre and a lead in development for the pawn; Black’s kingside pawns are overextended.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "exf4"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d6",
+          "note": "The Fischer Defence: Black covers e5 and plans ...g5 to keep the pawn."
+        },
+        {
+          "san": "d4",
+          "note": "Take the centre while Black is undeveloped."
+        },
+        {
+          "san": "g5"
+        },
+        {
+          "san": "h4",
+          "note": "Undermine the g5 pawn before Black consolidates."
+        },
+        {
+          "san": "g4"
+        },
+        {
+          "san": "Ng1",
+          "note": "A surprising retreat. The knight returns via e2 or h3, and you’ll regain f4 with a big centre."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "modern-defence-3-d5",
+      "name": "Modern Defence: 3...d5",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Castle, then win the f4 pawn with Bxf4 or play c4 and Nc3.",
+      "plan": "Castle, then win the f4 pawn with Bxf4 or play c4 and Nc3. Your pieces come out fast, and Black’s f4 pawn often falls.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "exf4"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5",
+          "note": "The Modern Defence: Black returns the pawn to free their game."
+        },
+        {
+          "san": "exd5",
+          "note": "Take: you open the e-file and win a central pawn back."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops and eyes d5."
+        },
+        {
+          "san": "Bb5+",
+          "note": "Check first to disrupt Black’s development."
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "dxc6",
+          "note": "Take the pawn: now Black is the one down material for a moment."
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "d4",
+          "note": "Take the centre. Material is level and Black’s f4 pawn is a long-term target."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "falkbeer-2-d5-3-exd5-exf4",
+      "name": "Falkbeer: 2...d5 3.exd5 exf4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "This is the Modern Defence position.",
+      "plan": "This is the Modern Defence position. Castle, win back the f4 pawn and use your central majority.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "d5",
+          "note": "The Falkbeer Countergambit: Black hits back in the centre instead of accepting."
+        },
+        {
+          "san": "exd5",
+          "note": "Take: your d5 pawn is well placed."
+        },
+        {
+          "san": "exf4",
+          "note": "Black now captures on f4."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop and stop ...Qh4+."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bb5+"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "dxc6"
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "d4"
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "falkbeer-3-e4",
+      "name": "Falkbeer: 3...e4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "You’re a pawn up (the d5 pawn).",
+      "plan": "You’re a pawn up (the d5 pawn). Trade off the active pieces, castle long and keep the extra pawn.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "e4",
+          "note": "The classic Falkbeer: Black sacrifices a pawn to cramp you."
+        },
+        {
+          "san": "d3",
+          "note": "Hit the advanced pawn immediately."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "dxe4",
+          "note": "Take it."
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop and keep the extra d5 pawn protected by your queen later."
+        },
+        {
+          "san": "Bc5",
+          "note": "Black stops you from castling short for now."
+        },
+        {
+          "san": "Qe2",
+          "note": "Pin the e4 knight against Black’s king."
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nc3",
+          "note": "Add a second attacker on e4."
+        },
+        {
+          "san": "Qe7"
+        },
+        {
+          "san": "Be3",
+          "note": "Challenge Black’s strongest piece and unpin your king."
+        }
+      ],
+      "source": "mainline"
+    }
+  ]
+}

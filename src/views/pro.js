@@ -26,10 +26,12 @@ function benefits(n) {
 }
 
 const ROWS = [
-  ['Main line of every course', true, true],
+  ['Free lines in every course (6 to 8)', true, true],
   ['Explanations and common-mistake notes', true, true],
   ['Sidelines and surprise weapons', false, true],
   ['Spar across all your openings', false, true],
+  ['Play on against the computer after each line', true, true],
+  ['Game filters, stats and My repertoire', true, true],
   ['Games analysed', '50', '300'],
   ['Mistakes shown from your games', '6', 'All'],
 ];
@@ -84,19 +86,32 @@ export function bindPeriod(root) {
 
 export function proView(root) {
   const n = numbers(), pro = store.get().pro;
-  mount(root, html`<div class="page narrow">
-    <header class="phead pro-hero"><div><span class="pro-badge">${icon('crown', 15)} ChessBoost Pro</span><h1 class="h1">Know every line, not just the main one.</h1><p class="lede">${n.free} lines are free forever. Pro unlocks all ${n.lines}, sparring across your repertoire and full game analysis.</p></div></header>
-    <ul class="benefits two-col">${benefits(n).map(([ic, t, d]) => html`<li><span class="b-ic">${icon(ic, 18)}</span><div><b>${t}</b><p>${d}</p></div></li>`)}</ul>
-    <section class="card pro-buy">
-      ${priceBlock()}
-      <div class="pw-cta">${pro ? html`<span class="pill good">${icon('check', 14)} Pro is active in this browser</span><button class="btn" data-act="off">Switch back to Free</button>` : html`<button class="btn primary lg" data-act="on">Start 7-day free trial</button>`}</div>
+  const freeList = [`${n.free} free lines across ${n.courses} courses`, 'Every move explained', 'Common mistakes refuted on the board', 'Spaced-repetition review', 'Analysis of your last 50 Chess.com games', 'Play on against the computer'];
+  const proList = [`All ${n.lines} lines, sidelines and traps`, 'Spar your whole repertoire', 'Analysis of up to 300 games', 'Every game mistake, playable again', 'New lines as they are added'];
+  mount(root, html`<div class="page pro-page">
+    <header class="pro-hero2"><span class="pro-badge">${icon('crown', 15)} ChessBoost Pro</span><h1 class="h1">Know every line, not just the main one.</h1>
+      <p class="lede">Start free with ${n.free} lines. Go Pro when you want the whole repertoire.</p></header>
+    <section class="plans2">
+      <article class="plan2">
+        <h2>Free</h2><div class="price2"><b>$0</b><span>forever</span></div>
+        <ul>${freeList.map(t => html`<li>${icon('check', 16)} ${t}</li>`)}</ul>
+        <a class="btn full lg" href="#home">Start learning</a>
+      </article>
+      <article class="plan2 pro">
+        <h2>Pro <em>Most popular</em></h2>
+        ${priceBlock()}
+        <p class="muted small">Everything in Free, plus:</p>
+        <ul>${proList.map(t => html`<li>${icon('check', 16)} ${t}</li>`)}</ul>
+        ${pro ? html`<span class="pill good">${icon('check', 14)} Pro is active in this browser</span><button class="btn full" data-act="off">Switch back to Free</button>` : html`<button class="btn primary lg full" data-act="on">Start 7-day free trial</button>`}
+      </article>
     </section>
-    <section class="section"><h2 class="h2" style="margin-bottom:14px">Free and Pro</h2>${compare()}</section>
-    <p class="muted small">Prototype: no payment is taken.</p>
+    <ul class="benefits two-col">${benefits(n).map(([ic, t, d]) => html`<li><span class="b-ic">${icon(ic, 18)}</span><div><b>${t}</b><p>${d}</p></div></li>`)}</ul>
+    <section class="section"><h2 class="h2" style="margin-bottom:14px">Free and Pro, side by side</h2>${compare()}</section>
+    <p class="muted small">Prototype: no payment is taken. The trial turns Pro on in this browser.</p>
     <section class="faq"><h2 class="h3">Questions</h2>
-      <details><summary>What stays free?</summary><p>The main line of every course, every explanation and mistake note inside it, and analysis of your last 50 games.</p></details>
-      <details><summary>How are the lines chosen?</summary><p>Each course follows mainstream opening theory. Every move is checked for legality automatically, and each course gives exactly one answer per position, so you never learn two conflicting moves.</p></details>
-      <details><summary>Can I cancel any time?</summary><p>Yes. Your progress stays, and the main lines remain free.</p></details>
+      <details><summary>What stays free?</summary><p>Six to eight lines in every course, every explanation and mistake note inside them, review, play-on against the computer, and analysis of your last 50 games.</p></details>
+      <details><summary>How are the lines checked?</summary><p>Every move is checked for legality, every course gives one answer per position, every trap is proven by a search, and the engine check flags moves that lose material. Lines follow mainstream opening theory.</p></details>
+      <details><summary>Can I cancel any time?</summary><p>Yes. Your progress stays, and your free lines stay free.</p></details>
     </section>
   </div>`);
   bindPeriod(root);

@@ -8,7 +8,7 @@ import * as store from '../core/store.js';
 import { Chess, parsePGN } from '../core/engine.js';
 import { analyseGames } from '../core/insights.js';
 import { fetchRecentGames, ChessComError } from '../core/chesscom.js';
-import { numbered, moveLabel } from '../core/repertoire.js';
+import { numbered, moveLabel, buildBook } from '../core/repertoire.js';
 import { ctx, paywall, startSession, canAccess } from '../app.js';
 import { gameMistakeRounds } from './train.js';
 import { html, mount, on, $, $$, plural, sleep } from '../ui/dom.js';
@@ -18,6 +18,7 @@ import { fetchAvatar } from '../ui/topbar.js';
 
 const FREE_GAMES = 50, PRO_GAMES = 300, FREE_MISTAKES = 6;
 let filter = 'mistakes';
+const GF = { tc: 'all', color: 'both', scope: 'all' }; // game filters
 
 export function gamesView(root) {
   const s = store.get();
@@ -43,9 +44,10 @@ export function gamesView(root) {
 
   const status = v => mount($('#ustatus', root), v || '');
   const run = (pgn, user, sample) => {
-    const A = analyseGames(parsePGN(pgn), user, ctx.catalog.books);
+    const raw = parsePGN(pgn);
+    const A = analyse({ raw, user, sample });
     if (!A.games.length) return status(html`<div class="notice">${icon('alert', 16)} No games found for <b>${user || 'that player'}</b>. The username must match the White or Black name in the games.</div>`);
-    A.sample = sample; ctx.analysis = A; status(''); filter = A.games.some(g => g.status === 'you') ? 'mistakes' : 'all'; results(root);
+    status(''); filter = A.games.some(g => g.status === 'you') ? 'mistakes' : 'all'; results(root);
   };
   $('#uform', root).addEventListener('submit', async e => {
     e.preventDefault();
@@ -73,6 +75,21 @@ export function gamesView(root) {
   if (ctx.analysis) results(root);
 }
 
+/** Runs the analysis with the current filters and stores it (with the raw games, so filters can re-run it). */
+function analyse(src) {
+  const starred = new Set(store.get().starred || []);
+  const books = GF.scope === 'mine' && starred.size ? { w: buildBook(ctx.catalog.built.filter(b => starred.has(b.opening.id)), 'w'), b: buildBook(ctx.catalog.built.filter(b => starred.has(b.opening.id)), 'b') } : ctx.catalog.books;
+  const A = analyseGames(src.raw, src.user, books);
+  const all = A.games;
+  A.games = all.filter(g => (GF.tc === 'all' || g.tc === GF.tc) && (GF.color === 'both' || g.color === GF.color));
+  const keep = new Set(A.games.map(g => g.headers));
+  A.deviations = A.deviations.map(d => ({ ...d, games: d.games.filter(h => keep.has(h)) })).filter(d => d.games.length).sort((a, b) => b.games.length - a.games.length);
+  A.allCount = all.length; A.tcs = [...new Set(all.map(g => g.tc))];
+  A.src = src; A.sample = src.sample;
+  ctx.analysis = A;
+  return A;
+}
+
 /** Lines of the course that reach a deviation and that this user may open. */
 const linesFor = d => { const e = d.expected[0], b = ctx.catalog.byId.get(e.opening.id); return { b, e, lines: [...e.edge.lines].filter(i => canAccess(b.opening.lines[i])) }; };
 function playFrom(d) {
@@ -85,6 +102,7 @@ const dateOf = g => (g.headers.Date || g.headers.UTCDate || '').replace(/\./g, '
 
 function results(root) {
   const A = ctx.analysis, out = $('#results', root);
+  if (!A.src) return; // analysis from an older version of the page
   const pro = store.get().pro;
   const devOf = g => g.status === 'you' ? A.deviations.findIndex(d => d.games.includes(g.headers)) : -1;
   const items = A.games.map((g, i) => ({ g, i, di: devOf(g) }));
@@ -92,10 +110,28 @@ function results(root) {
   const top = A.deviations[0];
   const rounds = gameMistakeRounds(A);
 
+  const n = A.games.length || 1, inBook = A.games.filter(g => g.inBook > 0);
+  const score = gs => gs.length ? Math.round(gs.reduce((a, g) => a + (g.res === 'W' ? 1 : g.res === 'D' ? .5 : 0), 0) / gs.length * 100) : null;
+  const left = A.games.filter(g => g.status === 'you'), stayed = A.games.filter(g => g.inBook > 0 && g.status !== 'you');
+  const sIn = score(stayed), sOut = score(left);
+  const starredN = (store.get().starred || []).length;
+  const fseg = (key, opts) => html`<div class="seg sm-seg" role="group">${opts.map(([v, l]) => html`<button data-gf="${key}:${v}" aria-pressed="${GF[key] === v}">${l}</button>`)}</div>`;
   mount(out, html`
     ${A.sample ? html`<p class="sample">Sample data: made-up games for a demo player.</p>` : ''}
+    <div class="gfilters">
+      <span class="gf-l">Time</span>${fseg('tc', [['all', 'All'], ...['bullet', 'blitz', 'rapid', 'daily'].filter(t => A.tcs.includes(t)).map(t => [t, t[0].toUpperCase() + t.slice(1)])])}
+      <span class="gf-l">Colour</span>${fseg('color', [['both', 'Both'], ['w', 'White'], ['b', 'Black']])}
+      <span class="gf-l">Compare with</span>${fseg('scope', [['all', 'All courses'], ['mine', `My repertoire (${starredN})`]])}
+    </div>
+    <div class="kpis gk">
+      <div class="kpi"><b>${A.games.length}</b><span>games analysed</span></div>
+      <div class="kpi"><b>${Math.round(inBook.length / n * 100)}%</b><span>reached your repertoire</span></div>
+      <div class="kpi"><b>${(A.games.reduce((a, g) => a + g.inBook, 0) / n / 2).toFixed(1)}</b><span>moves in book on average</span></div>
+      <div class="kpi hot"><b>${left.length}</b><span>games where you left your prep</span></div>
+      <div class="kpi"><b>${sIn ?? '–'}%${sOut !== null ? html` <small>vs ${sOut}%</small>` : ''}</b><span>score when you stay in book${sOut !== null ? ' vs leave it' : ''}</span></div>
+    </div>
     <div class="g-bar">
-      <p class="g-sum"><b>${A.games.length}</b> games · <b>${mistakes.length}</b> left your prep${top ? html` · most repeated <span class="mv bad">${moveLabel(top.played, top.ply)}</span> <em>${top.games.length}×</em>` : ''}</p>
+      <p class="g-sum"><b>${mistakes.length}</b> mistakes${top ? html` · most repeated <span class="mv bad">${moveLabel(top.played, top.ply)}</span> <em>${top.games.length}×</em>` : ''}</p>
       <div class="row">
         <div class="seg" role="group" aria-label="Show"><button data-filter="mistakes" aria-pressed="${filter === 'mistakes'}">Mistakes <em>${mistakes.length}</em></button><button data-filter="all" aria-pressed="${filter === 'all'}">All games <em>${A.games.length}</em></button></div>
         ${rounds.length ? html`<button class="btn primary" data-act="drillall">${icon('target', 16)} Play all mistakes</button>` : ''}
@@ -130,6 +166,11 @@ function results(root) {
   }
 
   on(out, 'click', '[data-filter]', (e, el) => { filter = el.dataset.filter; draw(); });
+  on(out, 'click', '[data-gf]', (e, el) => {
+    const [k, v] = el.dataset.gf.split(':');
+    if (k === 'scope' && v === 'mine' && !(store.get().starred || []).length) { mount($('#gview', out), html`<p class="notice">${icon('star', 16)} Star openings on their course pages to build "My repertoire" first.</p>`); return; }
+    GF[k] = v; analyse(A.src); results(root);
+  });
   on(out, 'click', '[data-act="drillall"]', () => startSession({ title: 'Your game mistakes', back: '#games', rounds }));
   on(out, 'click', '[data-g]', (e, el) => {
     const x = items[+el.dataset.g];

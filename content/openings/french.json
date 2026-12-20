@@ -38,7 +38,8 @@
           "san": "d4"
         },
         {
-          "san": "d5"
+          "san": "d5",
+          "note": "Challenge e4 at once. The French chain e6-d5 is solid, and ...c5 will hit White's centre."
         },
         {
           "san": "e5",
@@ -83,7 +84,7 @@
       "id": "advance-6-be2",
       "name": "Advance: 6.Be2",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Trade on d4 and bring the knight to f5.",
       "moves": [
         {
@@ -120,7 +121,8 @@
           "san": "Be2"
         },
         {
-          "san": "cxd4"
+          "san": "cxd4",
+          "note": "Trade on d4 to open the c-file and add pressure on d4."
         },
         {
           "san": "cxd4"
@@ -133,7 +135,8 @@
           "san": "Nc3"
         },
         {
-          "san": "Nf5"
+          "san": "Nf5",
+          "note": "The knight attacks d4 a third time, together with the queen and the c6-knight."
         },
         {
           "san": "Na4",
@@ -149,7 +152,7 @@
       "id": "winawer-poisoned-pawn",
       "name": "Winawer: Poisoned Pawn",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Give the kingside pawns and destroy White’s centre.",
       "moves": [
         {
@@ -205,7 +208,8 @@
           "san": "Qxg7"
         },
         {
-          "san": "Rg8"
+          "san": "Rg8",
+          "note": "Attacks the queen. After Qxh7 Black hits back in the centre with ...cxd4 while White's queen is far away."
         },
         {
           "san": "Qxh7"
@@ -228,13 +232,16 @@
           "san": "Bd7",
           "note": "Black will castle queenside and attack in the centre."
         }
-      ]
+      ],
+      "reviewed": {
+        "Nbc6": "Main-line Poisoned Pawn theory: Black develops before taking on c3. A short search prefers grabbing material at once."
+      }
     },
     {
       "id": "tarrasch-3-nd2-c5",
       "name": "Tarrasch: 3.Nd2 c5",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Open the centre and develop actively.",
       "moves": [
         {
@@ -267,7 +274,8 @@
           "san": "Ngf3"
         },
         {
-          "san": "cxd4"
+          "san": "cxd4",
+          "note": "Trade on d4 so White has to spend time winning the pawn back. The queen drops back to d6 when the bishop comes to c4."
         },
         {
           "san": "Bc4"
@@ -310,7 +318,7 @@
       "id": "exchange-variation",
       "name": "Exchange Variation",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Symmetrical structure. Develop actively and do not be passive.",
       "moves": [
         {
@@ -336,7 +344,8 @@
           "san": "Nf3"
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops. In the symmetrical Exchange structure, quick development decides."
         },
         {
           "san": "Bd3"
@@ -349,7 +358,8 @@
           "san": "O-O"
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "King safety. Black mirrors White's setup."
         },
         {
           "san": "Bg5"
@@ -362,7 +372,8 @@
           "san": "Nbd2"
         },
         {
-          "san": "Nbd7"
+          "san": "Nbd7",
+          "note": "Develops the last minor piece and supports the f6-knight against Bxf6."
         },
         {
           "san": "c3"
@@ -397,7 +408,8 @@
           "san": "Nd2"
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
         },
         {
           "san": "Ngf3"
@@ -410,7 +422,8 @@
           "san": "g3"
         },
         {
-          "san": "Nc6"
+          "san": "Nc6",
+          "note": "Develops and controls d4 and e5."
         },
         {
           "san": "Bg2"
@@ -423,7 +436,8 @@
           "san": "O-O"
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "King safety. Black's plan is ...b5 and ...b4 on the queenside while White attacks on the kingside."
         },
         {
           "san": "Re1"
@@ -476,7 +490,8 @@
           "note": "White offers the d4-pawn."
         },
         {
-          "san": "cxd4"
+          "san": "cxd4",
+          "note": "Trade on d4 to open the c-file and pressure d4 with the queen and knights."
         },
         {
           "san": "cxd4"
@@ -529,7 +544,8 @@
           "note": "White asks the bishop at once."
         },
         {
-          "san": "Bxc3+"
+          "san": "Bxc3+",
+          "note": "Take the knight at once, so White's pawns are doubled on the c-file."
         },
         {
           "san": "bxc3"
@@ -542,13 +558,15 @@
           "san": "Qg4"
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops with an attack on the queen."
         },
         {
           "san": "Qxg7"
         },
         {
-          "san": "Rg8"
+          "san": "Rg8",
+          "note": "Attacks the queen and takes over the g-file, which Black will use against White's king."
         },
         {
           "san": "Qh6",
@@ -590,19 +608,22 @@
           "note": "White avoids doubled pawns."
         },
         {
-          "san": "dxe4"
+          "san": "dxe4",
+          "note": "Take the pawn. With 4.Ne2 White gave up the support of e4."
         },
         {
           "san": "a3"
         },
         {
-          "san": "Be7"
+          "san": "Be7",
+          "note": "The bishop steps back instead of giving up the bishop pair on c3."
         },
         {
           "san": "Nxe4"
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and challenges the e4-knight. Black is solid and comfortable."
         },
         {
           "san": "N2g3"
@@ -617,7 +638,7 @@
       "id": "winawer-7-nf3",
       "name": "Winawer: 7.Nf3",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "The positional main line. Black pins c3, develops and locks the queenside with ...c4.",
       "moves": [
         {
@@ -689,6 +710,71 @@
           "note": "Locks the queenside. Black’s pieces are safe on the light squares and White’s bishops have fewer targets."
         }
       ]
+    },
+    {
+      "id": "exchange-variation-mainline",
+      "name": "Exchange Variation",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Play ...Nc6 (or ...Nd7), ...Qd7 and ...Rae8.",
+      "plan": "Play ...Nc6 (or ...Nd7), ...Qd7 and ...Rae8. Equal and easy to play, trade into a pleasant endgame or play for ...c5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5",
+          "note": "The Exchange: symmetrical pawns."
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Bd6",
+          "note": "Mirror development."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Ne7",
+          "note": "The knight goes to e7 so the f-pawn stays free and ...Bf5 is possible."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle; the position is symmetrical and safe."
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "Bf5",
+          "note": "Trade off White’s best bishop."
+        },
+        {
+          "san": "Bxf5"
+        },
+        {
+          "san": "Nxf5",
+          "note": "A comfortable equal position with active pieces."
+        }
+      ],
+      "source": "mainline"
     }
   ]
 }

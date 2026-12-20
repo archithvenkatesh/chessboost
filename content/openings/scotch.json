@@ -28,13 +28,15 @@
       "idea": "Trade on c6, kick the knight with e5, and build a queenside setup with c4 and b3.",
       "moves": [
         {
-          "san": "e4"
+          "san": "e4",
+          "note": "Take the centre and open lines for the queen and the f1-bishop."
         },
         {
           "san": "e5"
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops with an attack on e5."
         },
         {
           "san": "Nc6"
@@ -115,7 +117,7 @@
       "id": "classical-4-bc5",
       "name": "Classical: 4...Bc5",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Black hits d4 and f2. Trade on c6 and defend f2 with Qd2.",
       "moves": [
         {
@@ -225,7 +227,8 @@
           "san": "Bxc3+"
         },
         {
-          "san": "bxc3"
+          "san": "bxc3",
+          "note": "Recapture. White is a pawn down but threatens Nxc7+ and has a big lead in development."
         },
         {
           "san": "Kd8",
@@ -241,7 +244,7 @@
       "id": "mieses-8-nb6",
       "name": "Mieses: 8...Nb6",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Knight retreats to b6. Develop with Nd2 and keep the space.",
       "moves": [
         {
@@ -360,6 +363,72 @@
           "note": "Develops and protects e4. White has the freer game."
         }
       ]
+    },
+    {
+      "id": "early-trade-4-nxd4",
+      "name": "Early trade: 4...Nxd4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "You lead in development and control the centre.",
+      "plan": "You lead in development and control the centre. Push f4 and e5, or storm with h4–g4–g5. Black is solid but passive.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Qxd4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop and protect e4."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Bc4",
+          "note": "Develop with an eye on f7. Bg5 and long castling are next."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the knight and add pressure."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O-O",
+          "note": "Castle long: your rooks join the centre and a kingside pawn storm becomes possible."
+        }
+      ],
+      "source": "mainline"
     }
   ]
 }

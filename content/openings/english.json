@@ -1,0 +1,309 @@
+{
+  "id": "english",
+  "name": "English: Botvinnik System",
+  "side": "w",
+  "eco": "A25–A26",
+  "group": "other",
+  "family": "1.c4",
+  "level": "Intermediate",
+  "styles": [
+    "Positional",
+    "System"
+  ],
+  "popularity": 21,
+  "intro": 9,
+  "summary": "c4, g3, Bg2, e4 and Nge2: a flank opening with a central grip that works against almost anything Black does.",
+  "plan": "You fianchetto the king’s bishop and clamp the centre with c4 and e4, making d5 a permanent outpost. Later, f2–f4 opens the kingside for an attack. Black has few active plans against this structure.",
+  "ideas": [
+    "c4 + e4 grabs the light squares; d5 becomes your outpost.",
+    "The g2 bishop rakes the long diagonal.",
+    "Knights on c3 and e2 keep the f-pawn free for f4.",
+    "f4–f5 is the main attacking lever."
+  ],
+  "lines": [
+    {
+      "id": "vs-1-e5-the-botvinnik-clamp",
+      "name": "vs 1...e5: the Botvinnik clamp",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Qd2 and f4 prepare a kingside break, while b4–b5 works on the queenside.",
+      "plan": "Qd2 and f4 prepare a kingside break, while b4–b5 works on the queenside. Your d5 knight is the star of the show.",
+      "moves": [
+        {
+          "san": "c4",
+          "note": "The English: a flank pawn that controls d5."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop and add control of d5."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "g3",
+          "note": "Prepare the fianchetto."
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Bg2",
+          "note": "The bishop takes the long diagonal."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "e4",
+          "note": "The Botvinnik: c4 + e4 clamp the d5 square."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nge2",
+          "note": "The knight goes to e2 to keep the f-pawn free."
+        },
+        {
+          "san": "Nge7"
+        },
+        {
+          "san": "d3",
+          "note": "Complete the pawn chain."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle; f4 and Nd5 are your two plans."
+        },
+        {
+          "san": "Be6"
+        },
+        {
+          "san": "Nd5",
+          "note": "Occupy the outpost. If Black takes, cxd5 opens the c-file for you."
+        },
+        {
+          "san": "Qd7"
+        },
+        {
+          "san": "Be3",
+          "note": "Develop and prepare Qd2 and f4."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "vs-1-c5-botvinnik-vs-symmetrical",
+      "name": "vs 1...c5: Botvinnik vs symmetrical",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Choose between d3–d4 to open the centre or f4–f5 for a kingside attack.",
+      "plan": "Choose between d3–d4 to open the centre or f4–f5 for a kingside attack. Qd2 and Rab1 with b4 are good on the queenside.",
+      "moves": [
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "The Symmetrical English."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop and control d5."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Bg2",
+          "note": "Long diagonal."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "e4",
+          "note": "The Botvinnik setup again, d5 is yours."
+        },
+        {
+          "san": "e6",
+          "note": "Black stops your knight from landing on d5."
+        },
+        {
+          "san": "Nge2",
+          "note": "Keep the f-pawn free."
+        },
+        {
+          "san": "Nge7"
+        },
+        {
+          "san": "d3",
+          "note": "Solid; Be3 and d4 or f4 come next."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "King safe."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Be3",
+          "note": "Develop and prepare d4."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "vs-king-s-indian-setups",
+      "name": "vs King’s Indian setups",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Prepare f2–f4 with Be3 and Qd2 (or h3 + f4).",
+      "plan": "Prepare f2–f4 with Be3 and Qd2 (or h3 + f4). Black’s pieces are hemmed in by your light-square grip.",
+      "moves": [
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop."
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Bg2",
+          "note": "Long diagonal."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "e4",
+          "note": "The Botvinnik grip instead of transposing into a King’s Indian."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nge2",
+          "note": "Knight to e2, f-pawn free."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d3",
+          "note": "Solid centre; f4 and Be3 follow."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "vs-2-nf6-the-reversed-dragon",
+      "name": "vs 2...Nf6: the Reversed Dragon",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "This is a Sicilian Dragon with an extra tempo for you.",
+      "plan": "This is a Sicilian Dragon with an extra tempo for you. Expand with b4–b5, Bb2 and Rc1, and use the half-open c-file.",
+      "moves": [
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops the king’s knight instead."
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto anyway."
+        },
+        {
+          "san": "d5",
+          "note": "Black takes a Sicilian Dragon structure with colours reversed."
+        },
+        {
+          "san": "cxd5",
+          "note": "Take, a Sicilian a tempo up."
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "Bg2",
+          "note": "Pressure on d5 and the long diagonal."
+        },
+        {
+          "san": "Nb6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop, hitting e5."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "d3",
+          "note": "Solid; a3 and b4 come next."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "a3",
+          "note": "Prepare b4–b5 to kick the c6 knight and attack on the queenside."
+        }
+      ],
+      "source": "mainline"
+    }
+  ]
+}

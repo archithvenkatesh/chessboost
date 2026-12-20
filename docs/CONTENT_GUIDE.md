@@ -82,6 +82,32 @@ Add a mistake when a club player would **plausibly** play the move and it is **c
 - `punish`: the opponent's reply and a few follow-up moves that show the point, starting with the opponent. Keep it short: three to eight plies. The app replays it on the board.
 - Do not add a mistake whose refutation you have not verified. A wrong refutation is worse than no mistake.
 
+## Writing new lines fast
+
+Write lines as plain text in a scratch file (for example `content/drafts/italian.txt`, not committed) and add them with `npm run add-lines -- <file>` (dry run) and then `--write`:
+
+```
+@course italian
+@line giuoco-4-qe7 | Giuoco Piano: 4...Qe7 | Sidelines | One-sentence idea.
+@plan What to aim for after the last move (shown when the line ends).
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 {Opponent note.} d3 {Why we play this.} [=O-O]
+```
+
+- `{...}` after a move is its note. Moves the course already explains need none: the first note on a position wins, and the tool drops duplicates.
+- `[=O-O,Nbd2]` after a student move lists other good moves. The trainer accepts them without counting a slip, says the course plays something else, and the game analysis does not count them as mistakes.
+- `[!Ng5: why it fails | Qxg5 Nxf7]` after a student move adds a common mistake with its refutation (`Ng5?!:` marks it dubious).
+- The tool refuses a line that is illegal, gives a second answer to a position the course already answers, duplicates another line, or ends on the opponent's move. It lists student moves still without a note.
+
+Every student move needs a note, one to three sentences on why it is played. `npm run stats` shows the count per course; it should stay at zero.
+
+## Engine-reviewed choices
+
+When the engine check flags a move that is right anyway (a sacrifice, or a practical choice over a messier engine line), record why on the line, so the next reviewer does not "fix" it:
+
+```json
+"reviewed": { "Nxf7": "The Fried Liver sacrifice: the attack is the point, as established theory." }
+```
+
 ## Traps
 
 A trap is a line with a `trap` field. Put it in the `Traps` chapter.

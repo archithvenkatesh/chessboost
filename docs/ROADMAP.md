@@ -5,6 +5,10 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 ## Now
 
 - [x] **Prove the traps.** Done in v0.3: `src/core/verify.js` proves every trap in CI, and `npm run audit` lists sacrifices and refutations. It fixed the Philidor 3...Nd7 line (White wins a pawn, not the queen) and the Damiano king hunt (not a forced mate; now an attacking line, plus a provable 5...g6 trap).
+- [x] **Every move explained** (v0.4): all 229 lines have a written note on every student move.
+- [x] **Engine check** (v0.4): `npm run engine` with the built-in engine, `--stockfish` locally, and a Stockfish job in CI that uploads a report.
+- [ ] **Grow the most popular courses to 40 lines each**, then the rest to 25+. Status in v0.4: Italian 19, Ruy 19, Najdorf 18, London 18, Queen's Gambit 18, Caro-Kann 16. Write drafts in a scratch file, add them with `npm run add-lines`, and read the CI Stockfish report before merging.
+- [ ] **Grow the new courses** imported from Mainline (King's Gambit, Four Knights, English, Réti, Kan, Alekhine, Petrov, Grünfeld) to 15+ lines each.
 - [ ] **Engine-check all content.** Add `scripts/engine-check.mjs`, which runs Stockfish (WASM or a local binary) on every student move and every mistake, and flags student moves more than 0.6 pawns worse than the best move and "mistakes" that are not at least 0.8 pawns worse than the repertoire move. *Done when:* the report runs locally, findings are fixed or documented, and CI can run it on changed files.
 - [ ] **Write the missing notes.** About 250 student moves still use the factual fallback (`npm run stats`). Start with free lines, then the most popular courses. *Done when:* every free line has a written note on every student move, and `stats` shows under 100 fallbacks overall.
 - [ ] **More common mistakes.** Target three verified mistakes per line in main lines (currently 38 across the catalog). Follow the rules in `docs/CONTENT_GUIDE.md`.

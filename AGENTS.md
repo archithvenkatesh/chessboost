@@ -17,6 +17,11 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 | Tests only | `npm test` |
 | Convert compact notation to JSON moves | `echo '<moves>' \| npm run new-line` |
 | Review list of sacrifices and refutations | `npm run audit` |
+| Engine check of every repertoire move | `npm run engine` (built-in engine) or `npm run engine -- --stockfish` (local Stockfish; CI runs it too) |
+| Add lines from a text file | `npm run add-lines -- content/drafts/<file>.txt` then `--write` (format in the script header) |
+| Add notes to existing moves | `npm run add-notes -- <file>.txt --write` |
+| Re-pick free lines (6 to 8 per course) | `npm run free-lines -- --write` |
+| Import Sai's Mainline lines | `node scripts/import-mainline.mjs /path/to/mainline --write` |
 | Regenerate the full line list | `npm run index` (writes `docs/LINES.md`; CI fails if it is stale) |
 
 `docs/LINES.md` lists every course and line with its full moves. Read it first when you need to know what the repertoire already covers.

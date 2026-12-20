@@ -11,6 +11,7 @@ const P = {
   check: 'M5 12.5l4.5 4.5L19 7.5',
   right: 'M9 6l6 6-6 6',
   down: 'M6 9l6 6 6-6',
+  pawn: 'M12 2.5a3.2 3.2 0 0 0-2 5.7c-1.3.7-2.2 1.8-2.2 3.3h8.4c0-1.5-.9-2.6-2.2-3.3a3.2 3.2 0 0 0-2-5.7zM9.2 12.5c-.2 2.8-1.6 4.4-2.9 5.5h11.4c-1.3-1.1-2.7-2.7-2.9-5.5zM5 19h14v2.5H5z',
   first: 'M17 6l-6 6 6 6M7 6v12',
   last: 'M7 6l6 6-6 6M17 6v12',
   flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
@@ -36,5 +37,6 @@ const P = {
   alert: 'M12 3.5 2.5 20h19zM12 10v4.5M12 17.5h.01',
 };
 
+const FILLED = new Set(['pawn']); // solid glyphs; everything else is a stroke icon
 export const icon = (name, size = 20) =>
-  raw(`<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[name] || ''}"/></svg>`);
+  raw(`<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${FILLED.has(name) ? 'currentColor' : 'none'}" stroke="${FILLED.has(name) ? 'none' : 'currentColor'}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[name] || ''}"/></svg>`);

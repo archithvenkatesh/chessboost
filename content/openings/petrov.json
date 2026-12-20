@@ -1,0 +1,439 @@
+{
+  "id": "petrov",
+  "name": "Petrov Defence",
+  "side": "b",
+  "eco": "C42–C43",
+  "group": "vs-e4",
+  "family": "1.e4 e5",
+  "level": "Intermediate",
+  "styles": [
+    "Solid",
+    "Symmetrical"
+  ],
+  "popularity": 25,
+  "intro": 4,
+  "summary": "Meet 1.e4 e5 2.Nf3 with a counterattack instead of a defence. Rock-solid at every level, and you skip the Ruy Lopez and Italian entirely.",
+  "plan": "2...Nf6 counterattacks e4 instead of defending e5. After 3.Nxe5 d6 4.Nf3 Nxe4 you reach a symmetrical, healthy position where precise development equalizes. You also learn the answers to 3.d4, 3.Nc3 and the Four Knights.",
+  "ideas": [
+    "Counterattack e4 instead of defending e5.",
+    "Never 3...Nxe4? 4.Qe2!: kick the e5 knight first with ...d6.",
+    "The e4 knight is your trump; support it with ...d5.",
+    "In the Four Knights lines, ...Bb4 and ...d5 give you active play."
+  ],
+  "lines": [
+    {
+      "id": "classical-3-nxe5-d6",
+      "name": "Classical: 3.Nxe5 d6",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Play ...dxc4 at the right moment, ...Re8 and ...Bf6, and aim at White’s hanging pawns.",
+      "plan": "Play ...dxc4 at the right moment, ...Re8 and ...Bf6, and aim at White’s hanging pawns.",
+      "moves": [
+        {
+          "san": "e4",
+          "note": "White takes the centre."
+        },
+        {
+          "san": "e5",
+          "note": "Mirror."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6",
+          "note": "The Petrov: counterattack e4."
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "d6",
+          "note": "Kick the knight first. Never 3...Nxe4? 4.Qe2!, when your knight is pinned and you lose material."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nxe4",
+          "note": "Now take the pawn."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5",
+          "note": "Support the e4 knight with a pawn."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop and hit d4."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be7",
+          "note": "Prepare to castle."
+        },
+        {
+          "san": "c4",
+          "note": "White hits d5."
+        },
+        {
+          "san": "Nb4",
+          "note": "Hit the d3 bishop."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bf5",
+          "note": "Develop and support the e4 knight."
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Nxc3",
+          "note": "Trade before the b4 knight is chased away."
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Return to the centre. Equal and solid."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "5-nc3-long-castling",
+      "name": "5.Nc3: long castling",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "White attacks on the kingside; you counter with ...c5, ...b5 and ...Qa5.",
+      "plan": "White attacks on the kingside; you counter with ...c5, ...b5 and ...Qa5. The position is roughly equal.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "Nc3",
+          "note": "White offers a knight trade."
+        },
+        {
+          "san": "Nxc3",
+          "note": "Trade."
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop."
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle short, your king is safe from White’s attack."
+        },
+        {
+          "san": "Qd2"
+        },
+        {
+          "san": "Nd7",
+          "note": "The knight goes to f6."
+        },
+        {
+          "san": "O-O-O"
+        },
+        {
+          "san": "Nf6",
+          "note": "Defend your king and prepare ...c5 or ...Re8."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "3-d4",
+      "name": "3.d4",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Play ...Qc7 or ...Qh4 and ...Rae8.",
+      "plan": "Play ...Qc7 or ...Qh4 and ...Rae8. White’s c3/d4 pawns can become targets.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d4",
+          "note": "White opens the centre."
+        },
+        {
+          "san": "Nxe4",
+          "note": "Take e4 at once."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "d5",
+          "note": "Support the knight."
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nd7",
+          "note": "Challenge the e5 knight."
+        },
+        {
+          "san": "Nxd7"
+        },
+        {
+          "san": "Bxd7",
+          "note": "Recapture; your pieces are active."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bd6",
+          "note": "Develop and eye h2."
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6",
+          "note": "Support d5."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "cxd5",
+          "note": "Recapture and keep a strong centre."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nxc3",
+          "note": "Trade."
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle. Equal and active."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "3-nc3-scotch-four-knights",
+      "name": "3.Nc3: Scotch Four Knights",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Equal: develop with ...Bd6 or ...Be7, ...h6 and ...Re8.",
+      "plan": "Equal: develop with ...Bd6 or ...Be7, ...h6 and ...Re8. Your centre is a strength.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3",
+          "note": "White transposes to a Four Knights."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4",
+          "note": "Take."
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Bb4",
+          "note": "Pin the c3 knight and pressure e4."
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "bxc6",
+          "note": "Recapture toward the centre."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "d5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "cxd5",
+          "note": "Your centre is restored."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "c6",
+          "note": "Solid; ...Be7 and ...h6 come next."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "4-bb5-spanish-four-knights",
+      "name": "4.Bb5: Spanish Four Knights",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Play ...c5 or ...Rd8 and ...c6.",
+      "plan": "Play ...c5 or ...Rd8 and ...c6. White has the bishop pair, but your position is solid and easy to play.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bb5",
+          "note": "The Spanish Four Knights."
+        },
+        {
+          "san": "Bb4",
+          "note": "Mirror White’s development."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6",
+          "note": "Solid."
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "Bxc3",
+          "note": "Trade the knight before it reaches d5."
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Qe7",
+          "note": "Unpin and guard e5."
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "Nd8",
+          "note": "Reroute the knight to e6 to challenge the g5 bishop."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Ne6",
+          "note": "Hit the g5 bishop."
+        }
+      ],
+      "source": "mainline"
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "id": "fourknights",
+  "name": "Spanish Four Knights",
+  "side": "w",
+  "eco": "C47–C49",
+  "group": "e4",
+  "family": "1.e4 e5",
+  "level": "Beginner",
+  "styles": [
+    "Solid",
+    "Classical"
+  ],
+  "popularity": 20,
+  "intro": 7,
+  "summary": "Natural development, a lasting pin, and a few well-known tricks that win material. The easiest 1.e4 e5 system to learn.",
+  "plan": "After 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 you develop simply and look for Bg5 pins and the d4 break. It’s low-theory, but it has teeth, the Tarrasch trap still catches players today.",
+  "ideas": [
+    "Develop both knights before committing the bishops.",
+    "Bb5 pressures c6, the defender of e5.",
+    "Bg5 pins Black’s f6 knight to the queen.",
+    "The d4 break opens the centre once you’re castled."
+  ],
+  "lines": [
+    {
+      "id": "symmetrical-4-bb4",
+      "name": "Symmetrical: 4...Bb4",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "You have the bishop pair and central control.",
+      "plan": "You have the bishop pair and central control. Typical plans: Bf1 to cover the king, a4–a5 on the queenside, and Nh4–f5 ideas.",
+      "moves": [
+        {
+          "san": "e4",
+          "note": "Take the centre."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop and attack e5."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop the second knight before committing the bishop."
+        },
+        {
+          "san": "Nf6",
+          "note": "The Four Knights."
+        },
+        {
+          "san": "Bb5",
+          "note": "The Spanish Four Knights: pressure on c6 again, just like the Ruy Lopez."
+        },
+        {
+          "san": "Bb4",
+          "note": "Black copies you."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle, the pin on c3 isn’t dangerous yet."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "d3",
+          "note": "Solid: protect e4 and open the c1 bishop."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Bg5",
+          "note": "The classic pin: Black’s f6 knight is stuck in front of the queen."
+        },
+        {
+          "san": "Bxc3",
+          "note": "Black removes your c3 knight before it becomes useful."
+        },
+        {
+          "san": "bxc3",
+          "note": "Recapture toward the centre; your c-pawns help control d4."
+        },
+        {
+          "san": "Qe7",
+          "note": "Black steps out of the pin and guards e5."
+        },
+        {
+          "san": "Re1",
+          "note": "Prepare d4 and add support to e4."
+        },
+        {
+          "san": "Nd8",
+          "note": "Black reroutes the knight to e6 to challenge your bishop."
+        },
+        {
+          "san": "d4",
+          "note": "Strike in the centre now that Black’s knight has left c6."
+        },
+        {
+          "san": "Ne6"
+        },
+        {
+          "san": "Bc1",
+          "note": "Retreat, but keep the bishop pair, it’ll be strong once the position opens."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "rubinstein-4-nd4-5-o-o",
+      "name": "Rubinstein: 4...Nd4 5.O-O",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Your pieces are better coordinated.",
+      "plan": "Your pieces are better coordinated. Typical plans: Bg5 or Be3, Qd2 and Rad1, keeping the centre under control.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "Nd4",
+          "note": "The Rubinstein Defence: Black hits your bishop and knight and offers a pawn."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle calmly. If Black takes on b5 you get a lead in development."
+        },
+        {
+          "san": "Nxb5"
+        },
+        {
+          "san": "Nxb5",
+          "note": "Recapture; your knight will return to c3."
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nc3",
+          "note": "The knight returns to the centre."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4",
+          "note": "Strike in the centre now that Black has spent time on knight moves."
+        },
+        {
+          "san": "Qc7"
+        },
+        {
+          "san": "h3",
+          "note": "Stop ...Bg4 before it pins your knight."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Re1",
+          "note": "Calm, harmonious development; you have more space."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "4-d6-the-passive-setup",
+      "name": "4...d6: the passive setup",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "You have more space and the half-open d-file.",
+      "plan": "You have more space and the half-open d-file. Avoid trades so Black stays cramped; Bf4, Qd2 and Rad1 build up nicely.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "d6",
+          "note": "Solid but passive: Black supports e5."
+        },
+        {
+          "san": "d4",
+          "note": "Seize the centre while Black is passive."
+        },
+        {
+          "san": "Bd7",
+          "note": "Black unpins the c6 knight in time."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle and keep the tension in the centre."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Re1",
+          "note": "Support e4 and keep the tension."
+        },
+        {
+          "san": "exd4",
+          "note": "Black finally releases the tension."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Recapture centrally."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bf1",
+          "note": "A typical Spanish retreat: the bishop guards your king and you keep the space advantage."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "the-tarrasch-trap-7-o-o",
+      "name": "The Tarrasch trap: 7...O-O?",
+      "chapter": "Traps",
+      "free": false,
+      "idea": "After the rook moves, Be7 forks the f8 rook and the c5 knight.",
+      "plan": "After the rook moves, Be7 forks the f8 rook and the c5 knight. You come out an exchange up in a simple endgame.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Bd7"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "O-O",
+          "note": "A natural move, and a mistake! Black loses material by force."
+        },
+        {
+          "san": "Bxc6",
+          "note": "Start the combination: remove the defender of e5."
+        },
+        {
+          "san": "Bxc6"
+        },
+        {
+          "san": "dxe5",
+          "note": "Open the d-file."
+        },
+        {
+          "san": "dxe5"
+        },
+        {
+          "san": "Qxd8",
+          "note": "Trade queens; the rook on e1 x-rays e5."
+        },
+        {
+          "san": "Raxd8"
+        },
+        {
+          "san": "Nxe5",
+          "note": "Win the e5 pawn, Black’s best try is to grab e4 back."
+        },
+        {
+          "san": "Bxe4"
+        },
+        {
+          "san": "Nxe4",
+          "note": "Recapture: the trade sequence continues."
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "Nd3",
+          "note": "The key move! The knight on e4 is attacked twice, and f2–f3 will trap it."
+        },
+        {
+          "san": "f5"
+        },
+        {
+          "san": "f3",
+          "note": "The knight on e4 is trapped."
+        },
+        {
+          "san": "Bc5+"
+        },
+        {
+          "san": "Nxc5",
+          "note": "Take the checking bishop."
+        },
+        {
+          "san": "Nxc5"
+        },
+        {
+          "san": "Bg5",
+          "note": "Hit the d8 rook. Wherever it goes, Be7 forks the f8 rook and c5 knight, you win the exchange."
+        }
+      ],
+      "source": "mainline"
+    }
+  ]
+}

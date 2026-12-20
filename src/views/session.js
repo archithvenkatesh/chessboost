@@ -14,6 +14,7 @@ import { createBoard, arrowFor } from '../ui/board.js';
 import { dropdown, bindDropdown } from '../ui/controls.js';
 import { canAccess, trapLabel } from '../app.js';
 import { parseSquare } from '../core/engine.js';
+import { botMove, LEVELS } from '../core/search.js';
 
 const SPEED = { fast: 250, normal: 520, slow: 900 };
 
@@ -60,6 +61,7 @@ export function sessionView(root) {
   function lastUci() { const h = S.round.history; return h.length ? h[h.length - 1].uci : null; }
 
   async function startRound() {
+    S.playon = false;
     const spec = plan.rounds[S.i], my = ++S.token;
     const b = spec.built, o = b.opening;
     S.round = new Round({ built: b, lines: spec.lines, mode: spec.mode, startFen: spec.startFen, uncovered: spec.spar ? uncovered.get(o.id) : undefined });
@@ -108,6 +110,7 @@ export function sessionView(root) {
   }
 
   async function onMove(from, to) {
+    if (S.playon) return playOnMove(from, to);
     if (S.busy || !S.round) return;
     const plyNo = S.round.ply;
     const res = S.round.attempt(from, to);
@@ -121,6 +124,16 @@ export function sessionView(root) {
       coach('good', `Correct · ${moveLabel(h.san, plyNo)}`, noteFor(h));
       renderMoves();
       return step(S.token);
+    }
+    if (res.result === 'alt') {
+      // A good alternative: say so, take it back calmly, and ask for the course move. No slip.
+      S.busy = true;
+      const t = new (S.round.c.constructor)(S.round.c.fen()); t.move(res.san); board.set(t.fen(), res.uci);
+      await sleep(600);
+      board.set(S.round.c.fen(), lastUci()); S.busy = false;
+      coach('warn', `${moveLabel(res.san, plyNo)} is also a good move`, `This course plays ${moveLabel(res.edge.san, plyNo)} here, so the lines that follow are built on it. Play the course move to continue.`);
+      board.arrows([arrowFor(res.edge.uci, 'g')]);
+      return;
     }
     // Wrong: show the move, then take it back.
     S.busy = true; board.flash('bad');
@@ -179,11 +192,13 @@ export function sessionView(root) {
     if (plan.course || spec.fromGame) {
       const title = S.trap ? (S.trap.type === 'avoid' ? 'Trap avoided' : `Trap complete: ${trapLabel(r.built.lines[spec.lines[0]]).toLowerCase()}`) : clean ? 'Line complete' : 'Line complete, with slips';
       turn('done', title);
+      const lineSrc = !spec.fromGame && spec.lines.length === 1 ? o.lines[spec.lines[0]] : null;
       coach('good', title, spec.fromGame ? (clean ? 'You found the right move and played the line to the end.' : 'Done. Play it once more to lock it in.') : clean ? (spec.mode === 'learn' ? 'Now train it from memory.' : 'No mistakes. The line moves up in your review schedule.') : `${plural(r.slips, 'slip')}. This line comes back for review soon.`,
-        html`<div class="row end-acts">${spec.fromGame
+        html`${lineSrc?.plan ? html`<div class="reply plan-t"><b>What next</b> ${lineSrc.plan}</div>` : ''}<div class="row end-acts">${spec.fromGame
           ? html`<button class="btn sm primary" data-act="again1">${icon('refresh', 14)} Try again</button><a class="btn sm" href="#games">Back to games</a>`
           : html`${spec.mode === 'learn' ? html`<button class="btn sm primary" data-act="mode-drill">${icon('target', 14)} Train it</button>` : html`<button class="btn sm primary" data-act="nextline">Next line ${icon('right', 14)}</button>`}
-            <button class="btn sm" data-act="again1">${icon('refresh', 14)} Again</button>${spec.mode === 'learn' ? html`<button class="btn sm" data-act="nextline">Next line ${icon('right', 14)}</button>` : ''}`}</div>`);
+            <button class="btn sm" data-act="again1">${icon('refresh', 14)} Again</button>${spec.mode === 'learn' ? html`<button class="btn sm" data-act="nextline">Next line ${icon('right', 14)}</button>` : ''}`}
+          <button class="btn sm" data-act="playon">${icon('bolt', 14)} Play on vs computer</button></div>`);
       return;
     }
     coach('good', clean ? 'Line complete' : 'Line complete, with slips', `${spec.spar ? `That was ${name}.` : ''} ${clean ? 'No mistakes.' : `${plural(r.slips, 'slip')}: this line comes back for review soon.`}`,
@@ -224,7 +239,9 @@ export function sessionView(root) {
     if (a === 'punish') showPunish();
     if (a === 'back') { S.busy = false; board.set(S.round.c.fen(), lastUci()); step(S.token); coach('', 'Your move', 'Now find the repertoire move.'); }
     if (a === 'next') { if (S.i < plan.rounds.length - 1) { S.i++; startRound(); } else summary(); }
-    if (a === 'again1') startRound();
+    if (a === 'again1') { S.playon = false; startRound(); }
+    if (a === 'playon') startPlayOn();
+    if (a === 'stopplay') { S.playon = false; board.interactive(null); turn('done', 'Stopped'); coach('', 'Game stopped', 'Press Again to replay the line.', html`<div class="row end-acts"><button class="btn sm primary" data-act="again1">${icon('refresh', 14)} Again</button>${plan.course ? html`<button class="btn sm" data-act="nextline">Next line ${icon('right', 14)}</button>` : ''}</div>`); }
     if (a === 'nextline') courseGo(1);
     if (a === 'mode-drill') courseSwitch(plan.course.line, 'drill');
   });
@@ -248,10 +265,55 @@ export function sessionView(root) {
   }
   function courseGo(step) {
     const cb = ctx.catalog.byId.get(plan.course.id), n = cb.opening.lines.length;
-    let i = plan.course.line;
-    for (let k = 0; k < n; k++) { i = (i + step + n) % n; if (canAccess(cb.opening.lines[i])) break; }
-    courseSwitch(i, plan.course.mode);
+    // The next line in order. If it is a Pro line, courseSwitch opens the Pro sheet for it.
+    courseSwitch((plan.course.line + step + n) % n, plan.course.mode);
   }
+  // "Play on": keep playing the final position against the computer at a chosen level.
+  function playOnCoach(text) {
+    const L = LEVELS.find(l => l.id === store.get().bot) || LEVELS[1];
+    coach('', `Playing the computer · ${L.name} (${L.rating})`, text, html`<div class="row end-acts"><div id="lvl"></div><button class="btn sm" data-act="stopplay">Stop</button></div>`);
+    mount($('#lvl', root), dropdown({ id: 'botlvl', label: 'Level', value: String(L.id), options: LEVELS.map(l => [String(l.id), `${l.name} ${l.rating}`]) }));
+    bindDropdown(root, 'botlvl', v => { store.update(x => { x.bot = +v; }); playOnCoach(text); });
+  }
+  function playEnded() {
+    const c = S.round.c;
+    if (!c.moves().length) {
+      const msg = c.inCheck() ? (c.turn === S.round.side ? 'Checkmate. The computer won this one.' : 'Checkmate. You won.') : 'Stalemate: a draw.';
+      S.playon = false; board.interactive(null); turn('done', 'Game over');
+      coach(c.inCheck() && c.turn !== S.round.side ? 'good' : '', 'Game over', msg, html`<div class="row end-acts"><button class="btn sm primary" data-act="again1">${icon('refresh', 14)} Again</button></div>`);
+      return true;
+    }
+    return false;
+  }
+  async function botTurn() {
+    turn('opp', 'Computer is thinking…'); board.interactive(null);
+    await sleep(250);
+    const mv = botMove(S.round.c.fen(), store.get().bot || 2);
+    if (!S.playon || !mv?.san) return;
+    const before = S.round.c.fen(); S.round.c.move(mv.san);
+    S.round.history.push({ san: mv.san, uci: mv.uci, by: S.round.side === 'w' ? 'b' : 'w', fenBefore: before });
+    board.set(S.round.c.fen(), mv.uci); renderMoves();
+    if (playEnded()) return;
+    turn('you', 'Your move'); board.interactive(S.round.side);
+  }
+  function startPlayOn() {
+    S.playon = true; board.arrows([]);
+    playOnCoach('The course is over: from here you are on your own. Play your plan.');
+    if (playEnded()) return;
+    if (S.round.c.turn === S.round.side) { turn('you', 'Your move'); board.interactive(S.round.side); } else botTurn();
+  }
+  function playOnMove(from, to) {
+    const c = S.round.c, legal = c.moves(), m = legal.find(x => x.from === from && x.to === to && (!x.promo || x.promo.toLowerCase() === 'q'));
+    if (!m) return;
+    const san = c.san(m, legal), before = c.fen(); c.move(san);
+    S.round.history.push({ san, uci: lastUciOf(m), by: S.round.side, fenBefore: before });
+    store.logActivity(1);
+    board.set(c.fen(), lastUciOf(m)); renderMoves();
+    if (playEnded()) return;
+    botTurn();
+  }
+  const lastUciOf = m => 'abcdefgh'[m.from & 7] + ((m.from >> 3) + 1) + 'abcdefgh'[m.to & 7] + ((m.to >> 3) + 1) + (m.promo ? m.promo.toLowerCase() : '');
+
   if (plan.course) {
     const cb = ctx.catalog.byId.get(plan.course.id);
     const opts = cb.opening.lines.map((l, i) => [String(i), `${l.trap ? '\u2691 ' : ''}${l.name}${canAccess(l) ? '' : ' \u00b7 Pro'}`]);

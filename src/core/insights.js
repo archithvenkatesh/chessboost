@@ -22,6 +22,19 @@ export function openingName(h) {
   return h.ECO || 'Unknown opening';
 }
 
+/**
+ * Time class from a PGN TimeControl header, using Chess.com's thresholds on the estimated game length
+ * (base + 40 x increment): bullet under 3 minutes, blitz under 10, rapid above, daily for "1/86400".
+ */
+export function timeClass(h) {
+  const tc = h.TimeControl || '';
+  if (!tc || tc === '-') return 'unknown';
+  if (tc.includes('/')) return 'daily';
+  const [base, inc = 0] = tc.split('+').map(Number);
+  const est = base + 40 * inc;
+  return est < 180 ? 'bullet' : est < 600 ? 'blitz' : 'rapid';
+}
+
 /** The most frequent player name across the games, used when no username is given. */
 export function inferUser(games) {
   const cnt = {};
@@ -53,6 +66,7 @@ export function analyseGames(games, user, books) {
       at = i;
       if (!entries.length) { status = inBook ? 'end' : 'none'; break; }
       const byUser = (i % 2 === 0 ? 'w' : 'b') === color;
+      if (byUser && entries.some(e => e.node.alts?.has(mv.san))) { status = 'alt'; break; }
       if (byUser) {
         status = 'you';
         const expected = [...new Map(entries.filter(e => e.edge.by === color).map(e => [e.edge.san, e])).values()];
@@ -75,7 +89,7 @@ export function analyseGames(games, user, books) {
     const res = resultFor(h.Result, color), on = openingName(h);
     if (!openings.has(on)) openings.set(on, { name: on, W: 0, D: 0, L: 0, n: 0 });
     const o = openings.get(on); o.n++; if (res in o) o[res]++;
-    out.games.push({ headers: h, moves: g.moves, color, res, status, at, inBook, openingId, opening: on, opponent: color === 'w' ? h.Black : h.White });
+    out.games.push({ headers: h, moves: g.moves, tc: timeClass(h), color, res, status, at, inBook, openingId, opening: on, opponent: color === 'w' ? h.Black : h.White });
   }
   out.deviations = [...devs.values()].sort((a, b) => b.games.length - a.games.length || a.ply - b.ply);
   out.surprises = [...surprises.values()].sort((a, b) => b.count - a.count);

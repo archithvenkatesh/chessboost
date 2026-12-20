@@ -101,7 +101,7 @@
       "id": "italian-5-d4-central-break",
       "name": "Italian: 5.d4 central break",
       "chapter": "Italian",
-      "free": false,
+      "free": true,
       "idea": "Check on b4, trade bishops and free the game with ...d5.",
       "moves": [
         {
@@ -133,7 +133,8 @@
           "note": "White builds the classic centre."
         },
         {
-          "san": "exd4"
+          "san": "exd4",
+          "note": "Take the pawn. Holding e5 would cost Black too much time."
         },
         {
           "san": "cxd4"
@@ -158,7 +159,8 @@
           "san": "Bd2"
         },
         {
-          "san": "Bxd2+"
+          "san": "Bxd2+",
+          "note": "Trade bishops. Black has fewer pieces to worry about and can hit the centre with ...d5."
         },
         {
           "san": "Nbxd2"
@@ -180,7 +182,7 @@
       "id": "italian-m-ller-attack",
       "name": "Italian: Møller Attack",
       "chapter": "Italian",
-      "free": false,
+      "free": true,
       "idea": "Take on e4 and c3, then defend accurately.",
       "moves": [
         {
@@ -231,7 +233,8 @@
           "san": "O-O"
         },
         {
-          "san": "Bxc3"
+          "san": "Bxc3",
+          "note": "Take the knight. Black wins material, and White's compensation is the attack after d5."
         },
         {
           "san": "d5",
@@ -245,7 +248,8 @@
           "san": "Re1"
         },
         {
-          "san": "Ne7"
+          "san": "Ne7",
+          "note": "The knight steps back to e7, from where it can reach g6 or defend the king. Black is up material and must defend carefully."
         },
         {
           "san": "Rxe4"
@@ -260,7 +264,7 @@
       "id": "spanish-berlin-endgame",
       "name": "Spanish: Berlin endgame",
       "chapter": "Spanish",
-      "free": false,
+      "free": true,
       "idea": "Take on e4 and enter the famous queenless middlegame.",
       "moves": [
         {
@@ -293,7 +297,8 @@
           "san": "d4"
         },
         {
-          "san": "Nd6"
+          "san": "Nd6",
+          "note": "The knight retreats and attacks the b5-bishop. After Bxc6 and dxe5 this is the Berlin endgame."
         },
         {
           "san": "Bxc6"
@@ -333,7 +338,7 @@
       "id": "spanish-anti-berlin-4-d3",
       "name": "Spanish: anti-Berlin 4.d3",
       "chapter": "Spanish",
-      "free": false,
+      "free": true,
       "idea": "Develop the bishop to c5 and castle.",
       "moves": [
         {
@@ -366,19 +371,22 @@
           "san": "c3"
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "King safety. Against slow setups Black develops naturally."
         },
         {
           "san": "O-O"
         },
         {
-          "san": "d6"
+          "san": "d6",
+          "note": "Supports e5 and opens the c8-bishop."
         },
         {
           "san": "Nbd2"
         },
         {
-          "san": "a6"
+          "san": "a6",
+          "note": "Asks the bishop to decide. A retreat to a4 allows ...b5, and Bxc6 gives Black the bishop pair."
         },
         {
           "san": "Ba4"
@@ -393,7 +401,7 @@
       "id": "scotch-mieses",
       "name": "Scotch: Mieses",
       "chapter": "Scotch",
-      "free": false,
+      "free": true,
       "idea": "Hit e5 with ...Qe7 and pin with ...Ba6.",
       "moves": [
         {
@@ -412,7 +420,8 @@
           "san": "d4"
         },
         {
-          "san": "exd4"
+          "san": "exd4",
+          "note": "Take the pawn. Black should not let White keep a big centre."
         },
         {
           "san": "Nxd4"
@@ -439,7 +448,8 @@
           "san": "Qe2"
         },
         {
-          "san": "Nd5"
+          "san": "Nd5",
+          "note": "The knight finds a strong square in the centre while it is attacked."
         },
         {
           "san": "c4"
@@ -494,7 +504,8 @@
           "san": "Bb5"
         },
         {
-          "san": "Ne4"
+          "san": "Ne4",
+          "note": "The knight jumps to a strong central square, where it is hard to dislodge."
         },
         {
           "san": "Nxd4"
@@ -535,7 +546,8 @@
           "note": "The Evans Gambit."
         },
         {
-          "san": "Bxb4"
+          "san": "Bxb4",
+          "note": "Accept the gambit. Black is a pawn up and White gets a lead in development."
         },
         {
           "san": "c3"
@@ -555,7 +567,8 @@
           "san": "Nxe5"
         },
         {
-          "san": "Nxc4"
+          "san": "Nxc4",
+          "note": "Take the bishop, White's most dangerous attacker."
         },
         {
           "san": "Nxc4"
@@ -583,7 +596,8 @@
           "san": "Nc3"
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and attacks e4. This is the most solid answer to the Vienna."
         },
         {
           "san": "f4"
@@ -608,31 +622,36 @@
           "san": "fxe5"
         },
         {
-          "san": "Nxe4"
+          "san": "Nxe4",
+          "note": "The knight takes the central square e4, where it is strong."
         },
         {
           "san": "Nf3"
         },
         {
-          "san": "Be7"
+          "san": "Be7",
+          "note": "Develops and prepares to castle."
         },
         {
           "san": "d4"
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "King safety."
         },
         {
           "san": "Bd3"
         },
         {
-          "san": "f5"
+          "san": "f5",
+          "note": "Supports the e4-knight. White can take en passant, but Black gets free development."
         },
         {
           "san": "exf6"
         },
         {
-          "san": "Bxf6"
+          "san": "Bxf6",
+          "note": "Recaptures. Black's pieces are active and the position is balanced."
         },
         {
           "san": "O-O"
@@ -661,7 +680,8 @@
           "note": "The King's Gambit."
         },
         {
-          "san": "exf4"
+          "san": "exf4",
+          "note": "Accept the gambit. Black takes the pawn and hits back with ...d5."
         },
         {
           "san": "Nf3"
@@ -674,25 +694,29 @@
           "san": "exd5"
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and attacks d5."
         },
         {
           "san": "Bb5+"
         },
         {
-          "san": "c6"
+          "san": "c6",
+          "note": "Blocks the check and challenges d5 again."
         },
         {
           "san": "dxc6"
         },
         {
-          "san": "Nxc6"
+          "san": "Nxc6",
+          "note": "Recapture with a developing move. The f4-pawn cramps White's kingside."
         },
         {
           "san": "d4"
         },
         {
-          "san": "Bd6"
+          "san": "Bd6",
+          "note": "Develops and protects the f4-pawn."
         },
         {
           "san": "O-O"
@@ -726,13 +750,15 @@
           "san": "Nc3"
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
         },
         {
           "san": "d4"
         },
         {
-          "san": "exd4"
+          "san": "exd4",
+          "note": "Take the pawn. Black opens the centre for the pieces."
         },
         {
           "san": "Nxd4"
@@ -745,7 +771,8 @@
           "san": "Nxc6"
         },
         {
-          "san": "bxc6"
+          "san": "bxc6",
+          "note": "Recapture toward the centre. The b-file opens for Black's rook."
         },
         {
           "san": "Bd3"
@@ -758,13 +785,15 @@
           "san": "exd5"
         },
         {
-          "san": "cxd5"
+          "san": "cxd5",
+          "note": "Recapture. Black has a strong central pawn on d5."
         },
         {
           "san": "O-O"
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "King safety. Black's position is active and balanced."
         },
         {
           "san": "Bg5"
@@ -806,25 +835,29 @@
           "san": "d4"
         },
         {
-          "san": "Nxe4"
+          "san": "Nxe4",
+          "note": "Take the pawn. Black hits back in the centre and the knight is active."
         },
         {
           "san": "d5"
         },
         {
-          "san": "Ne7"
+          "san": "Ne7",
+          "note": "The knight retreats to e7 and heads for g6."
         },
         {
           "san": "Nxe5"
         },
         {
-          "san": "Ng6"
+          "san": "Ng6",
+          "note": "The knight challenges the e5-knight and covers the kingside."
         },
         {
           "san": "Bd3"
         },
         {
-          "san": "Nxe5"
+          "san": "Nxe5",
+          "note": "Trade knights. Black has a comfortable position."
         },
         {
           "san": "Bxe4"

@@ -27,51 +27,155 @@
       "free": true,
       "idea": "The standard setup: Bc4, O-O, Qe2, Rd1 and Be3.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c5"},
-        {"san":"d4"},
-        {"san":"cxd4"},
-        {"san":"c3","note":"The Morra Gambit: a pawn for rapid development and open lines."},
-        {"san":"dxc3"},
-        {"san":"Nxc3","note":"Recapturing develops the knight. White now leads in development by two or three moves."},
-        {"san":"Nc6"},
-        {"san":"Nf3"},
-        {"san":"d6"},
-        {"san":"Bc4","note":"The bishop aims at f7 and e6, the sore spots in Black's camp."},
-        {"san":"e6","note":"Black closes the diagonal."},
-        {"san":"O-O"},
-        {"san":"Nf6"},
-        {"san":"Qe2","note":"Prepares Rd1, putting pressure on the backward d6-pawn. Watch out for ...Ng4 and ...Nd4 tricks: never play h3 automatically if a knight lands on g4, because ...Nd4 hits the queen and ...Qh2 mate can follow.","mistakes":[{"san":"e5","kind":"dubious","why":"Pushing now lets Black trade queens: after ...dxe5 Qxd8+ Kxd8 White is a pawn down in an endgame, the worst outcome for a gambit.","punish":["dxe5","Qxd8+","Kxd8"]}]},
-        {"san":"Be7"},
-        {"san":"Rd1","note":"The rook lines up against d6."},
-        {"san":"e5","note":"Black blocks the centre and gives the d5-square."},
-        {"san":"h3","note":"Keeps the bishop and knight off g4."},
-        {"san":"O-O"},
-        {"san":"Be3","note":"White has active pieces and the d5-square as compensation for the pawn."}
+        {
+          "san": "e4",
+          "note": "Take the centre and open lines for the queen and the f1-bishop."
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4",
+          "note": "Strike in the centre at once. After ...cxd4, White offers the c-pawn: the Smith-Morra Gambit."
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3",
+          "note": "The Morra Gambit: a pawn for rapid development and open lines."
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "Nxc3",
+          "note": "Recapturing develops the knight. White now leads in development by two or three moves."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and covers d4 and e5."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Bc4",
+          "note": "The bishop aims at f7 and e6, the sore spots in Black's camp."
+        },
+        {
+          "san": "e6",
+          "note": "Black closes the diagonal."
+        },
+        {
+          "san": "O-O",
+          "note": "King safety. White has a lead in development for the pawn and plans Qe2, Rd1 and e5."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Qe2",
+          "note": "Prepares Rd1, putting pressure on the backward d6-pawn. Watch out for ...Ng4 and ...Nd4 tricks: never play h3 automatically if a knight lands on g4, because ...Nd4 hits the queen and ...Qh2 mate can follow.",
+          "mistakes": [
+            {
+              "san": "e5",
+              "kind": "dubious",
+              "why": "Pushing now lets Black trade queens: after ...dxe5 Qxd8+ Kxd8 White is a pawn down in an endgame, the worst outcome for a gambit.",
+              "punish": [
+                "dxe5",
+                "Qxd8+",
+                "Kxd8"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Rd1",
+          "note": "The rook lines up against d6."
+        },
+        {
+          "san": "e5",
+          "note": "Black blocks the centre and gives the d5-square."
+        },
+        {
+          "san": "h3",
+          "note": "Keeps the bishop and knight off g4."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be3",
+          "note": "White has active pieces and the d5-square as compensation for the pawn."
+        }
       ]
     },
     {
       "id": "declined-3-nf6",
       "name": "Declined: 3...Nf6",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Black declines. The game turns into an Alapin structure.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c5"},
-        {"san":"d4"},
-        {"san":"cxd4"},
-        {"san":"c3"},
-        {"san":"Nf6","note":"Black declines and attacks e4."},
-        {"san":"e5","note":"Gains space with tempo on the knight."},
-        {"san":"Nd5"},
-        {"san":"cxd4","note":"Takes back and keeps a big pawn centre."},
-        {"san":"d6","note":"Black hits e5 at once."},
-        {"san":"Nf3","note":"Defends e5 and develops."},
-        {"san":"Nc6"},
-        {"san":"Bc4","note":"Hits the d5-knight."},
-        {"san":"Nb6"},
-        {"san":"Bb5","note":"Pins the c6-knight and keeps pressure on e5."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6",
+          "note": "Black declines and attacks e4."
+        },
+        {
+          "san": "e5",
+          "note": "Gains space with tempo on the knight."
+        },
+        {
+          "san": "Nd5"
+        },
+        {
+          "san": "cxd4",
+          "note": "Takes back and keeps a big pawn centre."
+        },
+        {
+          "san": "d6",
+          "note": "Black hits e5 at once."
+        },
+        {
+          "san": "Nf3",
+          "note": "Defends e5 and develops."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4",
+          "note": "Hits the d5-knight."
+        },
+        {
+          "san": "Nb6"
+        },
+        {
+          "san": "Bb5",
+          "note": "Pins the c6-knight and keeps pressure on e5."
+        }
       ]
     },
     {
@@ -81,15 +185,36 @@
       "free": false,
       "idea": "Black returns the pawn. Take it and gain space with c4.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c5"},
-        {"san":"d4"},
-        {"san":"cxd4"},
-        {"san":"c3"},
-        {"san":"d3","note":"Black gives the pawn back to stop White's fast development."},
-        {"san":"Bxd3","note":"Recaptures with a developing move."},
-        {"san":"Nc6"},
-        {"san":"c4","note":"A Maróczy-style bind: White controls d5."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "d3",
+          "note": "Black gives the pawn back to stop White's fast development."
+        },
+        {
+          "san": "Bxd3",
+          "note": "Recaptures with a developing move."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "c4",
+          "note": "A Maróczy-style bind: White controls d5."
+        }
       ]
     }
   ]

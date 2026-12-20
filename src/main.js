@@ -10,7 +10,6 @@ import { icon } from './ui/icons.js';
 import { brand } from './ui/logo.js';
 import { renderTopbar, fetchAvatar } from './ui/topbar.js';
 import { homeView } from './views/home.js';
-import { openingsView } from './views/openings.js';
 import { openingView } from './views/opening.js';
 import { sessionView } from './views/session.js';
 import { trainView } from './views/train.js';
@@ -23,7 +22,7 @@ let cleanup = null;
 
 const ROUTES = [
   [/^home$/, () => homeView],
-  [/^openings$/, () => openingsView],
+  [/^openings$/, () => homeView],
   [/^opening-([a-z0-9-]+)$/, () => openingView],
   [/^session$/, () => sessionView],
   [/^train$/, () => trainView],
@@ -31,7 +30,7 @@ const ROUTES = [
   [/^pro$/, () => proView],
   [/^preferences$/, () => preferencesView],
 ];
-const NAV_OF = { home: 'home', openings: 'openings', opening: 'openings', session: 'train', train: 'train', games: 'games', pro: 'pro', preferences: 'preferences' };
+const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', pro: 'pro', preferences: 'preferences' };
 
 function route() {
   if (cleanup) { try { cleanup(); } catch { /* view already gone */ } cleanup = null; }
@@ -63,7 +62,7 @@ function chrome() {
 }
 
 function shell() {
-  const nav = [['home', 'Home', 'home'], ['openings', 'Openings', 'book'], ['train', 'Train', 'target'], ['games', 'My games', 'chart']];
+  const nav = [['home', 'Openings', 'book'], ['train', 'Train', 'target'], ['games', 'My games', 'chart']];
   mount($('#side'), html`
     <a class="brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
     <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${icon(ic)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
@@ -74,7 +73,7 @@ function shell() {
     mount(pw, paywallSheet(reason)); pw.hidden = false;
     $('[data-act="trial"]', pw).focus();
   });
-  addEventListener('cb:search', e => { ctx.openingsView.q = e.detail || ''; ctx.openingsView.group = 'all'; ctx.openingsView.side = 'all'; go('#openings'); });
+  addEventListener('cb:search', e => { ctx.openingsView.q = e.detail || ''; ctx.openingsView.filter = 'all'; go('#home'); });
   const u = store.get().profile;
   if (u.chesscom && !u.avatar) fetchAvatar(u.chesscom);
   bindPeriod(pw);

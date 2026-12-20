@@ -1,0 +1,290 @@
+{
+  "id": "alekhine",
+  "name": "Alekhine Defence",
+  "side": "b",
+  "eco": "B02–B05",
+  "group": "vs-e4",
+  "family": "1...Nf6",
+  "level": "Intermediate",
+  "styles": [
+    "Hypermodern",
+    "Provocative"
+  ],
+  "popularity": 24,
+  "intro": 4,
+  "summary": "Provoke White’s pawns forward with 1...Nf6, then attack the overextended centre. Original, practical and underestimated.",
+  "plan": "1...Nf6 attacks e4 immediately and invites e4–e5. White gains space with tempo, but every advanced pawn is also a target. You strike back with ...d6, ...Bg4, ...Nc6 and ...e6, hitting the centre from all sides.",
+  "ideas": [
+    "Provoke White’s pawns forward, then attack them.",
+    "...d6 challenges the e5 pawn immediately.",
+    "...Bg4 pins the f3 knight, which defends d4 and e5.",
+    "In the Four Pawns, ...dxe5, ...Nc6 and ...Bf5 hit the centre from all sides."
+  ],
+  "lines": [
+    {
+      "id": "modern-4-nf3",
+      "name": "Modern: 4.Nf3",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Pressure the centre with ...Nc6, ...dxe5 and ...Bf6 or ...d5 to fix it, then attack the c4 pawn with ...Na5 or ...Nc6–a5.",
+      "plan": "Pressure the centre with ...Nc6, ...dxe5 and ...Bf6 or ...d5 to fix it, then attack the c4 pawn with ...Na5 or ...Nc6–a5.",
+      "moves": [
+        {
+          "san": "e4",
+          "note": "White takes the centre."
+        },
+        {
+          "san": "Nf6",
+          "note": "The Alekhine: attack e4 and provoke the pawn forward."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nd5",
+          "note": "The knight sits in the centre."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d6",
+          "note": "Challenge e5 immediately."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg4",
+          "note": "Pin the knight that defends e5 and d4."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "e6",
+          "note": "Solid; open the f8 bishop."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be7",
+          "note": "Prepare to castle."
+        },
+        {
+          "san": "h3"
+        },
+        {
+          "san": "Bh5",
+          "note": "Keep the pin."
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Nb6",
+          "note": "The knight retreats to b6, eyeing c4."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle. Next: ...d5 or ...Nc6 and ...dxe5."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "exchange-4-c4-5-exd6",
+      "name": "Exchange: 4.c4 5.exd6",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Pressure d4 with ...Nc6, ...e5 and ...Bg4.",
+      "plan": "Pressure d4 with ...Nc6, ...e5 and ...Bg4. White’s c4 pawn is also a target for ...Na5 or ...Nb6.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nd5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "c4",
+          "note": "White kicks the knight."
+        },
+        {
+          "san": "Nb6",
+          "note": "Retreat to b6, where the knight eyes c4 and d5."
+        },
+        {
+          "san": "exd6",
+          "note": "The Exchange Variation."
+        },
+        {
+          "san": "cxd6",
+          "note": "Recapture toward the centre; a Sicilian-like structure."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "g6",
+          "note": "Fianchetto: the bishop will hit d4."
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Bg7",
+          "note": "Long diagonal."
+        },
+        {
+          "san": "Rc1"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle. ...Nc6, ...e5 and ...Bf5 follow."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "four-pawns-attack",
+      "name": "Four Pawns Attack",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Castle, then hit the centre with ...f6 or ...Bg4 and ...Nb4.",
+      "plan": "Castle, then hit the centre with ...f6 or ...Bg4 and ...Nb4. White’s big centre is also a big target.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nd5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Nb6"
+        },
+        {
+          "san": "f4",
+          "note": "The Four Pawns Attack: White builds a massive centre."
+        },
+        {
+          "san": "dxe5",
+          "note": "Open the centre."
+        },
+        {
+          "san": "fxe5"
+        },
+        {
+          "san": "Nc6",
+          "note": "Pressure e5 and d4."
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Bf5",
+          "note": "Develop actively."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "e6",
+          "note": "Solid; open the f8 bishop."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Be7",
+          "note": "Prepare ...O-O and ...f6 to attack the centre."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "2-nc3-the-scandinavian-twist",
+      "name": "2.Nc3: the Scandinavian twist",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "An open position with equal material.",
+      "plan": "An open position with equal material. Develop quickly with ...Nc6, ...Bf5 and ...Qd7, and castle long.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3",
+          "note": "White protects e4."
+        },
+        {
+          "san": "d5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "d4",
+          "note": "Counterattack with tempo!"
+        },
+        {
+          "san": "exf6"
+        },
+        {
+          "san": "dxc3",
+          "note": "Recapture."
+        },
+        {
+          "san": "fxg7"
+        },
+        {
+          "san": "cxd2+",
+          "note": "Check, take another pawn with tempo."
+        },
+        {
+          "san": "Bxd2"
+        },
+        {
+          "san": "Bxg7",
+          "note": "Material is level and the position is open."
+        }
+      ],
+      "source": "mainline"
+    }
+  ]
+}

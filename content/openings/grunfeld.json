@@ -1,0 +1,408 @@
+{
+  "id": "grunfeld",
+  "name": "Grünfeld Defence",
+  "side": "b",
+  "eco": "D70–D99",
+  "group": "vs-d4",
+  "family": "Indian defences",
+  "level": "Advanced",
+  "styles": [
+    "Dynamic",
+    "Hypermodern"
+  ],
+  "popularity": 26,
+  "intro": 6,
+  "summary": "Give White a big centre, then attack it with pieces. The sharpest, most concrete answer to 1.d4, Kasparov’s and Carlsen’s choice.",
+  "plan": "After 1.d4 Nf6 2.c4 g6 3.Nc3 d5 you challenge the centre at once. In the Exchange Variation White builds c3–d4–e4, and you hit it with ...c5, ...Bg7, ...Nc6 and ...Bg4. Your g7 bishop and quick piece play are the stars.",
+  "ideas": [
+    "...d5 challenges c4 and invites White to build a centre.",
+    "...c5 + ...Bg7 + ...Nc6: three pieces hitting d4.",
+    "...Bg4 pins the knight that defends d4.",
+    "Material is often traded for activity; the a2 pawn is a frequent prize."
+  ],
+  "lines": [
+    {
+      "id": "exchange-7-nf3-rb1-line",
+      "name": "Exchange: 7.Nf3 Rb1 line",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "White has central pressure and activity for the pawn.",
+      "plan": "White has central pressure and activity for the pawn. Play ...Bg4, ...Nc6 and ...Rd8 to hit d4; your a-pawn wins endgames.",
+      "moves": [
+        {
+          "san": "d4",
+          "note": "White takes the centre."
+        },
+        {
+          "san": "Nf6",
+          "note": "Flexible development."
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare the fianchetto."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5",
+          "note": "The Grünfeld: challenge the centre at once."
+        },
+        {
+          "san": "cxd5",
+          "note": "The Exchange Variation."
+        },
+        {
+          "san": "Nxd5",
+          "note": "Recapture with the knight."
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nxc3",
+          "note": "Trade knights: White gets a big centre, you get targets."
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Bg7",
+          "note": "The bishop already hits c3 and d4."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "Rb1",
+          "note": "White eyes b7."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle, b7 is a fair trade for White’s a-pawn."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "cxd4",
+          "note": "Open the c-file."
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "Qa5+",
+          "note": "Check, eyeing a2."
+        },
+        {
+          "san": "Bd2"
+        },
+        {
+          "san": "Qxa2",
+          "note": "Grab the a-pawn: your passed a-pawn is a long-term trump."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "exchange-7-bc4-classical",
+      "name": "Exchange: 7.Bc4 classical",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Trade White’s light-squared bishop with ...Bc4, put a rook on c8 and pressure d4.",
+      "plan": "Trade White’s light-squared bishop with ...Bc4, put a rook on c8 and pressure d4. White’s d4–d5 push is the main danger.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Bc4",
+          "note": "The Classical Exchange: the bishop eyes f7."
+        },
+        {
+          "san": "c5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "Ne2"
+        },
+        {
+          "san": "Nc6",
+          "note": "Pressure d4."
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bg4",
+          "note": "Pin the e2 knight and add pressure to d4."
+        },
+        {
+          "san": "f3"
+        },
+        {
+          "san": "Na5",
+          "note": "Hit the c4 bishop."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "cxd4",
+          "note": "Open lines."
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "Be6",
+          "note": "Develop and fight for the light squares. ...Bc4 or ...Rc8 follow."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "russian-system-5-qb3",
+      "name": "Russian System: 5.Qb3",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Play ...Bb7 and ...Nbd7, pressure e4 and d4.",
+      "plan": "Play ...Bb7 and ...Nbd7, pressure e4 and d4. Your queenside space gives you a comfortable game.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg7",
+          "note": "Develop."
+        },
+        {
+          "san": "Qb3",
+          "note": "The Russian System: White hits d5."
+        },
+        {
+          "san": "dxc4",
+          "note": "Take."
+        },
+        {
+          "san": "Qxc4"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "a6",
+          "note": "The Hungarian Variation: prepare ...b5 with tempo."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "b5",
+          "note": "Gain space with tempo on the queen."
+        },
+        {
+          "san": "Qb3"
+        },
+        {
+          "san": "c5",
+          "note": "Hit the centre."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "4-bf4",
+      "name": "4.Bf4",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Win back c5 with ...Qxc5, then develop with ...Nc6 and ...Rd8.",
+      "plan": "Win back c5 with ...Qxc5, then develop with ...Nc6 and ...Rd8. Your bishop on g7 dominates the long diagonal.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4",
+          "note": "White develops the bishop actively."
+        },
+        {
+          "san": "Bg7",
+          "note": "Develop."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "dxc5"
+        },
+        {
+          "san": "Qa5",
+          "note": "Pin the c3 knight and threaten ...Nxe4/...Ne4 ideas."
+        },
+        {
+          "san": "Rc1"
+        },
+        {
+          "san": "dxc4",
+          "note": "Take."
+        },
+        {
+          "san": "Bxc4"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle. Next: ...Qxc5 regains the pawn."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "fianchetto-3-nf3-and-g3",
+      "name": "Fianchetto: 3.Nf3 and g3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Play ...Nc6, ...cxd4 and ...Nb6.",
+      "plan": "Play ...Nc6, ...cxd4 and ...Nb6. Pressure d4 and fight for the long diagonal.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg7",
+          "note": "Develop first."
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "d5",
+          "note": "Grünfeld-style centre strike."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5",
+          "note": "Recapture."
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "c5",
+          "note": "Hit d4."
+        }
+      ],
+      "source": "mainline"
+    }
+  ]
+}

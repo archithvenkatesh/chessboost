@@ -55,3 +55,10 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 - Targets at least 32px; primary controls 40px.
 - Colour is never the only signal: mistakes also say "Mistake" in text, correct moves say "Correct".
 - Respect `prefers-reduced-motion` (tokens.css turns transitions off).
+
+## Screens (v0.4)
+
+- Home is the catalog: a one-line header, a "Continue" strip once the user has started, filter chips and the opening cards, most popular first. There is no separate Openings page (`#openings` shows Home).
+- Course page: board left (line name, previous/next line, moves, note), one panel right (title, star for My repertoire, one primary action, plan, key ideas, numbered lines that open in place).
+- Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`.
+- "Connect with Chess.com" uses a plain pawn mark, not Chess.com's logo. Their logo is their trademark: only use it with their brand assets and permission, and put the file in `assets/`.

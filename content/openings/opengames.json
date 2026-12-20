@@ -28,13 +28,15 @@
       "idea": "Trade knights on c3 and castle queenside.",
       "moves": [
         {
-          "san": "e4"
+          "san": "e4",
+          "note": "Take the centre and open lines for the queen and the f1-bishop."
         },
         {
           "san": "e5"
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops with an attack on e5."
         },
         {
           "san": "Nf6",
@@ -80,13 +82,15 @@
           "san": "Be7"
         },
         {
-          "san": "Be3"
+          "san": "Be3",
+          "note": "Develops and prepares to castle long. White's lead in development is the edge."
         },
         {
           "san": "Nc6"
         },
         {
-          "san": "Qd2"
+          "san": "Qd2",
+          "note": "Connects the rooks for long castling and a kingside pawn storm."
         },
         {
           "san": "Be6"
@@ -160,7 +164,7 @@
       "id": "philidor-lion-setup",
       "name": "Philidor: Lion setup",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Develop naturally and gain space with a4.",
       "moves": [
         {
@@ -184,7 +188,8 @@
           "san": "Nf6"
         },
         {
-          "san": "Nc3"
+          "san": "Nc3",
+          "note": "Develops and supports e4."
         },
         {
           "san": "Nbd7",
@@ -198,13 +203,15 @@
           "san": "Be7"
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "King safety. White has more space."
         },
         {
           "san": "O-O"
         },
         {
-          "san": "Re1"
+          "san": "Re1",
+          "note": "Supports e4 and prepares Bf1 or a4."
         },
         {
           "san": "c6"
@@ -250,13 +257,15 @@
           "note": "A mistake. Black's position cannot cope with the pressure on f7."
         },
         {
-          "san": "dxe5"
+          "san": "dxe5",
+          "note": "Open the centre while Black's pieces are tangled."
         },
         {
           "san": "Nxe5"
         },
         {
-          "san": "Nxe5"
+          "san": "Nxe5",
+          "note": "Trade knights. After ...dxe5, Bxf7+ wins a pawn."
         },
         {
           "san": "dxe5"
@@ -299,7 +308,7 @@
       "id": "latvian-gambit",
       "name": "Latvian Gambit",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Take on e5, play d4 and Nc4, and develop.",
       "moves": [
         {
@@ -380,7 +389,8 @@
           "san": "fxe5"
         },
         {
-          "san": "Qh5+"
+          "san": "Qh5+",
+          "note": "Check. Black's king is exposed after ...f6 and ...fxe5."
         },
         {
           "san": "g6",
@@ -435,7 +445,8 @@
           "san": "Ke7"
         },
         {
-          "san": "Qxe5+"
+          "san": "Qxe5+",
+          "note": "Check again, picking up a pawn and keeping the king in the open."
         },
         {
           "san": "Kf7"
@@ -448,7 +459,8 @@
           "san": "d5"
         },
         {
-          "san": "Bxd5+"
+          "san": "Bxd5+",
+          "note": "Another check. White has three pawns for the knight and a strong attack."
         },
         {
           "san": "Kg6"
@@ -532,7 +544,8 @@
           "note": "The Stafford Gambit: Black gives a pawn for traps."
         },
         {
-          "san": "Nxc6"
+          "san": "Nxc6",
+          "note": "Take the knight. After ...dxc6 Black has open lines but is a pawn down."
         },
         {
           "san": "dxc6"

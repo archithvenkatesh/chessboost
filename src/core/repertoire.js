@@ -18,7 +18,7 @@ export function buildOpening(opening) {
   const side = opening.side;
   const nodeFor = c => {
     const k = c.key();
-    if (!nodes.has(k)) nodes.set(k, { key: k, fen: c.fen(), turn: c.turn, moves: new Map(), mistakes: new Map() });
+    if (!nodes.has(k)) nodes.set(k, { key: k, fen: c.fen(), turn: c.turn, moves: new Map(), mistakes: new Map(), alts: new Map() });
     return nodes.get(k);
   };
   const lines = opening.lines.map((ln, li) => {
@@ -44,12 +44,21 @@ export function buildOpening(opening) {
         const mine = [...n.moves.values()].filter(e => e.by === side);
         if (mine.length > 1) errors.push(`${where}: two repertoire moves for the same position (${mine.map(e => e.san).join(', ')}) at ply ${i + 1}`);
       }
+      // "Other good moves": playable alternatives the trainer accepts without counting a slip.
+      for (const a of mvSpec.alts || []) {
+        if (by !== side) { errors.push(`${where}: alts may only be attached to moves of the side being trained (ply ${i + 1})`); continue; }
+        const am = new Chess(before).move(a);
+        if (!am) { errors.push(`${where}: illegal alternative "${a}" at ply ${i + 1}`); continue; }
+        if (am.san === mv.san) { errors.push(`${where}: alternative "${a}" is the repertoire move`); continue; }
+        if (!n.alts.has(am.san)) n.alts.set(am.san, { san: am.san, uci: uci(am), expected: mv.san });
+      }
       for (const ms of mvSpec.mistakes || []) {
         if (by !== side) { errors.push(`${where}: mistakes may only be attached to moves of the side being trained (ply ${i + 1})`); continue; }
         const t = new Chess(before);
         const bad = t.move(ms.san);
         if (!bad) { errors.push(`${where}: illegal mistake move "${ms.san}" at ply ${i + 1}`); continue; }
         if (bad.san === mv.san) { errors.push(`${where}: mistake "${ms.san}" is the repertoire move`); continue; }
+        if ((mvSpec.alts || []).some(a => new Chess(before).move(a)?.san === bad.san)) { errors.push(`${where}: "${ms.san}" is listed both as a mistake and as a good alternative`); continue; }
         const punish = [];
         for (const r of ms.punish || []) {
           const rm = t.move(r);

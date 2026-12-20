@@ -1,0 +1,328 @@
+{
+  "id": "reti",
+  "name": "Réti Opening",
+  "side": "w",
+  "eco": "A04–A09",
+  "group": "other",
+  "family": "1.Nf3",
+  "level": "Intermediate",
+  "styles": [
+    "Hypermodern",
+    "Positional"
+  ],
+  "popularity": 22,
+  "intro": 3,
+  "summary": "Control the centre from a distance with Nf3, c4 and fianchettos. Flexible, low-theory and full of strategic squeezes.",
+  "plan": "The Réti hits Black’s centre from the flanks. After 1.Nf3 d5 2.c4 you pressure d5 sideways and keep your options open: fianchetto bishops, b3 and Bb2, and timely central breaks. You choose the structure instead of walking into Black’s preparation.",
+  "ideas": [
+    "Nf3 + c4 pressures d5 without committing your central pawns.",
+    "Fianchettoed bishops rake the long diagonals.",
+    "b3 + Bb2 aims at Black’s kingside.",
+    "Central breaks (d4, e4) come later, on your terms."
+  ],
+  "lines": [
+    {
+      "id": "reti-gambit-accepted-2-dxc4",
+      "name": "Réti Gambit accepted: 2...dxc4",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "A Queen’s Gambit Accepted structure where you keep d2–d4 in reserve.",
+      "plan": "A Queen’s Gambit Accepted structure where you keep d2–d4 in reserve. Qe2, Nc3 and Rd1 build pressure in the centre.",
+      "moves": [
+        {
+          "san": "Nf3",
+          "note": "Develop and control e5 and d4 without committing a pawn."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4",
+          "note": "The Réti: hit d5 from the side."
+        },
+        {
+          "san": "dxc4",
+          "note": "Black takes the pawn."
+        },
+        {
+          "san": "e3",
+          "note": "Open the bishop to win the pawn back."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bxc4",
+          "note": "Regained, with active development."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "b3",
+          "note": "Prepare Bb2 on the long diagonal."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bb2",
+          "note": "The bishop aims at Black’s king."
+        },
+        {
+          "san": "a6"
+        },
+        {
+          "san": "a4",
+          "note": "Stop ...b5 so Black can’t gain queenside space with tempo."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "advance-2-d4",
+      "name": "Advance: 2...d4",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "You gain time chasing Black’s queen.",
+      "plan": "You gain time chasing Black’s queen. Be2, O-O and the f4 break give you a pleasant, active position.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "d4",
+          "note": "Black grabs space and dares you to undermine it."
+        },
+        {
+          "san": "e3",
+          "note": "Undermine the d4 pawn right away."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "exd4",
+          "note": "Take, opening the e-file."
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Nxd4",
+          "note": "Trade knights; Black must recapture with the queen."
+        },
+        {
+          "san": "Qxd4"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop; Be3 or Nb5 will chase the queen."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "d3",
+          "note": "Solid, opening the c1 bishop."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Be3",
+          "note": "Develop with tempo on the queen."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "2-e6-double-fianchetto-squeeze",
+      "name": "2...e6: double fianchetto squeeze",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "A flexible Catalan-like position.",
+      "plan": "A flexible Catalan-like position. Nc3, Qe2 and Rd1, or cxd5 and d4 to create an isolated pawn for Black.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6",
+          "note": "Black supports d5 with a QGD-style setup."
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bg2",
+          "note": "The bishop pressures d5."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle first; the centre can wait."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "b3",
+          "note": "Prepare the second fianchetto."
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Bb2",
+          "note": "Both bishops now rake the centre."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "e3",
+          "note": "Solid centre; d4 or cxd5 come next depending on Black’s setup."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "2-c6-vs-the-slav-setup",
+      "name": "2...c6: vs the Slav setup",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Play d3, Nbd2 and Re1, then e2–e4 at the right moment to challenge Black’s centre.",
+      "plan": "Play d3, Nbd2 and Re1, then e2–e4 at the right moment to challenge Black’s centre.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6",
+          "note": "A Slav-style setup."
+        },
+        {
+          "san": "b3",
+          "note": "Prepare Bb2 and keep the tension."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "g3",
+          "note": "Double fianchetto."
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Bg2",
+          "note": "The bishop eyes d5 and Black’s queenside."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle; the structure is set."
+        },
+        {
+          "san": "Nbd7"
+        },
+        {
+          "san": "Bb2",
+          "note": "Both bishops are aimed at the centre; d3 and Nbd2 follow."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "1-nf6-vs-king-s-indian-setups",
+      "name": "1...Nf6: vs King’s Indian setups",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Rb1, a3 and b4–b5 open the queenside, where your g2 bishop and c4 pawn support the attack.",
+      "plan": "Rb1, a3 and b4–b5 open the queenside, where your g2 bishop and c4 pawn support the attack.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4",
+          "note": "Flank pressure."
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Bg2",
+          "note": "Long diagonal, mirroring Black."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "d3",
+          "note": "Solid; Rb1 and b4 start a queenside expansion."
+        }
+      ],
+      "source": "mainline"
+    }
+  ]
+}

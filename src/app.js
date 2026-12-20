@@ -9,7 +9,7 @@ export const ctx = {
   catalog: null,     // { built, byId, books } from core/catalog.js
   session: null,     // plan handed from a view to #session
   analysis: null,    // last game analysis (in memory)
-  openingsView: { side: 'all', group: 'all', style: 'all', level: 'all', q: '', layout: 'grid', sort: 'popular' },
+  openingsView: { filter: 'all', q: '' },
 };
 
 export const cardKey = (openingId, lineId) => `${openingId}/${lineId}`;

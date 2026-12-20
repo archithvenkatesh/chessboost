@@ -31,13 +31,15 @@
           "san": "e4"
         },
         {
-          "san": "e5"
+          "san": "e5",
+          "note": "Take the centre and open lines for the queen and the f8-bishop."
         },
         {
           "san": "Nf3"
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "The Petrov move order. If White takes on e5, Black plays the Stafford Gambit with ...Nc6."
         },
         {
           "san": "Nxe5"
@@ -81,7 +83,8 @@
           "san": "Bxd8"
         },
         {
-          "san": "Bxf2+"
+          "san": "Bxf2+",
+          "note": "Check. The king has to go to e2, and ...Bg4 is mate."
         },
         {
           "san": "Ke2"
@@ -132,7 +135,8 @@
           "note": "Kicks the knight."
         },
         {
-          "san": "Ne4"
+          "san": "Ne4",
+          "note": "The knight jumps forward. White's natural d3 runs into a trap."
         },
         {
           "san": "d3"
@@ -146,7 +150,8 @@
           "note": "This loses."
         },
         {
-          "san": "Bxf2+"
+          "san": "Bxf2+",
+          "note": "Check. After Ke2, ...Bg4+ wins White's queen."
         },
         {
           "san": "Ke2"
@@ -173,7 +178,7 @@
       "id": "main-line-5-d3-bc5-6-be2",
       "name": "Main line: 5.d3 Bc5 6.Be2",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Against careful play, push ...h5 and look for ...Ng4.",
       "moves": [
         {
@@ -246,7 +251,8 @@
           "san": "Nc3"
         },
         {
-          "san": "Nxc3"
+          "san": "Nxc3",
+          "note": "Take the knight. After dxc3 Black plays ...f6 to hold e5 and stays a pawn up."
         },
         {
           "san": "dxc3"
@@ -287,7 +293,8 @@
           "san": "Bd3"
         },
         {
-          "san": "d5"
+          "san": "d5",
+          "note": "Supports the e4-knight. This is the solid main line of the Petrov against 3.d4."
         },
         {
           "san": "Nxe5"
@@ -300,7 +307,8 @@
           "san": "Nxd7"
         },
         {
-          "san": "Bxd7"
+          "san": "Bxd7",
+          "note": "Recapture. Black has a solid, active position."
         },
         {
           "san": "O-O"

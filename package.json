@@ -15,6 +15,9 @@
     "check": "node scripts/validate-content.mjs && node --test tests/*.test.mjs && node scripts/build-index.mjs --check",
     "new-line": "node scripts/new-line.mjs",
     "audit": "node scripts/audit-content.mjs",
-    "index": "node scripts/build-index.mjs"
+    "index": "node scripts/build-index.mjs",
+    "engine": "node scripts/engine-check.mjs",
+    "add-lines": "node scripts/add-lines.mjs",
+    "free-lines": "node scripts/free-lines.mjs"
   }
 }

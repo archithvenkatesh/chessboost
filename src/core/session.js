@@ -75,6 +75,9 @@ export class Round {
     if (!m) return { result: 'illegal' };
     const san = this.c.san(m, legal);
     if (san === step.edge.san) return { result: 'correct', edge: step.edge };
+    // A listed alternative is a good move: no slip, but the course still wants its own move.
+    const alt = this.node && this.node.alts && this.node.alts.get(san);
+    if (alt) return { result: 'alt', alt, edge: step.edge, san, uci: uci(m) };
     this.fails++; this.slips++;
     const mistake = this.node && this.node.mistakes.get(san);
     return mistake ? { result: 'mistake', mistake, edge: step.edge, san, uci: uci(m) } : { result: 'wrong', san, uci: uci(m), edge: step.edge };

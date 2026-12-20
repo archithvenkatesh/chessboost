@@ -25,11 +25,11 @@ export function renderTopbar(el) {
       <a class="tb-stat goal ${done ? 'done' : ''}" href="#train" title="Daily goal: ${DAILY_GOAL} moves">${ring(today, DAILY_GOAL)}<b>${Math.min(today, DAILY_GOAL)}/${DAILY_GOAL}</b><span class="tb-label">${done ? 'goal done' : 'moves today'}</span></a>
       <div class="tb-profile">
         <button class="avatar-btn" aria-haspopup="menu" aria-expanded="false" id="pbtn">
-          ${s.profile.avatar ? html`<img src="${s.profile.avatar}" alt="" referrerpolicy="no-referrer">` : html`<span class="avatar">${(user || '?').slice(0, 1).toUpperCase()}</span>`}
-          <span class="pname">${user || 'Connect'}</span>${icon('down', 15)}
+          ${s.profile.avatar ? html`<img src="${s.profile.avatar}" alt="" referrerpolicy="no-referrer">` : user ? html`<span class="avatar">${user.slice(0, 1).toUpperCase()}</span>` : html`<span class="avatar cc">${icon('pawn', 16)}</span>`}
+          <span class="pname">${user || 'Connect with Chess.com'}</span>${icon('down', 15)}
         </button>
         <div class="pmenu" role="menu" hidden id="pmenu">
-          ${user ? html`<div class="pm-head"><b>${user}</b><span>Chess.com</span></div>` : html`<div class="pm-head"><b>Connect Chess.com</b><span>See the mistakes from your own games</span></div>`}
+          ${user ? html`<div class="pm-head"><b>${user}</b><span>Connected to Chess.com</span></div>` : html`<div class="pm-head"><b>Connect with Chess.com</b><span>Enter your Chess.com username. We read your public games to find where you leave your openings. No password needed.</span></div>`}
           <form class="pm-form" id="pform"><input id="puser" type="text" placeholder="Chess.com username" value="${user}" autocomplete="off" spellcheck="false" aria-label="Chess.com username"><button class="btn sm primary">${user ? 'Save' : 'Connect'}</button></form>
           <a role="menuitem" href="#games">${icon('chart', 17)} My games</a>
           <a role="menuitem" href="#train">${icon('target', 17)} Train</a>

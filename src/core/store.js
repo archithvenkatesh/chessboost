@@ -10,9 +10,12 @@ const DEFAULTS = () => ({
   pro: false,
   srs: {},                 // { "italian/giuoco-pianissimo-main-line": Card }
   settings: { board: 'steel', coords: true, speed: 'normal', sound: false, theme: 'dark' },
-  profile: { chesscom: '' },
+  profile: { chesscom: '', avatar: '' },
   activity: {},            // { "2026-12-19": movesPlayed }
   recent: [],              // opening ids, most recent first
+  starred: [],             // opening ids in "My repertoire"
+  lastLine: {},            // { openingId: lineIndex } last line opened per course
+  bot: 2,                  // "Play on" level (see core/search.js LEVELS)
 });
 
 function load() {
@@ -55,4 +58,9 @@ export function streak(s = state) {
 
 export function touchRecent(id) {
   update(s => { s.recent = [id, ...s.recent.filter(x => x !== id)].slice(0, 8); });
+}
+
+/** Adds or removes an opening from "My repertoire". */
+export function toggleStar(id) {
+  update(s => { const set = new Set(s.starred || []); set.has(id) ? set.delete(id) : set.add(id); s.starred = [...set]; });
 }

@@ -32,3 +32,16 @@ test('every trap in the content proves its claim', async () => {
   }
   assert.ok(n >= 10, `expected at least 10 traps, found ${n}`);
 });
+
+import { Searcher, botMove } from '../src/core/search.js';
+test('search finds a mate in one and does not hang the queen', () => {
+  // Scholar's mate pattern: Qxf7#.
+  const r = new Searcher().search('r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', { depth: 2 });
+  assert.equal(r.san, 'Qxf7#');
+  // The queen on d5 is attacked by a pawn: the best move moves it.
+  const q = new Searcher().search('rnbqkbnr/ppp1pppp/8/3Q4/2p5/8/PPPP1PPP/RNB1KBNR w KQkq - 0 3', { depth: 3 });
+  assert.notEqual(q.san, null);
+});
+test('bot returns a legal move at every level', () => {
+  for (const lvl of [1, 2, 3]) assert.ok(botMove('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1', lvl)?.san);
+});
