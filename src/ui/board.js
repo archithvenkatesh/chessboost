@@ -21,6 +21,7 @@ export function staticBoard(fen, orient = 'w', cls = 'thumb', arrows = []) {
     if (c.b[i]) s += `<image href="${pieceSrc(c.b[i])}" x="${col}" y="${row}" width="1" height="1"/>`;
   }
   for (const a of arrows) {
+    if (a.ring) { const [cx, cy] = cell(a.from); s += `<circle cx="${cx + .5}" cy="${cy + .5}" r=".43" fill="none" style="stroke:${COLORS[a.color || 'r']}" stroke-width=".09" opacity=".95"/>`; continue; }
     const [c1, r1] = cell(a.from), [c2, r2] = cell(a.to), x1 = c1 + .5, y1 = r1 + .5, x2 = c2 + .5, y2 = r2 + .5;
     const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len, hx = x2 - ux * .42, hy = y2 - uy * .42;
     const col = COLORS[a.color || 'g'];
@@ -82,6 +83,7 @@ export function createBoard(el, opts = {}) {
   }
   function drawArrows() {
     arrowG.innerHTML = arrows.map(a => {
+      if (a.ring) { const [cx, cy] = cell(a.from); return `<circle class="ring" cx="${cx + .5}" cy="${cy + .5}" r=".43" fill="none" style="stroke:${COLORS[a.color || 'r']}" stroke-width=".085"/>`; }
       const [c1, r1] = cell(a.from), [c2, r2] = cell(a.to);
       const x1 = c1 + .5, y1 = r1 + .5, x2 = c2 + .5, y2 = r2 + .5, len = Math.hypot(x2 - x1, y2 - y1), sh = .34 / len;
       const k = a.color || 'g';
@@ -139,4 +141,6 @@ export function createBoard(el, opts = {}) {
   };
 }
 
+/** A circle on one square, e.g. the square a wrong move landed on. */
+export const ringOn = (square, color = 'r') => ({ from: typeof square === 'string' ? parseSquare(square) : square, to: -1, color, ring: true });
 export const arrowFor = (uciStr, color = 'g') => ({ from: parseSquare(uciStr.slice(0, 2)), to: parseSquare(uciStr.slice(2, 4)), color });

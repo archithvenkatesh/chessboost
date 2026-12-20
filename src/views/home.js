@@ -5,6 +5,7 @@ import { html, mount, on, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { staticBoard } from '../ui/board.js';
 import { planSession } from '../core/session.js';
+import { openingBadge, signatureMove } from '../ui/badge.js';
 
 const STARTS = [
   { group: 'e4', side: 'w', title: 'White, 1.e4', sub: 'Italian, Spanish, Scotch' },
@@ -46,9 +47,11 @@ export function homeView(root) {
       </section>
       <section class="starts">${STARTS.map(x => html`<button class="start" data-act="start" data-group="${x.group}" data-side="${x.side}"><span class="piece-dot ${x.side}"></span><b>${x.title}</b><span>${x.sub}</span></button>`)}</section>`}
 
+    ${started.length > 1 ? html`<section class="section"><div class="shead"><h2 class="h2">Your openings</h2><a href="#train" class="link">Train ${icon('right', 16)}</a></div>
+      <div class="ogrid">${started.filter(b => b !== recent).slice(0, 4).map(openingCard)}</div></section>` : ''}
     <section class="section">
       <div class="shead"><h2 class="h2">Most popular</h2><a href="#openings" class="link">All ${ctx.catalog.built.length} openings ${icon('right', 16)}</a></div>
-      <div class="ogrid">${byPop.slice(0, 6).map(openingCard)}</div>
+      <div class="ogrid">${byPop.filter(b => !started.includes(b)).slice(0, 6).map(openingCard)}</div>
     </section>
   </div>`);
 
@@ -66,7 +69,7 @@ export function openingCard(b) {
   return html`<a class="ocard" href="#opening-${o.id}">
     ${staticBoard(introFen(b), o.side)}
     <div class="oc-body">
-      <div class="oc-top"><span class="side-badge ${o.side}">${o.side === 'w' ? 'White' : 'Black'}</span><span class="oc-rank">#${o.popularity}</span></div>
+      <div class="oc-top">${openingBadge(b)}<span class="side-badge ${o.side}">${o.side === 'w' ? 'White' : 'Black'}</span>${o.lines.some(l => l.trap) ? html`<span class="trapflag">${o.lines.filter(l => l.trap).length} traps</span>` : ''}<span class="oc-rank">#${o.popularity}</span></div>
       <h3>${o.name}</h3>
       <p class="mono oc-moves">${introMoves(b)}</p>
       <p class="oc-sum">${o.summary}</p>

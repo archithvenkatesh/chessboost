@@ -16,6 +16,10 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 | Coverage per opening | `npm run stats` |
 | Tests only | `npm test` |
 | Convert compact notation to JSON moves | `echo '<moves>' \| npm run new-line` |
+| Review list of sacrifices and refutations | `npm run audit` |
+| Regenerate the full line list | `npm run index` (writes `docs/LINES.md`; CI fails if it is stale) |
+
+`docs/LINES.md` lists every course and line with its full moves. Read it first when you need to know what the repertoire already covers.
 
 `npm run check` must pass before every commit. There is nothing to install.
 
@@ -36,6 +40,8 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 - Shared view helpers: `src/app.js`. Views must not import from each other, except the small shared exports already in use (`openingCard`, `gameMistakeRounds`, `paywallSheet`).
 - Training behaviour: `src/core/session.js` (logic) and `src/views/session.js` (rendering).
 - New opening: `content/openings/<id>.json` and its id in `content/index.json`. Follow `docs/CONTENT_GUIDE.md`.
+- Traps: a line with a `trap` field (see `docs/CONTENT_GUIDE.md`). The validator proves each trap with `src/core/verify.js`.
+- Top bar (streak, daily goal, profile): `src/ui/topbar.js`. Opening badges: `src/ui/badge.js`. Themed dropdown: `src/ui/controls.js`.
 - Routes are plain hashes (`#opening-italian`). Avoid the reserved names `settings`, `sidebar`, `customize`, `upgrade`, `downloads`.
 
 ## Definition of done

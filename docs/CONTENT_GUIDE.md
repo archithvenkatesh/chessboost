@@ -82,6 +82,31 @@ Add a mistake when a club player would **plausibly** play the move and it is **c
 - `punish`: the opponent's reply and a few follow-up moves that show the point, starting with the opponent. Keep it short: three to eight plies. The app replays it on the board.
 - Do not add a mistake whose refutation you have not verified. A wrong refutation is worse than no mistake.
 
+## Traps
+
+A trap is a line with a `trap` field. Put it in the `Traps` chapter.
+
+```json
+"trap": { "type": "set", "at": 11, "gain": 1 }
+```
+
+- `type: "set"`: the opponent falls into the student's trap. `at` is the index (in `moves`) of the opponent's blunder.
+- `type: "avoid"`: the opponent sets a trap and the student sidesteps it. `at` is the index of the trap-setting move. Put the tempting wrong move in `mistakes` on the student's move, with the full refutation in `punish`.
+- `gain`: the material lead (pawn = 1, piece = 3, rook = 5, queen = 9) the student has at the end of the line, after the opponent's best forcing replies. Default 2. Leave it out when the line ends in mate.
+
+The validator proves every trap. It plays out the forcing captures from the final position with a short search (`src/core/verify.js`). If the opponent can win the material back, or the line does not end in mate when it claims to, validation fails. This check found two real errors in older content (the Philidor and Damiano lines), so do not work around it: if a trap fails, the line is wrong.
+
+The app shows traps in the course's Traps tab and on the Train page. In the trainer, the blunder is flagged on the board and the student is asked to punish it.
+
+## Reviewing content
+
+`npm run audit` prints two lists for a reviewer:
+
+1. Student moves after which the opponent can win material by force. Intended sacrifices (Fried Liver, gambits, the queen offer in Légal's mate) show up here; anything else is a bug.
+2. Every common-mistake refutation and the material it wins. A "mistake" whose refutation wins nothing should probably be "dubious", and vice versa.
+
+The search is short and material-only. It proves concrete tactics, not positional judgements, so main lines still need the engine check in the ROADMAP.
+
 ## Adding a line
 
 1. Write it in compact notation and convert it:

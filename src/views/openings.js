@@ -1,5 +1,5 @@
 /** Openings catalog: its own page, with filters, card grid and a sortable table. */
-import { ctx, progress, introMoves, introFen } from '../app.js';
+import { ctx, progress, introMoves, introFen, startedOpenings } from '../app.js';
 import { staticBoard } from '../ui/board.js';
 import { GROUPS } from '../core/catalog.js';
 import { html, mount, on, $ } from '../ui/dom.js';
@@ -66,7 +66,13 @@ export function openingsView(root) {
     $('.search-x', root).hidden = !f.q;
     const out = $('#olist', root);
     if (!list.length) { mount(out, html`<div class="empty"><p>No openings match these filters.</p><button class="btn" data-act="clear">Clear filters</button></div>`); return; }
-    if (f.layout === 'grid') { mount(out, html`<div class="ogrid">${list.map(openingCard)}</div>`); return; }
+    if (f.layout === 'grid') {
+      // Openings you are working on come first, in their own row, when no filter is active.
+      const started = filtered ? [] : startedOpenings();
+      const rest = list.filter(b => !started.includes(b));
+      mount(out, html`${started.length ? html`<h2 class="h3 rowlabel">In progress</h2><div class="ogrid">${started.map(openingCard)}</div><h2 class="h3 rowlabel">All openings</h2>` : ''}<div class="ogrid">${rest.map(openingCard)}</div>`);
+      return;
+    }
     const th = (k, l) => html`<th><button class="th" data-sort="${k}" aria-pressed="${f.sort === k}">${l}</button></th>`;
     mount(out, html`<div class="tablewrap"><table class="otable"><thead><tr>${th('name', 'Opening')}<th>Starts with</th><th>Side</th><th>Style</th>${th('level', 'Level')}${th('lines', 'Lines')}${th('progress', 'Progress')}</tr></thead><tbody>
       ${list.map(b => { const o = b.opening, p = progress(b); return html`<tr data-href="#opening-${o.id}" tabindex="0">

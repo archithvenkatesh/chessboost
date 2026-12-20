@@ -63,6 +63,16 @@ export function introFen(built) {
   return n < p.length ? p[n].fen : built.lines[0].finalFen;
 }
 
+/** Short result of a trap line for cards: "Mate", "Wins a piece", "Avoid it". */
+export function trapLabel(builtLine) {
+  const t = builtLine.trap;
+  if (!t) return '';
+  if (t.type === 'avoid') return 'Sidestep it safely';
+  if (/#$/.test(builtLine.plies.at(-1)?.san || '')) return 'Ends in mate';
+  const g = t.gain ?? 2;
+  return g >= 9 ? 'Wins the queen' : g >= 5 ? 'Wins a rook' : g >= 3 ? 'Wins a piece' : g >= 2 ? 'Wins material' : 'Wins a pawn';
+}
+
 export const go = hash => { if (location.hash === hash) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = hash; };
 
 let paywallFn = () => {};

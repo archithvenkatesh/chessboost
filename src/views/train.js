@@ -1,7 +1,9 @@
 /** Train hub: review queue, sparring across openings, drills from your own games, and the schedule. */
 import * as store from '../core/store.js';
 import { dueInDays } from '../core/srs.js';
-import { ctx, dueLines, startedOpenings, progress, lineStatus, canAccess, startSession } from '../app.js';
+import { ctx, dueLines, startedOpenings, progress, lineStatus, canAccess, startSession, trapLabel, paywall } from '../app.js';
+import { planSession } from '../core/session.js';
+import { staticBoard, arrowFor } from '../ui/board.js';
 import { shuffle } from '../core/session.js';
 import { html, mount, on, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -41,6 +43,12 @@ export function trainView(root) {
         ${gameRounds.length ? html`<button class="btn primary" data-act="games">Drill them</button>` : html`<a class="btn" href="#games">Analyse games</a>`}</article>
     </section>
 
+    <section class="section"><div class="shead"><h2 class="h2">Traps</h2><span class="muted small">Every trap is checked by the app: it really wins.</span></div>
+      <div class="trapgrid wide">${allTraps().map(({ b, i, l, bl }) => html`<button class="trapcard ${canAccess(l) ? '' : 'locked'}" data-gtrap="${b.opening.id}:${i}">
+        ${staticBoard(l.trap.at + 1 < bl.plies.length ? bl.plies[l.trap.at + 1].fen : bl.finalFen, b.opening.side, 'thumb', [arrowFor(bl.plies[l.trap.at].uci, 'r')])}
+        <div><span class="trap-tag ${l.trap.type}">${l.trap.type === 'avoid' ? 'Avoid it' : 'Set it'}</span><b>${l.name}</b><span class="trap-res">${b.opening.name} · ${trapLabel(bl)}</span></div>
+        <span class="trap-go">${canAccess(l) ? html`${icon('play', 14)} Play` : html`${icon('lock', 14)} Pro`}</span></button>`)}</div></section>
+
     <div class="two">
       <section class="card"><h2 class="h3">Your openings</h2>
         ${started.length ? html`<div class="tlist">${started.map(b => { const p = progress(b), n = learnedIdx(b).length; return html`<div class="trow">
@@ -54,6 +62,12 @@ export function trainView(root) {
     </div>
   </div>`);
 
+  on(root, 'click', '[data-gtrap]', (e, el) => {
+    const [id, i] = el.dataset.gtrap.split(':'), b = ctx.catalog.byId.get(id), idx = +i, l = b.opening.lines[idx];
+    if (!canAccess(l)) return paywall({ built: b, line: l, index: idx, reason: 'This trap is part of Pro.' });
+    const mode = lineStatus(id, l) === 'new' ? 'learn' : 'drill';
+    startSession({ title: b.opening.name, back: '#train', mode, lines: [idx], course: { id, line: idx, mode }, rounds: planSession({ built: b, lineIdx: [idx], mode }) });
+  });
   on(root, 'click', '[data-act]', (e, el) => {
     const a = el.dataset.act;
     if (a === 'review') startSession({ title: 'Review', back: '#train', rounds: due.map(d => ({ built: d.built, lines: [d.index], mode: 'drill' })) });
@@ -68,4 +82,11 @@ export function trainView(root) {
       startSession({ title: 'Repertoire spar', back: '#train', rounds });
     }
   });
+}
+
+/** Every trap line in the catalogue, free ones first. */
+function allTraps() {
+  const out = [];
+  for (const b of ctx.catalog.built) b.opening.lines.forEach((l, i) => { if (l.trap) out.push({ b, i, l, bl: b.lines[i] }); });
+  return out.sort((a, b) => (b.l.free - a.l.free) || (a.b.opening.popularity - b.b.opening.popularity));
 }

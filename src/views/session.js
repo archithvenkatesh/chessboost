@@ -7,10 +7,12 @@ import { review, newCard } from '../core/srs.js';
 import { Round, planSession } from '../core/session.js';
 import { describeMove } from '../core/describe.js';
 import { moveLabel, numbered } from '../core/repertoire.js';
-import { ctx, cardKey, startSession } from '../app.js';
+import { ctx, cardKey, startSession, paywall } from '../app.js';
 import { html, mount, on, $, sleep, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { createBoard, arrowFor } from '../ui/board.js';
+import { dropdown, bindDropdown } from '../ui/controls.js';
+import { canAccess, trapLabel } from '../app.js';
 import { parseSquare } from '../core/engine.js';
 
 const SPEED = { fast: 250, normal: 520, slow: 900 };
@@ -29,14 +31,14 @@ export function sessionView(root) {
   mount(root, html`<div class="sess">
     <div class="sess-board"><div class="boardwrap"><div id="board"></div></div></div>
     <aside class="sess-panel">
-      <div class="sp-top"><a class="back" href="${plan.back || '#home'}">${icon('x', 16)} End session</a><span class="pill" id="mode"></span></div>
-      <div><p class="muted small" id="where"></p><h1 class="h3" id="title"></h1></div>
-      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="sp-top"><a class="back" href="${plan.back || '#home'}">${icon('left', 16)} ${plan.course ? 'Course' : 'End session'}</a>${plan.course ? html`<div class="seg sm-seg" role="group" aria-label="Mode"><button data-mode="learn" aria-pressed="${plan.course.mode === 'learn'}">Learn</button><button data-mode="drill" aria-pressed="${plan.course.mode !== 'learn'}">Train</button></div>` : html`<span class="pill" id="mode"></span>`}</div>
+      ${plan.course ? html`<div class="picker sp-picker"><button class="iconbtn" data-line="-1" aria-label="Previous line">${icon('left', 18)}</button><div id="lsel" class="lsel"></div><button class="iconbtn" data-line="1" aria-label="Next line">${icon('right', 18)}</button></div><p class="muted small" id="where"></p><h1 class="h3" id="title" hidden></h1>`
+        : html`<div><p class="muted small" id="where"></p><h1 class="h3" id="title"></h1></div><div class="dots" id="dots" aria-hidden="true"></div>`}
       <div class="turn" id="turn" aria-live="polite"></div>
       <div class="coach" id="coach" aria-live="polite"></div>
       <div class="moves mono" id="moves"></div>
       <div class="tools"><button class="btn sm" data-act="hint">${icon('bulb', 16)} Hint <kbd>H</kbd></button><button class="btn sm" data-act="restart">${icon('refresh', 16)} Restart <kbd>R</kbd></button><button class="btn sm" data-act="flip" aria-label="Flip board" title="Flip board (F)">${icon('flip', 16)}</button></div>
-      <p class="muted small keys">Drag or click a piece to move. Press <kbd>Enter</kbd> for the next round.</p>
+
     </aside></div>`);
 
   const board = createBoard($('#board', root), { orient: plan.rounds[0].built.opening.side, onMove });
@@ -44,6 +46,7 @@ export function sessionView(root) {
   const noteFor = h => h.note || describeMove(h.fenBefore, h.san, null);
 
   function dots() {
+    if (!$('#dots', root)) return;
     mount($('#dots', root), html`${plan.rounds.map((r, i) => html`<i class="${i < S.i ? (S.reached[i]?.clean ? 'ok' : 'slip') : i === S.i ? 'cur' : ''}"></i>`)}`);
   }
   function renderMoves() {
@@ -64,10 +67,12 @@ export function sessionView(root) {
     board.orient(o.side); board.arrows([]); board.mark([]); board.interactive(null);
     board.set(S.round.c.fen(), null);
     const single = spec.lines.length === 1 ? o.lines[spec.lines[0]] : null;
-    $('#mode', root).textContent = spec.spar ? 'Spar' : spec.mode === 'learn' ? 'Learn' : spec.fromGame ? 'Your game' : 'Drill';
-    $('#where', root).textContent = `${o.name} · ${plan.rounds.length > 1 ? `Round ${S.i + 1} of ${plan.rounds.length}` : 'One line'}`;
+    if ($('#mode', root)) $('#mode', root).textContent = spec.spar ? 'Spar' : spec.mode === 'learn' ? 'Learn' : spec.fromGame ? 'Your game' : 'Drill';
+    S.trap = single && single.trap ? single.trap : null;
+    $('#where', root).textContent = plan.course ? `${o.name} · ${single.chapter}${S.trap ? ' · ' + trapLabel(S.round.built.lines[spec.lines[0]]) : ''}` : `${o.name} · ${plan.rounds.length > 1 ? `Round ${S.i + 1} of ${plan.rounds.length}` : 'One line'}`;
     $('#title', root).textContent = spec.fromGame ? 'Find the move you missed' : single ? single.name : 'Mixed lines';
-    coach('', spec.mode === 'learn' ? 'Follow the arrows' : spec.fromGame ? 'From your game' : 'Play from memory',
+    if (S.trap && !spec.fromGame) coach('warn', S.trap.type === 'avoid' ? 'Trap ahead' : 'Set the trap', S.trap.type === 'avoid' ? 'Your opponent is setting a trap. Play the safe moves and do not take the bait.' : 'Play the normal moves and wait. Your opponent will make one natural-looking mistake.');
+    else coach('', spec.mode === 'learn' ? 'Follow the arrows' : spec.fromGame ? 'From your game' : 'Play from memory',
       spec.fromGame ? `This position came up in ${plural(spec.fromGame.count, 'game')}. You played ${spec.fromGame.played}. What does the repertoire play?` : single ? single.idea : 'Your opponent picks from the lines you chose. Answer every move.');
     dots(); renderMoves();
     await step(my);
@@ -85,13 +90,19 @@ export function sessionView(root) {
       S.round.play(s.edge);
       board.set(S.round.c.fen(), lastUci()); renderMoves();
       const h = S.round.history.at(-1);
+      if (S.trap && S.round.history.length - 1 + S.round.startPly === S.trap.at) {
+        board.flash('bad');
+        coach('bad', S.trap.type === 'avoid' ? `${moveLabel(h.san, S.round.ply - 1)}: here comes the trap` : `${moveLabel(h.san, S.round.ply - 1)} is a blunder`, `${h.note ? escapeText(h.note) + ' ' : ''}${S.trap.type === 'avoid' ? 'Find the safe reply.' : 'Now punish it.'}`);
+        continue;
+      }
       const el = $('#coach', root), html2 = `<div class="reply"><b>${moveLabel(h.san, S.round.ply - 1)}</b> ${h.note ? escapeText(h.note) : ''}</div>`;
       const old = el.querySelector('.reply'); if (old) old.outerHTML = html2; else el.insertAdjacentHTML('beforeend', html2);
     }
     S.busy = false;
     const e = S.round.next().edge;
     board.interactive(S.round.side);
-    turn('you', S.round.mode === 'learn' ? 'Your move: follow the arrow' : `Your move as ${S.round.side === 'w' ? 'White' : 'Black'}`);
+    const afterTrap = S.trap && S.round.ply > S.trap.at && S.trap.type === 'set';
+    turn('you', afterTrap ? 'Punish the mistake' : S.round.mode === 'learn' ? 'Your move: follow the arrow' : `Your move as ${S.round.side === 'w' ? 'White' : 'Black'}`);
     board.arrows(S.round.mode === 'learn' ? [arrowFor(e.uci, 'b')] : []);
     board.mark([]);
   }
@@ -165,6 +176,16 @@ export function sessionView(root) {
     const name = lines.length === 1 ? o.lines[lines[0]].name : 'these lines';
     const lastIdx = S.i === plan.rounds.length - 1;
     const h = r.history.at(-1);
+    if (plan.course || spec.fromGame) {
+      const title = S.trap ? (S.trap.type === 'avoid' ? 'Trap avoided' : `Trap complete: ${trapLabel(r.built.lines[spec.lines[0]]).toLowerCase()}`) : clean ? 'Line complete' : 'Line complete, with slips';
+      turn('done', title);
+      coach('good', title, spec.fromGame ? (clean ? 'You found the right move and played the line to the end.' : 'Done. Play it once more to lock it in.') : clean ? (spec.mode === 'learn' ? 'Now train it from memory.' : 'No mistakes. The line moves up in your review schedule.') : `${plural(r.slips, 'slip')}. This line comes back for review soon.`,
+        html`<div class="row end-acts">${spec.fromGame
+          ? html`<button class="btn sm primary" data-act="again1">${icon('refresh', 14)} Try again</button><a class="btn sm" href="#games">Back to games</a>`
+          : html`${spec.mode === 'learn' ? html`<button class="btn sm primary" data-act="mode-drill">${icon('target', 14)} Train it</button>` : html`<button class="btn sm primary" data-act="nextline">Next line ${icon('right', 14)}</button>`}
+            <button class="btn sm" data-act="again1">${icon('refresh', 14)} Again</button>${spec.mode === 'learn' ? html`<button class="btn sm" data-act="nextline">Next line ${icon('right', 14)}</button>` : ''}`}</div>`);
+      return;
+    }
     coach('good', clean ? 'Line complete' : 'Line complete, with slips', `${spec.spar ? `That was ${name}.` : ''} ${clean ? 'No mistakes.' : `${plural(r.slips, 'slip')}: this line comes back for review soon.`}`,
       html`${h?.note && spec.mode === 'learn' ? html`<div class="reply">${h.note}</div>` : ''}<div class="row"><button class="btn sm primary" data-act="next">${lastIdx ? 'See results' : 'Next round'} ${icon('right', 14)}</button></div>`);
     dots();
@@ -203,6 +224,9 @@ export function sessionView(root) {
     if (a === 'punish') showPunish();
     if (a === 'back') { S.busy = false; board.set(S.round.c.fen(), lastUci()); step(S.token); coach('', 'Your move', 'Now find the repertoire move.'); }
     if (a === 'next') { if (S.i < plan.rounds.length - 1) { S.i++; startRound(); } else summary(); }
+    if (a === 'again1') startRound();
+    if (a === 'nextline') courseGo(1);
+    if (a === 'mode-drill') courseSwitch(plan.course.line, 'drill');
   });
   const key = e => {
     if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -210,9 +234,32 @@ export function sessionView(root) {
     if (k === 'h') hint();
     else if (k === 'r') startRound();
     else if (k === 'f') board.orient(board.orient() === 'w' ? 'b' : 'w');
-    else if (k === 'enter' || k === 'arrowright') { const nx = root.querySelector('[data-act="next"]'); if (nx) { e.preventDefault(); nx.click(); } }
+    else if (k === 'enter' || k === 'arrowright') { const nx = root.querySelector('[data-act="next"], .end-acts .primary'); if (nx) { e.preventDefault(); nx.click(); } }
+    else if (k === 'n' && plan.course) courseGo(1);
   };
   addEventListener('keydown', key);
+
+  // Course trainer: pick any line of the opening, switch Learn/Train, step to the next line.
+  function courseSwitch(idx, mode) {
+    const cb = ctx.catalog.byId.get(plan.course.id), l = cb.opening.lines[idx];
+    if (!canAccess(l)) return paywall({ built: cb, line: l, index: idx, reason: `This line is part of Pro. The main lines of the ${cb.opening.name} stay free.` });
+    store.update(x => { x.lastLine = { ...(x.lastLine || {}), [cb.opening.id]: idx }; });
+    startSession({ ...plan, mode, lines: [idx], course: { id: plan.course.id, line: idx, mode }, rounds: planSession({ built: cb, lineIdx: [idx], mode }) });
+  }
+  function courseGo(step) {
+    const cb = ctx.catalog.byId.get(plan.course.id), n = cb.opening.lines.length;
+    let i = plan.course.line;
+    for (let k = 0; k < n; k++) { i = (i + step + n) % n; if (canAccess(cb.opening.lines[i])) break; }
+    courseSwitch(i, plan.course.mode);
+  }
+  if (plan.course) {
+    const cb = ctx.catalog.byId.get(plan.course.id);
+    const opts = cb.opening.lines.map((l, i) => [String(i), `${l.trap ? '\u2691 ' : ''}${l.name}${canAccess(l) ? '' : ' \u00b7 Pro'}`]);
+    mount($('#lsel', root), dropdown({ id: 'sline', label: 'Line', value: String(plan.course.line), options: opts }));
+    bindDropdown(root, 'sline', v => courseSwitch(+v, plan.course.mode));
+    on(root, 'click', '[data-line]', (e, el) => courseGo(+el.dataset.line));
+    on(root, 'click', '[data-mode]', (e, el) => { if (el.dataset.mode !== plan.course.mode) courseSwitch(plan.course.line, el.dataset.mode); });
+  }
   startRound();
   return () => { S.token++; removeEventListener('keydown', key); };
 }
