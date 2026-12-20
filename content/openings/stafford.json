@@ -27,23 +27,74 @@
       "free": true,
       "idea": "If White pins with Bg5, sacrifice the queen and mate.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nf6"},
-        {"san":"Nxe5"},
-        {"san":"Nc6","note":"The Stafford: Black offers the pawn for quick development."},
-        {"san":"Nxc6"},
-        {"san":"dxc6","note":"Recapturing towards the centre opens the d-file and the c8-bishop.","mistakes":[{"san":"bxc6","kind":"dubious","why":"Recapturing away from the centre keeps the d-file closed and the c8-bishop blocked. The whole point of the gambit is the open lines after ...dxc6.","punish":["d4"]}]},
-        {"san":"d3"},
-        {"san":"Bc5","note":"The bishop aims at f2."},
-        {"san":"Bg5"},
-        {"san":"Nxe4","note":"The queen sacrifice. Taking on d8 lets Black mate."},
-        {"san":"Bxd8"},
-        {"san":"Bxf2+"},
-        {"san":"Ke2"},
-        {"san":"Bg4#","note":"Checkmate: the king has no squares."}
-      ]
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nc6",
+          "note": "The Stafford: Black offers the pawn for quick development."
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "dxc6",
+          "note": "Recapturing towards the centre opens the d-file and the c8-bishop.",
+          "mistakes": [
+            {
+              "san": "bxc6",
+              "kind": "dubious",
+              "why": "Recapturing away from the centre keeps the d-file closed and the c8-bishop blocked. The whole point of the gambit is the open lines after ...dxc6.",
+              "punish": [
+                "d4"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Bc5",
+          "note": "The bishop aims at f2."
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "Nxe4",
+          "note": "The queen sacrifice. Taking on d8 lets Black mate."
+        },
+        {
+          "san": "Bxd8"
+        },
+        {
+          "san": "Bxf2+"
+        },
+        {
+          "san": "Ke2"
+        },
+        {
+          "san": "Bg4#",
+          "note": "Checkmate: the king has no squares."
+        }
+      ],
+      "trap": {
+        "type": "set",
+        "at": 10
+      }
     },
     {
       "id": "the-5-e5-trap",
@@ -52,25 +103,70 @@
       "free": true,
       "idea": "After e5 Ne4 d3, ...Bc5 sets a queen trap.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nf6"},
-        {"san":"Nxe5"},
-        {"san":"Nc6"},
-        {"san":"Nxc6"},
-        {"san":"dxc6"},
-        {"san":"e5","note":"Kicks the knight."},
-        {"san":"Ne4"},
-        {"san":"d3"},
-        {"san":"Bc5","note":"The knight is left hanging on purpose."},
-        {"san":"dxe4","note":"This loses."},
-        {"san":"Bxf2+"},
-        {"san":"Ke2"},
-        {"san":"Bg4+","note":"The king must move, and the queen falls on d1."},
-        {"san":"Kxf2"},
-        {"san":"Qxd1","note":"Black wins the queen."}
-      ]
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "dxc6"
+        },
+        {
+          "san": "e5",
+          "note": "Kicks the knight."
+        },
+        {
+          "san": "Ne4"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Bc5",
+          "note": "The knight is left hanging on purpose."
+        },
+        {
+          "san": "dxe4",
+          "note": "This loses."
+        },
+        {
+          "san": "Bxf2+"
+        },
+        {
+          "san": "Ke2"
+        },
+        {
+          "san": "Bg4+",
+          "note": "The king must move, and the queen falls on d1."
+        },
+        {
+          "san": "Kxf2"
+        },
+        {
+          "san": "Qxd1",
+          "note": "Black wins the queen."
+        }
+      ],
+      "trap": {
+        "type": "set",
+        "at": 8
+      }
     },
     {
       "id": "main-line-5-d3-bc5-6-be2",
@@ -79,18 +175,44 @@
       "free": false,
       "idea": "Against careful play, push ...h5 and look for ...Ng4.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nf6"},
-        {"san":"Nxe5"},
-        {"san":"Nc6"},
-        {"san":"Nxc6"},
-        {"san":"dxc6"},
-        {"san":"d3"},
-        {"san":"Bc5"},
-        {"san":"Be2","note":"White covers g4."},
-        {"san":"h5","note":"Black prepares ...Ng4, with the h-pawn supporting the knight. White must stay accurate."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "dxc6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "Be2",
+          "note": "White covers g4."
+        },
+        {
+          "san": "h5",
+          "note": "Black prepares ...Ng4, with the h-pawn supporting the knight. White must stay accurate."
+        }
       ]
     },
     {
@@ -100,16 +222,38 @@
       "free": false,
       "idea": "Take on e4 and break with ...f6.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nf6"},
-        {"san":"Bc4"},
-        {"san":"Nxe4","note":"Take the pawn. The fork trick works because ...d5 is coming."},
-        {"san":"Nc3"},
-        {"san":"Nxc3"},
-        {"san":"dxc3"},
-        {"san":"f6","note":"Covers e5 and g5. Black is solid and a pawn up for now."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nxe4",
+          "note": "Take the pawn. The fork trick works because ...d5 is coming."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "f6",
+          "note": "Covers e5 and g5. Black is solid and a pawn up for now."
+        }
       ]
     },
     {
@@ -119,20 +263,51 @@
       "free": false,
       "idea": "The Steinitz Petrov: ...Nxe4 and ...d5.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nf6"},
-        {"san":"d4"},
-        {"san":"Nxe4","note":"Counter-attack."},
-        {"san":"Bd3"},
-        {"san":"d5"},
-        {"san":"Nxe5"},
-        {"san":"Nd7","note":"Challenges the strong e5-knight."},
-        {"san":"Nxd7"},
-        {"san":"Bxd7"},
-        {"san":"O-O"},
-        {"san":"Bd6","note":"Black has a sound position."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nxe4",
+          "note": "Counter-attack."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nd7",
+          "note": "Challenges the strong e5-knight."
+        },
+        {
+          "san": "Nxd7"
+        },
+        {
+          "san": "Bxd7"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bd6",
+          "note": "Black has a sound position."
+        }
       ]
     }
   ]

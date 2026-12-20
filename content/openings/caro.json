@@ -27,22 +27,86 @@
       "free": true,
       "idea": "Bishop out, ...e6, then strike the base of the chain with ...c5.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c6","note":"The Caro-Kann. It prepares ...d5 with pawn support, so Black will not lose time with an early queen move."},
-        {"san":"d4"},
-        {"san":"d5","note":"Challenges the centre at once."},
-        {"san":"e5","note":"The Advance Variation: White gains space and keeps the centre closed."},
-        {"san":"Bf5","note":"Develops the bishop outside the pawn chain before ...e6. That is the Caro-Kann's main advantage over the French.","mistakes":[{"san":"e6","kind":"mistake","why":"This locks the c8-bishop behind its pawns. Black gets a French Defence where ...c6–c5 has cost an extra tempo.","punish":["Nf3","c5","c3"]}]},
-        {"san":"Nf3"},
-        {"san":"e6","note":"Now ...e6 is good: the bishop is already outside."},
-        {"san":"Be2"},
-        {"san":"c5","note":"Attacks d4, the base of White's pawn chain. This is Black's main source of counterplay."},
-        {"san":"O-O"},
-        {"san":"Nc6","note":"More pressure on d4."},
-        {"san":"c3","note":"White supports d4 with a pawn."},
-        {"san":"cxd4","note":"Exchanging opens the c-file for Black's rook.","mistakes":[{"san":"c4","kind":"dubious","why":"Releasing the tension lets White play b3 and the d4-pawn is no longer under fire. Black's whole plan is pressure on d4.","punish":["b3"]}]},
-        {"san":"cxd4"},
-        {"san":"Nge7","note":"The knight heads for c8–b6 or f5, attacking d4 again."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6",
+          "note": "The Caro-Kann. It prepares ...d5 with pawn support, so Black will not lose time with an early queen move."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5",
+          "note": "Challenges the centre at once."
+        },
+        {
+          "san": "e5",
+          "note": "The Advance Variation: White gains space and keeps the centre closed."
+        },
+        {
+          "san": "Bf5",
+          "note": "Develops the bishop outside the pawn chain before ...e6. That is the Caro-Kann's main advantage over the French.",
+          "mistakes": [
+            {
+              "san": "e6",
+              "kind": "dubious",
+              "why": "This locks the c8-bishop behind its pawns. Black gets a French Defence where ...c6–c5 has cost an extra tempo.",
+              "punish": [
+                "Nf3",
+                "c5",
+                "c3"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6",
+          "note": "Now ...e6 is good: the bishop is already outside."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "c5",
+          "note": "Attacks d4, the base of White's pawn chain. This is Black's main source of counterplay."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nc6",
+          "note": "More pressure on d4."
+        },
+        {
+          "san": "c3",
+          "note": "White supports d4 with a pawn."
+        },
+        {
+          "san": "cxd4",
+          "note": "Exchanging opens the c-file for Black's rook.",
+          "mistakes": [
+            {
+              "san": "c4",
+              "kind": "dubious",
+              "why": "Releasing the tension lets White play b3 and the d4-pawn is no longer under fire. Black's whole plan is pressure on d4.",
+              "punish": [
+                "b3"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "Nge7",
+          "note": "The knight heads for c8–b6 or f5, attacking d4 again."
+        }
       ]
     },
     {
@@ -52,30 +116,85 @@
       "free": true,
       "idea": "Solid main line: the h-pawn race and a safe queenside castle.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c6"},
-        {"san":"d4"},
-        {"san":"d5"},
-        {"san":"Nc3"},
-        {"san":"dxe4","note":"Black gives up the centre for quick development."},
-        {"san":"Nxe4"},
-        {"san":"Bf5","note":"Develops with tempo on the e4-knight. ...Nd7 is also played, but then beware of Qe2 and Nd6 mate if Black plays ...Ngf6 too early."},
-        {"san":"Ng3"},
-        {"san":"Bg6"},
-        {"san":"h4","note":"White threatens h5, driving the bishop away and gaining kingside space."},
-        {"san":"h6","note":"Gives the bishop the h7-square for when h5 comes."},
-        {"san":"Nf3"},
-        {"san":"Nd7","note":"Stops Ne5, which would hit the bishop on g6."},
-        {"san":"h5"},
-        {"san":"Bh7"},
-        {"san":"Bd3"},
-        {"san":"Bxd3","note":"Trading removes White's best attacking piece."},
-        {"san":"Qxd3"},
-        {"san":"e6"},
-        {"san":"Bd2"},
-        {"san":"Ngf6"},
-        {"san":"O-O-O"},
-        {"san":"Be7","note":"Black is solid. Next come ...O-O and ...c5, or ...Qc7 and a queenside castle."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "dxe4",
+          "note": "Black gives up the centre for quick development."
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "Bf5",
+          "note": "Develops with tempo on the e4-knight. ...Nd7 is also played, but then beware of Qe2 and Nd6 mate if Black plays ...Ngf6 too early."
+        },
+        {
+          "san": "Ng3"
+        },
+        {
+          "san": "Bg6"
+        },
+        {
+          "san": "h4",
+          "note": "White threatens h5, driving the bishop away and gaining kingside space."
+        },
+        {
+          "san": "h6",
+          "note": "Gives the bishop the h7-square for when h5 comes."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nd7",
+          "note": "Stops Ne5, which would hit the bishop on g6."
+        },
+        {
+          "san": "h5"
+        },
+        {
+          "san": "Bh7"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Bxd3",
+          "note": "Trading removes White's best attacking piece."
+        },
+        {
+          "san": "Qxd3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Bd2"
+        },
+        {
+          "san": "Ngf6"
+        },
+        {
+          "san": "O-O-O"
+        },
+        {
+          "san": "Be7",
+          "note": "Black is solid. Next come ...O-O and ...c5, or ...Qc7 and a queenside castle."
+        }
       ]
     },
     {
@@ -85,30 +204,99 @@
       "free": false,
       "idea": "Defend b7 against Qb3 and use the minority attack in reverse.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c6"},
-        {"san":"d4"},
-        {"san":"d5"},
-        {"san":"exd5","note":"The Exchange Variation: a symmetrical structure."},
-        {"san":"cxd5","note":"Recapture towards the centre."},
-        {"san":"Bd3"},
-        {"san":"Nc6","note":"Develops and adds pressure on d4."},
-        {"san":"c3"},
-        {"san":"Nf6","note":"Prepares ...Bg4 and covers e4."},
-        {"san":"Bf4"},
-        {"san":"Bg4","note":"Active development before ...e6."},
-        {"san":"Qb3","note":"White hits b7."},
-        {"san":"Qd7","note":"Defends b7 calmly.","mistakes":[{"san":"e6","kind":"mistake","why":"Natural, but it drops the b7-pawn for little in return. Defend b7 first.","punish":["Qxb7"]}]},
-        {"san":"Nd2"},
-        {"san":"e6","note":"Now that the bishop is out, ...e6 is the natural follow-up."},
-        {"san":"Ngf3"},
-        {"san":"Bxf3","note":"Trades off the knight that would jump into e5."},
-        {"san":"Nxf3"},
-        {"san":"Bd6","note":"Offers to trade the dark-squared bishops."},
-        {"san":"Bxd6"},
-        {"san":"Qxd6"},
-        {"san":"O-O"},
-        {"san":"O-O","note":"Black plans ...b5–b4, a minority attack against White's c3-pawn."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5",
+          "note": "The Exchange Variation: a symmetrical structure."
+        },
+        {
+          "san": "cxd5",
+          "note": "Recapture towards the centre."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and adds pressure on d4."
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6",
+          "note": "Prepares ...Bg4 and covers e4."
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Bg4",
+          "note": "Active development before ...e6."
+        },
+        {
+          "san": "Qb3",
+          "note": "White hits b7."
+        },
+        {
+          "san": "Qd7",
+          "note": "Defends b7 calmly.",
+          "mistakes": [
+            {
+              "san": "e6",
+              "kind": "mistake",
+              "why": "Natural, but it drops the b7-pawn for little in return. Defend b7 first.",
+              "punish": [
+                "Qxb7"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "e6",
+          "note": "Now that the bishop is out, ...e6 is the natural follow-up."
+        },
+        {
+          "san": "Ngf3"
+        },
+        {
+          "san": "Bxf3",
+          "note": "Trades off the knight that would jump into e5."
+        },
+        {
+          "san": "Nxf3"
+        },
+        {
+          "san": "Bd6",
+          "note": "Offers to trade the dark-squared bishops."
+        },
+        {
+          "san": "Bxd6"
+        },
+        {
+          "san": "Qxd6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Black plans ...b5–b4, a minority attack against White's c3-pawn."
+        }
       ]
     },
     {
@@ -118,26 +306,74 @@
       "free": false,
       "idea": "An isolated-pawn position. Blockade d5 and trade pieces.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c6"},
-        {"san":"d4"},
-        {"san":"d5"},
-        {"san":"exd5"},
-        {"san":"cxd5"},
-        {"san":"c4","note":"The Panov: White accepts an isolated d-pawn for active play."},
-        {"san":"Nf6","note":"Develops and adds pressure on d5."},
-        {"san":"Nc3"},
-        {"san":"e6","note":"Solid: Black is ready to recapture on d5 with the knight."},
-        {"san":"Nf3"},
-        {"san":"Be7","note":"Calm development. Castling comes next."},
-        {"san":"cxd5"},
-        {"san":"Nxd5","note":"The knight blockades on d5, in front of the isolated pawn."},
-        {"san":"Bd3"},
-        {"san":"Nc6","note":"Pressure on d4."},
-        {"san":"O-O"},
-        {"san":"O-O","note":"Black's king is safe and every piece has a square."},
-        {"san":"Re1"},
-        {"san":"Bf6","note":"Black puts pressure on d4. Trading pieces helps Black, as the isolated pawn becomes weaker in an endgame."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "c4",
+          "note": "The Panov: White accepts an isolated d-pawn for active play."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and adds pressure on d5."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "e6",
+          "note": "Solid: Black is ready to recapture on d5 with the knight."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Be7",
+          "note": "Calm development. Castling comes next."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5",
+          "note": "The knight blockades on d5, in front of the isolated pawn."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Pressure on d4."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Black's king is safe and every piece has a square."
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "Bf6",
+          "note": "Black puts pressure on d4. Trading pieces helps Black, as the isolated pawn becomes weaker in an endgame."
+        }
       ]
     },
     {
@@ -147,22 +383,59 @@
       "free": false,
       "idea": "Pin and trade on f3, then build a solid centre.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c6"},
-        {"san":"Nc3"},
-        {"san":"d5"},
-        {"san":"Nf3"},
-        {"san":"Bg4","note":"Pins the knight before White has d4 in."},
-        {"san":"h3"},
-        {"san":"Bxf3","note":"Trading is consistent: Black gives the bishop pair but gets a quick, solid setup."},
-        {"san":"Qxf3"},
-        {"san":"e6","note":"Black is solid. White has the bishop pair but a slower centre."},
-        {"san":"d3"},
-        {"san":"Nf6","note":"Develops and hits e4."},
-        {"san":"Be2"},
-        {"san":"Be7"},
-        {"san":"O-O"},
-        {"san":"O-O","note":"Black plans ...d4 to gain space or ...Nbd7 and ...e5."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the knight before White has d4 in."
+        },
+        {
+          "san": "h3"
+        },
+        {
+          "san": "Bxf3",
+          "note": "Trading is consistent: Black gives the bishop pair but gets a quick, solid setup."
+        },
+        {
+          "san": "Qxf3"
+        },
+        {
+          "san": "e6",
+          "note": "Black is solid. White has the bishop pair but a slower centre."
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and hits e4."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Black plans ...d4 to gain space or ...Nbd7 and ...e5."
+        }
       ]
     },
     {
@@ -172,14 +445,31 @@
       "free": false,
       "idea": "3.Nd2 transposes to the Classical.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c6"},
-        {"san":"d4"},
-        {"san":"d5"},
-        {"san":"Nd2","note":"Another move order. After ...dxe4 Nxe4 it is the same position as 3.Nc3."},
-        {"san":"dxe4"},
-        {"san":"Nxe4"},
-        {"san":"Bf5"}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nd2",
+          "note": "Another move order. After ...dxe4 Nxe4 it is the same position as 3.Nc3."
+        },
+        {
+          "san": "dxe4"
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "Bf5"
+        }
       ]
     },
     {
@@ -189,22 +479,57 @@
       "free": false,
       "idea": "Strike at once with ...d5 and recapture with the knight.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c6"},
-        {"san":"c4","note":"White plays c4 before d4."},
-        {"san":"d5"},
-        {"san":"exd5"},
-        {"san":"cxd5"},
-        {"san":"cxd5"},
-        {"san":"Nf6","note":"Black develops before winning the pawn back."},
-        {"san":"Nc3"},
-        {"san":"Nxd5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"Bb5"},
-        {"san":"e6"},
-        {"san":"O-O"},
-        {"san":"Be7","note":"Black is solid and well developed."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "c4",
+          "note": "White plays c4 before d4."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops before winning the pawn back."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be7",
+          "note": "Black is solid and well developed."
+        }
       ]
     },
     {
@@ -214,20 +539,102 @@
       "free": false,
       "idea": "Grab the centre with ...d5 and ...e5.",
       "moves": [
-        {"san":"e4"},
-        {"san":"c6"},
-        {"san":"d3","note":"A quiet setup."},
-        {"san":"d5"},
-        {"san":"Nd2"},
-        {"san":"e5","note":"Black takes a big centre for free."},
-        {"san":"Ngf3"},
-        {"san":"Bd6"},
-        {"san":"g3"},
-        {"san":"Nf6"},
-        {"san":"Bg2"},
-        {"san":"O-O"},
-        {"san":"O-O"},
-        {"san":"Re8","note":"Black has a comfortable game."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d3",
+          "note": "A quiet setup."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "e5",
+          "note": "Black takes a big centre for free."
+        },
+        {
+          "san": "Ngf3"
+        },
+        {
+          "san": "Bd6"
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Re8",
+          "note": "Black has a comfortable game."
+        }
+      ]
+    },
+    {
+      "id": "advance-4-nc3",
+      "name": "Advance: 4.Nc3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White chases the bishop with g4. Black answers with the ...c5 break.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nc3",
+          "note": "The Van der Wiel line. White prepares g4 to chase the f5-bishop."
+        },
+        {
+          "san": "e6",
+          "note": "Black opens the f8-bishop and supports d5."
+        },
+        {
+          "san": "g4",
+          "note": "Gains space and kicks the bishop."
+        },
+        {
+          "san": "Bg6",
+          "note": "The bishop drops back and stays on the b1–h7 diagonal."
+        },
+        {
+          "san": "Nge2",
+          "note": "White prepares h4 and Nf4 to hunt the bishop."
+        },
+        {
+          "san": "c5",
+          "note": "The key break. Black hits d4 before White’s kingside play gets going."
+        }
       ]
     }
   ]

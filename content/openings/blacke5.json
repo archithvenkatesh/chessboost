@@ -27,22 +27,74 @@
       "free": true,
       "idea": "Mirror White’s slow setup and keep the bishop on a7.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5","note":"Black takes an equal share of the centre."},
-        {"san":"Nf3"},
-        {"san":"Nc6","note":"Defends e5 and develops."},
-        {"san":"Bc4"},
-        {"san":"Bc5","note":"Playing ...Bc5 avoids Ng5 and the Fried Liver altogether.","mistakes":[{"san":"Nd4","kind":"dubious","why":"The Blackburne Shilling trap only works if White grabs e5. After Nxd4 exd4 and c3 or O-O, White gets a big centre and Black has wasted time.","punish":["Nxd4","exd4","c3"]}]},
-        {"san":"c3"},
-        {"san":"Nf6","note":"Hits e4."},
-        {"san":"d3"},
-        {"san":"d6","note":"Supports e5."},
-        {"san":"O-O"},
-        {"san":"a6","note":"Gives the bishop a retreat on a7."},
-        {"san":"Re1"},
-        {"san":"Ba7","note":"The bishop sits safely on a7, where d4 and b4 cannot hit it."},
-        {"san":"h3"},
-        {"san":"O-O","note":"Black is solid and ready for ...h6 and ...Re8."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5",
+          "note": "Black takes an equal share of the centre."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Defends e5 and develops."
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5",
+          "note": "Playing ...Bc5 avoids Ng5 and the Fried Liver altogether.",
+          "mistakes": [
+            {
+              "san": "Nd4",
+              "kind": "dubious",
+              "why": "The Blackburne Shilling trap only works if White grabs e5. After Nxd4 exd4 and c3 or O-O, White gets a big centre and Black has wasted time.",
+              "punish": [
+                "Nxd4",
+                "exd4",
+                "c3"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6",
+          "note": "Hits e4."
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6",
+          "note": "Supports e5."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "a6",
+          "note": "Gives the bishop a retreat on a7."
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "Ba7",
+          "note": "The bishop sits safely on a7, where d4 and b4 cannot hit it."
+        },
+        {
+          "san": "h3"
+        },
+        {
+          "san": "O-O",
+          "note": "Black is solid and ready for ...h6 and ...Re8."
+        }
       ]
     },
     {
@@ -52,24 +104,76 @@
       "free": false,
       "idea": "Check on b4, trade bishops and free the game with ...d5.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"Bc4"},
-        {"san":"Bc5"},
-        {"san":"c3"},
-        {"san":"Nf6"},
-        {"san":"d4","note":"White builds the classic centre."},
-        {"san":"exd4"},
-        {"san":"cxd4"},
-        {"san":"Bb4+","note":"The check is the point: Black trades a pair of bishops and frees the game.","mistakes":[{"san":"Bb6","kind":"dubious","why":"The bishop retreat lets White gain space with d5 and e5, kicking both knights.","punish":["d5","Ne7","e5"]}]},
-        {"san":"Bd2"},
-        {"san":"Bxd2+"},
-        {"san":"Nbxd2"},
-        {"san":"d5","note":"The key freeing move. White's centre breaks up."},
-        {"san":"exd5"},
-        {"san":"Nxd5","note":"Black has a comfortable game."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d4",
+          "note": "White builds the classic centre."
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "Bb4+",
+          "note": "The check is the point: Black trades a pair of bishops and frees the game.",
+          "mistakes": [
+            {
+              "san": "Bb6",
+              "kind": "dubious",
+              "why": "The bishop retreat lets White gain space with d5 and e5, kicking both knights.",
+              "punish": [
+                "d5",
+                "Ne7",
+                "e5"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "Bd2"
+        },
+        {
+          "san": "Bxd2+"
+        },
+        {
+          "san": "Nbxd2"
+        },
+        {
+          "san": "d5",
+          "note": "The key freeing move. White's centre breaks up."
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Nxd5",
+          "note": "Black has a comfortable game."
+        }
       ]
     },
     {
@@ -79,28 +183,77 @@
       "free": false,
       "idea": "Take on e4 and c3, then defend accurately.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"Bc4"},
-        {"san":"Bc5"},
-        {"san":"c3"},
-        {"san":"Nf6"},
-        {"san":"d4"},
-        {"san":"exd4"},
-        {"san":"cxd4"},
-        {"san":"Bb4+"},
-        {"san":"Nc3","note":"The Møller: White gambits a pawn."},
-        {"san":"Nxe4","note":"Accept the material."},
-        {"san":"O-O"},
-        {"san":"Bxc3"},
-        {"san":"d5","note":"Hits the c6-knight."},
-        {"san":"Bf6","note":"The bishop returns to defend."},
-        {"san":"Re1"},
-        {"san":"Ne7"},
-        {"san":"Rxe4"},
-        {"san":"d6","note":"Black has returned a pawn and has a sound position."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "Bb4+"
+        },
+        {
+          "san": "Nc3",
+          "note": "The Møller: White gambits a pawn."
+        },
+        {
+          "san": "Nxe4",
+          "note": "Accept the material."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bxc3"
+        },
+        {
+          "san": "d5",
+          "note": "Hits the c6-knight."
+        },
+        {
+          "san": "Bf6",
+          "note": "The bishop returns to defend."
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "Ne7"
+        },
+        {
+          "san": "Rxe4"
+        },
+        {
+          "san": "d6",
+          "note": "Black has returned a pawn and has a sound position."
+        }
       ]
     },
     {
@@ -110,22 +263,70 @@
       "free": false,
       "idea": "Take on e4 and enter the famous queenless middlegame.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"Bb5"},
-        {"san":"Nf6","note":"The Berlin Defence, used by world champions."},
-        {"san":"O-O"},
-        {"san":"Nxe4","note":"Take the pawn. White will win it back."},
-        {"san":"d4"},
-        {"san":"Nd6"},
-        {"san":"Bxc6"},
-        {"san":"dxc6","note":"Opens the c8-bishop's diagonal.","mistakes":[{"san":"bxc6","kind":"dubious","why":"Recapturing away from the centre leaves the knight with only b7 after dxe5. The main line ...dxc6 opens the c8-bishop.","punish":["dxe5","Nb7"]}]},
-        {"san":"dxe5"},
-        {"san":"Nf5","note":"The knight finds a good square."},
-        {"san":"Qxd8+"},
-        {"san":"Kxd8","note":"Black's king is safe without queens. The bishop pair compensates for the doubled pawns."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "Nf6",
+          "note": "The Berlin Defence, used by world champions."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nxe4",
+          "note": "Take the pawn. White will win it back."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nd6"
+        },
+        {
+          "san": "Bxc6"
+        },
+        {
+          "san": "dxc6",
+          "note": "Opens the c8-bishop's diagonal.",
+          "mistakes": [
+            {
+              "san": "bxc6",
+              "kind": "dubious",
+              "why": "Recapturing away from the centre leaves the knight with only b7 after dxe5. The main line ...dxc6 opens the c8-bishop.",
+              "punish": [
+                "dxe5",
+                "Nb7"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "dxe5"
+        },
+        {
+          "san": "Nf5",
+          "note": "The knight finds a good square."
+        },
+        {
+          "san": "Qxd8+"
+        },
+        {
+          "san": "Kxd8",
+          "note": "Black's king is safe without queens. The bishop pair compensates for the doubled pawns."
+        }
       ]
     },
     {
@@ -135,22 +336,57 @@
       "free": false,
       "idea": "Develop the bishop to c5 and castle.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"Bb5"},
-        {"san":"Nf6"},
-        {"san":"d3","note":"White protects e4 and avoids the endgame."},
-        {"san":"Bc5","note":"Active development."},
-        {"san":"c3"},
-        {"san":"O-O"},
-        {"san":"O-O"},
-        {"san":"d6"},
-        {"san":"Nbd2"},
-        {"san":"a6"},
-        {"san":"Ba4"},
-        {"san":"Ba7","note":"Black is solid, with ...Ne7–g6 or ...b5 next."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3",
+          "note": "White protects e4 and avoids the endgame."
+        },
+        {
+          "san": "Bc5",
+          "note": "Active development."
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nbd2"
+        },
+        {
+          "san": "a6"
+        },
+        {
+          "san": "Ba4"
+        },
+        {
+          "san": "Ba7",
+          "note": "Black is solid, with ...Ne7–g6 or ...b5 next."
+        }
       ]
     },
     {
@@ -160,22 +396,58 @@
       "free": false,
       "idea": "Hit e5 with ...Qe7 and pin with ...Ba6.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"d4"},
-        {"san":"exd4"},
-        {"san":"Nxd4"},
-        {"san":"Nf6","note":"Attack e4 at once."},
-        {"san":"Nxc6"},
-        {"san":"bxc6","note":"Recapture towards the centre."},
-        {"san":"e5"},
-        {"san":"Qe7","note":"Attacks the e5-pawn, which has no pawn support."},
-        {"san":"Qe2"},
-        {"san":"Nd5"},
-        {"san":"c4"},
-        {"san":"Ba6","note":"Pins c4 against White's queen."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Attack e4 at once."
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "bxc6",
+          "note": "Recapture towards the centre."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Qe7",
+          "note": "Attacks the e5-pawn, which has no pawn support."
+        },
+        {
+          "san": "Qe2"
+        },
+        {
+          "san": "Nd5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Ba6",
+          "note": "Pins c4 against White's queen."
+        }
       ]
     },
     {
@@ -185,20 +457,52 @@
       "free": false,
       "idea": "Hit e4 with ...Nf6 and answer e5 with ...d5.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"d4"},
-        {"san":"exd4"},
-        {"san":"Bc4","note":"The Scotch Gambit."},
-        {"san":"Nf6","note":"Counter-attack e4."},
-        {"san":"e5"},
-        {"san":"d5","note":"The classical answer: strike back in the centre."},
-        {"san":"Bb5"},
-        {"san":"Ne4"},
-        {"san":"Nxd4"},
-        {"san":"Bd7","note":"Black is well placed."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Bc4",
+          "note": "The Scotch Gambit."
+        },
+        {
+          "san": "Nf6",
+          "note": "Counter-attack e4."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "d5",
+          "note": "The classical answer: strike back in the centre."
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "Ne4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Bd7",
+          "note": "Black is well placed."
+        }
       ]
     },
     {
@@ -208,22 +512,58 @@
       "free": false,
       "idea": "Take the pawn and retreat to e7.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"Bc4"},
-        {"san":"Bc5"},
-        {"san":"b4","note":"The Evans Gambit."},
-        {"san":"Bxb4"},
-        {"san":"c3"},
-        {"san":"Be7","note":"The safest retreat."},
-        {"san":"d4"},
-        {"san":"Na5","note":"Hits the c4-bishop."},
-        {"san":"Nxe5"},
-        {"san":"Nxc4"},
-        {"san":"Nxc4"},
-        {"san":"d5","note":"Black returns the pawn and frees the game."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "b4",
+          "note": "The Evans Gambit."
+        },
+        {
+          "san": "Bxb4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Be7",
+          "note": "The safest retreat."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Na5",
+          "note": "Hits the c4-bishop."
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nxc4"
+        },
+        {
+          "san": "Nxc4"
+        },
+        {
+          "san": "d5",
+          "note": "Black returns the pawn and frees the game."
+        }
       ]
     },
     {
@@ -233,24 +573,74 @@
       "free": false,
       "idea": "Strike in the centre instead of taking on f4.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nc3"},
-        {"san":"Nf6"},
-        {"san":"f4"},
-        {"san":"d5","note":"Hit back in the centre.","mistakes":[{"san":"exf4","kind":"dubious","why":"Playable, but after e5 the knight must go back to g8 and White gets a free hand in the centre.","punish":["e5","Ng8","Nf3"]}]},
-        {"san":"fxe5"},
-        {"san":"Nxe4"},
-        {"san":"Nf3"},
-        {"san":"Be7"},
-        {"san":"d4"},
-        {"san":"O-O"},
-        {"san":"Bd3"},
-        {"san":"f5"},
-        {"san":"exf6"},
-        {"san":"Bxf6"},
-        {"san":"O-O"},
-        {"san":"Nc6","note":"Black is fully developed."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "d5",
+          "note": "Hit back in the centre.",
+          "mistakes": [
+            {
+              "san": "exf4",
+              "kind": "dubious",
+              "why": "Playable, but after e5 the knight must go back to g8 and White gets a free hand in the centre.",
+              "punish": [
+                "e5",
+                "Ng8",
+                "Nf3"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "fxe5"
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "f5"
+        },
+        {
+          "san": "exf6"
+        },
+        {
+          "san": "Bxf6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nc6",
+          "note": "Black is fully developed."
+        }
       ]
     },
     {
@@ -260,22 +650,57 @@
       "free": false,
       "idea": "Take, then hit back with ...d5.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"f4","note":"The King's Gambit."},
-        {"san":"exf4"},
-        {"san":"Nf3"},
-        {"san":"d5","note":"The Modern Defence: Black gives the pawn back to free the game."},
-        {"san":"exd5"},
-        {"san":"Nf6"},
-        {"san":"Bb5+"},
-        {"san":"c6"},
-        {"san":"dxc6"},
-        {"san":"Nxc6"},
-        {"san":"d4"},
-        {"san":"Bd6"},
-        {"san":"O-O"},
-        {"san":"O-O","note":"Black has easy development."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4",
+          "note": "The King's Gambit."
+        },
+        {
+          "san": "exf4"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5",
+          "note": "The Modern Defence: Black gives the pawn back to free the game."
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bb5+"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "dxc6"
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Bd6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Black has easy development."
+        }
       ]
     },
     {
@@ -285,26 +710,69 @@
       "free": false,
       "idea": "Pin with ...Bb4 and break with ...d5.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"Nc3"},
-        {"san":"Nf6"},
-        {"san":"d4"},
-        {"san":"exd4"},
-        {"san":"Nxd4"},
-        {"san":"Bb4","note":"Pins the c3-knight and hits e4."},
-        {"san":"Nxc6"},
-        {"san":"bxc6"},
-        {"san":"Bd3"},
-        {"san":"d5","note":"Black strikes in the centre."},
-        {"san":"exd5"},
-        {"san":"cxd5"},
-        {"san":"O-O"},
-        {"san":"O-O"},
-        {"san":"Bg5"},
-        {"san":"c6","note":"Black is solid."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Bb4",
+          "note": "Pins the c3-knight and hits e4."
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "bxc6"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "d5",
+          "note": "Black strikes in the centre."
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "c6",
+          "note": "Black is solid."
+        }
       ]
     },
     {
@@ -314,22 +782,204 @@
       "free": false,
       "idea": "Counter-attack e4 at once.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"c3","note":"The Ponziani."},
-        {"san":"Nf6","note":"Hit e4 while White's c-pawn takes away the knight's best square."},
-        {"san":"d4"},
-        {"san":"Nxe4"},
-        {"san":"d5"},
-        {"san":"Ne7"},
-        {"san":"Nxe5"},
-        {"san":"Ng6"},
-        {"san":"Bd3"},
-        {"san":"Nxe5"},
-        {"san":"Bxe4"},
-        {"san":"Bc5","note":"Black is well developed."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "c3",
+          "note": "The Ponziani."
+        },
+        {
+          "san": "Nf6",
+          "note": "Hit e4 while White's c-pawn takes away the knight's best square."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Ne7"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Ng6"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Bxe4"
+        },
+        {
+          "san": "Bc5",
+          "note": "Black is well developed."
+        }
+      ]
+    },
+    {
+      "id": "danish-gambit-3-d5",
+      "name": "Danish Gambit: 3...d5",
+      "chapter": "Danish and Göring",
+      "free": false,
+      "idea": "Give the pawn back with ...d5, develop fast and stop White from castling.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "d4",
+          "note": "White opens the centre at once."
+        },
+        {
+          "san": "exd4",
+          "note": "Take the pawn."
+        },
+        {
+          "san": "c3",
+          "note": "The Danish Gambit. White offers a second pawn for fast development."
+        },
+        {
+          "san": "d5",
+          "note": "The calm answer. Black gives the pawn back and develops instead of grabbing more."
+        },
+        {
+          "san": "exd5",
+          "note": "White takes."
+        },
+        {
+          "san": "Qxd5",
+          "note": "Recaptures. The queen is active in the centre and hits d4."
+        },
+        {
+          "san": "cxd4",
+          "note": "White regains the pawn. Now d4 is isolated."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops with an attack on d4."
+        },
+        {
+          "san": "Nf3",
+          "note": "Defends d4."
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the knight and adds pressure to d4."
+        },
+        {
+          "san": "Be2",
+          "note": "White unpins and prepares to castle."
+        },
+        {
+          "san": "Bb4+",
+          "note": "Develops with check before White can castle."
+        },
+        {
+          "san": "Nc3",
+          "note": "Blocks the check."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Removes a defender of d4."
+        },
+        {
+          "san": "Bxf3",
+          "note": "White recaptures."
+        },
+        {
+          "san": "Qc4",
+          "note": "Attacks d4 and c3 and covers f1, so White cannot castle. Black is comfortable."
+        }
+      ]
+    },
+    {
+      "id": "goring-gambit-4-d5",
+      "name": "Göring Gambit: 4...d5",
+      "chapter": "Danish and Göring",
+      "free": false,
+      "idea": "The same recipe as against the Danish: ...d5, ...Bg4, ...Bb4+ and ...Qc4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "c3",
+          "note": "The Göring Gambit. White offers the d4-pawn for quick development."
+        },
+        {
+          "san": "d5",
+          "note": "Hit back in the centre and give the pawn back."
+        },
+        {
+          "san": "exd5",
+          "note": "White takes."
+        },
+        {
+          "san": "Qxd5",
+          "note": "Recaptures and hits d4."
+        },
+        {
+          "san": "cxd4",
+          "note": "White regains the pawn."
+        },
+        {
+          "san": "Bg4"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "Bb4+"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bxf3"
+        },
+        {
+          "san": "Bxf3"
+        },
+        {
+          "san": "Qc4"
+        }
       ]
     }
   ]

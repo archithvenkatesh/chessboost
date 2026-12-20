@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildOpening } from '../src/core/repertoire.js';
+import { checkTrap, checkPunish } from '../src/core/verify.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -49,6 +50,7 @@ for (const f of files) {
     if (ids.has(l.id)) err(file, `duplicate line id "${l.id}"`);
     ids.add(l.id);
     if (!l.name || !l.idea || !l.chapter) err(file, `line "${l.id}" needs name, chapter and idea`);
+    if (l.trap && !['set', 'avoid'].includes(l.trap.type)) err(file, `line "${l.id}": trap.type must be "set" or "avoid"`);
   }
   const b = buildOpening(o);
   b.errors.forEach(e => err(file, e));
@@ -56,6 +58,19 @@ for (const f of files) {
   for (const l of b.lines) {
     const last = l.plies[l.plies.length - 1];
     if (last && last.by !== o.side) warn(file, `line "${l.id}" ends on the opponent's move ${last.san}; end on a move the student plays`);
+  }
+  // Traps must prove what they claim: mate, or a material gain that survives the forcing captures.
+  for (const l of b.lines) {
+    if (!l.trap) continue;
+    const r = checkTrap(l, o.side);
+    if (!r.ok) err(file, `trap "${l.id}": ${r.detail}`);
+    else totals.traps = (totals.traps || 0) + 1;
+    if (stats && r.ok && r.type !== 'avoid') console.log(`  trap ${id}/${l.id}: ${r.mate ? 'mate' : `+${r.gain} material`}`);
+  }
+  // Every refutation that claims mate must really be mate.
+  for (const n of b.nodes.values()) for (const m of n.mistakes.values()) {
+    const p = checkPunish(n.fen, m.san, (m.punish || []).map(x => x.san || x));
+    if (p) err(file, `mistake ${m.san}: ${p}`);
   }
   // Every student move should be explained somewhere in the tree.
   let bare = 0;
@@ -72,6 +87,6 @@ for (const f of files) {
   totals.openings++; totals.lines += o.lines.length; totals.free += o.lines.filter(l => l.free).length; totals.positions += b.nodes.size;
   if (stats) console.log(`  ${id.padEnd(10)} ${String(o.lines.length).padStart(3)} lines  ${String(b.nodes.size).padStart(4)} positions  ${bare} unexplained student moves`);
 }
-console.log(`\n${totals.openings} openings, ${totals.lines} lines (${totals.free} free), ${totals.positions} positions, ${totals.notes} notes, ${totals.mistakes} mistake explanations`);
+console.log(`\n${totals.openings} openings, ${totals.lines} lines (${totals.free} free), ${totals.traps || 0} verified traps, ${totals.positions} positions, ${totals.notes} notes, ${totals.mistakes} mistake explanations`);
 console.log(`${errors} errors, ${warnings} warnings`);
 process.exit(errors ? 1 : 0);

@@ -27,25 +27,92 @@
       "free": true,
       "idea": "The modern move order and the classic kingside attack with Ne5 and f4.",
       "moves": [
-        {"san":"d4"},
-        {"san":"d5"},
-        {"san":"Bf4","note":"The modern move order: develop the bishop before e3 shuts it in."},
-        {"san":"Nf6"},
-        {"san":"e3"},
-        {"san":"c5","note":"The most testing setup: it hits d4."},
-        {"san":"c3","note":"Supports d4 with a pawn. The pyramid d4–e3–c3 is very hard to break.","mistakes":[{"san":"dxc5","kind":"dubious","why":"Taking gives up the centre. Black wins the pawn back easily with ...e6 and ...Bxc5, with free development. Keep the pyramid instead.","punish":["e6"]}]},
-        {"san":"Nc6"},
-        {"san":"Nd2","note":"Keeps the option of Ngf3 and supports a later e4. It also guards the b3-square for the queen."},
-        {"san":"e6"},
-        {"san":"Ngf3"},
-        {"san":"Bd6","note":"Black offers to trade the London bishop."},
-        {"san":"Bg3","note":"Keeps the bishop. If Black takes on g3, the h-pawn recaptures and the h-file opens for White's rook.","mistakes":[{"san":"Bxd6","kind":"dubious","why":"Trading the London bishop gives up White's best minor piece, and Black's queen comes to d6 with easy development.","punish":["Qxd6"]}]},
-        {"san":"O-O"},
-        {"san":"Bd3","note":"The bishop aims at h7, Black's castled king."},
-        {"san":"b6"},
-        {"san":"Ne5","note":"The knight takes the e5-outpost, which no black pawn can attack."},
-        {"san":"Bb7"},
-        {"san":"f4","note":"Supports the e5-knight. White's plan now is Qf3 or Qe2, Rf1 and a kingside attack."}
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4",
+          "note": "The modern move order: develop the bishop before e3 shuts it in."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5",
+          "note": "The most testing setup: it hits d4."
+        },
+        {
+          "san": "c3",
+          "note": "Supports d4 with a pawn. The pyramid d4–e3–c3 is very hard to break.",
+          "mistakes": [
+            {
+              "san": "dxc5",
+              "kind": "dubious",
+              "why": "Taking gives up the centre. Black wins the pawn back easily with ...e6 and ...Bxc5, with free development. Keep the pyramid instead.",
+              "punish": [
+                "e6"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nd2",
+          "note": "Keeps the option of Ngf3 and supports a later e4. It also guards the b3-square for the queen."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Ngf3"
+        },
+        {
+          "san": "Bd6",
+          "note": "Black offers to trade the London bishop."
+        },
+        {
+          "san": "Bg3",
+          "note": "Keeps the bishop. If Black takes on g3, the h-pawn recaptures and the h-file opens for White's rook.",
+          "mistakes": [
+            {
+              "san": "Bxd6",
+              "kind": "dubious",
+              "why": "Trading the London bishop gives up White's best minor piece, and Black's queen comes to d6 with easy development.",
+              "punish": [
+                "Qxd6"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bd3",
+          "note": "The bishop aims at h7, Black's castled king."
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "Ne5",
+          "note": "The knight takes the e5-outpost, which no black pawn can attack."
+        },
+        {
+          "san": "Bb7"
+        },
+        {
+          "san": "f4",
+          "note": "Supports the e5-knight. White's plan now is Qf3 or Qe2, Rf1 and a kingside attack."
+        }
       ]
     },
     {
@@ -55,21 +122,66 @@
       "free": false,
       "idea": "Black hits b2. Defend with Qb3 and do not let the pawn go.",
       "moves": [
-        {"san":"d4"},
-        {"san":"d5"},
-        {"san":"Bf4"},
-        {"san":"Nf6"},
-        {"san":"e3"},
-        {"san":"c5"},
-        {"san":"c3"},
-        {"san":"Qb6","note":"Black attacks the b2-pawn, which the f4-bishop has left undefended."},
-        {"san":"Qb3","note":"Offers a queen trade. If ...Qxb3 axb3 the a-file opens for White's rook and the doubled pawn controls c4.","mistakes":[{"san":"Nf3","kind":"dubious","why":"Natural, but now b2 falls. After ...Qxb2 the queen also takes c3, and White's development lead does not make up for two pawns.","punish":["Qxb2","Nbd2","Qxc3"]}]},
-        {"san":"Nc6"},
-        {"san":"Nd2"},
-        {"san":"Bf5"},
-        {"san":"Ngf3"},
-        {"san":"e6"},
-        {"san":"Be2","note":"White is solid with no weaknesses. Castling and a later e4 or Ne5 follow."}
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Qb6",
+          "note": "Black attacks the b2-pawn, which the f4-bishop has left undefended."
+        },
+        {
+          "san": "Qb3",
+          "note": "Offers a queen trade. If ...Qxb3 axb3 the a-file opens for White's rook and the doubled pawn controls c4.",
+          "mistakes": [
+            {
+              "san": "Nf3",
+              "kind": "dubious",
+              "why": "Natural, but now b2 falls. After ...Qxb2 the queen also takes c3, and White's development lead does not make up for two pawns.",
+              "punish": [
+                "Qxb2",
+                "Nbd2",
+                "Qxc3"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Ngf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Be2",
+          "note": "White is solid with no weaknesses. Castling and a later e4 or Ne5 follow."
+        }
       ]
     },
     {
@@ -79,21 +191,53 @@
       "free": false,
       "idea": "Same structure, with h3 to keep a home for the bishop.",
       "moves": [
-        {"san":"d4"},
-        {"san":"Nf6"},
-        {"san":"Bf4"},
-        {"san":"g6"},
-        {"san":"e3"},
-        {"san":"Bg7"},
-        {"san":"Nf3"},
-        {"san":"O-O"},
-        {"san":"Be2"},
-        {"san":"d6"},
-        {"san":"h3","note":"Gives the bishop a retreat on h2 when Black plays ...Nh5 or ...e5."},
-        {"san":"c5"},
-        {"san":"c3"},
-        {"san":"Nc6"},
-        {"san":"O-O","note":"White is solid, and Black's ...e5 break can be met calmly."}
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "h3",
+          "note": "Gives the bishop a retreat on h2 when Black plays ...Nh5 or ...e5."
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "O-O",
+          "note": "White is solid, and Black's ...e5 break can be met calmly."
+        }
       ]
     },
     {
@@ -103,17 +247,42 @@
       "free": false,
       "idea": "Black copies the London. Develop and prepare c4.",
       "moves": [
-        {"san":"d4"},
-        {"san":"d5"},
-        {"san":"Bf4"},
-        {"san":"Bf5","note":"Black copies White's idea."},
-        {"san":"e3"},
-        {"san":"e6"},
-        {"san":"Nf3"},
-        {"san":"Nf6"},
-        {"san":"c4","note":"With Black's bishop gone from c8, b7 is weaker, so c4 and Qb3 are strong ideas."},
-        {"san":"Bb4+"},
-        {"san":"Nc3","note":"White keeps the centre and plans Qb3."}
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Bf5",
+          "note": "Black copies White's idea."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4",
+          "note": "With Black's bishop gone from c8, b7 is weaker, so c4 and Qb3 are strong ideas."
+        },
+        {
+          "san": "Bb4+"
+        },
+        {
+          "san": "Nc3",
+          "note": "White keeps the centre and plans Qb3."
+        }
       ]
     },
     {
@@ -123,19 +292,49 @@
       "free": false,
       "idea": "Same pyramid, with h3 to keep the bishop.",
       "moves": [
-        {"san":"d4"},
-        {"san":"Nf6"},
-        {"san":"Bf4"},
-        {"san":"e6"},
-        {"san":"e3"},
-        {"san":"b6"},
-        {"san":"Nf3"},
-        {"san":"Bb7","note":"Black fianchettoes and controls e4."},
-        {"san":"h3","note":"Keeps a retreat on h2 for the bishop."},
-        {"san":"Be7"},
-        {"san":"Bd3","note":"The bishop fights for the e4-square."},
-        {"san":"O-O"},
-        {"san":"O-O","note":"White plans Nbd2, c4 or Qe2 and e4."}
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bb7",
+          "note": "Black fianchettoes and controls e4."
+        },
+        {
+          "san": "h3",
+          "note": "Keeps a retreat on h2 for the bishop."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Bd3",
+          "note": "The bishop fights for the e4-square."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "White plans Nbd2, c4 or Qe2 and e4."
+        }
       ]
     },
     {
@@ -145,17 +344,233 @@
       "free": false,
       "idea": "Calm development, then fight for e4.",
       "moves": [
-        {"san":"d4"},
-        {"san":"f5","note":"The Dutch: Black grabs e4 from the side."},
-        {"san":"Bf4","note":"The London bishop works well, because Black's e5-square is weak."},
-        {"san":"Nf6"},
-        {"san":"e3"},
-        {"san":"e6"},
-        {"san":"Nf3"},
-        {"san":"b6"},
-        {"san":"h3","note":"Keeps a retreat for the bishop."},
-        {"san":"Bb7"},
-        {"san":"Nbd2","note":"Supports a later e4 break."}
+        {
+          "san": "d4"
+        },
+        {
+          "san": "f5",
+          "note": "The Dutch: Black grabs e4 from the side."
+        },
+        {
+          "san": "Bf4",
+          "note": "The London bishop works well, because Black's e5-square is weak."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "h3",
+          "note": "Keeps a retreat for the bishop."
+        },
+        {
+          "san": "Bb7"
+        },
+        {
+          "san": "Nbd2",
+          "note": "Supports a later e4 break."
+        }
+      ]
+    },
+    {
+      "id": "englund-gambit",
+      "name": "Englund Gambit: 1...e5",
+      "chapter": "Traps",
+      "free": true,
+      "idea": "A trap-filled gambit. One natural bishop move loses at once, so learn the safe path.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "e5",
+          "note": "The Englund Gambit. Black gives a pawn to set traps; it is unsound against careful play."
+        },
+        {
+          "san": "dxe5",
+          "note": "Take the pawn."
+        },
+        {
+          "san": "Nc6",
+          "note": "Attacks e5."
+        },
+        {
+          "san": "Nf3",
+          "note": "Defends e5 and develops."
+        },
+        {
+          "san": "Qe7",
+          "note": "The main try. The queen attacks e5 and prepares ...Qb4+."
+        },
+        {
+          "san": "Bf4",
+          "note": "The natural London move, guarding e5 again. It is fine if you know the next moves."
+        },
+        {
+          "san": "Qb4+",
+          "note": "Checks and attacks b2."
+        },
+        {
+          "san": "Bd2",
+          "note": "Blocks the check and attacks the queen."
+        },
+        {
+          "san": "Qxb2",
+          "note": "Black grabs the b-pawn and eyes the a1-rook."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and keeps everything safe: ...Qxa1 loses the queen to Qxa1. White threatens Rb1 and Nd5 next.",
+          "mistakes": [
+            {
+              "san": "Bc3",
+              "kind": "mistake",
+              "why": "The famous blunder. ...Bb4 pins the bishop, and after Qd2 Bxc3 Qxc3 the queen lands on c1 with mate, because White’s own pawns block the king.",
+              "punish": [
+                "Bb4",
+                "Qd2",
+                "Bxc3",
+                "Qxc3",
+                "Qc1#"
+              ]
+            }
+          ]
+        }
+      ],
+      "trap": {
+        "type": "avoid",
+        "at": 1
+      }
+    },
+    {
+      "id": "against-3-e6-bd6",
+      "name": "Against 3...e6 and ...Bd6",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "The most common setup against the London. Keep the bishop with Bg3 and build with Bd3.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "e6",
+          "note": "Black builds a solid Queen’s Gambit setup and will challenge the bishop with ...Bd6."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and keeps options. The usual London build follows: c3, Nbd2, Bd3."
+        },
+        {
+          "san": "c5",
+          "note": "Black strikes at d4."
+        },
+        {
+          "san": "c3",
+          "note": "Supports d4, so a capture on d4 can be met by a pawn recapture."
+        },
+        {
+          "san": "Nc6",
+          "note": "Adds pressure to d4."
+        },
+        {
+          "san": "Nbd2",
+          "note": "Develops while keeping the c-pawn free. From d2 the knight supports e4."
+        },
+        {
+          "san": "Bd6"
+        },
+        {
+          "san": "Bg3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bd3"
+        }
+      ]
+    },
+    {
+      "id": "against-the-grunfeld-setup",
+      "name": "Against the Grünfeld setup",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Against ...g6 and ...d5, the same London build works: castle, c3, Nbd2.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "d5",
+          "note": "Black puts the pawn on d5 instead of d6, fighting for e4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle. The London setup holds against ...d5 too."
+        },
+        {
+          "san": "c5",
+          "note": "Black hits d4, the usual plan in these structures."
+        },
+        {
+          "san": "c3",
+          "note": "Supports d4. The f4-bishop stays outside the pawn chain."
+        },
+        {
+          "san": "Nc6",
+          "note": "Adds another attacker to d4."
+        },
+        {
+          "san": "Nbd2",
+          "note": "Develops and supports e4. White’s centre is solid and both sides finish development."
+        }
       ]
     }
   ]

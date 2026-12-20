@@ -27,23 +27,88 @@
       "free": true,
       "idea": "Trade on c6, kick the knight with e5, and build a queenside setup with c4 and b3.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"d4","note":"The Scotch: open the centre at once instead of building slowly. White gets space and easy development."},
-        {"san":"exd4"},
-        {"san":"Nxd4","note":"The knight recaptures and stands in the centre.","mistakes":[{"san":"Qxd4","kind":"mistake","why":"The queen recaptures, but the d4-pawn is defended by the c6-knight. White simply loses the queen.","punish":["Nxd4","Nxd4"]}]},
-        {"san":"Nf6","note":"The main line: attack e4 at once."},
-        {"san":"Nxc6","note":"The Mieses Variation. Trading first means e5 will not run into ...Nxd4 ideas, and Black's pawns are doubled.","mistakes":[{"san":"Nf5","kind":"dubious","why":"The knight leaves the centre to chase nothing. Black takes on e4 or plays ...d5 with a lead in development.","punish":["d5"]}]},
-        {"san":"bxc6"},
-        {"san":"e5","note":"Gains space and kicks the knight off f6."},
-        {"san":"Qe7","note":"Attacks the e5-pawn, which has no pawn support."},
-        {"san":"Qe2","note":"Defends e5 and keeps the e-file closed."},
-        {"san":"Nd5"},
-        {"san":"c4","note":"Kicks the knight again and grabs more space."},
-        {"san":"Ba6","note":"Pins the c4-pawn to the queen on e2."},
-        {"san":"b3","note":"Protects c4 and breaks the pin. White plans g3, Bb2 or Bg2 and castles, keeping a space advantage."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d4",
+          "note": "The Scotch: open the centre at once instead of building slowly. White gets space and easy development."
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nxd4",
+          "note": "The knight recaptures and stands in the centre.",
+          "mistakes": [
+            {
+              "san": "Qxd4",
+              "kind": "mistake",
+              "why": "The queen recaptures, but the d4-pawn is defended by the c6-knight. White simply loses the queen.",
+              "punish": [
+                "Nxd4",
+                "Nxd4"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "Nf6",
+          "note": "The main line: attack e4 at once."
+        },
+        {
+          "san": "Nxc6",
+          "note": "The Mieses Variation. Trading first means e5 will not run into ...Nxd4 ideas, and Black's pawns are doubled.",
+          "mistakes": [
+            {
+              "san": "Nf5",
+              "kind": "dubious",
+              "why": "The knight leaves the centre to chase nothing. Black takes on e4 or plays ...d5 with a lead in development.",
+              "punish": [
+                "d5"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "bxc6"
+        },
+        {
+          "san": "e5",
+          "note": "Gains space and kicks the knight off f6."
+        },
+        {
+          "san": "Qe7",
+          "note": "Attacks the e5-pawn, which has no pawn support."
+        },
+        {
+          "san": "Qe2",
+          "note": "Defends e5 and keeps the e-file closed."
+        },
+        {
+          "san": "Nd5"
+        },
+        {
+          "san": "c4",
+          "note": "Kicks the knight again and grabs more space."
+        },
+        {
+          "san": "Ba6",
+          "note": "Pins the c4-pawn to the queen on e2."
+        },
+        {
+          "san": "b3",
+          "note": "Protects c4 and breaks the pin. White plans g3, Bb2 or Bg2 and castles, keeping a space advantage."
+        }
       ]
     },
     {
@@ -53,21 +118,57 @@
       "free": false,
       "idea": "Black hits d4 and f2. Trade on c6 and defend f2 with Qd2.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"d4"},
-        {"san":"exd4"},
-        {"san":"Nxd4"},
-        {"san":"Bc5","note":"The Classical Scotch: pressure on d4 and the f2-square."},
-        {"san":"Nxc6","note":"Removing the attacked knight."},
-        {"san":"Qf6","note":"The threat is ...Qxf2 mate, with the c5-bishop supporting."},
-        {"san":"Qd2","note":"Covers f2 along the second rank."},
-        {"san":"dxc6"},
-        {"san":"Nc3","note":"Develops and prepares Na4 to trade off the strong c5-bishop."},
-        {"san":"Be6"},
-        {"san":"Na4","note":"White aims to remove the bishop pair."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Bc5",
+          "note": "The Classical Scotch: pressure on d4 and the f2-square."
+        },
+        {
+          "san": "Nxc6",
+          "note": "Removing the attacked knight."
+        },
+        {
+          "san": "Qf6",
+          "note": "The threat is ...Qxf2 mate, with the c5-bishop supporting."
+        },
+        {
+          "san": "Qd2",
+          "note": "Covers f2 along the second rank."
+        },
+        {
+          "san": "dxc6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and prepares Na4 to trade off the strong c5-bishop."
+        },
+        {
+          "san": "Be6"
+        },
+        {
+          "san": "Na4",
+          "note": "White aims to remove the bishop pair."
+        }
       ]
     },
     {
@@ -77,23 +178,63 @@
       "free": false,
       "idea": "Black attacks e4 with the queen. Develop, give the pawn, and attack c7.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"d4"},
-        {"san":"exd4"},
-        {"san":"Nxd4"},
-        {"san":"Qh4","note":"The Steinitz Variation. The queen hits e4 and f2."},
-        {"san":"Nc3","note":"Develops and defends e4."},
-        {"san":"Bb4"},
-        {"san":"Be2","note":"Gives up the e4-pawn for speed."},
-        {"san":"Qxe4"},
-        {"san":"Nb5","note":"Threat: Nxc7+ forking king and rook."},
-        {"san":"Bxc3+"},
-        {"san":"bxc3"},
-        {"san":"Kd8","note":"Black defends c7 but the king has lost castling rights."},
-        {"san":"O-O","note":"White has big development compensation and open lines against Black's king."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Qh4",
+          "note": "The Steinitz Variation. The queen hits e4 and f2."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and defends e4."
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "Be2",
+          "note": "Gives up the e4-pawn for speed."
+        },
+        {
+          "san": "Qxe4"
+        },
+        {
+          "san": "Nb5",
+          "note": "Threat: Nxc7+ forking king and rook."
+        },
+        {
+          "san": "Bxc3+"
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Kd8",
+          "note": "Black defends c7 but the king has lost castling rights."
+        },
+        {
+          "san": "O-O",
+          "note": "White has big development compensation and open lines against Black's king."
+        }
       ]
     },
     {
@@ -103,23 +244,121 @@
       "free": false,
       "idea": "Knight retreats to b6. Develop with Nd2 and keep the space.",
       "moves": [
-        {"san":"e4"},
-        {"san":"e5"},
-        {"san":"Nf3"},
-        {"san":"Nc6"},
-        {"san":"d4"},
-        {"san":"exd4"},
-        {"san":"Nxd4"},
-        {"san":"Nf6"},
-        {"san":"Nxc6"},
-        {"san":"bxc6"},
-        {"san":"e5"},
-        {"san":"Qe7"},
-        {"san":"Qe2"},
-        {"san":"Nd5"},
-        {"san":"c4"},
-        {"san":"Nb6","note":"The knight retreats and eyes c4 and a4."},
-        {"san":"Nd2","note":"Develops and protects c4. White plans b3, Bb2 and castling."}
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "bxc6"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Qe7"
+        },
+        {
+          "san": "Qe2"
+        },
+        {
+          "san": "Nd5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Nb6",
+          "note": "The knight retreats and eyes c4 and a4."
+        },
+        {
+          "san": "Nd2",
+          "note": "Develops and protects c4. White plans b3, Bb2 and castling."
+        }
+      ]
+    },
+    {
+      "id": "4-nxd4-5-qxd4",
+      "name": "4...Nxd4 5.Qxd4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Trading knights brings White’s queen to a strong central square. Develop fast and keep the space.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Nxd4",
+          "note": "Black trades knights, which helps White bring the queen to the centre."
+        },
+        {
+          "san": "Qxd4",
+          "note": "The queen recaptures and dominates the centre."
+        },
+        {
+          "san": "d6",
+          "note": "Black secures e5 and opens the c8-bishop."
+        },
+        {
+          "san": "Bc4",
+          "note": "Develops with an eye on f7."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle and keep developing."
+        },
+        {
+          "san": "Be7",
+          "note": "Black prepares to castle."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and protects e4. White has the freer game."
+        }
       ]
     }
   ]
