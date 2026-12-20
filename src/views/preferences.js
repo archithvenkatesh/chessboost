@@ -16,7 +16,7 @@ export function preferencesView(root) {
       <div class="seg" role="group" aria-label="Theme">${[['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => html`<button data-theme-set="${k}" aria-pressed="${(s.theme || 'dark') === k}">${l}</button>`)}</div>
       <h2 class="h3">Board</h2>
       <div class="swatches">${BOARDS.map(([k, l]) => html`<button class="swatch" data-board="${k}" aria-pressed="${s.board === k}"><span>${l}</span></button>`)}</div>
-      <label class="toggle"><input type="checkbox" id="coords" ${s.coords ? 'checked' : ''}><span>Show coordinates</span></label>
+      <label class="toggle"><span>Show coordinates</span><input type="checkbox" class="switch" id="coords" role="switch" ${s.coords ? 'checked' : ''}></label>
       <h2 class="h3">Opponent speed</h2>
       <div class="seg" role="group" aria-label="Opponent speed">${SPEEDS.map(([k, l]) => html`<button data-speed="${k}" aria-pressed="${s.speed === k}">${l}</button>`)}</div>
     </section>

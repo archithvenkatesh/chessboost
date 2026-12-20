@@ -32,9 +32,11 @@ export function sessionView(root) {
       <div class="sp-top"><a class="back" href="${plan.back || '#home'}">${icon('x', 16)} End session</a><span class="pill" id="mode"></span></div>
       <div><p class="muted small" id="where"></p><h1 class="h3" id="title"></h1></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="turn" id="turn" aria-live="polite"></div>
       <div class="coach" id="coach" aria-live="polite"></div>
       <div class="moves mono" id="moves"></div>
-      <div class="tools"><button class="btn sm" data-act="hint">${icon('bulb', 16)} Hint</button><button class="btn sm" data-act="restart">${icon('refresh', 16)} Restart</button><button class="btn sm" data-act="flip" aria-label="Flip board">${icon('flip', 16)}</button></div>
+      <div class="tools"><button class="btn sm" data-act="hint">${icon('bulb', 16)} Hint <kbd>H</kbd></button><button class="btn sm" data-act="restart">${icon('refresh', 16)} Restart <kbd>R</kbd></button><button class="btn sm" data-act="flip" aria-label="Flip board" title="Flip board (F)">${icon('flip', 16)}</button></div>
+      <p class="muted small keys">Drag or click a piece to move. Press <kbd>Enter</kbd> for the next round.</p>
     </aside></div>`);
 
   const board = createBoard($('#board', root), { orient: plan.rounds[0].built.opening.side, onMove });
@@ -48,9 +50,10 @@ export function sessionView(root) {
     const r = S.round, hs = r.history;
     let h = '';
     hs.forEach((m, k) => { const ply = r.startPly + k; if (ply % 2 === 0 || k === 0) h += `<span class="n">${Math.floor(ply / 2) + 1}${ply % 2 ? '...' : '.'}</span>`; h += `<span class="${k === hs.length - 1 ? 'cur' : ''} ${m.by === r.side ? 'me' : ''}">${m.san}</span>`; });
-    $('#moves', root).innerHTML = h || '<span class="muted">The moves appear here.</span>';
+    $('#moves', root).innerHTML = h || `<span class="muted">${r.startPly ? 'Starting from the position in your game.' : 'The moves appear here.'}</span>`;
     $('#moves', root).scrollTop = 1e6;
   }
+  const turn = (who, text) => { const el = $('#turn', root); el.className = 'turn ' + who; el.innerHTML = String(html`<span class="piece-dot ${who === 'you' ? S.round.side : who === 'opp' ? (S.round.side === 'w' ? 'b' : 'w') : S.round.side}"></span>${text}`); };
   function lastUci() { const h = S.round.history; return h.length ? h[h.length - 1].uci : null; }
 
   async function startRound() {
@@ -76,6 +79,7 @@ export function sessionView(root) {
       const s = S.round.next();
       if (s.type === 'done') { S.busy = false; return finishRound(); }
       if (s.type === 'you') break;
+      turn('opp', 'Opponent is moving…');
       await sleep(S.round.history.length ? delay : delay + 200);
       if (my !== S.token) return;
       S.round.play(s.edge);
@@ -87,6 +91,7 @@ export function sessionView(root) {
     S.busy = false;
     const e = S.round.next().edge;
     board.interactive(S.round.side);
+    turn('you', S.round.mode === 'learn' ? 'Your move: follow the arrow' : `Your move as ${S.round.side === 'w' ? 'White' : 'Black'}`);
     board.arrows(S.round.mode === 'learn' ? [arrowFor(e.uci, 'b')] : []);
     board.mark([]);
   }
@@ -156,6 +161,7 @@ export function sessionView(root) {
     S.reached[S.i] = { clean, lines, opening: o };
     if (clean) S.clean++;
     board.interactive(null); board.arrows([]);
+    turn('done', clean ? 'Line complete' : 'Line complete, with slips');
     const name = lines.length === 1 ? o.lines[lines[0]].name : 'these lines';
     const lastIdx = S.i === plan.rounds.length - 1;
     const h = r.history.at(-1);
@@ -198,7 +204,14 @@ export function sessionView(root) {
     if (a === 'back') { S.busy = false; board.set(S.round.c.fen(), lastUci()); step(S.token); coach('', 'Your move', 'Now find the repertoire move.'); }
     if (a === 'next') { if (S.i < plan.rounds.length - 1) { S.i++; startRound(); } else summary(); }
   });
-  const key = e => { if (e.target.closest('input,textarea,select')) return; if (e.key === 'h') hint(); };
+  const key = e => {
+    if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'h') hint();
+    else if (k === 'r') startRound();
+    else if (k === 'f') board.orient(board.orient() === 'w' ? 'b' : 'w');
+    else if (k === 'enter' || k === 'arrowright') { const nx = root.querySelector('[data-act="next"]'); if (nx) { e.preventDefault(); nx.click(); } }
+  };
   addEventListener('keydown', key);
   startRound();
   return () => { S.token++; removeEventListener('keydown', key); };

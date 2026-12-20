@@ -33,6 +33,8 @@ Radius: 16–20px for cards, 11px for controls. Controls are tactile: a 3px dark
 
 Buttons (`.btn`, `.btn.primary`, `.btn.sm`, `.btn.lg`), course cards (`.ocard`: big board left, rank, title, moves, 2-line summary, `.segs` line-status bar, CTA), start tiles (`.start`), segmented controls (`.seg`), chips (`.chip`), tags (`.tag`), side badges (`.side-badge`), status pills (`.status.new|learning|strong|due`), meters (`.meter`), cards (`.card`), the coach card (`.coach.good|bad|warn`), KPI tiles (`.kpi`). Reuse them; do not restyle them per page.
 
+Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()` from `src/ui/controls.js` (keyboard and screen-reader ready). Checkboxes get `class="check"`, on/off settings `class="switch" role="switch"`. Training choices are shown as numbered steps (`.steps`, `.stepc`) with the recommended one marked "Next step".
+
 ## Layout
 
 - Desktop: 248px sidebar and a content column up to 1200px. Course page: content left, sticky preview board right. Session view: board on the left, a 380px panel on the right.

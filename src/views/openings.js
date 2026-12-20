@@ -4,6 +4,7 @@ import { staticBoard } from '../ui/board.js';
 import { GROUPS } from '../core/catalog.js';
 import { html, mount, on, $ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
+import { dropdown, bindDropdown } from '../ui/controls.js';
 import { openingCard } from './home.js';
 
 const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
@@ -15,18 +16,27 @@ export function openingsView(root) {
   const totalLines = all.reduce((a, b) => a + b.opening.lines.length, 0);
 
   mount(root, html`<div class="page">
-    <header class="phead"><div><h1 class="h1">Openings</h1><p class="lede">${all.length} courses, ${totalLines} lines. Most played first. Main lines are free.</p></div></header>
+    <header class="phead"><div><h1 class="h1">Openings</h1><p class="lede">${all.length} courses and ${totalLines} lines. Pick one to see its lines, then learn them one at a time.</p></div></header>
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Side">${[['all', 'All'], ['w', 'White'], ['b', 'Black']].map(([k, l]) => html`<button type="button" data-side="${k}" aria-pressed="${f.side === k}">${l}</button>`)}</div>
-      <label class="search">${icon('search', 18)}<input id="oq" type="search" placeholder="Search openings or lines" value="${f.q}" aria-label="Search openings"></label>
-      <select id="ostyle" class="select" aria-label="Style"><option value="all">Any style</option>${styles.map(s => html`<option ${f.style === s ? 'selected' : ''}>${s}</option>`)}</select>
-      <select id="olevel" class="select" aria-label="Level"><option value="all">Any level</option>${LEVELS.map(s => html`<option ${f.level === s ? 'selected' : ''}>${s}</option>`)}</select>
+      <label class="search">${icon('search', 18)}<input id="oq" type="search" placeholder="Search openings or lines" value="${f.q}" aria-label="Search openings"><kbd>/</kbd><button type="button" class="search-x" data-act="q-clear" aria-label="Clear search" ${f.q ? '' : 'hidden'}>${icon('x', 16)}</button></label>
+      <div id="dds" class="dds"></div>
       <div class="seg icons" role="group" aria-label="Layout"><button type="button" data-layout="grid" aria-pressed="${f.layout === 'grid'}" aria-label="Cards">${icon('grid', 18)}</button><button type="button" data-layout="table" aria-pressed="${f.layout === 'table'}" aria-label="Table">${icon('list', 18)}</button></div>
     </div>
     <div class="chips" id="groups"></div>
+    <div class="resbar"><span id="rescount"></span><button class="linkbtn" data-act="clear" id="clearall" hidden>Clear filters</button></div>
     <div id="olist"></div>
   </div>`);
 
+  const SORTS = [['popular', 'Most popular'], ['name', 'A to Z'], ['lines', 'Most lines'], ['progress', 'My progress'], ['level', 'Easiest first']];
+  const drawDropdowns = () => {
+    mount($('#dds', root), html`${dropdown({ id: 'style', label: 'Style', value: f.style, options: [['all', 'Any'], ...styles.map(x => [x, x])] })}
+      ${dropdown({ id: 'level', label: 'Level', value: f.level, options: [['all', 'Any'], ...LEVELS.map(x => [x, x])] })}
+      ${dropdown({ id: 'sort', label: 'Sort', value: f.sort, icon: 'sort', options: SORTS })}`);
+    bindDropdown(root, 'style', v => { f.style = v; drawDropdowns(); draw(); });
+    bindDropdown(root, 'level', v => { f.level = v; drawDropdowns(); draw(); });
+    bindDropdown(root, 'sort', v => { f.sort = v; drawDropdowns(); draw(); });
+  };
   const draw = () => {
     root.querySelectorAll('[data-side]').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === f.side));
     root.querySelectorAll('[data-layout]').forEach(b => b.setAttribute('aria-pressed', b.dataset.layout === f.layout));
@@ -50,6 +60,10 @@ export function openingsView(root) {
       level: (a, b) => LEVELS.indexOf(a.opening.level) - LEVELS.indexOf(b.opening.level),
     };
     list = list.sort(sorters[f.sort] || sorters.popular);
+    const filtered = f.side !== 'all' || f.group !== 'all' || f.style !== 'all' || f.level !== 'all' || q;
+    $('#rescount', root).textContent = `${list.length} ${list.length === 1 ? 'opening' : 'openings'}${filtered ? '' : ', most played first'}`;
+    $('#clearall', root).hidden = !filtered;
+    $('.search-x', root).hidden = !f.q;
     const out = $('#olist', root);
     if (!list.length) { mount(out, html`<div class="empty"><p>No openings match these filters.</p><button class="btn" data-act="clear">Clear filters</button></div>`); return; }
     if (f.layout === 'grid') { mount(out, html`<div class="ogrid">${list.map(openingCard)}</div>`); return; }
@@ -68,12 +82,14 @@ export function openingsView(root) {
   on(root, 'click', '[data-side]', (e, el) => { f.side = el.dataset.side; draw(); });
   on(root, 'click', '[data-layout]', (e, el) => { f.layout = el.dataset.layout; draw(); });
   on(root, 'click', '[data-group]', (e, el) => { f.group = el.dataset.group; draw(); });
-  on(root, 'click', '[data-sort]', (e, el) => { f.sort = el.dataset.sort; draw(); });
-  on(root, 'click', '[data-act="clear"]', () => { Object.assign(f, { side: 'all', group: 'all', style: 'all', level: 'all', q: '' }); $('#oq', root).value = ''; $('#ostyle', root).value = 'all'; $('#olevel', root).value = 'all'; draw(); });
+  on(root, 'click', '[data-sort]', (e, el) => { f.sort = el.dataset.sort; drawDropdowns(); draw(); });
+  on(root, 'click', '[data-act="clear"]', () => { Object.assign(f, { side: 'all', group: 'all', style: 'all', level: 'all', q: '' }); $('#oq', root).value = ''; drawDropdowns(); draw(); });
+  on(root, 'click', '[data-act="q-clear"]', () => { f.q = ''; $('#oq', root).value = ''; $('#oq', root).focus(); draw(); });
   on(root, 'click', 'tr[data-href]', (e, el) => { if (!e.target.closest('a')) location.hash = el.dataset.href; });
   on(root, 'keydown', 'tr[data-href]', (e, el) => { if (e.key === 'Enter') location.hash = el.dataset.href; });
   $('#oq', root).addEventListener('input', e => { f.q = e.target.value; draw(); });
-  $('#ostyle', root).addEventListener('change', e => { f.style = e.target.value; draw(); });
-  $('#olevel', root).addEventListener('change', e => { f.level = e.target.value; draw(); });
-  draw();
+  const slash = e => { if (e.key === '/' && !e.target.closest('input,textarea')) { e.preventDefault(); $('#oq', root)?.focus(); } };
+  addEventListener('keydown', slash);
+  drawDropdowns(); draw();
+  return () => removeEventListener('keydown', slash);
 }

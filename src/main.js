@@ -14,7 +14,7 @@ import { openingView } from './views/opening.js';
 import { sessionView } from './views/session.js';
 import { trainView } from './views/train.js';
 import { gamesView } from './views/games.js';
-import { proView, paywallSheet } from './views/pro.js';
+import { proView, paywallSheet, bindPeriod } from './views/pro.js';
 import { preferencesView } from './views/preferences.js';
 
 const main = $('#main');
@@ -66,6 +66,7 @@ function shell() {
     mount(pw, paywallSheet(reason)); pw.hidden = false;
     $('[data-act="trial"]', pw).focus();
   });
+  bindPeriod(pw);
   pw.addEventListener('click', e => {
     if (e.target === pw || e.target.closest('[data-act="close"]')) pw.hidden = true;
     if (e.target.closest('[data-act="trial"]')) { store.update(s => { s.pro = true; }); pw.hidden = true; route(); }

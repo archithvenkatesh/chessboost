@@ -1,36 +1,97 @@
 /** Pricing page and the paywall sheet. Prices are placeholders until billing is connected (see docs/ROADMAP.md). */
 import * as store from '../core/store.js';
-import { ctx } from '../app.js';
+import { ctx, introFen } from '../app.js';
 import { html, mount, on } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
+import { staticBoard } from '../ui/board.js';
 
-const FREE = ['The main lines of every course', 'Explanations for every move', 'Common-mistake feedback', 'Analysis of your last 50 games'];
-const PRO = ['Every sideline in every course', 'Spar mode across your whole repertoire', 'Unlimited game analysis and every mistake', 'Review queue with no limits'];
+const PRICE = { year: { amount: '$29', per: '/ year', note: 'About $2.42 a month, billed yearly' }, month: { amount: '$4.99', per: '/ month', note: 'Billed monthly, cancel any time' } };
+let period = 'year';
 
-const plans = () => html`<div class="plans">
-  <div class="plan"><h3>Free</h3><div class="price">$0</div><ul>${FREE.map(x => html`<li>${icon('check', 16)}${x}</li>`)}</ul></div>
-  <div class="plan pro"><h3>Pro</h3><div class="price">$29<span>/ year</span></div><p class="muted small">or $4.99 a month</p><ul>${PRO.map(x => html`<li>${icon('check', 16)}${x}</li>`)}</ul></div>
-</div>`;
+function numbers() {
+  const all = ctx.catalog.built;
+  const lines = all.reduce((a, b) => a + b.opening.lines.length, 0);
+  const free = all.reduce((a, b) => a + b.opening.lines.filter(l => l.free).length, 0);
+  return { courses: all.length, lines, free, side: lines - free };
+}
 
-export function paywallSheet(reason) {
-  return html`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pwt">
-    <button class="iconbtn close" data-act="close" aria-label="Close">${icon('x', 18)}</button>
-    <h2 class="h2" id="pwt">Unlock every line</h2>
-    <p class="muted">${reason || 'Main lines are free forever. Pro opens every sideline, sparring and unlimited game analysis.'}</p>
-    ${plans()}
-    <p class="muted small">Prototype: no payment is taken. Starting the trial turns Pro on in this browser.</p>
-    <div class="row"><button class="btn primary" data-act="trial">Start 7-day free trial</button><button class="btn" data-act="close">Not now</button></div>
+/** What Pro adds, in the order a player feels it. */
+function benefits(n) {
+  return [
+    ['layers', `${n.side} sidelines`, 'Every anti-Sicilian, gambit and offbeat reply, so you are never on your own after move 5.'],
+    ['bolt', 'Spar your whole repertoire', 'Mixed rounds across every line and opening you know, the way a real opponent plays.'],
+    ['chart', '300 games analysed, not 50', 'A much bigger sample of your Chess.com games, so repeated mistakes stand out clearly.'],
+    ['target', 'Play every mistake again', 'Free shows your top 6. Pro turns every mistake into a position you can play from, sidelines included.'],
+  ];
+}
+
+const ROWS = [
+  ['Main line of every course', true, true],
+  ['Explanations and common-mistake notes', true, true],
+  ['Sidelines and surprise weapons', false, true],
+  ['Spar across all your openings', false, true],
+  ['Games analysed', '50', '300'],
+  ['Mistakes shown from your games', '6', 'All'],
+];
+const cell = v => (v === true ? html`<span class="yes">${icon('check', 16)}</span>` : v === false ? html`<span class="no">\u2013</span>` : html`<b>${v}</b>`);
+
+function compare() {
+  return html`<table class="compare"><thead><tr><th></th><th>Free</th><th class="pro-col">Pro</th></tr></thead>
+    <tbody>${ROWS.map(([l, f, p]) => html`<tr><td>${l}</td><td>${cell(f)}</td><td class="pro-col">${cell(p)}</td></tr>`)}</tbody></table>`;
+}
+
+function priceBlock() {
+  const p = PRICE[period];
+  return html`<div class="price-block">
+    <div class="seg" role="group" aria-label="Billing period"><button data-period="year" aria-pressed="${period === 'year'}">Yearly <em class="save">Save 52%</em></button><button data-period="month" aria-pressed="${period === 'month'}">Monthly</button></div>
+    <div class="price"><b>${p.amount}</b><span>${p.per}</span></div>
+    <p class="muted small">${p.note}</p>
   </div>`;
 }
 
+/**
+ * The sheet that opens when someone hits a Pro feature.
+ * ctxInfo is a sentence, or { reason, built, line } when a specific locked line was clicked.
+ */
+export function paywallSheet(ctxInfo) {
+  const n = numbers(), info = typeof ctxInfo === 'string' ? { reason: ctxInfo } : (ctxInfo || {});
+  const locked = info.line && info.built;
+  return html`<div class="sheet pw" role="dialog" aria-modal="true" aria-labelledby="pwt">
+    <button class="iconbtn close" data-act="close" aria-label="Close">${icon('x', 18)}</button>
+    <div class="pw-head">
+      <span class="pro-badge">${icon('crown', 15)} ChessBoost Pro</span>
+      <h2 class="h1" id="pwt">Know every line,<br>not just the main one.</h2>
+      <p class="muted">${info.reason || `You have ${n.free} free lines. Pro opens all ${n.lines} across ${n.courses} courses.`}</p>
+    </div>
+    ${locked ? html`<div class="pw-locked">
+      ${staticBoard(info.built.lines[info.index]?.finalFen || introFen(info.built), info.built.opening.side)}
+      <div><span class="eyebrow">${icon('lock', 14)} You picked</span><b>${info.line.name}</b><p class="muted small">${info.line.idea}</p><span class="muted small">${info.built.opening.name}</span></div>
+    </div>` : ''}
+    <ul class="benefits">${benefits(n).map(([ic, t, d]) => html`<li><span class="b-ic">${icon(ic, 18)}</span><div><b>${t}</b><p>${d}</p></div></li>`)}</ul>
+    <div class="pw-foot">
+      ${priceBlock()}
+      <div class="pw-cta"><button class="btn primary lg full" data-act="trial">Start 7-day free trial</button><button class="btn full" data-act="close">Maybe later</button></div>
+    </div>
+    <details class="pw-more"><summary>Compare Free and Pro ${icon('down', 16)}</summary>${compare()}</details>
+    <p class="muted small center-t">Prototype: no payment is taken. The trial turns Pro on in this browser.</p>
+  </div>`;
+}
+
+/** Re-renders the price when the billing toggle inside a sheet or page is used. */
+export function bindPeriod(root) {
+  on(root, 'click', '[data-period]', (e, el) => { period = el.dataset.period; const pb = root.querySelector('.price-block'); if (pb) pb.outerHTML = String(priceBlock()); });
+}
+
 export function proView(root) {
-  const total = ctx.catalog.built.reduce((a, b) => a + b.opening.lines.length, 0);
-  const free = ctx.catalog.built.reduce((a, b) => a + b.opening.lines.filter(l => l.free).length, 0);
-  const pro = store.get().pro;
+  const n = numbers(), pro = store.get().pro;
   mount(root, html`<div class="page narrow">
-    <header class="phead"><div><h1 class="h1">ChessBoost Pro</h1><p class="lede">${free} lines are free. Pro unlocks all ${total}, plus sparring and unlimited game analysis.</p></div></header>
-    ${plans()}
-    <div class="row">${pro ? html`<span class="pill good">${icon('check', 14)} Pro is active in this browser</span><button class="btn" data-act="off">Switch back to Free</button>` : html`<button class="btn primary" data-act="on">Start 7-day free trial</button>`}</div>
+    <header class="phead pro-hero"><div><span class="pro-badge">${icon('crown', 15)} ChessBoost Pro</span><h1 class="h1">Know every line, not just the main one.</h1><p class="lede">${n.free} lines are free forever. Pro unlocks all ${n.lines}, sparring across your repertoire and full game analysis.</p></div></header>
+    <ul class="benefits two-col">${benefits(n).map(([ic, t, d]) => html`<li><span class="b-ic">${icon(ic, 18)}</span><div><b>${t}</b><p>${d}</p></div></li>`)}</ul>
+    <section class="card pro-buy">
+      ${priceBlock()}
+      <div class="pw-cta">${pro ? html`<span class="pill good">${icon('check', 14)} Pro is active in this browser</span><button class="btn" data-act="off">Switch back to Free</button>` : html`<button class="btn primary lg" data-act="on">Start 7-day free trial</button>`}</div>
+    </section>
+    <section class="section"><h2 class="h2" style="margin-bottom:14px">Free and Pro</h2>${compare()}</section>
     <p class="muted small">Prototype: no payment is taken.</p>
     <section class="faq"><h2 class="h3">Questions</h2>
       <details><summary>What stays free?</summary><p>The main line of every course, every explanation and mistake note inside it, and analysis of your last 50 games.</p></details>
@@ -38,5 +99,6 @@ export function proView(root) {
       <details><summary>Can I cancel any time?</summary><p>Yes. Your progress stays, and the main lines remain free.</p></details>
     </section>
   </div>`);
-  on(root, 'click', '[data-act]', (e, el) => { store.update(s => { s.pro = el.dataset.act === 'on'; }); proView(root); });
+  bindPeriod(root);
+  on(root, 'click', '[data-act="on"],[data-act="off"]', (e, el) => { store.update(s => { s.pro = el.dataset.act === 'on'; }); proView(root); });
 }
