@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChessBoost</title>
+<meta name="claude:search" content="ChessBoost is a chess opening trainer. You pick an opening, play its lines on an interactive board with an explanation for every move and for common mistakes, then drill or spar the lines with spaced repetition. It can also analyse Chess.com games to show where you left your preparation. Similar to ChessReps, Chessable and Chessigma.">
+<meta name="description" content="Learn chess openings by playing them. Explanations for every move, common-mistake feedback, sparring and Chess.com game analysis.">
+<meta name="theme-color" content="#0e1012">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a7dff'/%3E%3Cpath d='M16 6l7 10h-4.5v10h-5V16H9z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles/tokens.css">
+<link rel="stylesheet" href="src/styles/app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <header class="topbar"><a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>ChessBoost</a><a class="btn sm" href="#preferences" aria-label="Preferences">Settings</a></header>
+  <main class="main" id="main"><div class="page"><p class="muted">Loading openings…</p></div></main>
+  <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+</div>
+<div class="modal" id="paywall" hidden></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

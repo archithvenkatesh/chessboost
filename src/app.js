@@ -1,0 +1,76 @@
+/**
+ * Shared app context and helpers used by every view.
+ * Views import from here instead of reaching into each other.
+ */
+import * as store from './core/store.js';
+import { isDue, isStrong } from './core/srs.js';
+
+export const ctx = {
+  catalog: null,     // { built, byId, books } from core/catalog.js
+  session: null,     // plan handed from a view to #session
+  analysis: null,    // last game analysis (in memory)
+  openingsView: { side: 'all', group: 'all', style: 'all', level: 'all', q: '', layout: 'grid', sort: 'popular' },
+};
+
+export const cardKey = (openingId, lineId) => `${openingId}/${lineId}`;
+export const canAccess = line => line.free || store.get().pro;
+
+/** 'new' | 'due' | 'learning' | 'strong' */
+export function lineStatus(openingId, line) {
+  const c = store.get().srs[cardKey(openingId, line.id)];
+  if (!c) return 'new';
+  if (isDue(c)) return 'due';
+  return isStrong(c) ? 'strong' : 'learning';
+}
+
+export function progress(built) {
+  const o = built.opening;
+  const st = o.lines.map(l => lineStatus(o.id, l));
+  return {
+    total: o.lines.length,
+    free: o.lines.filter(l => l.free).length,
+    learned: st.filter(s => s !== 'new').length,
+    strong: st.filter(s => s === 'strong').length,
+    due: o.lines.filter((l, i) => st[i] === 'due' && canAccess(l)).length,
+  };
+}
+
+/** Every due line the user can access, oldest first: [{ built, index }] */
+export function dueLines() {
+  const s = store.get(), out = [];
+  for (const b of ctx.catalog.built) b.opening.lines.forEach((l, i) => {
+    const c = s.srs[cardKey(b.opening.id, l.id)];
+    if (c && isDue(c) && canAccess(l)) out.push({ built: b, index: i, due: c.due });
+  });
+  return out.sort((a, b) => a.due - b.due);
+}
+
+export function startedOpenings() {
+  const s = store.get();
+  return ctx.catalog.built.filter(b => b.opening.lines.some(l => s.srs[cardKey(b.opening.id, l.id)]));
+}
+
+/** Intro moves of an opening, e.g. "1.e4 e5 2.Nf3 Nc6 3.Bc4". */
+export function introMoves(built) {
+  const n = built.opening.intro || 4;
+  const sans = built.lines[0].plies.slice(0, n).map(p => p.san);
+  let out = '';
+  sans.forEach((s, i) => { out += (i % 2 === 0 ? `${i / 2 + 1}.` : ' ') + s + (i % 2 === 1 ? ' ' : ''); });
+  return out.trim();
+}
+export function introFen(built) {
+  const n = built.opening.intro || 4, p = built.lines[0].plies;
+  return n < p.length ? p[n].fen : built.lines[0].finalFen;
+}
+
+export const go = hash => { if (location.hash === hash) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = hash; };
+
+let paywallFn = () => {};
+export const setPaywall = fn => { paywallFn = fn; };
+export const paywall = reason => paywallFn(reason);
+
+/** Starts a training session from any view. rounds: [{ built, lines, mode, spar?, startFen? }] */
+export function startSession(plan) {
+  ctx.session = { ...plan, createdAt: Date.now() };
+  go('#session');
+}

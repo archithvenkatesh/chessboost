@@ -1,0 +1,51 @@
+# AGENTS.md
+
+Instructions for anyone, human or AI agent, who changes this repository. Read this file fully before you start. If an instruction here conflicts with a habit of yours, this file wins.
+
+## What ChessBoost is
+
+A chess opening trainer. The product promise is **accuracy and clarity**: every line is sound mainstream theory, every explanation is true, and the interface never overwhelms the player. When in doubt, choose fewer features done properly over more features done loosely.
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+| Run locally | `npm start`, then open http://localhost:5173 |
+| Everything CI checks | `npm run check` |
+| Validate content only | `npm run validate` (or `npm run validate -- italian`) |
+| Coverage per opening | `npm run stats` |
+| Tests only | `npm test` |
+| Convert compact notation to JSON moves | `echo '<moves>' \| npm run new-line` |
+
+`npm run check` must pass before every commit. There is nothing to install.
+
+## Hard rules
+
+1. **No build step and no runtime dependencies.** The app is plain ES modules served as static files. Do not add npm packages, bundlers, frameworks or TypeScript without a ROADMAP decision recorded in `docs/ROADMAP.md`. Dev-only tools need the same approval.
+2. **`src/core/` stays pure.** No `document`, `window`, `localStorage` or `fetch` in core files, except `catalog.js`, `chesscom.js` and `store.js`, which are the only I/O boundaries. Everything in core must be testable with `node --test`.
+3. **Never rename a published line `id` or opening `id`.** Progress is stored as `"<openingId>/<lineId>"`. To retire a line, keep its id and change its content, or write a migration in `store.js`.
+4. **Chess accuracy beats volume.** Do not add a move, note or mistake you are not sure of. If you cannot verify a line against an engine or a reputable source, leave it out and add a note to the ROADMAP instead. Never invent evaluations, game references or player names.
+5. **One repertoire move per position per course.** The validator enforces this. If two lines need different answers to the same position, they belong in different courses.
+6. **Escape user and external data.** Build HTML with the `html` tag from `src/ui/dom.js`, which escapes every interpolated value. Use `raw()` only for markup you generated yourself.
+7. **Keep the design system.** Use tokens from `src/styles/tokens.css`. No new colours, fonts, shadows or radii without updating `docs/DESIGN.md`. No emoji in the UI.
+8. **Copy rules:** sentence case, plain words, no hype ("revolutionary", "ultimate", "unlock your potential"), no exclamation marks. See `docs/DESIGN.md`.
+
+## Where things go
+
+- A new page: `src/views/<name>.js` exporting `<name>View(root, ...args)`, registered in `ROUTES` in `src/main.js`. Return a cleanup function if you add global listeners or timers.
+- Shared view helpers: `src/app.js`. Views must not import from each other, except the small shared exports already in use (`openingCard`, `gameMistakeRounds`, `paywallSheet`).
+- Training behaviour: `src/core/session.js` (logic) and `src/views/session.js` (rendering).
+- New opening: `content/openings/<id>.json` and its id in `content/index.json`. Follow `docs/CONTENT_GUIDE.md`.
+- Routes are plain hashes (`#opening-italian`). Avoid the reserved names `settings`, `sidebar`, `customize`, `upgrade`, `downloads`.
+
+## Definition of done
+
+- `npm run check` passes with no new warnings in files you touched.
+- UI changes checked at 1440px and 390px wide, in light and dark colour schemes, with no console errors.
+- New logic in `src/core/` has tests in `tests/`.
+- Docs updated when you change structure, commands or behaviour.
+- Commit messages: imperative, under 72 characters for the subject (`Add Grünfeld course`, `Fix spar picking ended lines`).
+
+## Picking work
+
+`docs/ROADMAP.md` lists the backlog in priority order with acceptance criteria. Take the top unclaimed item that fits your task, mark it `[in progress: <name>]` in your branch, and tick it in the same pull request that finishes it. If you find a bug or a content error you are not fixing, add it to the ROADMAP under "Found issues".

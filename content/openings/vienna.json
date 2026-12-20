@@ -1,0 +1,104 @@
+{
+  "id": "vienna",
+  "name": "Vienna Game",
+  "side": "w",
+  "eco": "C25–C29",
+  "group": "e4",
+  "family": "1.e4 e5",
+  "level": "Beginner",
+  "styles": [
+    "Aggressive",
+    "Gambit"
+  ],
+  "popularity": 9,
+  "intro": 3,
+  "summary": "Nc3 and f4: an aggressive, low-theory weapon against 1...e5.",
+  "plan": "Support the centre with Nc3, then hit e5 with f4. When Black hits back with ...d5, the e5-pawn and the half-open f-file give White a kingside initiative.",
+  "ideas": [
+    "Support the centre with Nc3 and keep the f-pawn free.",
+    "Strike with f4 to open the f-file towards Black’s king.",
+    "After ...d5, a pawn on e5 cramps Black’s kingside."
+  ],
+  "lines": [
+    {
+      "id": "vienna-gambit-3-d5",
+      "name": "Vienna Gambit: 3...d5",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black’s best reply. Push to e5, develop quickly and use the f-file.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nc3","note":"The Vienna: the knight supports a future d5 and keeps the f-pawn free to move."},
+        {"san":"Nf6"},
+        {"san":"f4","note":"The Vienna Gambit. White attacks e5 and wants to open the f-file towards Black's king."},
+        {"san":"d5","note":"The best reply: counter-attack in the centre instead of grabbing the pawn."},
+        {"san":"fxe5","note":"Gains space and kicks the knight.","mistakes":[{"san":"exd5","kind":"dubious","why":"This lets Black take on f4 with a free, active game. After ...exf4 White's centre is gone and the pawn on d5 needs protection.","punish":["exf4"]}]},
+        {"san":"Nxe4"},
+        {"san":"Nf3","note":"Develops and keeps d4 in reserve.","mistakes":[{"san":"Nxe4","kind":"dubious","why":"Trading knights helps Black. After ...dxe4 the pawn on e4 cramps White, and Black develops easily.","punish":["dxe4"]}]},
+        {"san":"Be7"},
+        {"san":"d4","note":"A big centre with pawns on d4 and e5."},
+        {"san":"O-O"},
+        {"san":"Bd3","note":"Develops with an eye on the e4-knight and the h7-pawn."},
+        {"san":"f5","note":"Black supports the knight."},
+        {"san":"exf6","note":"Capturing en passant opens the f-file for White's rook."},
+        {"san":"Bxf6"},
+        {"san":"O-O","note":"White is better developed and the rook on f1 faces Black's king."}
+      ]
+    },
+    {
+      "id": "vienna-gambit-accepted-3-exf4",
+      "name": "Vienna Gambit accepted: 3...exf4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Kick the knight with e5 and regain the pawn with central space.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nc3"},
+        {"san":"Nf6"},
+        {"san":"f4"},
+        {"san":"exf4","note":"Accepting the gambit."},
+        {"san":"e5","note":"Kicks the knight back home."},
+        {"san":"Ng8"},
+        {"san":"Nf3","note":"White prepares d4 and Bxf4 to regain the pawn with a big centre."}
+      ]
+    },
+    {
+      "id": "against-2-nc6",
+      "name": "Against 2...Nc6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Develop the bishop to c4 and keep the centre solid.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nc3"},
+        {"san":"Nc6"},
+        {"san":"Bc4","note":"With Black's knight on c6 the f4 push is less effective, so White develops the bishop towards f7."},
+        {"san":"Nf6"},
+        {"san":"d3","note":"Solid: e4 is protected and the dark-squared bishop is free."},
+        {"san":"Bb4"},
+        {"san":"Nf3","note":"Develops, and castling comes next."}
+      ]
+    },
+    {
+      "id": "against-2-bc5",
+      "name": "Against 2...Bc5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Develop, then strike with d4 to gain time on the bishop.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nc3"},
+        {"san":"Bc5"},
+        {"san":"Nf3","note":"Develops and attacks e5."},
+        {"san":"d6"},
+        {"san":"d4","note":"Opens the centre with tempo on the c5-bishop."},
+        {"san":"exd4"},
+        {"san":"Nxd4","note":"The knight is strong in the centre and White has more space."}
+      ]
+    }
+  ]
+}

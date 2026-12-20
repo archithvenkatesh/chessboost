@@ -1,0 +1,39 @@
+# Roadmap
+
+Priority order, top first. Each item has acceptance criteria so any person or agent can pick it up. Claim an item by adding `[in progress: <name>]` in your branch; tick it in the pull request that finishes it.
+
+## Now
+
+- [ ] **Engine-check all content.** Add `scripts/engine-check.mjs`, which runs Stockfish (WASM or a local binary) on every student move and every mistake, and flags student moves more than 0.6 pawns worse than the best move and "mistakes" that are not at least 0.8 pawns worse than the repertoire move. *Done when:* the report runs locally, findings are fixed or documented, and CI can run it on changed files.
+- [ ] **Write the missing notes.** About 250 student moves still use the factual fallback (`npm run stats`). Start with free lines, then the most popular courses. *Done when:* every free line has a written note on every student move, and `stats` shows under 100 fallbacks overall.
+- [ ] **More common mistakes.** Target three verified mistakes per line in main lines (currently 38 across the catalog). Follow the rules in `docs/CONTENT_GUIDE.md`.
+- [ ] **Accounts and sync.** Email and Google sign-in, server-side progress, merge of local progress on first sign-in. Proposed stack: Supabase (auth + Postgres), so the frontend stays static. *Done when:* progress survives a new browser after sign-in.
+- [ ] **Billing.** Stripe Checkout for Pro ($29/year, $4.99/month are placeholders). A webhook sets `pro` on the account. Remove the local Pro switch. *Done when:* a test-mode purchase unlocks Pro across devices.
+
+## Next
+
+- [ ] **Lichess import** beside Chess.com (`https://lichess.org/api/games/user/<name>` with `Accept: application/x-ndjson` or PGN).
+- [ ] **Remember the analysis.** Store a compact version of the last analysis (deviations only) so Home and Train can show it after a reload.
+- [ ] **More courses**, in this order: Grünfeld, Pirc/Modern, Accelerated Dragon, English Opening, Catalan (White), Jobava London, King's Gambit, Dutch (Black), anti-French and anti-Caro systems for White.
+- [ ] **Opponent move choice by popularity.** Weight spar picks by how often club players choose each move (Lichess explorer data cached in content), so practice matches real games.
+- [ ] **Sound and haptics** for moves, captures, correct and wrong, off by default, toggle in Preferences.
+- [ ] **End-to-end tests** with Playwright: learn a free line, make a known mistake, view the refutation, finish a session, analyse the sample games.
+
+## Later
+
+- [ ] PWA: offline content, install prompt.
+- [ ] Course editor for coaches (visual tree editor that writes the same JSON).
+- [ ] Localisation (content stays in English first; UI strings move to a dictionary).
+- [ ] Privacy-respecting analytics: session completions, line completion rates, paywall views.
+
+## Decisions
+
+- **No framework or build step for now** (v0.1). The app is small enough, and agents can edit plain modules safely. Revisit when there is a backend and more than about 15 views.
+- **British spelling** in course content and UI.
+- **Content as JSON, one file per course**, validated in CI.
+
+## Found issues
+
+Add bugs and content errors here if you are not fixing them yourself.
+
+- Sandboxed previews (such as Claude artifacts) block the Chess.com API; the import only works on a real domain. PGN paste works everywhere.

@@ -1,0 +1,16 @@
+{
+  "name": "chessboost",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ChessBoost: learn chess openings by playing them, with explanations, mistake feedback, sparring and Chess.com game analysis.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-content.mjs",
+    "stats": "node scripts/validate-content.mjs --stats",
+    "check": "node scripts/validate-content.mjs && node --test tests/*.test.mjs",
+    "new-line": "node scripts/new-line.mjs"
+  }
+}

@@ -1,0 +1,142 @@
+/**
+ * Interactive chessboard: click-to-move and drag, animated pieces, arrows, highlights.
+ * The board knows the rules (it keeps a Chess instance) but not the training logic:
+ * it reports attempted moves through onMove(from, to) and the caller decides what happens.
+ */
+import { Chess, parseSquare } from '../core/engine.js';
+import { pieceSrc } from './pieces.js';
+import { get } from '../core/store.js';
+import { raw } from './dom.js';
+
+let seq = 0;
+const COLORS = { g: 'var(--arrow-good)', r: 'var(--arrow-bad)', b: 'var(--arrow-hint)' };
+
+export function staticBoard(fen, orient = 'w', cls = 'thumb', arrows = []) {
+  const c = new Chess(fen);
+  let s = '';
+  const cell = sq => { const f = sq & 7, r = sq >> 3; return orient === 'w' ? [f, 7 - r] : [7 - f, r]; };
+  for (let i = 0; i < 64; i++) {
+    const f = i & 7, r = i >> 3, col = orient === 'w' ? f : 7 - f, row = orient === 'w' ? 7 - r : r;
+    s += `<rect x="${col}" y="${row}" width="1" height="1" class="${(f + r) % 2 ? 'l' : 'd'}"/>`;
+    if (c.b[i]) s += `<image href="${pieceSrc(c.b[i])}" x="${col}" y="${row}" width="1" height="1"/>`;
+  }
+  for (const a of arrows) {
+    const [c1, r1] = cell(a.from), [c2, r2] = cell(a.to), x1 = c1 + .5, y1 = r1 + .5, x2 = c2 + .5, y2 = r2 + .5;
+    const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len, hx = x2 - ux * .42, hy = y2 - uy * .42;
+    const col = COLORS[a.color || 'g'];
+    s += `<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" style="stroke:${col}" stroke-width=".15" stroke-linecap="round" opacity=".9"/><polygon points="${x2 - ux * .12},${y2 - uy * .12} ${hx - uy * .22},${hy + ux * .22} ${hx + uy * .22},${hy - ux * .22}" style="fill:${col}" opacity=".9"/>`;
+  }
+  return raw(`<svg viewBox="0 0 8 8" class="${cls} sb" data-board="${get().settings.board}" role="img" aria-label="Chess position">${s}</svg>`);
+}
+
+export function createBoard(el, opts = {}) {
+  const id = ++seq;
+  let orient = opts.orient || 'w', chess = new Chess(opts.fen), interactive = null, selected = -1, last = null, pieces = [], arrows = [], marks = [];
+  el.classList.add('board');
+  el.dataset.board = get().settings.board;
+  el.classList.toggle('nocoords', !get().settings.coords);
+  el.innerHTML = `<div class="sqs"></div><div class="pcs"></div><svg class="arrows" viewBox="0 0 8 8"><defs>${Object.entries(COLORS).map(([k, c]) => `<marker id="ah${k}${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`).join('')}</defs><g></g></svg><div class="flash"></div>`;
+  const sqs = el.querySelector('.sqs'), pcs = el.querySelector('.pcs'), arrowG = el.querySelector('.arrows g'), flash = el.querySelector('.flash');
+  const cell = s => { const f = s & 7, r = s >> 3; return orient === 'w' ? [f, 7 - r] : [7 - f, r]; };
+  const sqAt = (col, row) => orient === 'w' ? (7 - row) * 8 + col : row * 8 + (7 - col);
+
+  function drawSquares() {
+    let h = '';
+    for (let row = 0; row < 8; row++) for (let col = 0; col < 8; col++) {
+      const s = sqAt(col, row), f = s & 7, r = s >> 3;
+      h += `<div class="sq ${(f + r) % 2 ? 'l' : 'd'}" data-s="${s}">${row === 7 ? `<span class="co f">${'abcdefgh'[f]}</span>` : ''}${col === 0 ? `<span class="co r">${r + 1}</span>` : ''}</div>`;
+    }
+    sqs.innerHTML = h;
+  }
+  function decorate() {
+    const dests = selected >= 0 ? chess.moves().filter(m => m.from === selected) : [];
+    const ks = chess.inCheck() ? chess.kingSq(chess.turn) : -1;
+    for (const d of sqs.children) {
+      const s = +d.dataset.s, dm = dests.find(m => m.to === s);
+      d.classList.toggle('last', !!last && (s === last[0] || s === last[1]));
+      d.classList.toggle('sel', s === selected || marks.includes(s));
+      d.classList.toggle('check', s === ks);
+      d.classList.toggle('dot', !!dm && !dm.captured);
+      d.classList.toggle('cap', !!dm && !!dm.captured);
+    }
+  }
+  function place(o) { const [c, r] = cell(o.s); o.el.style.transform = `translate(${c * 100}%,${r * 100}%)`; }
+  function drawPieces(instant) {
+    const want = [];
+    for (let s = 0; s < 64; s++) if (chess.b[s]) want.push({ s, p: chess.b[s] });
+    const old = pieces.slice(), next = [], pending = [];
+    for (const w of want) { const i = old.findIndex(o => o.p === w.p && o.s === w.s); if (i >= 0) next.push(old.splice(i, 1)[0]); else pending.push(w); }
+    for (const w of pending) {
+      let best = -1, bd = 99;
+      old.forEach((o, i) => { if (o.p === w.p) { const d = Math.abs((o.s & 7) - (w.s & 7)) + Math.abs((o.s >> 3) - (w.s >> 3)); if (d < bd) { bd = d; best = i; } } });
+      if (best >= 0) { const o = old.splice(best, 1)[0]; o.s = w.s; next.push(o); continue; }
+      const node = document.createElement('div');
+      node.className = 'pc'; node.style.backgroundImage = `url("${pieceSrc(w.p)}")`; node.style.transition = 'none';
+      pcs.appendChild(node);
+      const o = { el: node, p: w.p, s: w.s }; place(o); void node.offsetWidth; node.style.transition = '';
+      next.push(o);
+    }
+    old.forEach(o => o.el.remove());
+    pieces = next;
+    for (const o of pieces) { o.el.classList.remove('drag'); if (instant) o.el.style.transition = 'none'; place(o); if (instant) { void o.el.offsetWidth; o.el.style.transition = ''; } }
+  }
+  function drawArrows() {
+    arrowG.innerHTML = arrows.map(a => {
+      const [c1, r1] = cell(a.from), [c2, r2] = cell(a.to);
+      const x1 = c1 + .5, y1 = r1 + .5, x2 = c2 + .5, y2 = r2 + .5, len = Math.hypot(x2 - x1, y2 - y1), sh = .34 / len;
+      const k = a.color || 'g';
+      return `<line x1="${x1}" y1="${y1}" x2="${x2 - (x2 - x1) * sh}" y2="${y2 - (y2 - y1) * sh}" style="stroke:${COLORS[k]}" stroke-width=".16" stroke-linecap="round" opacity=".9" marker-end="url(#ah${k}${id})"/>`;
+    }).join('');
+  }
+  const sqFromEvent = e => {
+    const r = el.getBoundingClientRect();
+    const col = Math.floor((e.clientX - r.left) / r.width * 8), row = Math.floor((e.clientY - r.top) / r.height * 8);
+    return col < 0 || col > 7 || row < 0 || row > 7 ? -1 : sqAt(col, row);
+  };
+  const own = s => { const p = chess.b[s]; return p && (p === p.toUpperCase() ? 'w' : 'b') === interactive; };
+  const canGo = (f, t) => chess.moves().some(m => m.from === f && m.to === t);
+  let drag = null;
+  el.addEventListener('pointerdown', e => {
+    if (!interactive || chess.turn !== interactive || e.button > 0) return;
+    const s = sqFromEvent(e); if (s < 0) return;
+    if (selected >= 0 && s !== selected && canGo(selected, s)) { const f = selected; selected = -1; decorate(); opts.onMove && opts.onMove(f, s); return; }
+    if (own(s)) {
+      selected = s; decorate();
+      const pc = pieces.find(o => o.s === s);
+      if (pc) { drag = { pc, s, moved: false, x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); }
+      e.preventDefault();
+    } else { selected = -1; decorate(); }
+  });
+  el.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return;
+    const r = el.getBoundingClientRect(), w = r.width / 8;
+    drag.moved = true; drag.pc.el.classList.add('drag');
+    drag.pc.el.style.transform = `translate(${e.clientX - r.left - w / 2}px,${e.clientY - r.top - w / 2}px)`;
+  });
+  el.addEventListener('pointerup', e => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    const s = sqFromEvent(e);
+    if (d.moved && s >= 0 && s !== d.s && canGo(d.s, s)) { selected = -1; decorate(); drawPieces(true); opts.onMove && opts.onMove(d.s, s); return; }
+    drawPieces();
+  });
+  el.addEventListener('pointercancel', () => { if (drag) { drag = null; drawPieces(); } });
+  drawSquares(); drawPieces(true); decorate();
+
+  return {
+    set(fen, lastUci) {
+      chess = new Chess(fen); selected = -1;
+      last = lastUci ? [parseSquare(lastUci.slice(0, 2)), parseSquare(lastUci.slice(2, 4))] : null;
+      drawPieces(); decorate();
+    },
+    orient(o) { if (o && o !== orient) { orient = o; drawSquares(); pieces.forEach(p => p.el.remove()); pieces = []; drawPieces(true); decorate(); drawArrows(); } return orient; },
+    interactive(c) { interactive = c; el.classList.toggle('live', !!c); },
+    arrows(a) { arrows = a || []; drawArrows(); },
+    mark(list) { marks = list || []; decorate(); },
+    flash(kind) { flash.className = 'flash ' + kind; clearTimeout(flash._t); flash._t = setTimeout(() => { flash.className = 'flash'; }, 500); },
+    get fen() { return chess.fen(); },
+  };
+}
+
+export const arrowFor = (uciStr, color = 'g') => ({ from: parseSquare(uciStr.slice(0, 2)), to: parseSquare(uciStr.slice(2, 4)), color });

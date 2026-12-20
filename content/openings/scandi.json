@@ -1,0 +1,122 @@
+{
+  "id": "scandi",
+  "name": "Scandinavian Defence",
+  "side": "b",
+  "eco": "B01",
+  "group": "vs-e4",
+  "family": "1.e4",
+  "level": "Beginner",
+  "styles": [
+    "Solid",
+    "Low theory"
+  ],
+  "popularity": 9,
+  "intro": 6,
+  "summary": "Challenge e4 on move one and get an easy, Caro-like structure.",
+  "plan": "Take on d5 and bring the queen to a5. Then play ...Nf6, ...c6, ...Bf5 and ...e6 for a solid, active setup with no weaknesses.",
+  "ideas": [
+    "Challenge e4 on move one and avoid long theory.",
+    "Park the queen on a5, then play ...Nf6, ...c6, ...Bf5 and ...e6.",
+    "The setup is solid and has no weaknesses."
+  ],
+  "lines": [
+    {
+      "id": "3-qa5-main-line",
+      "name": "3...Qa5 main line",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "The standard setup with ...c6 before ...Bf5.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"d5","note":"The Scandinavian: challenge e4 at once."},
+        {"san":"exd5"},
+        {"san":"Qxd5","note":"Recapturing with the queen is the main line. It will lose a tempo, but Black gets free development."},
+        {"san":"Nc3","note":"White gains a tempo on the queen."},
+        {"san":"Qa5","note":"The queen is safe on a5 and pins the c3-knight against the king.","mistakes":[{"san":"Qe5+","kind":"dubious","why":"The check blocks nothing useful. After Be2 Black must move the queen again soon, for example when Nf3 or d4 hits it.","punish":["Be2"]}]},
+        {"san":"d4"},
+        {"san":"Nf6","note":"Develops and controls e4 and d5."},
+        {"san":"Nf3"},
+        {"san":"c6","note":"Gives the queen a retreat on c7 and controls d5 and b5.","mistakes":[{"san":"Bg4","kind":"dubious","why":"Playable, but premature. After h3 Bh5 g4 Bg6 Ne5 the bishop is harassed and White gains time. Play ...c6 first so the queen has c7 and the bishop has f5.","punish":["h3","Bh5","g4","Bg6","Ne5"]}]},
+        {"san":"Bc4"},
+        {"san":"Bf5","note":"The bishop gets outside the pawn chain before ...e6."},
+        {"san":"Bd2","note":"Unpins the knight and threatens Nd5."},
+        {"san":"e6","note":"Covers d5 and opens the f8-bishop."},
+        {"san":"Qe2","note":"Prepares queenside castling."},
+        {"san":"Bb4","note":"Pins the c3-knight again, so Nd5 is no longer possible."},
+        {"san":"O-O-O"},
+        {"san":"Nbd7"},
+        {"san":"a3"},
+        {"san":"Bxc3"},
+        {"san":"Bxc3"},
+        {"san":"Qc7","note":"Black is solid and well developed. Next come ...O-O or ...b5 ideas."}
+      ]
+    },
+    {
+      "id": "6-bd2-move-order",
+      "name": "6.Bd2 move order",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Same setup, different order.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"d5"},
+        {"san":"exd5"},
+        {"san":"Qxd5"},
+        {"san":"Nc3"},
+        {"san":"Qa5"},
+        {"san":"d4"},
+        {"san":"Nf6"},
+        {"san":"Nf3"},
+        {"san":"c6"},
+        {"san":"Bd2"},
+        {"san":"Bf5"},
+        {"san":"Bc4"},
+        {"san":"e6"},
+        {"san":"Qe2"},
+        {"san":"Bb4"}
+      ]
+    },
+    {
+      "id": "against-3-nf3",
+      "name": "Against 3.Nf3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Develop and pin.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"d5"},
+        {"san":"exd5"},
+        {"san":"Qxd5"},
+        {"san":"Nf3"},
+        {"san":"Nf6","note":"Develops before committing the bishop."},
+        {"san":"d4"},
+        {"san":"Bg4","note":"Pins the knight that defends d4."},
+        {"san":"Be2"},
+        {"san":"e6","note":"Opens the f8-bishop. Black can choose ...Nc6 and ...O-O-O for active play."},
+        {"san":"O-O"},
+        {"san":"Nc6","note":"Pressure on d4."},
+        {"san":"h3"},
+        {"san":"Bh5","note":"Black has an easy game."}
+      ]
+    },
+    {
+      "id": "advance-2-e5",
+      "name": "Advance: 2.e5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Develop the bishop and hit d4 with ...c5.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"d5"},
+        {"san":"e5","note":"White avoids the exchange."},
+        {"san":"Bf5","note":"The bishop goes outside the chain first."},
+        {"san":"d4"},
+        {"san":"e6"},
+        {"san":"Nf3"},
+        {"san":"c5","note":"Black attacks d4, like in the Caro-Kann Advance."},
+        {"san":"c3"},
+        {"san":"Nc6"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# ChessBoost
+
+Learn chess openings by playing them. Every move comes with the idea behind it, common mistakes are explained and refuted on the board, and your own Chess.com games show exactly where you leave your preparation.
+
+**Status:** working prototype, v0.1. 18 courses, 122 lines, 1,528 positions, 653 written explanations, 38 common-mistake explanations. Billing and accounts are not connected yet: Pro is a local switch (see `docs/ROADMAP.md`).
+
+## Features
+
+- **Openings catalog** with filters (side, first move, style, level), search, card and table views.
+- **Course pages** with the plan, key ideas, and lines grouped into chapters (main lines, sidelines, traps).
+- **Session builder:** choose a mode and how many lines.
+  - *Learn*: arrows and an explanation for every move.
+  - *Drill*: from memory, lines in random order.
+  - *Spar*: the opponent mixes the chosen lines, so you never know which one is coming.
+- **Mistake feedback:** known wrong moves get a specific explanation and a "show why on the board" replay of the refutation.
+- **Spaced repetition** (Leitner boxes: 1, 3, 7, 16, 35, 80 days) and a review queue.
+- **My games:** import recent Chess.com games (or paste a PGN). See repeated deviations, the correct move with its explanation, and drill those positions.
+- Free/Pro split: main lines free, sidelines Pro.
+
+## Quick start
+
+Requires Node 20 or newer. There are no dependencies to install.
+
+```bash
+npm start          # http://localhost:5173
+npm run check      # validate content + run tests (what CI runs)
+npm run stats      # content coverage per opening
+```
+
+The app is static: `index.html`, `src/` and `content/`. Any static host works. A GitHub Pages workflow is included (`.github/workflows/pages.yml`): enable Pages with "GitHub Actions" as the source.
+
+## Project layout
+
+```
+index.html               App shell
+src/main.js              Boot and router
+src/app.js               Shared context and helpers for views
+src/core/                Pure logic, no DOM (runs in Node tests)
+  engine.js              Chess rules, SAN, FEN, PGN (perft-verified)
+  repertoire.js          Builds a transposition-aware position tree from course JSON
+  session.js             Training rounds: learn, drill, spar, drill-from-position
+  srs.js                 Spaced repetition
+  insights.js            Game analysis against the repertoire
+  chesscom.js            Chess.com API client
+  describe.js            Factual fallback text for moves without a written note
+  store.js               localStorage state
+  catalog.js             Loads content in the browser
+src/ui/                  Board, pieces, icons, DOM helpers
+src/views/               One file per page
+src/styles/              tokens.css (design tokens) and app.css
+content/index.json       Course order
+content/openings/*.json  One file per course (schema in content/schema/)
+content/samples/         Sample PGN for the demo and tests
+scripts/                 Validator, dev server, authoring helper
+tests/                   node:test suites
+docs/                    Architecture, content guide, design, roadmap, research
+```
+
+## Working on this repo
+
+Read **[AGENTS.md](AGENTS.md)** first. It applies to people and AI agents alike. Then:
+
+- Adding or fixing openings: [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md)
+- How the code fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Visual and copy rules: [docs/DESIGN.md](docs/DESIGN.md)
+- What to build next: [docs/ROADMAP.md](docs/ROADMAP.md)
+- Competitor notes: [docs/RESEARCH.md](docs/RESEARCH.md)
+- Branches and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+Third-party notices: [NOTICE.md](NOTICE.md).

@@ -1,0 +1,46 @@
+/* ChessBoost design tokens. See docs/DESIGN.md before adding colours or sizes. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f5f5f3, #0d0f11);
+  --panel: light-dark(#ffffff, #14171a);
+  --panel-2: light-dark(#f0f0ec, #1a1e22);
+  --hover: light-dark(#ebebe6, #20252a);
+  --line: light-dark(#e2e2dc, #23282e);
+  --line-2: light-dark(#d4d4cc, #2e343b);
+  --text: light-dark(#111315, #e8ebee);
+  --muted: light-dark(#61666d, #8b939c);
+  --faint: light-dark(#8d9298, #5f676f);
+
+  --accent: #4a7dff;
+  --accent-hover: #3b6cf0;
+  --accent-ink: #ffffff;
+  --accent-soft: light-dark(#e9efff, #172238);
+  --good: light-dark(#13804a, #3fcf83);
+  --good-soft: light-dark(#e5f4eb, #12271c);
+  --bad: light-dark(#c63a22, #ff6d57);
+  --bad-soft: light-dark(#fbebe6, #2d1713);
+  --warn: light-dark(#9a5d00, #f0b44a);
+  --warn-soft: light-dark(#fbf1df, #2a2110);
+  --pro: #f0a92e;
+
+  --arrow-good: #1fa35a;
+  --arrow-bad: #e5452c;
+  --arrow-hint: #4a7dff;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px light-dark(rgba(20, 24, 30, .06), rgba(0, 0, 0, .35));
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --side-w: 236px;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+/* Board themes: light square, dark square. */
+[data-board=slate] { --sq-l: #dee3e6; --sq-d: #8ca2ad; }
+[data-board=green] { --sq-l: #ebecd0; --sq-d: #739552; }
+[data-board=walnut] { --sq-l: #f0d9b5; --sq-d: #b58863; }
+[data-board=ice] { --sq-l: #edf1f5; --sq-d: #a9bccd; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -1,0 +1,72 @@
+# Architecture
+
+ChessBoost is a static single-page app written in plain ES modules. There is no build step: the browser loads `index.html`, which imports `src/main.js`. Content is JSON fetched at startup.
+
+## Layers
+
+```
+content/*.json ──> core/catalog.js ──> core/repertoire.js (trees, books)
+                                          │
+views/*.js  <── app.js (ctx, helpers) <───┘
+   │                 │
+   ├─ ui/board.js    ├─ core/store.js (localStorage)
+   ├─ ui/dom.js      ├─ core/srs.js
+   └─ ui/icons.js    ├─ core/session.js (rounds)
+                     ├─ core/insights.js (games vs repertoire)
+                     └─ core/chesscom.js (API)
+```
+
+- **core/** is pure and covered by `node --test`. Only `catalog.js` (fetch), `chesscom.js` (fetch) and `store.js` (localStorage) touch I/O.
+- **ui/** holds reusable widgets with no app knowledge.
+- **views/** render pages and handle events. Each view is `fooView(root, ...routeArgs)` and may return a cleanup function.
+- **app.js** is the shared context: the loaded catalog, the session hand-off between views, and helpers such as `lineStatus()` and `dueLines()`.
+
+## Data model
+
+`buildOpening(json)` returns:
+
+- `nodes: Map<positionKey, node>`: one node per position (FEN without move counters; the en-passant square is kept only when a capture is possible). Each node has `moves: Map<san, edge>` and `mistakes: Map<san, mistake>`.
+- `edge = { san, uci, note, by, lines: Set<lineIndex> }`: a move from that position and the lines that use it.
+- `lines[]`: each line with its `plies`, in order, pointing at the shared edges.
+
+Because nodes are keyed by position, transpositions merge, and notes and mistakes written once apply everywhere.
+
+`buildBook(built, color)` merges all courses for one colour into `Map<positionKey, [{ opening, edge, node }]>`. Game analysis uses it to recognise any book position regardless of course.
+
+## Training rounds
+
+`core/session.js` defines `Round`: a walk through the tree restricted to a set of allowed line indices.
+
+- At the opponent's turn, `next()` picks an edge among allowed lines, weighted towards lines not yet covered in the session (`pickOpponentEdge`).
+- At the student's turn, `next()` returns the one repertoire edge, and `attempt(from, to)` classifies the student's move as correct, a known mistake, or simply wrong.
+- `play(edge)` applies a move and narrows the allowed lines to those that contain it.
+- A round ends when no allowed line continues. `reached()` returns the lines that end at the final position, which is what the SRS records.
+
+Learn and Drill use one line per round. Spar uses all chosen lines in every round, so the student cannot know which line is coming. Drills from games start a round at a FEN taken from the game.
+
+## State
+
+`core/store.js` keeps one versioned object in `localStorage` under `chessboost:v1`:
+
+- `srs`: `{ "<openingId>/<lineId>": { box, due, reps, lapses, last } }`
+- `settings`, `profile.chesscom`, `activity` (per local date), `recent`, `pro`
+
+All writes go through `update(fn)`; subscribers re-render chrome (the due badge, the Pro card). When you change the shape, bump `version` and migrate in `load()`.
+
+## Game insights
+
+`analyseGames(games, user, books)` walks each game from the start. At every position it checks the book for the player's colour:
+
+- the move is in the book: continue;
+- the position is in the book but the player chose another move: a **deviation** (grouped by position and move, counted across games);
+- the position is in the book but the opponent chose another move: a **surprise** (a gap in the course content);
+- the position is not in the book: the course line has ended.
+
+## Routing
+
+Plain hashes: `#home`, `#openings`, `#opening-<id>`, `#session`, `#train`, `#games`, `#pro`, `#preferences`. `#session` reads its plan from `ctx.session`; after a reload it shows an empty state.
+
+## Known limits
+
+- Progress is local to the browser until accounts exist (ROADMAP).
+- The Chess.com API is called from the browser. It allows cross-origin requests, but sandboxed previews block outside requests, so the import only works on a real domain.

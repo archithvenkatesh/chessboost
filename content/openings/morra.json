@@ -1,0 +1,96 @@
+{
+  "id": "morra",
+  "name": "Smith-Morra Gambit",
+  "side": "w",
+  "eco": "B21",
+  "group": "e4",
+  "family": "1.e4 c5",
+  "level": "Beginner",
+  "styles": [
+    "Gambit",
+    "Aggressive"
+  ],
+  "popularity": 9,
+  "intro": 5,
+  "summary": "Sacrifice a pawn against the Sicilian for fast, open attacking play.",
+  "plan": "Give a pawn for a big lead in development. Pieces go to c4, f3, c3, e2 and d1, with rooks on the c- and d-files. Watch for Black’s ...Ng4 and ...Nd4 tricks.",
+  "ideas": [
+    "Give a pawn for a big lead in development.",
+    "Put pieces on c4, f3, c3 and e2, and rooks on the c- and d-files.",
+    "Watch for Black’s ...Ng4 and ...Nd4 tricks against h2."
+  ],
+  "lines": [
+    {
+      "id": "classical-6-e6",
+      "name": "Classical: 6...e6",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "The standard setup: Bc4, O-O, Qe2, Rd1 and Be3.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"c5"},
+        {"san":"d4"},
+        {"san":"cxd4"},
+        {"san":"c3","note":"The Morra Gambit: a pawn for rapid development and open lines."},
+        {"san":"dxc3"},
+        {"san":"Nxc3","note":"Recapturing develops the knight. White now leads in development by two or three moves."},
+        {"san":"Nc6"},
+        {"san":"Nf3"},
+        {"san":"d6"},
+        {"san":"Bc4","note":"The bishop aims at f7 and e6, the sore spots in Black's camp."},
+        {"san":"e6","note":"Black closes the diagonal."},
+        {"san":"O-O"},
+        {"san":"Nf6"},
+        {"san":"Qe2","note":"Prepares Rd1, putting pressure on the backward d6-pawn. Watch out for ...Ng4 and ...Nd4 tricks: never play h3 automatically if a knight lands on g4, because ...Nd4 hits the queen and ...Qh2 mate can follow.","mistakes":[{"san":"e5","kind":"dubious","why":"Pushing now lets Black trade queens: after ...dxe5 Qxd8+ Kxd8 White is a pawn down in an endgame, the worst outcome for a gambit.","punish":["dxe5","Qxd8+","Kxd8"]}]},
+        {"san":"Be7"},
+        {"san":"Rd1","note":"The rook lines up against d6."},
+        {"san":"e5","note":"Black blocks the centre and gives the d5-square."},
+        {"san":"h3","note":"Keeps the bishop and knight off g4."},
+        {"san":"O-O"},
+        {"san":"Be3","note":"White has active pieces and the d5-square as compensation for the pawn."}
+      ]
+    },
+    {
+      "id": "declined-3-nf6",
+      "name": "Declined: 3...Nf6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black declines. The game turns into an Alapin structure.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"c5"},
+        {"san":"d4"},
+        {"san":"cxd4"},
+        {"san":"c3"},
+        {"san":"Nf6","note":"Black declines and attacks e4."},
+        {"san":"e5","note":"Gains space with tempo on the knight."},
+        {"san":"Nd5"},
+        {"san":"cxd4","note":"Takes back and keeps a big pawn centre."},
+        {"san":"d6","note":"Black hits e5 at once."},
+        {"san":"Nf3","note":"Defends e5 and develops."},
+        {"san":"Nc6"},
+        {"san":"Bc4","note":"Hits the d5-knight."},
+        {"san":"Nb6"},
+        {"san":"Bb5","note":"Pins the c6-knight and keeps pressure on e5."}
+      ]
+    },
+    {
+      "id": "declined-3-d3",
+      "name": "Declined: 3...d3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black returns the pawn. Take it and gain space with c4.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"c5"},
+        {"san":"d4"},
+        {"san":"cxd4"},
+        {"san":"c3"},
+        {"san":"d3","note":"Black gives the pawn back to stop White's fast development."},
+        {"san":"Bxd3","note":"Recaptures with a developing move."},
+        {"san":"Nc6"},
+        {"san":"c4","note":"A Maróczy-style bind: White controls d5."}
+      ]
+    }
+  ]
+}

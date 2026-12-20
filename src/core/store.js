@@ -1,0 +1,58 @@
+/**
+ * App state persisted in localStorage. One versioned object; every write goes through update().
+ * Keys of srs cards are "<openingId>/<lineId>", so they survive content edits that reorder lines.
+ */
+const KEY = 'chessboost:v1';
+const listeners = new Set();
+
+const DEFAULTS = () => ({
+  version: 1,
+  pro: false,
+  srs: {},                 // { "italian/giuoco-pianissimo-main-line": Card }
+  settings: { board: 'slate', coords: true, speed: 'normal', sound: false },
+  profile: { chesscom: '' },
+  activity: {},            // { "2026-12-19": movesPlayed }
+  recent: [],              // opening ids, most recent first
+});
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return DEFAULTS();
+    const s = JSON.parse(raw);
+    const d = DEFAULTS();
+    return { ...d, ...s, settings: { ...d.settings, ...(s.settings || {}) }, profile: { ...d.profile, ...(s.profile || {}) } };
+  } catch { return DEFAULTS(); }
+}
+
+let state = load();
+
+export const get = () => state;
+export function update(fn) {
+  const next = structuredClone(state);
+  fn(next);
+  state = next;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage unavailable: keep in memory */ }
+  listeners.forEach(l => l(state));
+}
+export const subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
+export function reset() { update(s => Object.assign(s, DEFAULTS())); }
+
+/** Local calendar date, never UTC. */
+export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+export function logActivity(moves = 1) {
+  update(s => { const t = today(); s.activity[t] = (s.activity[t] || 0) + moves; });
+}
+
+/** Consecutive days with activity, ending today or yesterday. */
+export function streak(s = state) {
+  let n = 0; const d = new Date();
+  if (!s.activity[today(d)]) d.setDate(d.getDate() - 1);
+  while (s.activity[today(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+export function touchRecent(id) {
+  update(s => { s.recent = [id, ...s.recent.filter(x => x !== id)].slice(0, 8); });
+}

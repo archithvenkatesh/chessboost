@@ -1,0 +1,206 @@
+{
+  "id": "opengames",
+  "name": "Beating 1...e5 Sidelines",
+  "side": "w",
+  "eco": "C40–C42",
+  "group": "e4",
+  "family": "1.e4 e5 2.Nf3",
+  "level": "Beginner",
+  "styles": [
+    "Tricky",
+    "Practical"
+  ],
+  "popularity": 9,
+  "intro": 3,
+  "summary": "Punish the Petrov, Philidor, Latvian, Damiano and Stafford with clear, safe lines.",
+  "plan": "After 2.Nf3, Black sometimes avoids 2...Nc6. Most of these sidelines are slightly worse for Black, so the plan is to take the centre, develop and avoid the traps that make them dangerous.",
+  "ideas": [
+    "Know the one trap in each line and you will win many games quickly.",
+    "Against gambits, return material if it speeds up development.",
+    "Keep the centre and develop: most sidelines leave Black behind in development."
+  ],
+  "lines": [
+    {
+      "id": "petrov-5-nc3-main-line",
+      "name": "Petrov: 5.Nc3 main line",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Trade knights on c3 and castle queenside.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nf3"},
+        {"san":"Nf6","note":"The Petrov: Black counter-attacks instead of defending e5."},
+        {"san":"Nxe5","note":"Take the pawn. Black must be careful about copying with ...Nxe4."},
+        {"san":"d6","note":"Correct: first kick the knight."},
+        {"san":"Nf3","note":"The knight retreats. Now Black can take on e4.","mistakes":[{"san":"Nxf7","kind":"dubious","why":"The Cochrane Gambit gives a knight for a pawn. It can work in blitz, but Black's king walks to safety and Black is simply better.","punish":["Kxf7"]}]},
+        {"san":"Nxe4"},
+        {"san":"Nc3","note":"Offers a knight trade that leaves White with quick development."},
+        {"san":"Nxc3"},
+        {"san":"dxc3","note":"Recapturing towards the centre opens the d-file and the c1-bishop."},
+        {"san":"Be7"},
+        {"san":"Be3"},
+        {"san":"Nc6"},
+        {"san":"Qd2"},
+        {"san":"Be6"},
+        {"san":"O-O-O","note":"White castles queenside and plans a kingside pawn storm with h4 and g4."}
+      ]
+    },
+    {
+      "id": "petrov-punishing-3-nxe4",
+      "name": "Petrov: punishing 3...Nxe4",
+      "chapter": "Traps",
+      "free": true,
+      "idea": "Qe2 exploits Black’s copycat move.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nf3"},
+        {"san":"Nf6"},
+        {"san":"Nxe5"},
+        {"san":"Nxe4","note":"Copying White is a mistake."},
+        {"san":"Qe2","note":"The threat is Qxe4. If Black retreats with ...Nf6??, Nc6+ is a discovered check that wins Black's queen."},
+        {"san":"Qe7","note":"The only good defence."},
+        {"san":"Qxe4","note":"Takes the knight. Black wins the piece back with ...d6, because the e5-knight is pinned to White's queen."},
+        {"san":"d6"},
+        {"san":"d4","note":"Defends the pinned knight."},
+        {"san":"dxe5"},
+        {"san":"dxe5","note":"White is a pawn up, and Black's queen will have to move again."}
+      ]
+    },
+    {
+      "id": "philidor-lion-setup",
+      "name": "Philidor: Lion setup",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Develop naturally and gain space with a4.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nf3"},
+        {"san":"d6","note":"The Philidor: solid but passive."},
+        {"san":"d4","note":"Strike the centre while Black is cramped."},
+        {"san":"Nf6"},
+        {"san":"Nc3"},
+        {"san":"Nbd7","note":"The Lion setup: Black holds e5 with pieces."},
+        {"san":"Bc4","note":"Aims at f7."},
+        {"san":"Be7"},
+        {"san":"O-O"},
+        {"san":"O-O"},
+        {"san":"Re1"},
+        {"san":"c6"},
+        {"san":"a4","note":"Stops ...b5, which would gain space and hit the bishop."}
+      ]
+    },
+    {
+      "id": "philidor-punishing-3-nd7",
+      "name": "Philidor: punishing 3...Nd7",
+      "chapter": "Traps",
+      "free": false,
+      "idea": "Bc4 hits f7. If ...Ngf6, a combination wins the queen.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nf3"},
+        {"san":"d6"},
+        {"san":"d4"},
+        {"san":"Nd7","note":"Natural, but inaccurate."},
+        {"san":"Bc4","note":"Hits f7 at once."},
+        {"san":"Ngf6","note":"A mistake. Black's position cannot cope with the pressure on f7."},
+        {"san":"dxe5"},
+        {"san":"Nxe5"},
+        {"san":"Nxe5"},
+        {"san":"dxe5"},
+        {"san":"Bxf7+","note":"The bishop sacrifice deflects the king."},
+        {"san":"Kxf7"},
+        {"san":"Qxd8","note":"The d-file is open, so White wins the queen."}
+      ]
+    },
+    {
+      "id": "latvian-gambit",
+      "name": "Latvian Gambit",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Take on e5, play d4 and Nc4, and develop.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nf3"},
+        {"san":"f5","note":"The Latvian Gambit: a risky counter-attack."},
+        {"san":"Nxe5","note":"Grab the centre pawn."},
+        {"san":"Qf6"},
+        {"san":"d4","note":"Defends the knight with a pawn."},
+        {"san":"d6"},
+        {"san":"Nc4","note":"The knight retreats to a safe square."},
+        {"san":"fxe4"},
+        {"san":"Nc3","note":"Develops and attacks e4."},
+        {"san":"Qg6"},
+        {"san":"f3","note":"Opens lines and challenges e4. White is clearly better."}
+      ]
+    },
+    {
+      "id": "damiano-punishing-3-fxe5",
+      "name": "Damiano: punishing 3...fxe5",
+      "chapter": "Traps",
+      "free": false,
+      "idea": "Sacrifice on e5 and hunt the king.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nf3"},
+        {"san":"f6","note":"The Damiano Defence: this weakens Black's king."},
+        {"san":"Nxe5","note":"Sacrifice the knight."},
+        {"san":"fxe5","note":"Taking loses."},
+        {"san":"Qh5+"},
+        {"san":"Ke7"},
+        {"san":"Qxe5+"},
+        {"san":"Kf7"},
+        {"san":"Bc4+","note":"The king is in the open."},
+        {"san":"d5"},
+        {"san":"Bxd5+"},
+        {"san":"Kg6"},
+        {"san":"h4","note":"Threatens h5 mate."},
+        {"san":"h5"},
+        {"san":"Bxb7","note":"White wins the rook on a8 with a winning attack."}
+      ]
+    },
+    {
+      "id": "damiano-3-qe7",
+      "name": "Damiano: 3...Qe7",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black’s best defence. Retreat and develop.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nf3"},
+        {"san":"f6"},
+        {"san":"Nxe5"},
+        {"san":"Qe7","note":"Black's best: the queen attacks the e5-knight and will win back the e4-pawn."},
+        {"san":"Nf3","note":"Retreat the knight."},
+        {"san":"Qxe4+"},
+        {"san":"Be2","note":"White is ahead in development and Black's queen is exposed."}
+      ]
+    },
+    {
+      "id": "stafford-gambit-safe-setup",
+      "name": "Stafford Gambit: safe setup",
+      "chapter": "Traps",
+      "free": true,
+      "idea": "Play d3 and Be2. Never play Bg5 here.",
+      "moves": [
+        {"san":"e4"},
+        {"san":"e5"},
+        {"san":"Nf3"},
+        {"san":"Nf6"},
+        {"san":"Nxe5"},
+        {"san":"Nc6","note":"The Stafford Gambit: Black gives a pawn for traps."},
+        {"san":"Nxc6"},
+        {"san":"dxc6"},
+        {"san":"d3","note":"Solid: e4 is protected and the c1-bishop can come out.","mistakes":[{"san":"e5","kind":"dubious","why":"Natural, but after ...Ne4 the natural d3 runs into ...Bc5!, and dxe4?? Bxf2+ Ke2 Bg4+ wins the queen.","punish":["Ne4","d3","Bc5","dxe4","Bxf2+","Ke2","Bg4+","Kxf2","Qxd1"]}]},
+        {"san":"Bc5"},
+        {"san":"Be2","note":"Covers g4, the key square for Black's tricks. Next come c3, Nd2 and castling, and White is simply a pawn up.","mistakes":[{"san":"Bg5","kind":"mistake","why":"The most famous trap. ...Nxe4! leaves the queen, and after Bxd8 Bxf2+ Ke2 Bg4 is mate.","punish":["Nxe4","Bxd8","Bxf2+","Ke2","Bg4#"]}]}
+      ]
+    }
+  ]
+}
