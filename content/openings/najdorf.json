@@ -15,8 +15,8 @@
   "summary": "The sharpest weapon against 1.e4, with lines against every anti-Sicilian.",
   "plan": "After 5...a6 Black keeps the b5-square under control and waits to choose between ...e5 and ...e6. Counterplay comes on the queenside with ...b5, ...Rc8 and pressure on c3.",
   "ideas": [
-    "...a6 controls b5 and keeps the choice between ...e5 and ...e6 open.",
-    "Queenside counterplay with ...b5, ...Rc8 and pressure on c3.",
+    "..a6 controls b5 and keeps the choice between ..e5 and ..e6 open.",
+    "Queenside counterplay with ..b5, ..Rc8 and pressure on c3.",
     "In opposite-side castling races, speed matters more than material."
   ],
   "lines": [
@@ -834,7 +834,7 @@
       "chapter": "Anti-Sicilians",
       "free": false,
       "idea": "A French Advance without your bad bishop.",
-      "plan": "A French Advance without your bad bishop. Play ...Be7, ...O-O and ...f6 to break the centre.",
+      "plan": "Play ...Be7, ...O-O and ...f6 to break the centre.",
       "moves": [
         {
           "san": "e4"

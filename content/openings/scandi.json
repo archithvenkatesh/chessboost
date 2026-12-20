@@ -16,7 +16,7 @@
   "plan": "Take on d5 and bring the queen to a5. Then play ...Nf6, ...c6, ...Bf5 and ...e6 for a solid, active setup with no weaknesses.",
   "ideas": [
     "Challenge e4 on move one and avoid long theory.",
-    "Park the queen on a5, then play ...Nf6, ...c6, ...Bf5 and ...e6.",
+    "Park the queen on a5, then play ..Nf6, ..c6, ..Bf5 and ..e6.",
     "The setup is solid and has no weaknesses."
   ],
   "lines": [
@@ -297,7 +297,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Same setup as always: ...Nbd7, ...Be7 or ...Bb4, and ...O-O.",
-      "plan": "Same setup as always: ...Nbd7, ...Be7 or ...Bb4, and ...O-O. Watch for discovered attacks on your queen.",
+      "plan": "Watch for discovered attacks on your queen.",
       "moves": [
         {
           "san": "e4"
@@ -356,7 +356,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "You have more space in the centre.",
-      "plan": "You have more space in the centre. Develop with ...Nc6, ...Nf6 and ...Bd6; your pawns on c5, d4 and e5 cramp White.",
+      "plan": "Develop with ...Nc6, ...Nf6 and ...Bd6; your pawns on c5, d4 and e5 cramp White.",
       "moves": [
         {
           "san": "e4"

@@ -16,9 +16,9 @@
   "plan": "2...Nf6 counterattacks e4 instead of defending e5. After 3.Nxe5 d6 4.Nf3 Nxe4 you reach a symmetrical, healthy position where precise development equalizes. You also learn the answers to 3.d4, 3.Nc3 and the Four Knights.",
   "ideas": [
     "Counterattack e4 instead of defending e5.",
-    "Never 3...Nxe4? 4.Qe2!: kick the e5 knight first with ...d6.",
-    "The e4 knight is your trump; support it with ...d5.",
-    "In the Four Knights lines, ...Bb4 and ...d5 give you active play."
+    "Never 3..Nxe4? 4.Qe2.: kick the e5 knight first with ..d6.",
+    "The e4 knight is your trump; support it with ..d5.",
+    "In the Four Knights lines, ..Bb4 and ..d5 give you active play."
   ],
   "lines": [
     {
@@ -49,7 +49,7 @@
         },
         {
           "san": "d6",
-          "note": "Kick the knight first. Never 3...Nxe4? 4.Qe2!, when your knight is pinned and you lose material."
+          "note": "Kick the knight first. Never 3..Nxe4? 4.Qe2, when your knight is pinned and you lose material."
         },
         {
           "san": "Nf3"
@@ -124,7 +124,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "White attacks on the kingside; you counter with ...c5, ...b5 and ...Qa5.",
-      "plan": "White attacks on the kingside; you counter with ...c5, ...b5 and ...Qa5. The position is roughly equal.",
+      "plan": "The position is roughly equal.",
       "moves": [
         {
           "san": "e4"
@@ -195,7 +195,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Qc7 or ...Qh4 and ...Rae8.",
-      "plan": "Play ...Qc7 or ...Qh4 and ...Rae8. White’s c3/d4 pawns can become targets.",
+      "plan": "White’s c3/d4 pawns can become targets.",
       "moves": [
         {
           "san": "e4"
@@ -282,7 +282,7 @@
       "chapter": "Main lines",
       "free": false,
       "idea": "Equal: develop with ...Bd6 or ...Be7, ...h6 and ...Re8.",
-      "plan": "Equal: develop with ...Bd6 or ...Be7, ...h6 and ...Re8. Your centre is a strength.",
+      "plan": "Your centre is a strength.",
       "moves": [
         {
           "san": "e4"
@@ -362,7 +362,7 @@
       "chapter": "Main lines",
       "free": false,
       "idea": "Play ...c5 or ...Rd8 and ...c6.",
-      "plan": "Play ...c5 or ...Rd8 and ...c6. White has the bishop pair, but your position is solid and easy to play.",
+      "plan": "White has the bishop pair, but your position is solid and easy to play.",
       "moves": [
         {
           "san": "e4"

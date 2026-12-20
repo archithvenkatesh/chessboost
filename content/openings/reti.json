@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "A Queen’s Gambit Accepted structure where you keep d2–d4 in reserve.",
-      "plan": "A Queen’s Gambit Accepted structure where you keep d2–d4 in reserve. Qe2, Nc3 and Rd1 build pressure in the centre.",
+      "plan": "Qe2, Nc3 and Rd1 build pressure in the centre.",
       "moves": [
         {
           "san": "Nf3",
@@ -92,7 +92,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "You gain time chasing Black’s queen.",
-      "plan": "You gain time chasing Black’s queen. Be2, O-O and the f4 break give you a pleasant, active position.",
+      "plan": "Be2, O-O and the f4 break give you a pleasant, active position.",
       "moves": [
         {
           "san": "Nf3"
@@ -155,7 +155,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "A flexible Catalan-like position.",
-      "plan": "A flexible Catalan-like position. Nc3, Qe2 and Rd1, or cxd5 and d4 to create an isolated pawn for Black.",
+      "plan": "Nc3, Qe2 and Rd1, or cxd5 and d4 to create an isolated pawn for Black.",
       "moves": [
         {
           "san": "Nf3"

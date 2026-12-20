@@ -589,7 +589,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Prepare e3–e4 with Rfe1 or Rae1.",
-      "plan": "Prepare e3–e4 with Rfe1 or Rae1. When it lands, Black’s d5 pawn is under fire and your pieces get the centre.",
+      "plan": "When it lands, Black’s d5 pawn is under fire and your pieces get the centre.",
       "moves": [
         {
           "san": "d4"
@@ -665,7 +665,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Black’s ...c4 grabbed space but released the pressure on d4.",
-      "plan": "Black’s ...c4 grabbed space but released the pressure on d4. Undermine the chain with b3, or prepare e4. Your queen will come back to life on a3 or c2 later.",
+      "plan": "Undermine the chain with b3, or prepare e4. Your queen will come back to life on a3 or c2 later.",
       "moves": [
         {
           "san": "d4"
@@ -734,7 +734,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Against the King’s Indian setup, keep it compact: Re1, a4 and sometimes Bh2 + e4.",
-      "plan": "Against the King’s Indian setup, keep it compact: Re1, a4 and sometimes Bh2 + e4. Black’s ...e5 break is met by dxe5, opening the d-file for your rooks.",
+      "plan": "Black’s ...e5 break is met by dxe5, opening the d-file for your rooks.",
       "moves": [
         {
           "san": "d4"
@@ -804,7 +804,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "A queenless middlegame where your rook on the a-file and active bishops give a lasting edge.",
-      "plan": "A queenless middlegame where your rook on the a-file and active bishops give a lasting edge. Play Nc3, Bb5 and Ke2; target a7 and the c-file.",
+      "plan": "Play Nc3, Bb5 and Ke2; target a7 and the c-file.",
       "moves": [
         {
           "san": "d4"

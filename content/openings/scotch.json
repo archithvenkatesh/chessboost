@@ -16,7 +16,7 @@
   "plan": "Open the centre with d4 on move three, recapture with the knight, and use the open lines. Against ...Nf6 the Mieses line with Nxc6 and e5 gives White space and a lasting edge.",
   "ideas": [
     "Open the centre on move three so every piece gets an open line.",
-    "Against ...Nf6, trade on c6 and gain space with e5 and c4.",
+    "Against ..Nf6, trade on c6 and gain space with e5 and c4.",
     "Use the extra central space for quick, clear development."
   ],
   "lines": [
@@ -370,7 +370,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "You lead in development and control the centre.",
-      "plan": "You lead in development and control the centre. Push f4 and e5, or storm with h4–g4–g5. Black is solid but passive.",
+      "plan": "Push f4 and e5, or storm with h4–g4–g5. Black is solid but passive.",
       "moves": [
         {
           "san": "e4"

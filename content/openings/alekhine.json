@@ -16,9 +16,9 @@
   "plan": "1...Nf6 attacks e4 immediately and invites e4–e5. White gains space with tempo, but every advanced pawn is also a target. You strike back with ...d6, ...Bg4, ...Nc6 and ...e6, hitting the centre from all sides.",
   "ideas": [
     "Provoke White’s pawns forward, then attack them.",
-    "...d6 challenges the e5 pawn immediately.",
-    "...Bg4 pins the f3 knight, which defends d4 and e5.",
-    "In the Four Pawns, ...dxe5, ...Nc6 and ...Bf5 hit the centre from all sides."
+    "..d6 challenges the e5 pawn immediately.",
+    "..Bg4 pins the f3 knight, which defends d4 and e5.",
+    "In the Four Pawns, ..dxe5, ..Nc6 and ..Bf5 hit the centre from all sides."
   ],
   "lines": [
     {
@@ -102,7 +102,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Pressure d4 with ...Nc6, ...e5 and ...Bg4.",
-      "plan": "Pressure d4 with ...Nc6, ...e5 and ...Bg4. White’s c4 pawn is also a target for ...Na5 or ...Nb6.",
+      "plan": "White’s c4 pawn is also a target for ...Na5 or ...Nb6.",
       "moves": [
         {
           "san": "e4"
@@ -168,7 +168,7 @@
       "chapter": "Main lines",
       "free": false,
       "idea": "Castle, then hit the centre with ...f6 or ...Bg4 and ...Nb4.",
-      "plan": "Castle, then hit the centre with ...f6 or ...Bg4 and ...Nb4. White’s big centre is also a big target.",
+      "plan": "White’s big centre is also a big target.",
       "moves": [
         {
           "san": "e4"
@@ -239,7 +239,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "An open position with equal material.",
-      "plan": "An open position with equal material. Develop quickly with ...Nc6, ...Bf5 and ...Qd7, and castle long.",
+      "plan": "Develop quickly with ...Nc6, ...Bf5 and ...Qd7, and castle long.",
       "moves": [
         {
           "san": "e4"
@@ -260,7 +260,7 @@
         },
         {
           "san": "d4",
-          "note": "Counterattack with tempo!"
+          "note": "Counterattack with tempo"
         },
         {
           "san": "exf6"

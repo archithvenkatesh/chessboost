@@ -15,8 +15,8 @@
   "summary": "The solid classical answer to 1.d4. Rock-solid centre, clear plans.",
   "plan": "Hold the d5-pawn with ...e6, develop with ...Nf6, ...Be7 and ...O-O, then free the position with ...b6 and ...c5, or with ...dxc4 and ...c5.",
   "ideas": [
-    "Hold d5 with ...e6 and develop calmly.",
-    "Free the game with ...b6 and ...c5, or with ...dxc4 and ...c5.",
+    "Hold d5 with ..e6 and develop calmly.",
+    "Free the game with ..b6 and ..c5, or with ..dxc4 and ..c5.",
     "Trade pieces when cramped; the QGD rewards patience."
   ],
   "lines": [
@@ -433,7 +433,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...c5 to free your game, or ...Re8, ...c6 and ...Nd7.",
-      "plan": "Play ...c5 to free your game, or ...Re8, ...c6 and ...Nd7. The bishop pair and solid structure make you comfortable.",
+      "plan": "The bishop pair and solid structure make you comfortable.",
       "moves": [
         {
           "san": "d4",
@@ -511,7 +511,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Defend against the minority attack with ...a5 or ...Ne4, and look for ...Ne4 and ...f5 kingside play.",
-      "plan": "Defend against the minority attack with ...a5 or ...Ne4, and look for ...Ne4 and ...f5 kingside play. White’s e4 break is met by ...dxe4.",
+      "plan": "White’s e4 break is met by ...dxe4.",
       "moves": [
         {
           "san": "d4"
@@ -588,7 +588,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Re8, ...e5 and ...d4 to activate your pieces.",
-      "plan": "Play ...Re8, ...e5 and ...d4 to activate your pieces. You have an isolated pawn but very active play.",
+      "plan": "You have an isolated pawn but very active play.",
       "moves": [
         {
           "san": "d4"

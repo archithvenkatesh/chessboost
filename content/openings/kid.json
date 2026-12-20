@@ -15,8 +15,8 @@
   "summary": "Let White build a centre, then attack it and the kingside.",
   "plan": "Fianchetto, castle, and hit the centre with ...e5. When White closes the centre with d5, the ...f5–f4–g5 pawn storm is Black’s main plan.",
   "ideas": [
-    "Let White build a big centre, then strike it with ...e5.",
-    "When White closes the centre with d5, storm the kingside with ...f5, ...f4 and ...g5.",
+    "Let White build a big centre, then strike it with ..e5.",
+    "When White closes the centre with d5, storm the kingside with ..f5, ..f4 and ..g5.",
     "The g7-bishop becomes a monster once the centre opens."
   ],
   "lines": [
@@ -570,7 +570,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "Play ...Nbd7, ...Qb6 or ...a6 and ...b5.",
-      "plan": "Play ...Nbd7, ...Qb6 or ...a6 and ...b5. Your pieces are active and White’s king isn’t safe yet.",
+      "plan": "Your pieces are active and White’s king isn’t safe yet.",
       "moves": [
         {
           "san": "d4"

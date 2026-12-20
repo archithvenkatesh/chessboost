@@ -15,9 +15,9 @@
   "summary": "Give White a big centre, then attack it with pieces. The sharpest, most concrete answer to 1.d4, Kasparov’s and Carlsen’s choice.",
   "plan": "After 1.d4 Nf6 2.c4 g6 3.Nc3 d5 you challenge the centre at once. In the Exchange Variation White builds c3–d4–e4, and you hit it with ...c5, ...Bg7, ...Nc6 and ...Bg4. Your g7 bishop and quick piece play are the stars.",
   "ideas": [
-    "...d5 challenges c4 and invites White to build a centre.",
-    "...c5 + ...Bg7 + ...Nc6: three pieces hitting d4.",
-    "...Bg4 pins the knight that defends d4.",
+    "..d5 challenges c4 and invites White to build a centre.",
+    "..c5 + ..Bg7 + ..Nc6: three pieces hitting d4.",
+    "..Bg4 pins the knight that defends d4.",
     "Material is often traded for activity; the a2 pawn is a frequent prize."
   ],
   "lines": [
@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "White has central pressure and activity for the pawn.",
-      "plan": "White has central pressure and activity for the pawn. Play ...Bg4, ...Nc6 and ...Rd8 to hit d4; your a-pawn wins endgames.",
+      "plan": "Play ...Bg4, ...Nc6 and ...Rd8 to hit d4; your a-pawn wins endgames.",
       "moves": [
         {
           "san": "d4",
@@ -118,7 +118,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Trade White’s light-squared bishop with ...Bc4, put a rook on c8 and pressure d4.",
-      "plan": "Trade White’s light-squared bishop with ...Bc4, put a rook on c8 and pressure d4. White’s d4–d5 push is the main danger.",
+      "plan": "White’s d4–d5 push is the main danger.",
       "moves": [
         {
           "san": "d4"
@@ -215,7 +215,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Bb7 and ...Nbd7, pressure e4 and d4.",
-      "plan": "Play ...Bb7 and ...Nbd7, pressure e4 and d4. Your queenside space gives you a comfortable game.",
+      "plan": "Your queenside space gives you a comfortable game.",
       "moves": [
         {
           "san": "d4"
@@ -287,7 +287,7 @@
       "chapter": "Main lines",
       "free": false,
       "idea": "Win back c5 with ...Qxc5, then develop with ...Nc6 and ...Rd8.",
-      "plan": "Win back c5 with ...Qxc5, then develop with ...Nc6 and ...Rd8. Your bishop on g7 dominates the long diagonal.",
+      "plan": "Your bishop on g7 dominates the long diagonal.",
       "moves": [
         {
           "san": "d4"
@@ -352,7 +352,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "Play ...Nc6, ...cxd4 and ...Nb6.",
-      "plan": "Play ...Nc6, ...cxd4 and ...Nb6. Pressure d4 and fight for the long diagonal.",
+      "plan": "Pressure d4 and fight for the long diagonal.",
       "moves": [
         {
           "san": "d4"

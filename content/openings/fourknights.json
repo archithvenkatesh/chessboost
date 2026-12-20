@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "You have the bishop pair and central control.",
-      "plan": "You have the bishop pair and central control. Typical plans: Bf1 to cover the king, a4–a5 on the queenside, and Nh4–f5 ideas.",
+      "plan": "Typical plans: Bf1 to cover the king, a4–a5 on the queenside, and Nh4–f5 ideas.",
       "moves": [
         {
           "san": "e4",
@@ -117,7 +117,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Your pieces are better coordinated.",
-      "plan": "Your pieces are better coordinated. Typical plans: Bg5 or Be3, Qd2 and Rad1, keeping the centre under control.",
+      "plan": "Typical plans: Bg5 or Be3, Qd2 and Rad1, keeping the centre under control.",
       "moves": [
         {
           "san": "e4"
@@ -192,7 +192,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "You have more space and the half-open d-file.",
-      "plan": "You have more space and the half-open d-file. Avoid trades so Black stays cramped; Bf4, Qd2 and Rad1 build up nicely.",
+      "plan": "Avoid trades so Black stays cramped; Bf4, Qd2 and Rad1 build up nicely.",
       "moves": [
         {
           "san": "e4"
@@ -262,7 +262,7 @@
       "chapter": "Traps",
       "free": false,
       "idea": "After the rook moves, Be7 forks the f8 rook and the c5 knight.",
-      "plan": "After the rook moves, Be7 forks the f8 rook and the c5 knight. You come out an exchange up in a simple endgame.",
+      "plan": "You come out an exchange up in a simple endgame.",
       "moves": [
         {
           "san": "e4"
@@ -305,7 +305,7 @@
         },
         {
           "san": "O-O",
-          "note": "A natural move, and a mistake! Black loses material by force."
+          "note": "A natural move, and a mistake Black loses material by force."
         },
         {
           "san": "Bxc6",
@@ -344,7 +344,7 @@
         },
         {
           "san": "Nd3",
-          "note": "The key move! The knight on e4 is attacked twice, and f2–f3 will trap it."
+          "note": "The key move The knight on e4 is attacked twice, and f2–f3 will trap it."
         },
         {
           "san": "f5"

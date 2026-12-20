@@ -15,9 +15,9 @@
   "summary": "Solid, reliable and full of ideas. Get the c8-bishop out before ...e6.",
   "plan": "Support ...d5 with ...c6, develop the light-squared bishop to f5 or g4 before playing ...e6, then challenge White’s centre with ...c5 or ...e5.",
   "ideas": [
-    "Support ...d5 with ...c6 and keep a sound pawn structure.",
-    "Develop the c8-bishop before ...e6 locks it in.",
-    "Hit White’s centre with ...c5, or with ...e5 when it is safe."
+    "Support ..d5 with ..c6 and keep a sound pawn structure.",
+    "Develop the c8-bishop before ..e6 locks it in.",
+    "Hit White’s centre with ..c5, or with ..e5 when it is safe."
   ],
   "lines": [
     {
@@ -659,7 +659,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Nb6 to hit the c4 bishop, ...Nf5 to blockade, and castle long or keep the king in the centre.",
-      "plan": "Play ...Nb6 to hit the c4 bishop, ...Nf5 to blockade, and castle long or keep the king in the centre. White’s h4 and e5 pawns are long-term targets.",
+      "plan": "White’s h4 and e5 pawns are long-term targets.",
       "moves": [
         {
           "san": "e4"
@@ -733,7 +733,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "White has the bishop pair, but your position is very solid.",
-      "plan": "White has the bishop pair, but your position is very solid. Play ...Nf6, ...Be7 and ...O-O, then ...c5 or ...Qd5 to challenge the centre.",
+      "plan": "Play ...Nf6, ...Be7 and ...O-O, then ...c5 or ...Qd5 to challenge the centre.",
       "moves": [
         {
           "san": "e4"

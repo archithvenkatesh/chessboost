@@ -15,9 +15,9 @@
   "summary": "A solid counter-punching defence built on ...e6, ...d5 and pressure on d4.",
   "plan": "Answer e4 with ...e6 and ...d5. When White gains space with e5, attack the base of the chain on d4 with ...c5, ...Nc6, ...Qb6 and a knight on f5.",
   "ideas": [
-    "Meet e4 with ...e6 and ...d5, and challenge the centre at once.",
+    "Meet e4 with ..e6 and ..d5, and challenge the centre at once.",
     "When White plays e5, attack the base of the chain on d4.",
-    "Use ...c5, ...Nc6, ...Qb6 and a knight on f5 to pile up on d4."
+    "Use ..c5, ..Nc6, ..Qb6 and a knight on f5 to pile up on d4."
   ],
   "lines": [
     {
@@ -717,7 +717,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "Play ...Nc6 (or ...Nd7), ...Qd7 and ...Rae8.",
-      "plan": "Play ...Nc6 (or ...Nd7), ...Qd7 and ...Rae8. Equal and easy to play, trade into a pleasant endgame or play for ...c5.",
+      "plan": "Equal and easy to play, trade into a pleasant endgame or play for ...c5.",
       "moves": [
         {
           "san": "e4"

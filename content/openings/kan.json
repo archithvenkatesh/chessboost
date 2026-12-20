@@ -15,10 +15,10 @@
   "summary": "A low-theory, flexible Sicilian: ...e6 and ...a6 keep your pieces fluid, then the Hedgehog squeeze or quick queenside play.",
   "plan": "In the Kan you delay committing your pieces. ...e6 and ...a6 control key squares (d5, b5) and let you decide later between ...Qc7, ...Nf6, ...Bc5 and the Hedgehog setup with ...b6 and ...Bb7. It’s a Sicilian you can learn quickly but play for life.",
   "ideas": [
-    "...e6 + ...a6 control d5 and b5 and keep options open.",
-    "...Qc7 eyes c3, e5 and h2.",
-    "The Hedgehog setup (...b6, ...Bb7, ...d6) waits for the right ...b5 or ...d5 break.",
-    "Against c4 setups, ...Qc7 and ...b6 keep everything compact."
+    "..e6 + ..a6 control d5 and b5 and keep options open.",
+    "..Qc7 eyes c3, e5 and h2.",
+    "The Hedgehog setup (..b6, ..Bb7, ..d6) waits for the right ..b5 or ..d5 break.",
+    "Against c4 setups, ..Qc7 and ..b6 keep everything compact."
   ],
   "lines": [
     {
@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Nc6, ...Bd7 and ...b5 or ...e5.",
-      "plan": "Play ...Nc6, ...Bd7 and ...b5 or ...e5. The g7 bishop makes White’s d4 and e5 squares hard to use.",
+      "plan": "The g7 bishop makes White’s d4 and e5 squares hard to use.",
       "moves": [
         {
           "san": "e4",
@@ -189,7 +189,7 @@
       "chapter": "Main lines",
       "free": false,
       "idea": "Play ...Nc6, ...b5 and ...Bb7.",
-      "plan": "Play ...Nc6, ...b5 and ...Bb7. Your king castles short when White’s attack is contained.",
+      "plan": "Your king castles short when White’s attack is contained.",
       "moves": [
         {
           "san": "e4"
