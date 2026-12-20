@@ -23,6 +23,7 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 | Re-pick free lines (6 to 8 per course) | `npm run free-lines -- --write` |
 | Set line plans and see their arrows | `npm run add-plans -- content/drafts/<file>.txt` then `--write` |
 | Put lines in chapter order | `npm run order-lines` |
+| Rebuild the piece sets after changing `assets/pieces/` | `node scripts/build-pieces.mjs` |
 | Engine-check only some lines | `node scripts/engine-check.mjs <course> --lines id,id` |
 | Import Sai's Mainline lines | `node scripts/import-mainline.mjs /path/to/mainline --write` |
 | Regenerate the full line list | `npm run index` (writes `docs/LINES.md`; CI fails if it is stale) |

@@ -11,14 +11,14 @@ import { raw } from './dom.js';
 let seq = 0;
 const COLORS = { g: 'var(--arrow-good)', r: 'var(--arrow-bad)', b: 'var(--arrow-hint)' };
 
-export function staticBoard(fen, orient = 'w', cls = 'thumb', arrows = []) {
+export function staticBoard(fen, orient = 'w', cls = 'thumb', arrows = [], opt = {}) {
   const c = new Chess(fen);
   let s = '';
   const cell = sq => { const f = sq & 7, r = sq >> 3; return orient === 'w' ? [f, 7 - r] : [7 - f, r]; };
   for (let i = 0; i < 64; i++) {
     const f = i & 7, r = i >> 3, col = orient === 'w' ? f : 7 - f, row = orient === 'w' ? 7 - r : r;
     s += `<rect x="${col}" y="${row}" width="1" height="1" class="${(f + r) % 2 ? 'l' : 'd'}"/>`;
-    if (c.b[i]) s += `<image href="${pieceSrc(c.b[i])}" x="${col}" y="${row}" width="1" height="1"/>`;
+    if (c.b[i]) s += `<image href="${pieceSrc(c.b[i], opt.pieces)}" x="${col}" y="${row}" width="1" height="1"/>`;
   }
   for (const a of arrows) {
     if (a.ring) { const [cx, cy] = cell(a.from); s += `<circle cx="${cx + .5}" cy="${cy + .5}" r=".43" fill="none" style="stroke:${COLORS[a.color || 'r']}" stroke-width=".09" opacity=".95"/>`; continue; }
@@ -27,7 +27,7 @@ export function staticBoard(fen, orient = 'w', cls = 'thumb', arrows = []) {
     const col = COLORS[a.color || 'g'];
     s += `<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" style="stroke:${col}" stroke-width=".15" stroke-linecap="round" opacity=".9"/><polygon points="${x2 - ux * .12},${y2 - uy * .12} ${hx - uy * .22},${hy + ux * .22} ${hx + uy * .22},${hy - ux * .22}" style="fill:${col}" opacity=".9"/>`;
   }
-  return raw(`<svg viewBox="0 0 8 8" class="${cls} sb" data-board="${get().settings.board}" role="img" aria-label="Chess position">${s}</svg>`);
+  return raw(`<svg viewBox="0 0 8 8" class="${cls} sb" data-board="${opt.board || get().settings.board}" role="img" aria-label="Chess position">${s}</svg>`);
 }
 
 export function createBoard(el, opts = {}) {
@@ -36,6 +36,7 @@ export function createBoard(el, opts = {}) {
   el.classList.add('board');
   el.dataset.board = get().settings.board;
   el.classList.toggle('nocoords', !get().settings.coords);
+  const showDests = get().settings.dests !== false, showLast = get().settings.lastmove !== false;
   el.innerHTML = `<div class="sqs"></div><div class="pcs"></div><svg class="arrows" viewBox="0 0 8 8"><defs>${Object.entries(COLORS).map(([k, c]) => `<marker id="ah${k}${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`).join('')}</defs><g></g></svg><div class="flash"></div>`;
   const sqs = el.querySelector('.sqs'), pcs = el.querySelector('.pcs'), arrowG = el.querySelector('.arrows g'), flash = el.querySelector('.flash');
   const cell = s => { const f = s & 7, r = s >> 3; return orient === 'w' ? [f, 7 - r] : [7 - f, r]; };
@@ -50,15 +51,17 @@ export function createBoard(el, opts = {}) {
     sqs.innerHTML = h;
   }
   function decorate() {
-    const dests = selected >= 0 ? chess.moves().filter(m => m.from === selected) : [];
+    const dests = selected >= 0 && showDests ? chess.moves().filter(m => m.from === selected) : [];
     const ks = chess.inCheck() ? chess.kingSq(chess.turn) : -1;
     for (const d of sqs.children) {
       const s = +d.dataset.s, dm = dests.find(m => m.to === s);
-      d.classList.toggle('last', !!last && (s === last[0] || s === last[1]));
-      d.classList.toggle('sel', s === selected || marks.includes(s));
+      d.classList.toggle('last', showLast && !!last && (s === last[0] || s === last[1]));
+      d.classList.toggle('sel', s === selected);
+      d.classList.toggle('mk', marks.includes(s));
+      d.classList.toggle('over', s === over);
       d.classList.toggle('check', s === ks);
-      d.classList.toggle('dot', !!dm && !dm.captured);
-      d.classList.toggle('cap', !!dm && !!dm.captured);
+      d.classList.toggle('hint-dot', !!dm && !dm.captured);
+      d.classList.toggle('hint-cap', !!dm && !!dm.captured);
     }
   }
   function place(o) { const [c, r] = cell(o.s); o.el.style.transform = `translate(${c * 100}%,${r * 100}%)`; }
@@ -97,15 +100,17 @@ export function createBoard(el, opts = {}) {
   };
   const own = s => { const p = chess.b[s]; return p && (p === p.toUpperCase() ? 'w' : 'b') === interactive; };
   const canGo = (f, t) => chess.moves().some(m => m.from === f && m.to === t);
-  let drag = null;
+  let drag = null, over = -1;
   el.addEventListener('pointerdown', e => {
     if (!interactive || chess.turn !== interactive || e.button > 0) return;
     const s = sqFromEvent(e); if (s < 0) return;
     if (selected >= 0 && s !== selected && canGo(selected, s)) { const f = selected; selected = -1; decorate(); opts.onMove && opts.onMove(f, s); return; }
     if (own(s)) {
+      // Pressing the selected piece again (without dragging it) clears the selection on release.
+      const again = s === selected;
       selected = s; decorate();
       const pc = pieces.find(o => o.s === s);
-      if (pc) { drag = { pc, s, moved: false, x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); }
+      if (pc) { drag = { pc, s, moved: false, again, x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); }
       e.preventDefault();
     } else { selected = -1; decorate(); }
   });
@@ -115,15 +120,18 @@ export function createBoard(el, opts = {}) {
     const r = el.getBoundingClientRect(), w = r.width / 8;
     drag.moved = true; drag.pc.el.classList.add('drag');
     drag.pc.el.style.transform = `translate(${e.clientX - r.left - w / 2}px,${e.clientY - r.top - w / 2}px)`;
+    const s = sqFromEvent(e), o = s >= 0 && s !== drag.s && canGo(drag.s, s) ? s : -1;
+    if (o !== over) { over = o; decorate(); }
   });
   el.addEventListener('pointerup', e => {
     if (!drag) return;
-    const d = drag; drag = null;
+    const d = drag; drag = null; over = -1;
     const s = sqFromEvent(e);
     if (d.moved && s >= 0 && s !== d.s && canGo(d.s, s)) { selected = -1; decorate(); drawPieces(true); opts.onMove && opts.onMove(d.s, s); return; }
-    drawPieces();
+    if (!d.moved && d.again) selected = -1;
+    decorate(); drawPieces();
   });
-  el.addEventListener('pointercancel', () => { if (drag) { drag = null; drawPieces(); } });
+  el.addEventListener('pointercancel', () => { if (drag) { drag = null; over = -1; decorate(); drawPieces(); } });
   drawSquares(); drawPieces(true); decorate();
 
   return {

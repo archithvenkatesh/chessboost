@@ -56,7 +56,14 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 - Colour is never the only signal: mistakes also say "Mistake" in text, correct moves say "Correct".
 - Respect `prefers-reduced-motion` (tokens.css turns transitions off).
 
-## Screens (v0.5)
+## Board
+
+- Highlights follow Chess.com: soft yellow on the last move (`--hl-last`) and the selected piece (`--hl-sel`), light grey dots for legal moves and a grey ring on capturable pieces (`--hl-dot`). Never use the accent green or anything dark for these: on a light square it reads as a hole in the board.
+- Clicking the selected piece again puts it down. Dragging shows a white frame on the square under the cursor.
+- Pieces: "Classic" is cburnett (the Wikipedia and Lichess set), "Modern" is Chessnut. Credits and licences are in `assets/pieces/README.md`; only add sets that allow commercial use, then run `node scripts/build-pieces.mjs`.
+- Boards: Green (default), Walnut, Steel, Slate. Preferences shows a live board to try them on.
+
+## Screens (v0.6)
 
 - First visit: Home says what the app does in one sentence, shows three steps (Pick an opening, Learn it move by move, Train it from memory) and one primary button, "Try a free lesson", which starts the Italian main line in Learn mode. Returning users see "Pick up where you left off" and the Continue strip instead.
 - Home is the catalog: a one-line header, a "Continue" strip once the user has started, filter chips and the opening cards, most popular first. There is no separate Openings page (`#openings` shows Home).
@@ -64,5 +71,8 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 - Learn and Train sit side by side on the course page. Train opens a picker: rows get check boxes (learned lines pre-selected) and a sticky "Train N lines in random order" button starts a drill of each chosen line from memory. Spar (opponent picks the line) sits next to it.
 - The end of every line shows "What's next": the line's plan as points, with arrows on the board for the moves it names (green: aim for, red: watch for). Clicking a move chip shows that arrow alone. Then Train it, Next line and Play on vs computer.
 - On phones the catalog is two cards per row and the hero buttons stack.
+- My games, first visit: one big username box (a Chess.com profile link works too), a PGN drop zone (files can also be dropped anywhere on the page), sample games, and a picture of three game boards. With a username saved, the page loads the games straight away and shows skeleton boards while it fetches.
+- My games, catalog: the player's header, a won/drawn/lost bar and key numbers, filter chips (time control with counts, result, colour, compare with), then every game as a board with a result badge, the opponent and rating, time control, date and opening. Games where the player left the book show the two arrows and a "Try from here" button on the board.
+- The sidebar ends with the Pro card and an account row (avatar, name, plan) that opens Preferences.
 - Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`.
 - "Connect with Chess.com" uses a plain pawn mark, not Chess.com's logo. Their logo is their trademark: only use it with their brand assets and permission, and put the file in `assets/`.

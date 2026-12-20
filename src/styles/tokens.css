@@ -26,6 +26,10 @@
   --warn-soft: rgba(245, 181, 70, .12);
   --pro: #f5b546;
 
+  /* Board highlights, as on Chess.com: soft yellow for the last move and the selected piece, light dots for legal moves. */
+  --hl-last: rgba(255, 255, 51, .42);
+  --hl-sel: rgba(255, 255, 51, .5);
+  --hl-dot: rgba(0, 0, 0, .14);
   --arrow-good: #2fcf78;
   --arrow-bad: #ff5a43;
   --arrow-hint: #4f8bff;

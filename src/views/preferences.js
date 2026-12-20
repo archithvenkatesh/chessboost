@@ -1,44 +1,104 @@
-/** Preferences: board look, animation speed, progress export and reset. */
+/**
+ * Preferences: board and pieces (with a live board to try them on), move hints, opponent speed and
+ * computer level, theme, the Chess.com account, and progress export and reset.
+ */
 import * as store from '../core/store.js';
 import { html, mount, on, $ } from '../ui/dom.js';
-import { staticBoard } from '../ui/board.js';
-import { START } from '../core/engine.js';
+import { icon } from '../ui/icons.js';
+import { staticBoard, createBoard } from '../ui/board.js';
+import { PIECE_SETS } from '../ui/pieces.js';
+import { START, Chess } from '../core/engine.js';
+import { LEVELS } from '../core/search.js';
+import { fetchAvatar } from '../ui/topbar.js';
 
-const BOARDS = [['steel', 'Steel'], ['slate', 'Slate'], ['green', 'Green'], ['walnut', 'Walnut']];
+const BOARDS = [['green', 'Green'], ['walnut', 'Walnut'], ['steel', 'Steel'], ['slate', 'Slate']];
 const SPEEDS = [['fast', 'Fast'], ['normal', 'Normal'], ['slow', 'Slow']];
+const SAMPLE = 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
 
 export function preferencesView(root) {
-  const s = store.get().settings;
-  mount(root, html`<div class="page narrow">
-    <header class="phead"><div><h1 class="h1">Preferences</h1><p class="lede">Saved in this browser.</p></div></header>
-    <section class="card prefs">
-      <h2 class="h3">Theme</h2>
-      <div class="seg" role="group" aria-label="Theme">${[['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => html`<button data-theme-set="${k}" aria-pressed="${(s.theme || 'dark') === k}">${l}</button>`)}</div>
-      <h2 class="h3">Board</h2>
-      <div class="swatches">${BOARDS.map(([k, l]) => html`<button class="swatch" data-board="${k}" aria-pressed="${s.board === k}"><span>${l}</span></button>`)}</div>
-      <label class="toggle"><span>Show coordinates</span><input type="checkbox" class="switch" id="coords" role="switch" ${s.coords ? 'checked' : ''}></label>
-      <h2 class="h3">Opponent speed</h2>
-      <div class="seg" role="group" aria-label="Opponent speed">${SPEEDS.map(([k, l]) => html`<button data-speed="${k}" aria-pressed="${s.speed === k}">${l}</button>`)}</div>
-    </section>
-    <section class="card prefs">
-      <h2 class="h3">Progress</h2>
-      <p class="muted small">Copy your progress to move it to another browser, or paste a copy to restore it.</p>
-      <textarea id="pjson" spellcheck="false" aria-label="Progress data"></textarea>
-      <div class="row"><button class="btn sm" data-act="copy">Copy progress</button><button class="btn sm" data-act="restore">Restore from text</button><button class="btn sm danger" data-act="reset">Reset all progress</button></div>
-      <p class="small" id="pmsg" aria-live="polite"></p>
-    </section>
+  const st = store.get(), s = st.settings, p = st.profile;
+  const sw = (k, label, on1, sub) => html`<label class="toggle"><span><b>${label}</b>${sub ? html`<small>${sub}</small>` : ''}</span><input type="checkbox" class="switch" data-set="${k}" role="switch" ${on1 ? 'checked' : ''}></label>`;
+  mount(root, html`<div class="page prefs2">
+    <header class="phead"><div><h1 class="h1">Preferences</h1><p class="lede">How the board looks and plays. Saved in this browser.</p></div></header>
+    <div class="pf-grid">
+      <div class="pf-main">
+        <section class="card prefs">
+          <h2 class="h3">Board</h2>
+          <div class="swatches">${BOARDS.map(([k, l]) => html`<button class="swatch" data-board-set="${k}" aria-pressed="${s.board === k}">${staticBoard(START, 'w', 'thumb sw', [], { board: k })}<span>${l}</span></button>`)}</div>
+          <h2 class="h3">Pieces</h2>
+          <div class="pcsets">${Object.entries(PIECE_SETS).map(([k, l]) => html`<button class="pcset" data-pieces="${k}" aria-pressed="${(s.pieces || 'cburnett') === k}">${staticBoard(SAMPLE, 'w', 'thumb', [], { pieces: k })}<span><b>${l}</b><small>${k === 'cburnett' ? 'The standard set on Wikipedia and Lichess' : 'Clean, modern shapes'}</small></span></button>`)}</div>
+          <div class="toggles">
+            ${sw('dests', 'Show legal moves', s.dests !== false, 'Dots on the squares the selected piece can reach')}
+            ${sw('lastmove', 'Highlight the last move', s.lastmove !== false, 'Both squares of the last move are tinted')}
+            ${sw('coords', 'Show coordinates', s.coords, 'Files and ranks along the edge of the board')}
+          </div>
+        </section>
+        <section class="card prefs">
+          <h2 class="h3">Playing</h2>
+          <div class="pf-row"><span><b>Opponent speed</b><small>How fast the course plays the other side's moves</small></span>
+            <div class="seg" role="group" aria-label="Opponent speed">${SPEEDS.map(([k, l]) => html`<button data-speed="${k}" aria-pressed="${s.speed === k}">${l}</button>`)}</div></div>
+          <div class="pf-row"><span><b>Computer level</b><small>Used by "Play on vs computer" at the end of a line</small></span>
+            <div class="seg" role="group" aria-label="Computer level">${LEVELS.map(l => html`<button data-bot="${l.id}" aria-pressed="${(st.bot || 2) === l.id}" title="${l.rating}">${l.name}</button>`)}</div></div>
+          <div class="pf-row"><span><b>Theme</b><small>Dark is easier on the eyes for long sessions</small></span>
+            <div class="seg" role="group" aria-label="Theme">${[['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => html`<button data-theme-set="${k}" aria-pressed="${(s.theme || 'dark') === k}">${l}</button>`)}</div></div>
+        </section>
+        <section class="card prefs">
+          <h2 class="h3">Account</h2>
+          <div class="acct">
+            ${p.avatar ? html`<img class="acct-av" src="${p.avatar}" alt="" referrerpolicy="no-referrer">` : html`<span class="acct-av">${p.chesscom ? p.chesscom.slice(0, 1).toUpperCase() : icon('pawn', 20)}</span>`}
+            <div class="acct-t"><b>${p.chesscom || 'Not connected'}</b><small>${p.chesscom ? 'Chess.com username, used for My games' : 'Add your Chess.com username to see your own games'}</small></div>
+            ${p.chesscom ? html`<a class="btn sm" href="#games">My games</a><button class="btn sm" data-act="disconnect">Disconnect</button>` : html`<a class="btn sm primary" href="#games">Connect</a>`}
+          </div>
+          <div class="acct">
+            <span class="acct-av pro">${icon('crown', 18)}</span>
+            <div class="acct-t"><b>${st.pro ? 'Pro' : 'Free plan'}</b><small>${st.pro ? 'Every line, sideline and trap is open' : 'The main lines of every opening are free'}</small></div>
+            <a class="btn sm ${st.pro ? '' : 'pro'}" href="#pro">${st.pro ? 'Manage' : 'See Pro'}</a>
+          </div>
+        </section>
+        <section class="card prefs">
+          <h2 class="h3">Progress</h2>
+          <p class="muted small">Copy your progress to move it to another browser, or paste a copy to restore it.</p>
+          <textarea id="pjson" spellcheck="false" aria-label="Progress data"></textarea>
+          <div class="row"><button class="btn sm" data-act="copy">Copy progress</button><button class="btn sm" data-act="restore">Restore from text</button><button class="btn sm danger" data-act="reset">Reset all progress</button></div>
+          <p class="small" id="pmsg" aria-live="polite"></p>
+        </section>
+      </div>
+      <aside class="pf-preview">
+        <div class="card">
+          <div class="row between"><b>Try it</b><button class="btn sm" data-act="pvreset">${icon('refresh', 14)} Reset</button></div>
+          <p class="muted small">Click or drag a white piece. Click it again to put it down.</p>
+          <div class="boardwrap"><div id="pvb"></div></div>
+        </div>
+      </aside>
+    </div>
   </div>`);
-  root.querySelectorAll('.swatch').forEach(b => b.insertAdjacentHTML('afterbegin', String(staticBoard(START, 'w', 'thumb sw')).replace(/data-board="[^"]*"/, `data-board="${b.dataset.board}"`)));
+
+  // Live preview: a free board where any legal move can be played, both colours in turn.
+  const bd = createBoard($('#pvb', root), { orient: 'w', fen: SAMPLE, onMove: (f, t) => {
+    const c = new Chess(bd.fen), m = c.moves().find(x => x.from === f && x.to === t && (!x.promo || x.promo.toLowerCase() === 'q'));
+    if (!m) return;
+    const san = c.san(m); c.move(san);
+    const sq = n => 'abcdefgh'[n & 7] + ((n >> 3) + 1);
+    bd.set(c.fen(), sq(f) + sq(t)); bd.interactive(c.turn);
+  } });
+  bd.set(SAMPLE, 'f1c4'); bd.interactive('w');
+
   const msg = t => { $('#pmsg', root).textContent = t; };
+  const redraw = () => preferencesView(root);
   let confirmReset = false;
-  on(root, 'click', '[data-board]', (e, el) => { store.update(x => { x.settings.board = el.dataset.board; }); preferencesView(root); });
-  on(root, 'click', '[data-theme-set]', (e, el) => { store.update(x => { x.settings.theme = el.dataset.themeSet; }); document.documentElement.dataset.theme = el.dataset.themeSet; preferencesView(root); });
-  on(root, 'click', '[data-speed]', (e, el) => { store.update(x => { x.settings.speed = el.dataset.speed; }); preferencesView(root); });
-  $('#coords', root).addEventListener('change', e => store.update(x => { x.settings.coords = e.target.checked; }));
+  on(root, 'click', '[data-board-set]', (e, el) => { store.update(x => { x.settings.board = el.dataset.boardSet; }); redraw(); });
+  on(root, 'click', '[data-pieces]', (e, el) => { store.update(x => { x.settings.pieces = el.dataset.pieces; }); redraw(); });
+  on(root, 'click', '[data-theme-set]', (e, el) => { store.update(x => { x.settings.theme = el.dataset.themeSet; }); document.documentElement.dataset.theme = el.dataset.themeSet; redraw(); });
+  on(root, 'click', '[data-speed]', (e, el) => { store.update(x => { x.settings.speed = el.dataset.speed; }); redraw(); });
+  on(root, 'click', '[data-bot]', (e, el) => { store.update(x => { x.bot = +el.dataset.bot; }); redraw(); });
+  root.querySelectorAll('[data-set]').forEach(inp => inp.addEventListener('change', e => { store.update(x => { x.settings[inp.dataset.set] = e.target.checked; }); redraw(); }));
   on(root, 'click', '[data-act]', async (e, el) => {
     const a = el.dataset.act, box = $('#pjson', root);
+    if (a === 'pvreset') { bd.set(SAMPLE, 'f1c4'); bd.interactive('w'); }
+    if (a === 'disconnect') { store.update(x => { x.profile.chesscom = ''; x.profile.avatar = ''; }); redraw(); }
     if (a === 'copy') { box.value = JSON.stringify(store.get()); try { await navigator.clipboard.writeText(box.value); msg('Copied.'); } catch { box.select(); msg('Select the text above and copy it.'); } }
     if (a === 'restore') { try { const v = JSON.parse(box.value); if (!v || typeof v.srs !== 'object') throw 0; store.update(x => Object.assign(x, v)); msg('Progress restored.'); } catch { msg('That text is not valid progress data.'); } }
-    if (a === 'reset') { if (!confirmReset) { confirmReset = true; el.textContent = 'Click again to erase everything'; return; } store.reset(); msg('All progress was reset.'); preferencesView(root); }
+    if (a === 'reset') { if (!confirmReset) { confirmReset = true; el.textContent = 'Click again to erase everything'; return; } store.reset(); msg('All progress was reset.'); redraw(); }
   });
+  if (p.chesscom && !p.avatar) fetchAvatar(p.chesscom);
 }

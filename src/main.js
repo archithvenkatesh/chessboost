@@ -59,6 +59,12 @@ function chrome() {
   $('#proCard').innerHTML = String(s.pro
     ? html`<a class="procard" href="#pro">${icon('crown', 18)}<div><b>Pro</b><span>All lines unlocked</span></div></a>`
     : html`<a class="procard" href="#pro">${icon('crown', 18)}<div><b>Go Pro</b><span>Every line and sideline</span></div></a>`);
+  // Who is using the app, with the way to settings. Like the account corner on Chess.com or Lichess.
+  const u = s.profile.chesscom, av = s.profile.avatar;
+  $('#meRow').innerHTML = String(html`<a class="merow" href="#preferences" data-nav="preferences" ${NAV_OF[(location.hash || '#home').slice(1).split('-')[0]] === 'preferences' ? 'aria-current' : ''}>
+    ${av ? html`<img class="me-av" src="${av}" alt="" referrerpolicy="no-referrer">` : html`<span class="me-av">${u ? u.slice(0, 1).toUpperCase() : icon('pawn', 16)}</span>`}
+    <span class="me-t"><b>${u || 'Guest'}</b><small>${s.pro ? 'Pro' : 'Free plan'}</small></span>
+    <span class="me-gear" title="Preferences">${icon('sliders', 17)}</span></a>`);
 }
 
 function shell() {
@@ -66,7 +72,7 @@ function shell() {
   mount($('#side'), html`
     <a class="brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
     <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${icon(ic)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
-    <div class="side-foot"><div id="proCard"></div><a class="navlink" href="#preferences" data-nav="preferences">${icon('sliders', 18)}<span>Preferences</span></a></div>`);
+    <div class="side-foot"><div id="proCard"></div><div id="meRow"></div></div>`);
   mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${icon(ic, 22)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
   const pw = $('#paywall');
   setPaywall(reason => {
