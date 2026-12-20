@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mainline opening trainer</title>
+<meta name="claude:search" content="Mainline is a chess opening trainer: pick a course, play every move yourself on an interactive board, and get a short explanation of why each move is right — or why yours was wrong. It has spaced-repetition review, free and locked lines with a Pro upgrade, and a Game insights view that compares your Chess.com games with your repertoire. Similar to Chessable, Chessreps or Chessigma’s opening trainer; dark green-black or light theme with a walnut board.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f4ef,#0e1411);--panel:light-dark(#fff,#151d18);--panel2:light-dark(#e8ede6,#1c2620);--ink:light-dark(#111a14,#ecf3ee);--muted:light-dark(#56665d,#93a79b);--line:light-dark(#d7dfd6,#26332c);--accent:#ff6b45;--accent2:light-dark(#e8512b,#ff8a6a);--on-accent:#1b0b05;--good:light-dark(#137a46,#3ccf8a);--good-bg:light-dark(#e2f5ea,#123224);--bad:light-dark(#c73535,#ff7070);--bad-bg:light-dark(#fbe7e5,#3a1919);--warn:light-dark(#9a6200,#f2b84b);--hero:light-dark(#e2e9de,#111a15);--lt:#ecdcbf;--dk:#b3875f;--r:14px;--sh:0 1px 0 light-dark(#0000000d,#00000066),0 10px 30px light-dark(#0f1a140f,#0000004d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-board=slate]{--lt:#dee3e6;--dk:#8ca2ad}:root[data-board=green]{--lt:#eeeed2;--dk:#769656}:root[data-board=night]{--lt:#cdd5e0;--dk:#5d7190}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.num{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.015em;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;background:var(--panel2);color:var(--ink);box-shadow:inset 0 -2px 0 light-dark(#0000001a,#00000066);transition:transform .08s,filter .15s;white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(1px)}
+.btn.main{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 -3px 0 #0000002e}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.pill.w{background:light-dark(#fff,#e9e4d8);color:#1d1a14;box-shadow:inset 0 0 0 1px light-dark(#d5d0c4,#e9e4d8)}.pill.b{background:#1d1f1e;color:#f1efe9;box-shadow:inset 0 0 0 1px #3a3d3b}
+.muted{color:var(--muted)}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Chess pieces: Colin M.L. Burnett ("cburnett"), Wikimedia Commons, BSD license (also GPL/GFDL). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="p-wP" viewBox="0 0 45 45"><path d="m 22.5,9 c -2.21,0 -4,1.79 -4,4 0,0.89 0.29,1.71 0.78,2.38 C 17.33,16.5 16,18.59 16,21 c 0,2.03 0.94,3.84 2.41,5.03 C 15.41,27.09 11,31.58 11,39.5 H 34 C 34,31.58 29.59,27.09 26.59,26.03 28.06,24.84 29,23.03 29,21 29,18.59 27.67,16.5 25.72,15.38 26.21,14.71 26.5,13.89 26.5,13 c 0,-2.21 -1.79,-4 -4,-4 z" style="fill:#fff;stroke:#000;stroke-width:1.5;stroke-linecap:round"/></symbol>
+<symbol id="p-bP" viewBox="0 0 45 45"><path d="m 22.5,9 c -2.21,0 -4,1.79 -4,4 0,0.89 0.29,1.71 0.78,2.38 C 17.33,16.5 16,18.59 16,21 c 0,2.03 0.94,3.84 2.41,5.03 C 15.41,27.09 11,31.58 11,39.5 H 34 C 34,31.58 29.59,27.09 26.59,26.03 28.06,24.84 29,23.03 29,21 29,18.59 27.67,16.5 25.72,15.38 26.21,14.71 26.5,13.89 26.5,13 c 0,-2.21 -1.79,-4 -4,-4 z" style="fill:#000;stroke:#000;stroke-width:1.5;stroke-linecap:round"/></symbol>
+<symbol id="p-wN" viewBox="0 0 45 45"><g style="fill:none;fill-rule:evenodd;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round" transform="translate(0,0.3)"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" style="fill:#fff"/><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" style="fill:#fff"/><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" style="fill:#000"/><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" style="fill:#000"/></g></symbol>
+<symbol id="p-bN" viewBox="0 0 45 45"><g style="fill:none;fill-rule:evenodd;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round" transform="translate(0,0.3)"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" style="fill:#000"/><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" style="fill:#000"/><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" style="fill:#fff;stroke:#fff"/><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" style="fill:#fff;stroke:#fff"/><path d="M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z" style="fill:#fff;stroke:none"/></g></symbol>
+<symbol id="p-wB" viewBox="0 0 45 45"><g style="fill:none;fill-rule:evenodd;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round" transform="translate(0,0.6)"><g style="fill:#fff;stroke:#000;stroke-linecap:butt"><path d="M 9,36 C 12.39,35.03 19.11,36.43 22.5,34 C 25.89,36.43 32.61,35.03 36,36 C 36,36 37.65,36.54 39,38 C 38.32,38.97 37.35,38.99 36,38.5 C 32.61,37.53 25.89,38.96 22.5,37.5 C 19.11,38.96 12.39,37.53 9,38.5 C 7.65,38.99 6.68,38.97 6,38 C 7.35,36.54 9,36 9,36 z"/><path d="M 15,32 C 17.5,34.5 27.5,34.5 30,32 C 30.5,30.5 30,30 30,30 C 30,27.5 27.5,26 27.5,26 C 33,24.5 33.5,14.5 22.5,10.5 C 11.5,14.5 12,24.5 17.5,26 C 17.5,26 15,27.5 15,30 C 15,30 14.5,30.5 15,32 z"/><path d="M 25 8 A 2.5 2.5 0 1 1 20,8 A 2.5 2.5 0 1 1 25 8 z"/></g><path d="M 17.5,26 L 27.5,26 M 15,30 L 30,30 M 22.5,15.5 L 22.5,20.5 M 20,18 L 25,18" style="fill:none;stroke:#000;stroke-linejoin:miter"/></g></symbol>
+<symbol id="p-bB" viewBox="0 0 45 45"><g style="fill:none;fill-rule:evenodd;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round" transform="translate(0,0.6)"><g style="fill:#000;stroke:#000;stroke-linecap:butt"><path d="M 9,36 C 12.39,35.03 19.11,36.43 22.5,34 C 25.89,36.43 32.61,35.03 36,36 C 36,36 37.65,36.54 39,38 C 38.32,38.97 37.35,38.99 36,38.5 C 32.61,37.53 25.89,38.96 22.5,37.5 C 19.11,38.96 12.39,37.53 9,38.5 C 7.65,38.99 6.68,38.97 6,38 C 7.35,36.54 9,36 9,36 z"/><path d="M 15,32 C 17.5,34.5 27.5,34.5 30,32 C 30.5,30.5 30,30 30,30 C 30,27.5 27.5,26 27.5,26 C 33,24.5 33.5,14.5 22.5,10.5 C 11.5,14.5 12,24.5 17.5,26 C 17.5,26 15,27.5 15,30 C 15,30 14.5,30.5 15,32 z"/><path d="M 25 8 A 2.5 2.5 0 1 1 20,8 A 2.5 2.5 0 1 1 25 8 z"/></g><path d="M 17.5,26 L 27.5,26 M 15,30 L 30,30 M 22.5,15.5 L 22.5,20.5 M 20,18 L 25,18" style="fill:none;stroke:#fff;stroke-linejoin:miter"/></g></symbol>
+<symbol id="p-wR" viewBox="0 0 45 45"><g style="fill:#fff;fill-rule:evenodd;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M 9,39 L 36,39 L 36,36 L 9,36 L 9,39 z" style="stroke-linecap:butt"/><path d="M 12,36 L 12,32 L 33,32 L 33,36 L 12,36 z" style="stroke-linecap:butt"/><path d="M 11,14 L 11,9 L 15,9 L 15,11 L 20,11 L 20,9 L 25,9 L 25,11 L 30,11 L 30,9 L 34,9 L 34,14" style="stroke-linecap:butt"/><path d="M 34,14 L 31,17 L 14,17 L 11,14"/><path d="M 31,17 L 31,29.5 L 14,29.5 L 14,17" style="stroke-linecap:butt;stroke-linejoin:miter"/><path d="M 31,29.5 L 32.5,32 L 12.5,32 L 14,29.5"/><path d="M 11,14 L 34,14" style="fill:none;stroke:#000;stroke-linejoin:miter"/></g></symbol>
+<symbol id="p-bR" viewBox="0 0 45 45"><g style="fill:#000;fill-rule:evenodd;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M 9,39 L 36,39 L 36,36 L 9,36 L 9,39 z" style="stroke-linecap:butt"/><path d="M 12.5,32 L 14,29.5 L 31,29.5 L 32.5,32 L 12.5,32 z" style="stroke-linecap:butt"/><path d="M 12,36 L 12,32 L 33,32 L 33,36 L 12,36 z" style="stroke-linecap:butt"/><path d="M 14,29.5 L 14,16.5 L 31,16.5 L 31,29.5 L 14,29.5 z" style="stroke-linecap:butt;stroke-linejoin:miter"/><path d="M 14,16.5 L 11,14 L 34,14 L 31,16.5 L 14,16.5 z" style="stroke-linecap:butt"/><path d="M 11,14 L 11,9 L 15,9 L 15,11 L 20,11 L 20,9 L 25,9 L 25,11 L 30,11 L 30,9 L 34,9 L 34,14 L 11,14 z" style="stroke-linecap:butt"/><path d="M 12,35.5 L 33,35.5" style="fill:none;stroke:#fff;stroke-width:1;stroke-linejoin:miter"/><path d="M 13,31.5 L 32,31.5" style="fill:none;stroke:#fff;stroke-width:1;stroke-linejoin:miter"/><path d="M 14,29.5 L 31,29.5" style="fill:none;stroke:#fff;stroke-width:1;stroke-linejoin:miter"/><path d="M 14,16.5 L 31,16.5" style="fill:none;stroke:#fff;stroke-width:1;stroke-linejoin:miter"/><path d="M 11,14 L 34,14" style="fill:none;stroke:#fff;stroke-width:1;stroke-linejoin:miter"/></g></symbol>
+<symbol id="p-wQ" viewBox="0 0 45 45"><g style="fill:#fff;stroke:#000;stroke-width:1.5;stroke-linejoin:round"><path d="M 9,26 C 17.5,24.5 30,24.5 36,26 L 38.5,13.5 L 31,25 L 30.7,10.9 L 25.5,24.5 L 22.5,10 L 19.5,24.5 L 14.3,10.9 L 14,25 L 6.5,13.5 L 9,26 z"/><path d="M 9,26 C 9,28 10.5,28 11.5,30 C 12.5,31.5 12.5,31 12,33.5 C 10.5,34.5 11,36 11,36 C 9.5,37.5 11,38.5 11,38.5 C 17.5,39.5 27.5,39.5 34,38.5 C 34,38.5 35.5,37.5 34,36 C 34,36 34.5,34.5 33,33.5 C 32.5,31 32.5,31.5 33.5,30 C 34.5,28 36,28 36,26 C 27.5,24.5 17.5,24.5 9,26 z"/><path d="M 11.5,30 C 15,29 30,29 33.5,30" style="fill:none"/><path d="M 12,33.5 C 18,32.5 27,32.5 33,33.5" style="fill:none"/><circle cx="6" cy="12" r="2"/><circle cx="14" cy="9" r="2"/><circle cx="22.5" cy="8" r="2"/><circle cx="31" cy="9" r="2"/><circle cx="39" cy="12" r="2"/></g></symbol>
+<symbol id="p-bQ" viewBox="0 0 45 45"><g style="fill:#000;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><g style="stroke:none"><circle cx="6" cy="12" r="2.75"/><circle cx="14" cy="9" r="2.75"/><circle cx="22.5" cy="8" r="2.75"/><circle cx="31" cy="9" r="2.75"/><circle cx="39" cy="12" r="2.75"/></g><path d="M 9,26 C 17.5,24.5 30,24.5 36,26 L 38.5,13.5 L 31,25 L 30.7,10.9 L 25.5,24.5 L 22.5,10 L 19.5,24.5 L 14.3,10.9 L 14,25 L 6.5,13.5 L 9,26 z" style="stroke-linecap:butt"/><path d="M 9,26 C 9,28 10.5,28 11.5,30 C 12.5,31.5 12.5,31 12,33.5 C 10.5,34.5 11,36 11,36 C 9.5,37.5 11,38.5 11,38.5 C 17.5,39.5 27.5,39.5 34,38.5 C 34,38.5 35.5,37.5 34,36 C 34,36 34.5,34.5 33,33.5 C 32.5,31 32.5,31.5 33.5,30 C 34.5,28 36,28 36,26 C 27.5,24.5 17.5,24.5 9,26 z" style="stroke-linecap:butt"/><path d="M 11,38.5 A 35,35 1 0 0 34,38.5" style="fill:none;stroke:#000;stroke-linecap:butt"/><path d="M 11,29 A 35,35 1 0 1 34,29" style="fill:none;stroke:#fff"/><path d="M 12.5,31.5 L 32.5,31.5" style="fill:none;stroke:#fff"/><path d="M 11.5,34.5 A 35,35 1 0 0 33.5,34.5" style="fill:none;stroke:#fff"/><path d="M 10.5,37.5 A 35,35 1 0 0 34.5,37.5" style="fill:none;stroke:#fff"/></g></symbol>
+<symbol id="p-wK" viewBox="0 0 45 45"><g style="fill:none;fill-rule:evenodd;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M 22.5,11.63 L 22.5,6" style="fill:none;stroke:#000;stroke-linejoin:miter"/><path d="M 20,8 L 25,8" style="fill:none;stroke:#000;stroke-linejoin:miter"/><path d="M 22.5,25 C 22.5,25 27,17.5 25.5,14.5 C 25.5,14.5 24.5,12 22.5,12 C 20.5,12 19.5,14.5 19.5,14.5 C 18,17.5 22.5,25 22.5,25" style="fill:#fff;stroke:#000;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M 12.5,37 C 18,40.5 27,40.5 32.5,37 L 32.5,30 C 32.5,30 41.5,25.5 38.5,19.5 C 34.5,13 25,16 22.5,23.5 L 22.5,27 L 22.5,23.5 C 20,16 10.5,13 6.5,19.5 C 3.5,25.5 12.5,30 12.5,30 L 12.5,37" style="fill:#fff;stroke:#000"/><path d="M 12.5,30 C 18,27 27,27 32.5,30" style="fill:none;stroke:#000"/><path d="M 12.5,33.5 C 18,30.5 27,30.5 32.5,33.5" style="fill:none;stroke:#000"/><path d="M 12.5,37 C 18,34 27,34 32.5,37" style="fill:none;stroke:#000"/></g></symbol>
+<symbol id="p-bK" viewBox="0 0 45 45"><g style="fill:none;fill-rule:evenodd;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M 22.5,11.63 L 22.5,6" style="fill:none;stroke:#000;stroke-linejoin:miter"/><path d="M 22.5,25 C 22.5,25 27,17.5 25.5,14.5 C 25.5,14.5 24.5,12 22.5,12 C 20.5,12 19.5,14.5 19.5,14.5 C 18,17.5 22.5,25 22.5,25" style="fill:#000;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M 12.5,37 C 18,40.5 27,40.5 32.5,37 L 32.5,30 C 32.5,30 41.5,25.5 38.5,19.5 C 34.5,13 25,16 22.5,23.5 L 22.5,27 L 22.5,23.5 C 20,16 10.5,13 6.5,19.5 C 3.5,25.5 12.5,30 12.5,30 L 12.5,37" style="fill:#000;stroke:#000"/><path d="M 20,8 L 25,8" style="fill:none;stroke:#000;stroke-linejoin:miter"/><path d="M 32,29.5 C 32,29.5 40.5,25.5 38.03,19.85 C 34.15,14 25,18 22.5,24.5 L 22.5,26.6 L 22.5,24.5 C 20,18 10.85,14 6.97,19.85 C 4.5,25.5 13,29.5 13,29.5" style="fill:none;stroke:#fff"/><path d="M 12.5,30 C 18,27 27,27 32.5,30 M 12.5,33.5 C 18,30.5 27,30.5 32.5,33.5 M 12.5,37 C 18,34 27,34 32.5,37" style="fill:none;stroke:#fff"/></g></symbol>
+<symbol id="i-learn" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="i-review" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></symbol>
+<symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-7 0-4.5-3.5-6.5-4.5-10.5C12 6.5 11 9 11 11c-1.5-1-2-2.5-2-4C6.5 9 5 11.8 5 15c0 4.3 3 7 7 7z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+</defs>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px max(16px,3vw);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;text-decoration:none}
+.top nav{display:flex;gap:4px;margin-left:8px}
+.top nav a{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+.top nav a.on,.top nav a:hover{color:var(--ink);background:var(--panel2)}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.streak{display:flex;align-items:center;gap:4px;font-weight:700;font-size:15px;color:var(--muted);padding:0 6px}
+.streak.on{color:var(--accent2)}.streak.on .ico{fill:currentColor}
+.icon-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.icon-btn:hover{background:var(--panel2);color:var(--ink)}
+.btn.ins{background:var(--ink);color:var(--bg);box-shadow:inset 0 -3px 0 #00000040}
+.btn.ins.on{outline:2px solid var(--accent);outline-offset:2px}
+.btn.pro{background:transparent;box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent2)}
+.btn.pro.is{background:var(--good-bg);color:var(--good);box-shadow:none}
+@media(max-width:760px){.top nav a span.t,.streak b,.btn.pro .t{display:none}.top{gap:6px}.btn.ins .t{display:none}.btn.ins{padding:0 12px}.brand .t{display:none}}
+</style>
+<header class="top">
+  <a class="brand" href="#courses" aria-label="Mainline home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ff6b45"/><path d="M11 25V8M11 18c0-4.5 3-7 7.5-7H21" stroke="#1b0b05" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="11" cy="25" r="2.8" fill="#1b0b05"/><circle cx="11" cy="7.5" r="2.8" fill="#1b0b05"/><circle cx="22" cy="11" r="2.8" fill="#1b0b05"/></svg><span class="t">Mainline</span></a>
+  <nav>
+    <a href="#courses" data-r="courses"><svg class="ico"><use href="#i-learn"/></svg><span class="t">Courses</span></a>
+    <a href="#review" data-r="review"><svg class="ico"><use href="#i-review"/></svg><span class="t">Review</span><span id="dueBadge" class="badge" hidden></span></a>
+  </nav>
+  <div class="top-r">
+    <span id="streak" class="streak" title="Training streak"><svg class="ico"><use href="#i-flame"/></svg><span id="streakN">0</span><b>&nbsp;day streak</b></span>
+    <button id="proBtn" class="btn pro sm" type="button"><svg class="ico"><use href="#i-star"/></svg><span class="t">Go Pro</span></button>
+    <button id="setBtn" class="icon-btn" type="button" aria-label="Settings"><svg class="ico"><use href="#i-gear"/></svg></button>
+    <a id="insBtn" class="btn ins sm" href="#insights"><svg class="ico"><use href="#i-chart"/></svg><span class="t">Game insights</span></a>
+  </div>
+</header>
+
+<style>
+#app{min-height:calc(100% - 66px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
+.boot{display:grid;place-items:center;min-height:60vh;color:var(--muted);font-weight:600}
+/* board */
+.bd{position:relative;width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 18px 50px light-dark(#3b2a1a33,#000a),0 0 0 1px light-dark(#0000001a,#ffffff12)}
+.bd-sq{position:absolute;inset:0;background:repeating-conic-gradient(var(--dk) 0 25%,var(--lt) 0 50%) 0 0/25% 25%}
+.bd-mk,.bd-pc,.bd-co{position:absolute;inset:0}
+.bd-mk i{position:absolute;width:12.5%;height:12.5%}
+.bd-mk .lm{background:#f7d15a70}.bd-mk .sel{background:#3ccf8a70}.bd-mk .ok{background:#3ccf8aaa}.bd-mk .no{background:#ff5a5aa8}.bd-mk .hint{background:#5aa8ff80;box-shadow:inset 0 0 0 4px #2f7de1}
+.bd-mk .chk{background:radial-gradient(circle,#ff3b3b 0,#ff3b3baa 30%,transparent 70%)}
+.bd-mk .dot::after{content:"";position:absolute;inset:38%;border-radius:50%;background:#0a1a1240}
+.bd-mk .cap{background:radial-gradient(circle,transparent 58%,#0a1a1238 60%)}
+.pc{position:absolute;width:12.5%;height:12.5%;left:0;top:0;transition:transform .2s cubic-bezier(.2,.8,.2,1);will-change:transform;cursor:grab}
+.pc svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 1px #0000002e)}
+.pc.drag{z-index:5;transition:none;cursor:grabbing}.pc.drag svg{transform:scale(1.12)}
+.pc.gone{opacity:0;transition:opacity .18s}
+.bd-ar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bd-ar .ar{opacity:.82}.bd-ar .g{stroke:#15a862;fill:#15a862}.bd-ar .r{stroke:#e5484d;fill:#e5484d}.bd-ar .b{stroke:#2f7de1;fill:#2f7de1}
+.bd-co span{position:absolute;font:700 11px/1 Inter,system-ui,sans-serif;pointer-events:none}
+.bd-co .cf{bottom:3px;width:12.5%;text-align:right;padding-right:4px}.bd-co .cr{left:4px;padding-top:4px}
+.bd-co .ol{color:var(--dk)}.bd-co .od{color:var(--lt)}
+.no-coords .bd-co{display:none}
+.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.mini{display:block;width:100%;aspect-ratio:1;border-radius:8px}
+</style>
+<style>
+/* home */
+.hero{background:var(--hero);border-bottom:1px solid var(--line)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,60px)}
+.hero h1{font-size:clamp(36px,5vw,54px);font-weight:800;line-height:1.04}
+.lead{font-size:17px;color:var(--muted);max-width:56ch;margin:16px 0 24px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:32px;line-height:1}.hero-stats span{color:var(--muted);font-size:14px}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--sh);max-width:500px;margin-left:auto}
+.demo-cap{padding:12px 4px 2px;min-height:112px}
+.dc-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.demo-cap p{margin:8px 0 0;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.san{font-family:Sora,Inter,sans-serif;font-weight:700;white-space:nowrap}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}.demo{margin:0 auto;width:100%}}
+.cont{padding-top:32px}.cont h2{font-size:22px;margin-bottom:12px}
+.cont-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cont-c,.rv-row{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.cont-c:hover,.rv-row:hover{border-color:var(--accent)}
+.cont-c .mini,.rv-row .mini{width:64px;flex:none;border-radius:6px}
+.cont-c span,.rv-row>span:nth-child(2){display:flex;flex-direction:column;flex:1}
+.cont-c small,.rv-row small{color:var(--muted);font-size:13px}
+.cat{padding-block:36px 8px}
+.cat-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.cat-h h2{font-size:28px;margin-right:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 14px;border-radius:99px;background:var(--panel2);font-weight:600;font-size:14px;color:var(--muted)}
+.chip.on{background:var(--ink);color:var(--bg)}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px;color:var(--muted);width:min(280px,100%)}
+.search input{border:0;background:none;outline:none;font-size:16px;width:100%;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cc{display:flex;flex-direction:column;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.cc:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.cc .mini{border-radius:0}
+.cc-t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cc-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cc h3{font-size:18px}
+.cc p{margin:0;color:var(--muted);font-size:14px;line-height:1.45;flex:1}
+.cc-meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);font-weight:600}
+.cc-bar{height:6px;border-radius:9px;background:var(--panel2);overflow:hidden}.cc-bar i{display:block;height:100%;background:var(--good);border-radius:9px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding-block:28px 40px;border-top:1px solid var(--line);margin-top:28px}
+/* study */
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);gap:clamp(16px,2.5vw,32px);padding-block:20px 40px;align-items:start}
+.sb{display:flex;flex-direction:column;gap:12px;align-items:center}
+.bwrap,.below{width:min(100%,calc(100dvh - 130px))}
+.bwrap{min-width:260px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);position:sticky;top:76px;max-height:calc(100dvh - 92px);overflow:auto}
+@media(max-width:900px){.study{grid-template-columns:1fr}.panel{position:static;max-height:none}.bwrap,.below{width:100%}}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-weight:600;font-size:14px;text-decoration:none;min-height:36px}
+.ov h1{font-size:30px;margin:4px 0 10px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.ov p{color:var(--muted);font-size:15px}
+.ov h3{font-size:16px;margin:20px 0 8px}
+.ov-prog{display:grid;gap:6px;font-size:13px;color:var(--muted);margin:12px 0 14px}
+.due{color:var(--accent2)}
+.ov-cta{display:flex;flex-wrap:wrap;gap:8px}
+.ideas{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ln{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ln.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.ln-m{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;text-align:left}
+.ln-n{width:28px;height:28px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.ln-t{flex:1;display:flex;flex-direction:column}.ln-t b{font-size:15px;line-height:1.3}.ln-t small{color:var(--muted);font-size:12.5px}
+.ln:not(.on) .ln-a{display:none}
+.ln-a{display:flex;gap:6px;padding:0 12px 12px 50px}
+.st{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.st .ico{width:14px;height:14px}
+.st-mastered{background:var(--good-bg);color:var(--good)}.st-due{background:var(--accent);color:var(--on-accent)}.st-learning{color:var(--ink)}.st-locked{color:var(--accent2)}
+.pv-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pv-nav{display:flex}
+.pv-m{display:flex;flex-wrap:wrap;gap:2px 2px;font-size:14px;align-items:center}
+.pv-m .mn{color:var(--muted);font-size:13px;margin-left:4px}
+.pv-m .mv{padding:3px 6px;border-radius:6px;font-weight:600;min-height:28px}
+.pv-m .mv:hover{background:var(--panel2)}.pv-m .mv.cur{background:var(--ink);color:var(--bg)}
+.pv-lock{display:inline-flex;align-items:center;gap:4px;color:var(--accent2);font-weight:600;font-size:13px;margin-left:6px}
+.pv-n{margin:10px 0 0;font-size:15px}
+.below-n{margin:0;color:var(--muted);font-size:14px;text-align:center}
+.tp{display:flex;flex-direction:column;gap:12px}
+.tp-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tp-name{font-size:22px}
+.modes{display:grid;grid-template-columns:1fr 1fr;background:var(--panel2);border-radius:12px;padding:4px;gap:4px}
+.modes button{min-height:40px;border-radius:9px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.modes button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #0002}
+.bar{height:6px;border-radius:9px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.card{border-radius:16px;padding:14px 16px;background:var(--panel2);display:flex;flex-direction:column;gap:8px;border:1px solid transparent}
+.card p{margin:0;font-size:15px}
+.card-h{font-weight:700;font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.35}
+.card.learn{background:light-dark(#edf7f1,#12281d);border-color:light-dark(#cfe9d9,#1f4a35)}
+.card.bad{background:var(--bad-bg);border-color:light-dark(#f2c6c1,#5a2525)}.card.bad .card-h{color:var(--bad)}
+.card.alt{background:light-dark(#eef4ff,#14213a);border-color:light-dark(#cdddfb,#23406f)}
+.card.done{background:var(--good-bg)}.card.done .card-h{color:var(--good)}
+.card-f{font-size:14px;color:var(--muted);font-weight:600}
+.card-f.btns{display:flex;flex-wrap:wrap;gap:8px}
+.why{font-size:14px;padding:8px 10px;border-radius:10px;background:light-dark(#ffffff99,#00000033)}
+.fb{display:flex;gap:8px;font-size:14px;color:var(--good)}.fb span{color:var(--ink)}.fb .ico{flex:none;margin-top:2px}
+.ctx{font-size:14px;color:var(--muted);padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpis div{background:var(--panel);border-radius:12px;padding:8px 10px}
+.kpis b{display:block;font-size:19px}.kpis span{font-size:12px;color:var(--muted)}
+.card h4{margin:4px 0 0;font-size:14px}
+.miss{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.mlist{display:flex;flex-wrap:wrap;gap:2px 3px;font-size:14px;align-items:center;min-height:28px}
+.mlist .mn{color:var(--muted);font-size:13px;margin-left:4px}
+.mlist .mv{padding:1px 5px;border-radius:6px;font-weight:600;color:var(--muted)}
+.mlist .mv.u{color:var(--ink)}.mlist .mv.miss{background:var(--bad-bg);color:var(--bad)}.mlist .mv.cur{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+/* review */
+.rv{padding-block:28px 48px}
+.rv-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.rv-h h1{font-size:clamp(34px,4vw,46px)}
+.rv-cta{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px 10px 16px}
+.rv-cta b{font-size:28px}
+.rv-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.rv-sub{font-size:22px;margin:28px 0 12px}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+/* insights */
+.ins-hero{background:var(--hero);border-bottom:1px solid var(--line);padding-block:28px}
+.ins-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.ins-t h1{font-size:clamp(34px,4.5vw,50px)}
+.connect{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;gap:4px;background:var(--panel2);border-radius:12px;padding:4px}
+.tabs button{flex:1;min-height:40px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted)}
+.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #0002}
+.connect .row{display:flex;gap:8px;flex-wrap:wrap}
+.connect input[type=text],.connect select,.connect textarea{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;flex:1 1 170px}
+.connect textarea{padding:10px 12px;width:100%;resize:vertical;font:13px/1.45 ui-monospace,Menlo,monospace}
+.pg{display:flex;flex-direction:column;gap:8px}
+.status{margin:0;font-size:14px;color:var(--muted)}.status:empty{display:none}.status.err{color:var(--bad)}
+.sample-note{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.sample-note.on{border-color:var(--good)}.sample-note .ico{flex:none;margin-top:1px}
+.linkb{color:var(--accent2);font-weight:600;text-decoration:underline;padding:0}
+.kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font-size:clamp(24px,2.6vw,32px);line-height:1.1}.kpi b small{font-size:14px;color:var(--muted);font-weight:600}
+.kpi span{font-size:13px;color:var(--muted)}
+.acc{color:var(--accent2)}
+.ins-body{padding-block:20px 48px}
+.ins-body h2{font-size:22px;margin:24px 0 4px}
+.ins-body h2+.muted{margin:0;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flabel{font-size:13px;font-weight:700;color:var(--muted);margin:0 2px 0 10px}.flabel:first-child{margin-left:0}
+.ins-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px;align-items:start}
+.ins-r{position:sticky;top:76px;margin-top:24px}
+.leaks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.leak{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+.leak:hover{border-color:var(--muted)}.leak.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.leak .mini{width:68px;flex:none;border-radius:6px}
+.lk-t{flex:1;display:flex;flex-direction:column;gap:2px;font-size:15px}.lk-t small{color:var(--muted);font-size:13px}
+.lk-n{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:72px}.lk-n b{font-size:20px;line-height:1}.lk-n small{font-size:12px;color:var(--muted)}
+.wdl{display:inline-flex;width:72px;height:6px;border-radius:9px;overflow:hidden;background:var(--panel2);vertical-align:middle}
+.wdl i{display:block;height:100%}.wdl .w{background:var(--good)}.wdl .d{background:#9aa5a0}.wdl .l{background:var(--bad)}
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--sh)}
+.vw{display:flex;flex-direction:column;gap:9px;padding-top:12px}
+.vw h3{font-size:18px;line-height:1.35}.vw p{margin:0;font-size:15px}
+.vw-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.vw-s{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.vw-a{display:flex;gap:8px;flex-wrap:wrap}
+.vw-g summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+.vw-g ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:4px;font-size:14px}
+.lockbox{display:flex;gap:8px;align-items:flex-start;background:var(--panel2);padding:10px;border-radius:10px}
+.good-t{color:var(--good)}.bad-t{color:var(--bad)}
+.res{display:inline-block;min-width:24px;text-align:center;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.res-w{background:var(--good-bg);color:var(--good)}.res-l{background:var(--bad-bg);color:var(--bad)}.res-d,.res-u{background:var(--panel2);color:var(--muted)}
+.ins-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.rm{display:grid;gap:8px;margin-top:10px}
+.rm-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,120px) 44px;align-items:center;gap:12px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rm-n{display:flex;flex-direction:column}.rm-n small{color:var(--muted);font-size:12.5px}
+.rm-b{height:8px;border-radius:9px;background:var(--panel2);overflow:hidden}.rm-b i{display:block;height:100%;background:var(--accent)}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tbl th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl.games tbody tr{cursor:pointer}.tbl.games tbody tr:hover,.tbl tr.on{background:var(--panel2)}
+.tbl .pill:empty{width:12px;height:12px;padding:0;border-radius:3px;vertical-align:-1px}
+@media(max-width:980px){.ins-top,.ins-grid,.ins-2{grid-template-columns:1fr}.ins-r{position:static}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* paywall + settings */
+.pw{padding:24px;display:flex;flex-direction:column;gap:14px}
+.pw h2{font-size:clamp(24px,3vw,32px);line-height:1.15}
+.pw>.muted{margin:-6px 0 0}
+.pill.acc{background:var(--accent);color:var(--on-accent);align-self:flex-start}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.plan{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:14px;border:1.5px solid var(--line);text-align:left}
+.plan.on{border-color:var(--accent);background:light-dark(#fff4ef,#2a1a14)}
+.plan .num{font-size:24px;font-weight:800}.plan small{color:var(--muted);font-size:13px}
+.plan .tag{position:absolute;top:-11px;right:10px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.feats{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
+.feats li{display:flex;gap:8px;align-items:center}.feats .ico{color:var(--good)}
+.pw-a{display:flex;gap:8px;flex-wrap:wrap}
+.pw-note{margin:0;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:14px}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+.pop h3{font-size:18px;margin-bottom:8px}
+.tog,.set-r{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:600;font-size:15px}
+.tog span{display:flex;flex-direction:column}.tog small{font-weight:400;color:var(--muted);font-size:12.5px}
+.tog input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.set-r select{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
+.sw{display:flex;gap:8px}.swb{width:34px;height:34px;border-radius:9px;box-shadow:inset 0 0 0 1px #0003}.swb.on{outline:2.5px solid var(--accent);outline-offset:2px}
+.pop hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+</style>
+<main id="app"><div class="boot">Loading courses…</div></main>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:50;background:#06100bb3;display:grid;place-items:center;padding:16px;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:min(720px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--panel);border-radius:20px;box-shadow:0 30px 80px #000a;border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:var(--sh);max-width:calc(100% - 32px)}
+.pop{position:fixed;z-index:40;right:max(16px,3vw);top:62px;width:min(340px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:16px}
+</style>
+<div id="modal"></div><div id="pop"></div><div id="toast" class="toast" role="status" hidden></div>
+
+<script src="chess.js"></script>
+<script src="tactics.js"></script>
+<script>
+{
+/* ---------- basics ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ico = n => `<svg class="ico"><use href="#i-${n}"/></svg>`;
+const DAY = 864e5;
+// Product config — prices and limits are placeholders to tune before launch.
+const CONFIG = { free: 2, trialDays: 7, prices: { month: 5.99, year: 29.99, life: 79 }, freeGames: 50 };
+const KEY = 'mainline.v1';
+const S = { courses: [], byId: {}, samples: [], progress: {}, starred: [], days: [], pro: false, lastUser: '',
+  settings: { sound: true, coords: true, board: 'walnut', speed: 1 }, route: 'courses', cid: null, sess: null, sel: 0, preview: null, filter: 'all', q: '', ins: null };
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || '{}');
+    S.progress = d.progress || {}; S.starred = d.starred || []; S.days = d.days || []; S.pro = !!d.pro; S.lastUser = d.lastUser || '';
+    Object.assign(S.settings, d.settings || {});
+  } catch (e) { /* storage unavailable: run without saving */ }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({ progress: S.progress, starred: S.starred, days: S.days, pro: S.pro, lastUser: S.lastUser, settings: S.settings })); } catch (e) { }
+}
+let toastT;
+function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms); }
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function streak() {
+  const set = new Set(S.days); let n = 0; const d = new Date();
+  if (!set.has(today())) d.setDate(d.getDate() - 1);
+  for (; ;) { const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; if (!set.has(k)) break; n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* ---------- sound (synthesized, no files) ---------- */
+const Snd = {
+  ctx: null,
+  play(kind) {
+    if (!S.settings.sound) return;
+    try {
+      const c = this.ctx || (this.ctx = new (window.AudioContext || window.webkitAudioContext)());
+      const t = c.currentTime;
+      const tone = (f, d, type = 'sine', g = .12, at = 0) => { const o = c.createOscillator(), a = c.createGain(); o.type = type; o.frequency.value = f; a.gain.setValueAtTime(g, t + at); a.gain.exponentialRampToValueAtTime(.0001, t + at + d); o.connect(a).connect(c.destination); o.start(t + at); o.stop(t + at + d + .02); };
+      const knock = (g, f) => { const b = c.createBuffer(1, c.sampleRate * .06, c.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 4); const s = c.createBufferSource(), bp = c.createBiquadFilter(), a = c.createGain(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 2.5; a.gain.value = g; s.buffer = b; s.connect(bp).connect(a).connect(c.destination); s.start(t); };
+      if (kind === 'move') knock(.9, 1500); else if (kind === 'cap') { knock(1.2, 900); knock(.6, 2200); }
+      else if (kind === 'err') { tone(196, .16, 'triangle', .1); tone(147, .22, 'triangle', .09, .08); }
+      else if (kind === 'alt') tone(520, .14, 'sine', .07);
+      else if (kind === 'win') { tone(523, .16, 'sine', .09); tone(659, .16, 'sine', .09, .1); tone(784, .3, 'sine', .09, .2); }
+    } catch (e) { }
+  }
+};
+
+/* ---------- board ---------- */
+const FILES = 'abcdefgh';
+function fenMap(fen) {
+  const m = new Map();
+  fen.split(' ')[0].split('/').forEach((row, ri) => { let f = 0; for (const ch of row) { if (/\d/.test(ch)) { f += +ch; continue; } m.set(FILES[f] + (8 - ri), (ch === ch.toUpperCase() ? 'w' : 'b') + ch.toUpperCase()); f++; } });
+  return m;
+}
+function kingSq(fen, color) { for (const [sq, c] of fenMap(fen)) if (c === color + 'K') return sq; return null; }
+class Board {
+  constructor(root, o = {}) {
+    this.root = root; this.o = o; this.orient = o.orient || 'w'; this.pcs = new Map(); this.marks = {}; this.arrows = [];
+    this.sel = null; this.dests = []; this.last = null; this.check = null; this.fen = null; this.interactive = false; this.turnColor = 'w';
+    root.classList.add('bd');
+    root.innerHTML = '<div class="bd-sq"></div><div class="bd-mk"></div><div class="bd-pc"></div><svg class="bd-ar" viewBox="0 0 800 800" aria-hidden="true"></svg><div class="bd-co" aria-hidden="true"></div>';
+    [this.mkEl, this.pcEl, this.arEl, this.coEl] = ['.bd-mk', '.bd-pc', '.bd-ar', '.bd-co'].map(s => root.querySelector(s));
+    this.drawCoords();
+    this.mv = e => this.move(e); this.upv = e => this.up(e);
+    root.addEventListener('pointerdown', e => this.down(e));
+  }
+  xy(sq) { const f = sq.charCodeAt(0) - 97, r = +sq[1] - 1; return this.orient === 'w' ? [f, 7 - r] : [7 - f, r]; }
+  sqAt(x, y) { const f = this.orient === 'w' ? x : 7 - x, r = this.orient === 'w' ? 7 - y : y; return FILES[f] + (r + 1); }
+  setOrient(o) { if (o === this.orient) return; this.orient = o; this.drawCoords(); for (const [sq, p] of this.pcs) this.place(p.el, sq, false); this.drawMarks(); this.drawArrows(); }
+  drawCoords() {
+    let h = '';
+    for (let i = 0; i < 8; i++) {
+      h += `<span class="cf ${(i + 7) % 2 === 0 ? 'ol' : 'od'}" style="left:${i * 12.5}%">${this.sqAt(i, 7)[0]}</span>`;
+      h += `<span class="cr ${i % 2 === 0 ? 'ol' : 'od'}" style="top:${i * 12.5}%">${this.sqAt(0, i)[1]}</span>`;
+    }
+    this.coEl.innerHTML = h;
+  }
+  place(el, sq, anim) {
+    const [x, y] = this.xy(sq);
+    if (!anim) el.style.transition = 'none';
+    el.style.transform = `translate(${x * 100}%,${y * 100}%)`;
+    if (!anim) { void el.offsetWidth; el.style.transition = ''; }
+  }
+  set(fen, o = {}) {
+    this.fen = fen; this.last = o.last || null;
+    const turn = fen.split(' ')[1];
+    this.check = o.check ? kingSq(fen, turn) : null;
+    const next = fenMap(fen), old = new Map(this.pcs), keep = new Map(), anim = o.animate !== false && !REDUCED;
+    for (const [sq, c] of next) { const p = old.get(sq); if (p && p.c === c) { keep.set(sq, p); old.delete(sq); } }
+    for (const [sq, c] of next) {
+      if (keep.has(sq)) continue;
+      let best = null, bd = 99;
+      for (const [os, p] of old) { if (p.c !== c) continue; const d = Math.abs(os.charCodeAt(0) - sq.charCodeAt(0)) + Math.abs(os[1] - sq[1]); if (d < bd) { bd = d; best = os; } }
+      if (best) { const p = old.get(best); old.delete(best); this.place(p.el, sq, anim); keep.set(sq, p); }
+      else { const el = document.createElement('div'); el.className = 'pc'; el.innerHTML = `<svg viewBox="0 0 45 45"><use href="#p-${c}"/></svg>`; this.place(el, sq, false); this.pcEl.append(el); keep.set(sq, { el, c }); }
+    }
+    for (const [, p] of old) { p.el.classList.add('gone'); setTimeout(() => p.el.remove(), anim ? 190 : 0); }
+    this.pcs = keep; this.sel = null; this.dests = []; this.drawMarks();
+  }
+  drawMarks() {
+    let h = '';
+    const add = (sq, cls) => { const [x, y] = this.xy(sq); h += `<i class="${cls}" style="left:${x * 12.5}%;top:${y * 12.5}%"></i>`; };
+    if (this.last) { add(this.last[0], 'lm'); add(this.last[1], 'lm'); }
+    if (this.check) add(this.check, 'chk');
+    for (const [sq, c] of Object.entries(this.marks)) add(sq, c);
+    if (this.sel) { add(this.sel, 'sel'); for (const d of this.dests) add(d, this.pcs.has(d) ? 'cap' : 'dot'); }
+    this.mkEl.innerHTML = h;
+  }
+  flash(sq, cls, ms = 650) { this.marks[sq] = cls; this.drawMarks(); setTimeout(() => { if (this.marks[sq] === cls) { delete this.marks[sq]; this.drawMarks(); } }, ms); }
+  setArrows(a) { this.arrows = a || []; this.drawArrows(); }
+  drawArrows() {
+    let h = '';
+    for (const a of this.arrows) {
+      const [fx, fy] = this.xy(a.from), [tx, ty] = this.xy(a.to);
+      const x1 = fx * 100 + 50, y1 = fy * 100 + 50, x2 = tx * 100 + 50, y2 = ty * 100 + 50;
+      const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+      const ex = x2 - ux * 8, ey = y2 - uy * 8, bx = ex - ux * 38, by = ey - uy * 38, px = -uy * 22, py = ux * 22;
+      h += `<g class="ar ${a.c || 'g'}"><line x1="${x1 + ux * 18}" y1="${y1 + uy * 18}" x2="${bx}" y2="${by}" stroke-width="18" stroke-linecap="round"/><polygon points="${ex},${ey} ${bx + px},${by + py} ${bx - px},${by - py}"/></g>`;
+    }
+    this.arEl.innerHTML = h;
+  }
+  shake() { this.root.classList.remove('shake'); void this.root.offsetWidth; this.root.classList.add('shake'); }
+  sqFrom(e) { const r = this.root.getBoundingClientRect(); const x = Math.floor((e.clientX - r.left) / r.width * 8), y = Math.floor((e.clientY - r.top) / r.height * 8); return x < 0 || x > 7 || y < 0 || y > 7 ? null : this.sqAt(x, y); }
+  legal(from) { try { return new Chess(this.fen).moves({ square: from, verbose: true }).map(m => m.to); } catch (e) { return []; } }
+  down(e) {
+    if (!this.interactive || e.button > 0) return;
+    const sq = this.sqFrom(e); if (!sq) return;
+    e.preventDefault();
+    if (this.sel && this.dests.includes(sq)) { this.attempt(this.sel, sq); return; }
+    const p = this.pcs.get(sq);
+    if (p && p.c[0] === this.turnColor) {
+      this.sel = sq; this.dests = this.legal(sq); this.drawMarks();
+      const r = this.root.getBoundingClientRect();
+      this.drag = { sq, el: p.el, size: r.width / 8, rect: r, x: e.clientX, y: e.clientY, on: false };
+      addEventListener('pointermove', this.mv); addEventListener('pointerup', this.upv, { once: true });
+    } else { this.sel = null; this.dests = []; this.drawMarks(); }
+  }
+  move(e) {
+    const d = this.drag; if (!d) return;
+    if (!d.on && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return;
+    d.on = true; d.el.classList.add('drag');
+    d.el.style.transform = `translate(${e.clientX - d.rect.left - d.size / 2}px,${e.clientY - d.rect.top - d.size / 2}px)`;
+  }
+  up(e) {
+    removeEventListener('pointermove', this.mv);
+    const d = this.drag; this.drag = null; if (!d || !d.on) return;
+    d.el.classList.remove('drag');
+    const sq = this.sqFrom(e);
+    if (sq && sq !== d.sq && this.dests.includes(sq)) this.attempt(d.sq, sq);
+    else this.place(d.el, d.sq, true);
+  }
+  attempt(from, to) {
+    const p = this.pcs.get(from);
+    const promo = p && p.c[1] === 'P' && (to[1] === '8' || to[1] === '1') ? 'q' : undefined;
+    this.sel = null; this.dests = []; this.drawMarks();
+    const ok = this.o.onMove ? this.o.onMove(from, to, promo) : false;
+    if (!ok) { const pp = this.pcs.get(from); if (pp) this.place(pp.el, from, true); }
+  }
+}
+function miniBoard(fen, orient) {
+  const m = fenMap(fen); let h = '';
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const f = orient === 'w' ? x : 7 - x, r = orient === 'w' ? 7 - y : y, sq = FILES[f] + (r + 1);
+    h += `<rect x="${x}" y="${y}" width="1" height="1" fill="var(--${(x + y) % 2 ? 'dk' : 'lt'})"/>`;
+    const c = m.get(sq); if (c) h += `<use href="#p-${c}" x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  return `<svg class="mini" viewBox="0 0 8 8" aria-hidden="true">${h}</svg>`;
+}
+
+/* ---------- data ---------- */
+const keyOf = fen => fen.split(' ').slice(0, 3).join(' ');
+function prepCourse(c) {
+  c.kids = c.nodes.map(() => []); c.rootKids = [];
+  c.nodes.forEach((n, i) => (n.p < 0 ? c.rootKids : c.kids[n.p]).push(i));
+  c.lines.forEach((L, i) => { L.i = i; L.len = L.path.length; });
+  c.free = Math.min(CONFIG.free, c.lines.length);
+}
+function nodeFens(c) {
+  if (c.fens) return c.fens;
+  const ch = new Chess(); const start = ch.fen(); c.fens = [];
+  c.nodes.forEach((n, i) => { ch.load(n.p < 0 ? start : c.fens[n.p]); ch.move(n.m); c.fens[i] = ch.fen(); });
+  return c.fens;
+}
+const locked = (c, i) => !S.pro && i >= c.free;
+const lk = (cid, i) => cid + ':' + i;
+const prog = (cid, i) => S.progress[lk(cid, i)];
+function lineStatus(c, i) {
+  if (locked(c, i)) return 'locked';
+  const p = prog(c.id, i); if (!p) return 'new';
+  if (p.due <= Date.now() && p.box > 0) return 'due';
+  return p.box >= 4 ? 'mastered' : 'learning';
+}
+function courseStats(c) {
+  let learned = 0, mastered = 0, due = 0;
+  c.lines.forEach((L, i) => { const s = lineStatus(c, i); if (s === 'learning' || s === 'mastered' || s === 'due') learned++; if (s === 'mastered') mastered++; if (s === 'due') due++; });
+  return { learned, mastered, due, total: c.lines.length };
+}
+function dueList() {
+  const out = [];
+  for (const c of S.courses) c.lines.forEach((L, i) => { if (lineStatus(c, i) === 'due') out.push({ c, i, p: prog(c.id, i) }); });
+  return out.sort((a, b) => a.p.due - b.p.due);
+}
+const BOX_DAYS = [0, 1, 3, 7, 16, 35];
+function record(c, i, mode, mistakes) {
+  const k = lk(c.id, i), p = S.progress[k] || { box: 0, due: 0, seen: 0, miss: 0 };
+  p.seen++; p.last = Date.now();
+  if (mode === 'learn') { p.box = Math.max(p.box, 1); p.due = Date.now() + (p.box > 1 ? BOX_DAYS[p.box] * DAY : 10 * 60e3); }
+  else {
+    p.box = mistakes ? Math.max(1, p.box - 1) : Math.min(5, p.box + 1);
+    p.due = Date.now() + (mistakes ? 10 * 60e3 : BOX_DAYS[p.box] * DAY);
+    p.miss += mistakes;
+  }
+  S.progress[k] = p;
+  if (!S.days.includes(today())) S.days.push(today());
+  if (S.days.length > 400) S.days = S.days.slice(-400);
+  save(); updateHeader();
+  return p;
+}
+const GROUPS = { all: 'All courses', w: 'White', b: 'Black', 'vs-e4': 'vs 1.e4', 'vs-d4': 'vs 1.d4', traps: 'Traps' };
+const LEVEL = ['', 'Beginner', 'Intermediate', 'Advanced'];
+const sideName = s => s === 'w' ? 'White' : 'Black';
+function movesText(sans, startPly = 0) {
+  let h = '';
+  sans.forEach((s, k) => { const p = startPly + k; if (p % 2 === 0) h += `${p / 2 + 1}.${s} `; else h += (k === 0 ? `${(p - 1) / 2 + 1}…` : '') + s + ' '; });
+  return h.trim();
+}
+function lineSans(c, i) { return c.lines[i].path.map(n => c.nodes[n].m); }
+
+/* ---------- header + router ---------- */
+function updateHeader() {
+  const due = dueList().length, b = $('#dueBadge'); b.hidden = !due; b.textContent = due;
+  const n = streak(); $('#streakN').textContent = n; $('#streak').classList.toggle('on', n > 0); $('#streak').hidden = n < 1;
+  const pb = $('#proBtn'); pb.classList.toggle('is', S.pro); pb.querySelector('.t').textContent = S.pro ? 'Pro' : 'Go Pro';
+  $$('.top nav a').forEach(a => a.classList.toggle('on', a.dataset.r === S.route || (S.route === 'course' && a.dataset.r === 'courses')));
+  $('#insBtn').classList.toggle('on', S.route === 'insights');
+  document.documentElement.dataset.board = S.settings.board === 'walnut' ? '' : S.settings.board;
+  document.body.classList.toggle('no-coords', !S.settings.coords);
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  stopDemo(); closePop();
+  if (S.sess && !(S.sess.queue ? h === 'review' : h === S.sess.c.id)) endSession();
+  if (!h || h === 'courses') { S.route = 'courses'; renderHome(); }
+  else if (h === 'review') { S.route = 'review'; renderReview(); }
+  else if (h === 'insights') { S.route = 'insights'; renderInsights(); }
+  else if (S.byId[h]) { if (S.cid !== h) { S.sel = 0; S.preview = null; } S.route = 'course'; S.cid = h; renderCourse(); }
+  else { S.route = 'courses'; renderHome(); }
+  updateHeader();
+  if (!S.keepScroll) scrollTo(0, 0);
+  S.keepScroll = false;
+}
+addEventListener('hashchange', route);
+const moveLabel = (ply, san) => ply % 2 === 0 ? `${ply / 2 + 1}.${san}` : `${(ply + 1) / 2}…${san}`;
+function when(t) {
+  const d = t - Date.now();
+  if (d <= 60e3) return 'now';
+  if (d < 3600e3) return `in ${Math.round(d / 60e3)} min`;
+  if (d < 20 * 3600e3) return `in ${Math.round(d / 3600e3)} h`;
+  const n = Math.max(1, Math.round(d / DAY)); return n === 1 ? 'tomorrow' : `in ${n} days`;
+}
+
+/* ---------- home ---------- */
+let demoT = null;
+function stopDemo() { clearTimeout(demoT); demoT = null; }
+function startDemo() {
+  const el = $('#demo'); if (!el) return;
+  const b = new Board(el, { orient: 'w' }), cap = $('#demoCap');
+  const feats = [['italian-game', 0], ['caro-kann', 0], ['london-system', 0], ['sicilian-najdorf', 0], ['kings-indian', 0]].filter(([id]) => S.byId[id]);
+  let k = 0, ply = 0; const ch = new Chess();
+  el.onclick = () => { location.hash = feats[k][0]; };
+  el.style.cursor = 'pointer';
+  const show = (c, i, p, m) => {
+    const n = c.nodes[c.lines[i].path[p]];
+    cap.innerHTML = `<div class="dc-h"><span class="pill ${c.side}">${sideName(c.side)}</span><b>${esc(c.name)}</b><span class="muted">${esc(c.lines[i].name)}</span></div><p><b class="san">${moveLabel(p, m)}</b> ${esc(n.n || '')}</p>`;
+  };
+  const tick = () => {
+    if (!document.body.contains(el)) return;
+    const [id, i] = feats[k], c = S.byId[id], sans = lineSans(c, i), stop = Math.min(sans.length, 16);
+    if (ply === 0) { ch.reset(); b.setOrient(c.side); b.set(ch.fen(), { animate: false }); }
+    if (ply < stop) {
+      const m = ch.move(sans[ply]); b.set(ch.fen(), { last: [m.from, m.to], check: ch.in_check() }); show(c, i, ply, m.san); ply++;
+      demoT = setTimeout(tick, document.hidden ? 4000 : 2700);
+    } else { ply = 0; k = (k + 1) % feats.length; demoT = setTimeout(tick, 1600); }
+  };
+  if (REDUCED) { const [id, i] = feats[0], c = S.byId[id], sans = lineSans(c, i); let m; for (const s of sans.slice(0, 10)) m = ch.move(s); b.set(ch.fen(), { animate: false, last: [m.from, m.to] }); show(c, i, 9, m.san); }
+  else tick();
+}
+function continueList() {
+  const out = [];
+  for (const [k, p] of Object.entries(S.progress)) { const [cid, i] = k.split(':'); const c = S.byId[cid]; if (c && c.lines[+i] && !locked(c, +i)) out.push({ c, i: +i, p }); }
+  return out.sort((a, b) => b.p.last - a.p.last).slice(0, 3);
+}
+function renderHome() {
+  const tot = S.courses.reduce((a, c) => a + c.lines.length, 0), free = S.courses.reduce((a, c) => a + c.free, 0);
+  const cont = continueList();
+  $('#app').innerHTML = `
+  <section class="hero"><div class="wrap hero-in">
+    <div class="hero-t">
+      <h1>Learn openings by playing them.</h1>
+      <p class="lead">${S.courses.length} courses and ${tot} lines, from the Italian to the Najdorf. Every move comes with the reason behind it, every mistake is explained on the spot, and spaced repetition brings each line back before you forget it.</p>
+      <div class="hero-cta"><button class="btn main" type="button" data-act="try">${ico('play')} Try a free line</button><a class="btn ghost" href="#insights">${ico('chart')} Check my Chess.com games</a></div>
+      <div class="hero-stats"><div><b class="num">${S.courses.length}</b><span>courses</span></div><div><b class="num">${tot}</b><span>lines</span></div><div><b class="num">${free}</b><span>free to try</span></div></div>
+    </div>
+    <div class="hero-b"><div class="demo"><div id="demo"></div><div id="demoCap" class="demo-cap"></div></div></div>
+  </div></section>
+  ${cont.length ? `<section class="wrap cont"><h2>Pick up where you left off</h2><div class="cont-g">${cont.map(({ c, i, p }) => `
+    <button class="cont-c" type="button" data-act="resume" data-c="${c.id}" data-i="${i}">${miniBoard(c.thumb, c.side)}<span><b>${esc(c.lines[i].name)}</b><small>${esc(c.name)} · ${lineStatus(c, i) === 'due' ? 'due now' : 'next review ' + when(p.due)}</small></span></button>`).join('')}</div></section>` : ''}
+  <section class="wrap cat">
+    <div class="cat-h"><h2>Courses</h2>
+      <div class="chips" role="group" aria-label="Filter courses">${Object.entries(GROUPS).map(([k, v]) => `<button type="button" class="chip ${S.filter === k ? 'on' : ''}" data-act="filter" data-f="${k}">${v}</button>`).join('')}</div>
+      <label class="search">${ico('search')}<input id="q" type="search" placeholder="Search openings" value="${esc(S.q)}" autocomplete="off" aria-label="Search openings"></label>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+  <footer class="wrap foot"><span>Progress is saved in this browser. Lines are checked move by move for legality and tactics; most are cross-checked against master games.</span><span>Pieces: cburnett (BSD).</span></footer>`;
+  renderGrid(); startDemo();
+  $('#q').addEventListener('input', e => { S.q = e.target.value; renderGrid(); });
+}
+function renderGrid() {
+  const q = S.q.trim().toLowerCase(), f = S.filter;
+  const list = S.courses.filter(c => (f === 'all' || (f === 'w' && c.side === 'w' && c.group !== 'traps') || (f === 'b' && c.side === 'b' && c.group !== 'traps') || c.group === f) && (!q || (c.name + ' ' + c.eco + ' ' + c.blurb + ' ' + c.lines.map(l => l.name).join(' ')).toLowerCase().includes(q)));
+  $('#grid').innerHTML = list.length ? list.map(c => {
+    const st = courseStats(c);
+    return `<a class="cc" href="#${c.id}">${miniBoard(c.thumb, c.side)}<div class="cc-t"><div class="cc-row"><h3>${esc(c.name)}</h3><span class="pill ${c.side}">${sideName(c.side)}</span></div><p>${esc(c.blurb)}</p><div class="cc-meta"><span>${c.lines.length} lines · ${S.pro ? 'all unlocked' : c.free + ' free'}</span><span>${LEVEL[c.level]}</span></div><div class="cc-bar" title="${st.learned} of ${st.total} learned"><i style="width:${100 * st.learned / st.total}%"></i></div></div></a>`;
+  }).join('') : `<p class="muted">No course matches “${esc(S.q)}”.</p>`;
+}
+
+/* ---------- course page ---------- */
+function studyShell(c) {
+  return `<section class="study wrap"><div class="sb"><div class="bwrap"><div id="board"></div></div><div id="below" class="below"></div></div><aside id="panel" class="panel" aria-live="polite"></aside></section>`;
+}
+function renderCourse() {
+  const c = S.byId[S.cid];
+  if (S.sess && S.sess.c === c && !S.sess.queue) return renderStudy();
+  $('#app').innerHTML = studyShell(c);
+  S.board = new Board($('#board'), { orient: c.side, onMove: onBoardMove });
+  S.sel = Math.min(S.sel || 0, c.lines.length - 1);
+  if (!S.preview || S.preview.cid !== c.id) S.preview = { cid: c.id, i: S.sel, ply: null };
+  renderOverview(c); renderPreview(c);
+}
+function renderPreview(c) {
+  const pv = S.preview, i = pv.i, L = c.lines[i], sans = lineSans(c, i);
+  const isLocked = locked(c, i);
+  const max = isLocked ? Math.min(6, sans.length) : sans.length;
+  const ply = pv.ply == null ? max : Math.max(0, Math.min(pv.ply, max));
+  const ch = new Chess(); let m = null;
+  for (let k = 0; k < ply; k++) m = ch.move(sans[k]);
+  S.board.interactive = false; S.board.setArrows([]); S.board.marks = {};
+  S.board.set(ch.fen(), { last: m ? [m.from, m.to] : null, check: ch.in_check(), animate: true });
+  const note = ply > 0 ? c.nodes[L.path[ply - 1]].n : '';
+  $('#below').innerHTML = `
+    <div class="pv-h"><b>${esc(L.name)}</b><span class="pv-nav"><button class="icon-btn" type="button" data-act="pv" data-d="-1" aria-label="Previous move">${ico('left')}</button><button class="icon-btn" type="button" data-act="pv" data-d="1" aria-label="Next move">${ico('right')}</button></span></div>
+    <div class="pv-m">${sans.slice(0, max).map((s, k) => `${k % 2 === 0 ? `<span class="mn">${k / 2 + 1}.</span>` : ''}<button type="button" class="mv ${k === ply - 1 ? 'cur' : ''}" data-act="pvj" data-p="${k + 1}">${s}</button>`).join('')}${isLocked ? `<span class="pv-lock">${ico('lock')} ${sans.length - max} more moves in Pro</span>` : ''}</div>
+    ${note && !isLocked ? `<p class="pv-n"><b class="san">${moveLabel(ply - 1, sans[ply - 1])}</b> ${esc(note)}</p>` : ''}`;
+}
+function renderOverview(c) {
+  const st = courseStats(c), starred = S.starred.includes(c.id);
+  const nextI = c.lines.findIndex((L, i) => lineStatus(c, i) === 'new');
+  $('#panel').innerHTML = `
+  <div class="ov">
+    <a class="back" href="#courses">${ico('left')} All courses</a>
+    <h1>${esc(c.name)}</h1>
+    <div class="meta"><span class="pill ${c.side}">You play ${sideName(c.side)}</span><span class="pill">${esc(c.eco)}</span><span class="pill">${LEVEL[c.level]}</span>${c.style.map(s => `<span class="pill">${esc(s)}</span>`).join('')}</div>
+    <p>${esc(c.about)}</p>
+    <div class="ov-prog"><div class="cc-bar"><i style="width:${100 * st.learned / st.total}%"></i></div><span>${st.learned}/${st.total} learned · ${st.mastered} mastered${st.due ? ` · <b class="due">${st.due} due</b>` : ''}</span></div>
+    <div class="ov-cta">
+      ${nextI >= 0 ? `<button class="btn main" type="button" data-act="learn" data-i="${nextI}">${ico('learn')} Learn next line</button>` : locked(c, c.free) ? `<button class="btn main" type="button" data-act="unlock">${ico('lock')} Unlock ${c.lines.length - c.free} more lines</button>` : ''}
+      ${st.due ? `<button class="btn" type="button" data-act="drill-due">${ico('target')} Practice ${st.due} due</button>` : ''}
+      ${c.multi ? '' : `<button class="btn ghost" type="button" data-act="star" aria-pressed="${starred}">${ico('star')} ${starred ? 'In my repertoire' : 'Add to my repertoire'}</button>`}
+    </div>
+    <h3>Key ideas</h3>
+    <ul class="ideas">${c.ideas.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>Lines <span class="muted">${c.lines.length}</span></h3>
+    <ol class="lines">${c.lines.map((L, i) => {
+      const s = lineStatus(c, i), lab = { new: 'New', learning: 'Learning', mastered: 'Mastered', due: 'Due', locked: 'Pro' }[s];
+      return `<li class="ln ${S.preview && S.preview.i === i ? 'on' : ''}">
+        <button class="ln-m" type="button" data-act="sel" data-i="${i}"><span class="ln-n">${i + 1}</span><span class="ln-t"><b>${esc(L.name)}</b><small>${esc(L.tag)} · ${Math.ceil(L.len / 2)} moves${i < c.free && !S.pro ? ' · free' : ''}</small></span><span class="st st-${s}">${s === 'locked' ? ico('lock') : ''}${lab}</span></button>
+        <div class="ln-a">${s === 'locked' ? `<button class="btn sm main" type="button" data-act="unlock" data-i="${i}">Unlock</button>` : `<button class="btn sm" type="button" data-act="learn" data-i="${i}">Learn</button><button class="btn sm" type="button" data-act="drill" data-i="${i}">Practice</button>`}</div></li>`;
+    }).join('')}</ol>
+  </div>`;
+}
+
+/* ---------- training session ---------- */
+class Sess {
+  constructor(c, i, mode, o = {}) {
+    Object.assign(this, { c, i, mode, L: c.lines[i], ch: new Chess(), ply: 0, mist: 0, misses: [], hints: 0, hintLvl: 0, state: 'idle', msg: null, last: null, lastGood: null, opp: null, done: false, tok: 0, queue: o.queue || null, startPly: o.startPly || 0 });
+    this.nodes = this.L.path.map(n => c.nodes[n]); this.sans = this.nodes.map(n => n.m);
+  }
+  isUser(p) { return (p % 2 === 0) === (this.c.side === 'w'); }
+}
+function startSession(c, i, mode, o = {}) {
+  if (locked(c, i)) { openPaywall(c, i); return; }
+  if (S.sess) S.sess.tok++;
+  S.sess = new Sess(c, i, mode, o);
+  const target = o.queue ? 'review' : c.id;
+  if (decodeURIComponent(location.hash.slice(1)) !== target) { S.cid = c.id; location.hash = target; return; }
+  renderStudy();
+}
+function endSession() { if (S.sess) { S.sess.tok++; S.sess = null; } }
+function renderStudy() {
+  const s = S.sess, c = s.c;
+  if (!$('#board') || !$('#panel') || !$('.study')) $('#app').innerHTML = studyShell(c);
+  S.board = new Board($('#board'), { orient: c.side, onMove: onBoardMove });
+  $('#below').innerHTML = `<p class="below-n">${s.mode === 'learn' ? 'Learn mode: the arrow shows the course move — play it and read why.' : 'Practice mode: find the course move. Wrong moves are explained, then you play the right one.'}${s.startPly ? ` Started at move ${Math.floor(s.startPly / 2) + 1}, where your game left the line.` : ''}</p>`;
+  if (innerWidth < 900) { const t = $('.study'); if (t) scrollTo(0, Math.max(0, t.getBoundingClientRect().top + scrollY - 70)); }
+  if (s.state === 'idle') { begin(s); return; }
+  S.board.set(s.ch.fen(), { animate: false, last: s.last, check: s.ch.in_check() });
+  S.board.turnColor = c.side; S.board.interactive = s.state === 'user';
+  if (s.state === 'user' && s.mode === 'learn') learnArrow(s);
+  renderPanel();
+  if (s.state === 'opp') step();
+}
+function begin(s) {
+  Object.assign(s, { ply: 0, mist: 0, misses: [], hints: 0, hintLvl: 0, done: false, msg: null, last: null, lastGood: null, opp: null });
+  s.ch.reset(); S.board.setArrows([]); S.board.marks = {};
+  for (; s.ply < s.startPly && s.ply < s.sans.length; s.ply++) { const m = s.ch.move(s.sans[s.ply]); s.last = [m.from, m.to]; }
+  S.board.set(s.ch.fen(), { animate: false, last: s.last, check: s.ch.in_check() });
+  step();
+}
+function step() {
+  const s = S.sess; if (!s || s.done) return;
+  if (s.ply >= s.nodes.length) { finish(s); return; }
+  if (s.isUser(s.ply)) {
+    s.state = 'user'; s.hintLvl = 0; S.board.turnColor = s.c.side; S.board.interactive = true;
+    if (s.mode === 'learn') learnArrow(s);
+    renderPanel();
+  } else {
+    s.state = 'opp'; S.board.interactive = false; renderPanel();
+    const tok = ++s.tok, delay = (s.mode === 'learn' ? 700 : 450) / S.settings.speed;
+    setTimeout(() => { if (S.sess !== s || s.tok !== tok) return; playOpp(s); }, s.ply === 0 ? 350 : delay);
+  }
+}
+function playOpp(s) {
+  const n = s.nodes[s.ply], m = s.ch.move(n.m);
+  s.last = [m.from, m.to]; s.opp = { san: m.san, note: n.n, ply: s.ply };
+  S.board.set(s.ch.fen(), { last: s.last, check: s.ch.in_check() });
+  Snd.play(m.captured ? 'cap' : 'move');
+  s.ply++; step();
+}
+function learnArrow(s) { const m = new Chess(s.ch.fen()).move(s.sans[s.ply]); if (m) S.board.setArrows([{ from: m.from, to: m.to, c: 'g' }]); }
+function onBoardMove(from, to, promo) {
+  const s = S.sess; if (!s || s.state !== 'user') return false;
+  const before = s.ch.fen(), m = new Chess(before).move({ from, to, promotion: promo || 'q' });
+  if (!m) return false;
+  const exp = s.nodes[s.ply];
+  if (m.san === exp.m) {
+    s.ch.move(m.san); s.last = [m.from, m.to]; s.msg = null; s.lastGood = { san: m.san, note: exp.n, ply: s.ply };
+    S.board.setArrows([]); S.board.marks = {};
+    S.board.set(s.ch.fen(), { last: s.last, check: s.ch.in_check() }); S.board.flash(m.to, 'ok');
+    Snd.play(m.captured ? 'cap' : 'move');
+    s.ply++; s.state = 'busy'; S.board.interactive = false; step();
+    return true;
+  }
+  const em = new Chess(before).move(exp.m);
+  if (!IDX) buildIndex();
+  const aft = new Chess(before); aft.move(m.san);
+  const other = (IDX.get(keyOf(aft.fen())) || []).find(e => e.c.side === s.c.side && e.c !== s.c);
+  if ((exp.a && exp.a.includes(m.san)) || other) {
+    s.msg = { type: 'alt', played: m.san, other: other ? other.c : null }; Snd.play('alt');
+    S.board.setArrows([{ from: em.from, to: em.to, c: 'g' }]);
+    renderPanel(); return false;
+  }
+  s.mist++; s.misses.push({ ply: s.ply, played: m.san, exp: exp.m });
+  let reasons = [];
+  try { reasons = Tactics.mistakeReasons(before, m.san, exp.m); } catch (e) { }
+  s.msg = { type: 'wrong', played: m.san, reasons };
+  S.board.setArrows([{ from: m.from, to: m.to, c: 'r' }, { from: em.from, to: em.to, c: 'g' }]);
+  S.board.flash(from, 'no'); S.board.shake(); Snd.play('err');
+  renderPanel(); return false;
+}
+function hint() {
+  const s = S.sess; if (!s || s.state !== 'user') return;
+  const m = new Chess(s.ch.fen()).move(s.sans[s.ply]); s.hints++;
+  if (s.hintLvl === 0) { S.board.flash(m.from, 'hint', 2200); s.hintLvl = 1; s.msg = { type: 'hint' }; }
+  else { S.board.setArrows([{ from: m.from, to: m.to, c: 'b' }]); s.hintLvl = 2; s.msg = { type: 'show' }; }
+  renderPanel();
+}
+function finish(s) {
+  s.done = true; s.state = 'done'; S.board.interactive = false; S.board.setArrows([]);
+  const p = record(s.c, s.i, s.mode, s.mode === 'learn' ? 0 : s.mist + (s.hints ? 1 : 0));
+  s.next = p.due; Snd.play('win'); renderPanel();
+}
+const noteOf = (s, p) => s.nodes[p] && s.nodes[p].n ? esc(s.nodes[p].n) : '';
+function turnCard(s) {
+  const fb = s.mode !== 'learn' && s.lastGood && s.lastGood.ply === s.ply - (s.state === 'user' ? 2 : 1) ? `<div class="fb">${ico('check')}<span><b class="san">${moveLabel(s.lastGood.ply, s.lastGood.san)}</b> ${esc(s.lastGood.note || '')}</span></div>` : '';
+  const opp = s.opp && s.opp.ply === s.ply - 1 ? `<div class="ctx"><b class="san">${moveLabel(s.opp.ply, s.opp.san)}</b> ${esc(s.opp.note || '')}</div>` : '';
+  if (s.state !== 'user') return `<div class="card wait">${fb}<div class="card-h muted">${sideName(s.c.side === 'w' ? 'b' : 'w')} is thinking…</div></div>`;
+  const task = s.mode === 'learn'
+    ? `<div class="card-h">Your move: play <b class="san">${s.sans[s.ply]}</b></div><p>${noteOf(s, s.ply)}</p>`
+    : s.msg && s.msg.type === 'hint' ? `<div class="card-h">${ico('bulb')} Hint: move the highlighted piece.</div>`
+      : s.msg && s.msg.type === 'show' ? `<div class="card-h">The move is <b class="san">${s.sans[s.ply]}</b></div><p>${noteOf(s, s.ply)}</p>`
+        : `<div class="card-h">Your move — what does the course play?</div>`;
+  return `<div class="card ${s.mode === 'learn' ? 'learn' : 'quiz'}">${fb}${opp}${task}</div>`;
+}
+function wrongCard(s) {
+  const exp = s.sans[s.ply], r = s.msg.reasons;
+  const why = r && r.length ? r.map(x => esc(x.text)).join('; ') + '.' : `it isn’t a blunder, but it leaves the plan this line is built on — the explanation above is what you’d be giving up.`;
+  return `<div class="card bad"><div class="card-h">${ico('x')} Not quite — the move is <b class="san">${exp}</b></div><p>${noteOf(s, s.ply)}</p><div class="why"><b class="san">${esc(s.msg.played)}</b>: ${why}</div><div class="card-f">Play <b class="san">${exp}</b> to continue.</div></div>`;
+}
+function altCard(s) {
+  const exp = s.sans[s.ply];
+  const o = s.msg.other;
+  return `<div class="card alt"><div class="card-h">${ico('check')} <b class="san">${esc(s.msg.played)}</b> is a good move too</div>${o ? `<p>It leads to the ${esc(o.name)}, which has <a href="#${o.id}">its own course</a>.</p>` : ''}<p>This course plays <b class="san">${exp}</b>: ${noteOf(s, s.ply)}</p><div class="card-f">Not counted as a mistake. Play <b class="san">${exp}</b> to stay in the line.</div></div>`;
+}
+function summaryCard(s) {
+  const q = s.queue, more = q && q.pos < q.items.length - 1, nextI = s.i + 1 < s.c.lines.length ? s.i + 1 : -1;
+  const misses = s.misses.filter((x, k, a) => a.findIndex(y => y.ply === x.ply) === k);
+  return `<div class="card done"><div class="card-h">${ico('check')} Line complete</div>
+    <div class="kpis"><div><b class="num">${s.mode === 'learn' ? '—' : s.mist}</b><span>mistakes</span></div><div><b class="num">${s.hints}</b><span>hints</span></div><div><b class="num">${when(s.next)}</b><span>next review</span></div></div>
+    ${misses.length ? `<div class="miss"><b>To watch:</b> ${misses.map(x => `<span><b class="san">${moveLabel(x.ply, x.exp)}</b> (you played ${esc(x.played)})</span>`).join(' ')}</div>` : ''}
+    <h4>What you’re aiming for</h4><p>${esc(s.L.plan)}</p>
+    <div class="card-f btns">
+      ${more ? `<button class="btn main" type="button" data-act="rv-next">Next review line (${q.items.length - q.pos - 1} left)</button>` : ''}
+      ${s.mode === 'learn' ? `<button class="btn ${more ? '' : 'main'}" type="button" data-act="drill" data-i="${s.i}">${ico('target')} Practice it now</button>` : `<button class="btn" type="button" data-act="again">${ico('restart')} Practice again</button>`}
+      ${!q && nextI >= 0 ? (locked(s.c, nextI) ? `<button class="btn ghost" type="button" data-act="unlock" data-i="${nextI}">${ico('lock')} Next line (Pro)</button>` : `<button class="btn ghost" type="button" data-act="learn" data-i="${nextI}">Next line ${ico('right')}</button>`) : ''}
+    </div></div>`;
+}
+function renderPanel() {
+  const s = S.sess, P = $('#panel'); if (!s || !P) return;
+  const c = s.c, pct = Math.round(100 * s.ply / s.nodes.length);
+  const card = s.done ? summaryCard(s) : s.msg && s.msg.type === 'wrong' ? wrongCard(s) : s.msg && s.msg.type === 'alt' ? altCard(s) : turnCard(s);
+  let ml = '';
+  for (let p = 0; p < s.ply; p++) {
+    if (p % 2 === 0) ml += `<span class="mn">${p / 2 + 1}.</span>`;
+    ml += `<span class="mv ${s.isUser(p) ? 'u' : ''} ${s.misses.some(x => x.ply === p) ? 'miss' : ''} ${p === s.ply - 1 ? 'cur' : ''}">${s.sans[p]}</span>`;
+  }
+  P.innerHTML = `<div class="tp">
+    <div class="tp-top"><button class="back" type="button" data-act="exit">${ico('left')} ${s.queue ? 'Review' : esc(c.name)}</button><span class="pill ${c.side}">You play ${sideName(c.side)}</span></div>
+    <h2 class="tp-name">${esc(s.L.name)}</h2>
+    <div class="modes" role="tablist" aria-label="Training mode"><button type="button" role="tab" aria-selected="${s.mode === 'learn'}" data-act="mode" data-m="learn" class="${s.mode === 'learn' ? 'on' : ''}">${ico('learn')} Learn</button><button type="button" role="tab" aria-selected="${s.mode !== 'learn'}" data-act="mode" data-m="drill" class="${s.mode !== 'learn' ? 'on' : ''}">${ico('target')} Practice</button></div>
+    <div class="bar" title="${pct}% of the line"><i style="width:${s.done ? 100 : pct}%"></i></div>
+    ${card}
+    <div class="mlist">${ml || '<span class="muted">Moves appear here as you play.</span>'}</div>
+    <div class="ctrl">
+      ${!s.done && s.mode !== 'learn' && s.state === 'user' ? `<button class="btn sm" type="button" data-act="hint">${ico('bulb')} ${s.hintLvl ? 'Show move' : 'Hint'}</button>` : ''}
+      <button class="btn sm ghost" type="button" data-act="restart">${ico('restart')} Restart</button>
+      <button class="btn sm ghost" type="button" data-act="flip" aria-label="Flip board">${ico('flip')}</button>
+    </div></div>`;
+}
+
+/* ---------- review ---------- */
+function renderReview() {
+  if (S.sess && S.sess.queue) { $('#app').innerHTML = studyShell(S.sess.c); renderStudy(); return; }
+  const due = dueList();
+  const learned = [];
+  for (const c of S.courses) c.lines.forEach((L, i) => { const p = prog(c.id, i); if (p && !locked(c, i)) learned.push({ c, i, p }); });
+  const weak = learned.filter(x => x.p.miss > 0).sort((a, b) => b.p.miss - a.p.miss).slice(0, 6);
+  const row = ({ c, i, p }) => `<li><button class="rv-row" type="button" data-act="resume" data-c="${c.id}" data-i="${i}">${miniBoard(c.thumb, c.side)}<span><b>${esc(c.lines[i].name)}</b><small>${esc(c.name)} · ${p.seen} reps${p.miss ? ` · ${p.miss} mistakes` : ''}</small></span><span class="st st-${lineStatus(c, i)}">${lineStatus(c, i) === 'due' ? 'Due' : when(p.due)}</span></button></li>`;
+  $('#app').innerHTML = `<section class="wrap rv">
+    <div class="rv-h"><div><h1>Review</h1><p class="muted">Spaced repetition: lines you know come back less often, lines you miss come back sooner.</p></div>
+    ${due.length ? `<div class="rv-cta"><span><b class="num">${due.length}</b> ${due.length === 1 ? 'line' : 'lines'} due</span><button class="btn main" type="button" data-act="rv-start">${ico('play')} Start review</button></div>` : ''}</div>
+    ${due.length ? `<ol class="rv-list">${due.map(row).join('')}</ol>` : `<div class="empty">${learned.length ? 'Nothing is due right now. Your next review is ' + when(Math.min(...learned.map(x => x.p.due))) + '.' : 'Nothing to review yet. Learn a line and it will come back here when it’s time.'} <a class="btn ghost sm" href="#courses">Browse courses</a></div>`}
+    ${weak.length ? `<h2 class="rv-sub">Your trickiest lines</h2><ol class="rv-list">${weak.map(row).join('')}</ol>` : ''}
+  </section>`;
+}
+
+/* ---------- game insights ---------- */
+const OPENINGS = [['e4 c5', 'Sicilian Defense'], ['e4 e6', 'French Defense'], ['e4 c6', 'Caro-Kann Defense'], ['e4 d5', 'Scandinavian Defense'], ['e4 Nf6', 'Alekhine Defense'], ['e4 d6', 'Pirc Defense'], ['e4 g6', 'Modern Defense'], ['e4 Nc6', 'Nimzowitsch Defense'],
+  ['e4 e5', 'King’s Pawn Game'], ['e4 e5 Nf3 Nc6 Bb5', 'Ruy Lopez'], ['e4 e5 Nf3 Nc6 Bc4', 'Italian Game'], ['e4 e5 Nf3 Nc6 Bc4 Nf6', 'Two Knights Defense'], ['e4 e5 Nf3 Nc6 d4', 'Scotch Game'], ['e4 e5 Nf3 Nc6 Nc3', 'Four Knights Game'], ['e4 e5 Nf3 Nc6 c3', 'Ponziani Opening'],
+  ['e4 e5 Nf3 Nf6', 'Petrov Defense'], ['e4 e5 Nf3 d6', 'Philidor Defense'], ['e4 e5 Nf3 f6', 'Damiano Defense'], ['e4 e5 Nc3', 'Vienna Game'], ['e4 e5 f4', 'King’s Gambit'], ['e4 e5 Bc4', 'Bishop’s Opening'], ['e4 e5 d4', 'Center Game'], ['e4 e5 Qh5', 'Wayward Queen Attack'],
+  ['d4 d5', 'Queen’s Pawn Game'], ['d4 d5 c4', 'Queen’s Gambit'], ['d4 d5 c4 dxc4', 'Queen’s Gambit Accepted'], ['d4 d5 c4 e6', 'Queen’s Gambit Declined'], ['d4 d5 c4 c6', 'Slav Defense'], ['d4 d5 Bf4', 'London System'], ['d4 Nf6 Bf4', 'London System'], ['d4 d5 Nf3 Nf6 Bf4', 'London System'],
+  ['d4 Nf6', 'Indian Defense'], ['d4 Nf6 c4 g6', 'King’s Indian Defense'], ['d4 Nf6 c4 g6 Nc3 d5', 'Grünfeld Defense'], ['d4 Nf6 c4 e6 Nc3 Bb4', 'Nimzo-Indian Defense'], ['d4 Nf6 c4 e6 Nf3 b6', 'Queen’s Indian Defense'], ['d4 Nf6 c4 c5', 'Benoni Defense'], ['d4 Nf6 c4 e5', 'Budapest Gambit'],
+  ['d4 f5', 'Dutch Defense'], ['d4 e5', 'Englund Gambit'], ['d4 e6', 'Horwitz Defense'], ['d4 g6', 'Modern Defense'], ['c4', 'English Opening'], ['Nf3', 'Réti Opening'], ['e4', 'King’s Pawn Opening'], ['d4', 'Queen’s Pawn Opening'], ['b3', 'Nimzo-Larsen Attack'], ['g3', 'Hungarian Opening'], ['f4', 'Bird’s Opening']];
+function openingName(sans) {
+  const s = sans.slice(0, 10).join(' ') + ' '; let best = null;
+  for (const [k, n] of OPENINGS) if (s.startsWith(k + ' ') && (!best || k.length > best[0].length)) best = [k, n];
+  return best ? best[1] : 'Other openings';
+}
+const pgnHeaders = t => { const h = {}; for (const m of t.matchAll(/\[(\w+)\s+"([^"]*)"\]/g)) h[m[1]] = m[2]; return h; };
+function pgnMoves(t) {
+  let b = t.replace(/\[[^\]]*\]/g, ' ').replace(/\{[^}]*\}/g, ' ').replace(/;[^\n]*/g, ' '), prev;
+  do { prev = b; b = b.replace(/\([^()]*\)/g, ' '); } while (b !== prev);
+  return b.replace(/\$\d+/g, ' ').split(/\s+/).map(x => x.replace(/^\d+\.+/, '').replace(/[!?]+$/, '')).filter(x => x && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(x));
+}
+const splitPgn = text => text.replace(/\r/g, '').split(/\n(?=\s*\[Event\s)/).map(s => s.trim()).filter(s => /\d\./.test(s));
+function timeClassOf(tc) { if (!tc || tc === '-') return 'unknown'; if (tc.includes('/')) return 'daily'; const [b, inc] = tc.split('+').map(Number); const est = (b || 0) + 40 * (inc || 0); return est < 180 ? 'bullet' : est < 600 ? 'blitz' : 'rapid'; }
+function ecoName(url) { if (!url) return ''; let s = decodeURIComponent(String(url).split('/').pop() || '').replace(/-/g, ' '); s = s.replace(/\s*\d+\.{1,3}.*$/, '').trim(); return s; }
+function normPgn(text) {
+  const h = pgnHeaders(text), moves = pgnMoves(text);
+  if (!moves.length) return null;
+  const d = (h.UTCDate || h.Date || '').replace(/\./g, '-');
+  const end = Date.parse(d + (h.UTCTime ? 'T' + h.UTCTime + 'Z' : 'T12:00:00')) || 0;
+  return { white: h.White || '?', black: h.Black || '?', whiteElo: +h.WhiteElo || null, blackElo: +h.BlackElo || null, result: h.Result || '*', end, timeClass: timeClassOf(h.TimeControl), moves, eco: ecoName(h.ECOUrl), url: h.Link || '' };
+}
+function normApi(g) {
+  const x = normPgn(g.pgn || ''); if (!x) return null;
+  x.timeClass = g.time_class || x.timeClass; x.end = (g.end_time || 0) * 1000 || x.end; x.url = g.url || x.url; x.eco = ecoName(g.eco) || x.eco;
+  if (g.white) { x.white = g.white.username || x.white; x.whiteElo = g.white.rating ?? x.whiteElo; }
+  if (g.black) { x.black = g.black.username || x.black; x.blackElo = g.black.rating ?? x.blackElo; }
+  return x;
+}
+async function fetchChessCom(user, max, status) {
+  const base = `https://api.chess.com/pub/player/${encodeURIComponent(user.toLowerCase())}/games`;
+  const r = await fetch(base + '/archives');
+  if (r.status === 404) throw new Error('nouser');
+  if (!r.ok) throw new Error('http');
+  const { archives = [] } = await r.json();
+  const out = [];
+  for (const url of archives.slice().reverse()) { // newest month first, one request at a time
+    status(`Loading ${url.slice(-7)} — ${out.length} games so far…`);
+    const j = await (await fetch(url)).json();
+    for (const g of (j.games || []).slice().reverse()) {
+      if (g.rules !== 'chess') continue;
+      const x = normApi(g); if (x) out.push(x);
+      if (out.length >= max) return out;
+    }
+  }
+  return out;
+}
+let IDX = null;
+function buildIndex() {
+  IDX = new Map();
+  const add = (k, e) => { let a = IDX.get(k); if (!a) IDX.set(k, a = []); a.push(e); };
+  const root = keyOf(new Chess().fen());
+  for (const c of S.courses) { if (c.multi) continue; add(root, { c, n: -1 }); nodeFens(c).forEach((f, i) => add(keyOf(f), { c, n: i })); }
+}
+const kidsOf = e => e.n < 0 ? e.c.rootKids : e.c.kids[e.n];
+function lookup(fen, color, scope) { const a = IDX.get(keyOf(fen)); return a ? a.filter(e => e.c.side === color && (!scope || scope.has(e.c.id))) : []; }
+function lineFor(c, n) { let best = -1; c.lines.forEach((L, i) => { if (L.path.includes(n) && (best < 0 || (locked(c, best) && !locked(c, i)))) best = i; }); return best; }
+function pickEntry(ents) {
+  const score = e => (S.starred.includes(e.c.id) ? 4 : 0) + (kidsOf(e).length ? 2 : 0) + (courseStats(e.c).learned ? 1 : 0);
+  return ents.slice().sort((a, b) => score(b) - score(a) || b.n - a.n)[0];
+}
+const resultFor = (g, color) => g.result === '1/2-1/2' ? 'd' : g.result === '1-0' ? (color === 'w' ? 'w' : 'l') : g.result === '0-1' ? (color === 'b' ? 'w' : 'l') : 'u';
+function analyzeGame(g, color, scope) {
+  const ch = new Chess(), mv = g.moves;
+  let i = 0, last = { i: 0, ents: lookup(ch.fen(), color, scope) }, ev = null, trans = 0;
+  if (!last.ents.length) return { g, color, res: resultFor(g, color), depth: 0, type: 'none', course: null };
+  outer: while (i < mv.length) {
+    const before = ch.fen(), m = ch.move(mv[i]);
+    if (!m) return { bad: true };
+    const e = lookup(ch.fen(), color, scope);
+    if (e.length) { last = { i: i + 1, ents: e }; i++; continue; }
+    const t = new Chess(ch.fen()); // transposition back into the course within 6 plies?
+    for (let j = i + 1; j < Math.min(mv.length, i + 7); j++) {
+      if (!t.move(mv[j])) break;
+      const e2 = lookup(t.fen(), color, scope);
+      if (e2.length) { for (let k = i + 1; k <= j; k++) ch.move(mv[k]); i = j + 1; last = { i, ents: e2 }; trans++; continue outer; }
+    }
+    ev = { ply: i, before, played: m.san, from: m.from, to: m.to };
+    break;
+  }
+  const e = pickEntry(last.ents), kids = kidsOf(e);
+  const multi = new Set(last.ents.map(x => x.c)).size > 1;
+  const allKids = [...new Set(last.ents.flatMap(x => kidsOf(x).map(k => x.c.nodes[k].m)))];
+  const out = { g, color, res: resultFor(g, color), depth: last.i, trans, course: e.c, type: 'complete', ev: null };
+  if (!ev) out.type = kids.length ? 'short' : 'complete';
+  else if (kids.length) {
+    const userPly = (ev.ply % 2 === 0) === (color === 'w');
+    if (userPly) { const child = e.c.nodes[kids[0]]; out.type = child.a && child.a.includes(ev.played) ? 'alt' : 'dev'; out.ev = { ...ev, exp: child.m, node: kids[0], c: e.c, label: e.c.name, li: lineFor(e.c, kids[0]) }; }
+    else { out.type = 'gap'; out.ev = { ...ev, c: e.c, label: multi ? `Your ${sideName(color)} repertoire` : e.c.name, covered: allKids }; }
+  }
+  out.li = e.n >= 0 ? lineFor(e.c, e.n) : -1;
+  out.match = out.li >= 0 ? Math.min(1, last.i / e.c.lines[out.li].len) : 0;
+  if (out.type === 'complete' && out.li >= 0) out.match = 1;
+  return out;
+}
+function insUser(I) {
+  if (I.user) return I.user.toLowerCase();
+  const cnt = {};
+  for (const g of I.games) for (const p of [g.white, g.black]) { const k = (p || '').toLowerCase(); cnt[k] = (cnt[k] || 0) + 1; }
+  return (Object.entries(cnt).sort((a, b) => b[1] - a[1])[0] || [''])[0];
+}
+function aggregate(I) {
+  if (!IDX) buildIndex();
+  const u = insUser(I), scope = I.scope === 'mine' && S.starred.length ? new Set(S.starred) : null;
+  const rows = [];
+  for (const g of I.games) {
+    const color = (g.white || '').toLowerCase() === u ? 'w' : (g.black || '').toLowerCase() === u ? 'b' : null;
+    if (!color || (I.tc !== 'all' && g.timeClass !== I.tc) || (I.col !== 'all' && color !== I.col)) continue;
+    const a = analyzeGame(g, color, scope); if (a.bad) continue;
+    a.family = openingName(g.moves); a.opening = g.eco || a.family; rows.push(a);
+  }
+  const group = (map, k, r, base) => { let d = map.get(k); if (!d) map.set(k, d = { ...base, games: [], w: 0, d: 0, l: 0, u: 0 }); d.games.push(r); d[r.res]++; return d; };
+  const devs = new Map(), gaps = new Map(), byCourse = new Map(), byOpen = new Map();
+  for (const r of rows) {
+    if (r.type === 'dev' || r.type === 'alt') group(devs, keyOf(r.ev.before) + '|' + r.ev.played, r, { ...r.ev, type: r.type, color: r.color });
+    if (r.type === 'gap') group(gaps, keyOf(r.ev.before) + '|' + r.ev.played, r, { ...r.ev, color: r.color });
+    if (r.course && r.depth >= 2) { const d = group(byCourse, r.course.id, r, { c: r.course }); d.depth = (d.depth || 0) + r.depth; d.match = (d.match || 0) + r.match; d.devs = (d.devs || 0) + (r.type === 'dev' ? 1 : 0); }
+    group(byOpen, r.family + '|' + r.color, r, { name: r.family, color: r.color, inRep: 0 }).inRep += r.depth >= 4 ? 1 : 0;
+  }
+  const sc = a => a.length ? Math.round(100 * a.reduce((s, r) => s + (r.res === 'w' ? 1 : r.res === 'd' ? .5 : 0), 0) / a.length) : null;
+  const dev = rows.filter(r => r.type === 'dev'), stay = rows.filter(r => r.type !== 'dev' && r.type !== 'none' && r.depth >= 4);
+  return {
+    rows, n: rows.length, cov: rows.length ? Math.round(100 * rows.filter(r => r.depth >= 4).length / rows.length) : 0,
+    avg: rows.length ? (rows.reduce((s, r) => s + r.depth, 0) / rows.length / 2).toFixed(1) : '0', dev: dev.length, gap: rows.filter(r => r.type === 'gap').length,
+    scDev: sc(dev), scStay: sc(stay),
+    devs: [...devs.values()].sort((a, b) => b.games.length - a.games.length || (b.l - a.l) || a.ply - b.ply),
+    gaps: [...gaps.values()].sort((a, b) => b.games.length - a.games.length || a.ply - b.ply),
+    byCourse: [...byCourse.values()].sort((a, b) => b.games.length - a.games.length),
+    byOpen: [...byOpen.values()].sort((a, b) => b.games.length - a.games.length)
+  };
+}
+const sampleGames = () => S.samples.map(g => ({ ...g, moves: g.moves.split(' '), eco: '', url: '' }));
+function wdlBar(d) { const n = d.w + d.d + d.l || 1; return `<span class="wdl" title="${d.w} won · ${d.d} drawn · ${d.l} lost"><i class="w" style="width:${100 * d.w / n}%"></i><i class="d" style="width:${100 * d.d / n}%"></i><i class="l" style="width:${100 * d.l / n}%"></i></span>`; }
+function fmtDate(t) { return t ? new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '—'; }
+function coveringCourses(fen, color) { const a = IDX.get(keyOf(fen)) || []; return [...new Set(a.filter(e => e.c.side === color && kidsOf(e).length).map(e => e.c))]; }
+function renderInsights() {
+  if (!S.ins) S.ins = { src: 'sample', user: 'you', games: sampleGames(), scope: 'all', tc: 'all', col: 'all', status: '', err: '', sel: null, name: S.lastUser || '', tab: 'user', pgn: '', n: '50' };
+  const I = S.ins, A = I.A = aggregate(I);
+  if (!I.sel || !findSel(I)) I.sel = A.devs.length ? { k: 'dev', i: 0 } : A.gaps.length ? { k: 'gap', i: 0 } : A.rows.length ? { k: 'game', i: 0 } : null;
+  const chip = (grp, v, label) => `<button type="button" class="chip ${I[grp] === v ? 'on' : ''}" data-act="ins-f" data-g="${grp}" data-v="${v}">${label}</button>`;
+  const leak = (d, k, i) => {
+    const sel = I.sel && I.sel.k === k && I.sel.i === i, n = d.games.length;
+    const title = k === 'dev' ? `You played <b class="san">${moveLabel(d.ply, esc(d.played))}</b> instead of <b class="san">${moveLabel(d.ply, esc(d.exp))}</b>` : `Opponent played <b class="san">${moveLabel(d.ply, esc(d.played))}</b>`;
+    return `<li><button type="button" class="leak ${sel ? 'on' : ''} ${d.type === 'alt' ? 'okk' : ''}" data-act="ins-sel" data-k="${k}" data-i="${i}">${miniBoard(d.before, d.color)}<span class="lk-t"><span>${title}</span><small>${esc(d.label || d.c.name)}${k === 'dev' && d.li >= 0 ? ' · ' + esc(d.c.lines[d.li].name) : ''}${d.type === 'alt' ? ' · also a good move' : ''}</small></span><span class="lk-n"><b class="num">${n}</b><small>${n === 1 ? 'game' : 'games'}</small>${wdlBar(d)}</span></button></li>`;
+  };
+  $('#app').innerHTML = `
+  <section class="ins-hero"><div class="wrap">
+    <div class="ins-top">
+      <div class="ins-t"><h1>Game insights</h1><p class="lead">Compare your real games with your repertoire: how far you stay in book, where you leave it, and what the course plays instead.</p></div>
+      <form id="insForm" class="connect" autocomplete="off">
+        <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="${I.tab === 'user'}" data-act="ins-tab" data-t="user" class="${I.tab === 'user' ? 'on' : ''}">Chess.com username</button><button type="button" role="tab" aria-selected="${I.tab === 'pgn'}" data-act="ins-tab" data-t="pgn" class="${I.tab === 'pgn' ? 'on' : ''}">Paste or upload PGN</button></div>
+        ${I.tab === 'user' ? `<div class="row"><input id="insUser" type="text" placeholder="Your Chess.com username" value="${esc(I.name)}" aria-label="Chess.com username" spellcheck="false"><select id="insN" aria-label="How many games">${[['50', 'Last 50 games'], ['100', 'Last 100 (Pro)'], ['200', 'Last 200 (Pro)']].map(([v, t]) => `<option value="${v}" ${I.n === v ? 'selected' : ''}>${t}</option>`).join('')}</select><button class="btn main" type="submit">Analyze</button></div>`
+      : `<div class="pg"><textarea id="insPgn" rows="4" placeholder="Paste one or more games in PGN format" aria-label="PGN text">${esc(I.pgn)}</textarea><div class="row"><label class="btn ghost sm">${ico('upload')} Upload .pgn<input id="insFile" type="file" accept=".pgn,.txt" hidden></label><input id="insUser2" type="text" placeholder="Your username (optional)" value="${esc(I.name)}" aria-label="Your username in these games"><button class="btn main" type="submit">Analyze</button></div></div>`}
+        <p id="insStatus" class="status ${I.err ? 'err' : ''}" role="status">${esc(I.err || I.status)}</p>
+      </form>
+    </div>
+    ${I.src === 'sample' ? `<p class="sample-note">${ico('chart')}<span>These are <b>sample games</b> from a made-up player who plays the Italian and Ruy Lopez as White and the Caro-Kann and King’s Indian as Black. Enter your username to see your own.</span></p>` : `<p class="sample-note on">${ico('check')}<span>${A.n} games for <b>${esc(insUser(I))}</b>${I.src === 'chesscom' ? ' from Chess.com' : ' from your PGN'}. <button type="button" class="linkb" data-act="ins-sample">Show sample games</button></span></p>`}
+    <div class="kpi">
+      <div><b class="num">${A.n}</b><span>games analyzed</span></div>
+      <div><b class="num">${A.cov}%</b><span>reached your repertoire</span></div>
+      <div><b class="num">${A.avg}</b><span>moves in book, on average</span></div>
+      <div><b class="num acc">${A.dev}</b><span>games where you left your prep</span></div>
+      <div><b class="num">${A.scStay ?? '—'}${A.scStay != null ? '%' : ''} <small>vs</small> ${A.scDev ?? '—'}${A.scDev != null ? '%' : ''}</b><span>score when you stay in book vs. leave it</span></div>
+    </div>
+  </div></section>
+  <section class="wrap ins-body">
+    <div class="filters"><span class="flabel">Time</span>${chip('tc', 'all', 'All')}${chip('tc', 'bullet', 'Bullet')}${chip('tc', 'blitz', 'Blitz')}${chip('tc', 'rapid', 'Rapid')}${chip('tc', 'daily', 'Daily')}
+      <span class="flabel">Color</span>${chip('col', 'all', 'Both')}${chip('col', 'w', 'White')}${chip('col', 'b', 'Black')}
+      <span class="flabel">Compare with</span>${chip('scope', 'all', 'All courses')}${chip('scope', 'mine', `My repertoire (${S.starred.length})`)}</div>
+    ${I.scope === 'mine' && !S.starred.length ? `<p class="muted">Star courses with “Add to my repertoire” to compare against just those. Until then, all courses are used.</p>` : ''}
+    <div class="ins-grid">
+      <div class="ins-l">
+        <h2>Where you leave your prep</h2>
+        <p class="muted">Positions where you played something other than the course move, most frequent first.</p>
+        ${A.devs.length ? `<ol class="leaks">${A.devs.slice(0, 12).map((d, i) => leak(d, 'dev', i)).join('')}</ol>` : `<p class="empty">No deviations in these games — you played the course move every time you were in book.</p>`}
+        <h2>Opponent surprises</h2>
+        <p class="muted">Positions where your opponent played a move your courses don’t cover yet.</p>
+        ${A.gaps.length ? `<ol class="leaks">${A.gaps.slice(0, 10).map((d, i) => leak(d, 'gap', i)).join('')}</ol>` : `<p class="empty">No gaps — every opponent move in book was covered.</p>`}
+      </div>
+      <div class="ins-r"><div id="viewer" class="viewer"></div></div>
+    </div>
+    <div class="ins-2">
+      <div><h2>Repertoire match by course</h2>
+        ${A.byCourse.length ? `<div class="rm">${A.byCourse.map(d => { const n = d.games.length, m = Math.round(100 * d.match / n); return `<a class="rm-r" href="#${d.c.id}"><span class="rm-n"><b>${esc(d.c.name)}</b><small>${n} ${n === 1 ? 'game' : 'games'} · ${(d.depth / n / 2).toFixed(1)} moves in book · ${d.devs} left early</small></span><span class="rm-b"><i style="width:${m}%"></i></span><b class="num">${m}%</b></a>`; }).join('')}</div>` : '<p class="empty">None of these games reached a course yet.</p>'}
+      </div>
+      <div><h2>Openings you faced</h2>
+        <div class="scroll"><table class="tbl"><thead><tr><th>Opening</th><th>As</th><th>Games</th><th>Result</th><th>Covered</th></tr></thead><tbody>${A.byOpen.slice(0, 14).map(d => { const n = d.games.length; return `<tr><td>${esc(d.name)}</td><td><span class="pill ${d.color}">${sideName(d.color)}</span></td><td>${n}</td><td>${wdlBar(d)}</td><td>${d.inRep === n ? 'Yes' : d.inRep ? `${d.inRep}/${n}` : '<span class="bad-t">No</span>'}</td></tr>`; }).join('')}</tbody></table></div>
+      </div>
+    </div>
+    <h2>Recent games</h2>
+    <div class="scroll"><table class="tbl games"><thead><tr><th>Date</th><th>Result</th><th>Opponent</th><th>Opening</th><th>In book</th><th>What happened</th></tr></thead><tbody>${A.rows.slice(0, 40).map((r, i) => {
+      const g = r.g, opp = r.color === 'w' ? g.black : g.white, oe = r.color === 'w' ? g.blackElo : g.whiteElo;
+      const what = r.type === 'dev' ? `You left at <b class="san">${moveLabel(r.ev.ply, esc(r.ev.played))}</b> (book: ${esc(r.ev.exp)})` : r.type === 'alt' ? `Good alternative <b class="san">${esc(r.ev.played)}</b>` : r.type === 'gap' ? `Opponent left at <b class="san">${moveLabel(r.ev.ply, esc(r.ev.played))}</b>` : r.type === 'none' ? 'No course for this color' : r.type === 'complete' ? 'Played the whole line' : 'Still in book';
+      return `<tr class="${I.sel && I.sel.k === 'game' && I.sel.i === i ? 'on' : ''}" data-act="ins-sel" data-k="game" data-i="${i}" tabindex="0"><td>${fmtDate(g.end)}</td><td><span class="res res-${r.res}">${{ w: 'Won', d: 'Draw', l: 'Lost', u: '—' }[r.res]}</span></td><td><span class="pill ${r.color === 'w' ? 'b' : 'w'}" title="Opponent’s color"></span> ${esc(opp)}${oe ? ` <span class="muted">${esc(oe)}</span>` : ''}</td><td>${esc(r.opening)}</td><td>${(r.depth / 2).toFixed(1)}</td><td>${what}</td></tr>`;
+    }).join('')}</tbody></table></div>
+  </section>`;
+  renderViewer();
+  const f = $('#insForm');
+  f.addEventListener('submit', e => { e.preventDefault(); runInsights(); });
+  f.addEventListener('input', e => { if (e.target.id === 'insUser' || e.target.id === 'insUser2') I.name = e.target.value; if (e.target.id === 'insPgn') I.pgn = e.target.value; });
+  f.addEventListener('change', e => {
+    if (e.target.id === 'insN') { if (e.target.value !== '50' && !S.pro) { e.target.value = '50'; openPaywall(); } I.n = e.target.value; }
+    if (e.target.id === 'insFile' && e.target.files[0]) { e.target.files[0].text().then(t => { I.pgn = t; const ta = $('#insPgn'); if (ta) ta.value = t; runInsights(); }); }
+  });
+}
+function findSel(I) {
+  const s = I.sel; if (!s || !I.A) return null;
+  if (s.k === 'dev') return I.A.devs[s.i] ? { kind: 'dev', d: I.A.devs[s.i] } : null;
+  if (s.k === 'gap') return I.A.gaps[s.i] ? { kind: 'gap', d: I.A.gaps[s.i] } : null;
+  const r = I.A.rows[s.i]; return r ? { kind: 'game', r } : null;
+}
+function renderViewer() {
+  const I = S.ins, v = $('#viewer'); if (!v) return;
+  const f = findSel(I);
+  if (!f) { v.innerHTML = '<p class="empty">Pick a position on the left to see it here.</p>'; return; }
+  let d, html = '', arrows = [], fen, orient, kind = f.kind;
+  if (kind === 'game') {
+    const r = f.r; orient = r.color;
+    if (r.ev) { d = { ...r.ev, games: [r], w: 0, d: 0, l: 0, color: r.color, type: r.type }; d[r.res] = 1; kind = r.type === 'gap' ? 'gap' : 'dev'; }
+    else {
+      const ch = new Chess(); r.g.moves.slice(0, r.depth).forEach(m => ch.move(m)); fen = ch.fen();
+      html = `<div class="vw-h"><b>${esc(r.opening)}</b><span class="muted">${fmtDate(r.g.end)}</span></div><p>${r.type === 'none' ? 'None of your courses cover this color yet.' : `You followed ${r.course ? esc(r.course.name) : 'your prep'} for ${(r.depth / 2).toFixed(1)} moves${r.type === 'complete' ? ' — the whole line' : ''}.`}</p>`;
+    }
+  }
+  if (d || kind !== 'game') d = d || f.d;
+  if (d && (kind === 'dev' || kind === 'gap')) {
+    fen = d.before; orient = d.color;
+    const n = d.games.length, c = d.c;
+    if (kind === 'dev') {
+      const em = new Chess(fen).move(d.exp);
+      arrows = [{ from: d.from, to: d.to, c: 'r' }, { from: em.from, to: em.to, c: 'g' }];
+      const isLocked = d.li >= 0 && locked(c, d.li);
+      let reasons = [];
+      try { reasons = Tactics.mistakeReasons(fen, d.played, d.exp); } catch (e) { }
+      const note = c.nodes[d.node].n || '';
+      html = `<div class="vw-h"><span class="pill ${c.side}">${esc(c.name)}</span>${d.li >= 0 ? `<span class="muted">${esc(c.lines[d.li].name)}</span>` : ''}</div>
+        <h3>${d.type === 'alt' ? `<b class="san">${moveLabel(d.ply, esc(d.played))}</b> is a good alternative` : `You played <b class="san bad-t">${moveLabel(d.ply, esc(d.played))}</b> — the course plays <b class="san good-t">${esc(d.exp)}</b>`}</h3>
+        ${isLocked ? `<p class="lockbox">${ico('lock')} This line is in Pro. Unlock it to see why <b class="san">${esc(d.exp)}</b> is the move and to drill it.</p>` : `<p><b>Why ${esc(d.exp)}:</b> ${esc(note)}</p>`}
+        ${reasons.length ? `<p class="why"><b>What’s wrong with ${esc(d.played)}:</b> ${reasons.map(x => esc(x.text)).join('; ')}.</p>` : d.type === 'alt' ? '' : `<p class="why">${esc(d.played)} isn’t a tactical blunder, but it steps out of your prepared plan — the games below show how that went.</p>`}
+        <div class="vw-s">${n} ${n === 1 ? 'game' : 'games'} · ${d.w} won · ${d.d} drawn · ${d.l} lost ${wdlBar(d)}</div>
+        <div class="vw-a">${d.li >= 0 ? (isLocked ? `<button class="btn main" type="button" data-act="unlock" data-c="${c.id}" data-i="${d.li}">${ico('lock')} Unlock to drill</button>` : `<button class="btn main" type="button" data-act="ins-drill" data-c="${c.id}" data-i="${d.li}" data-p="${d.ply}">${ico('target')} Drill this position</button>`) : ''}<a class="btn ghost" href="#${c.id}">Open course</a></div>`;
+    } else {
+      arrows = [{ from: d.from, to: d.to, c: 'r' }];
+      const after = new Chess(fen); after.move(d.played);
+      const cov = coveringCourses(after.fen(), d.color).filter(x => x !== c);
+      html = `<div class="vw-h"><span class="pill ${c.side}">${esc(d.label || c.name)}</span></div>
+        <h3>Your opponent played <b class="san">${moveLabel(d.ply, esc(d.played))}</b></h3>
+        <p>Your ${d.label && d.label !== c.name ? 'courses cover' : 'course covers'} ${d.covered.map(m => `<b class="san">${esc(m)}</b>`).join(', ')} here, but not this move.</p>
+        <p>${cov.length ? `It’s covered in ${cov.map(x => `<a href="#${x.id}">${esc(x.name)}</a>`).join(', ')}.` : 'No course covers it yet — this is a real gap in your preparation.'}</p>
+        <div class="vw-s">${n} ${n === 1 ? 'game' : 'games'} · ${d.w} won · ${d.d} drawn · ${d.l} lost ${wdlBar(d)}</div>`;
+    }
+    html += `<details class="vw-g"><summary>Games (${n})</summary><ul>${d.games.slice(0, 8).map(r => { const g = r.g, opp = r.color === 'w' ? g.black : g.white; return `<li><span class="res res-${r.res}">${{ w: 'W', d: 'D', l: 'L', u: '–' }[r.res]}</span> ${fmtDate(g.end)} vs ${esc(opp)}${g.url && /^https:\/\//.test(g.url) ? ` · <a href="${esc(g.url)}" target="_blank" rel="noopener">view</a>` : ''}</li>`; }).join('')}</ul></details>`;
+  }
+  v.innerHTML = `<div id="vb" class="vb"></div><div class="vw">${html}</div>`;
+  const b = new Board($('#vb'), { orient: orient || 'w' });
+  b.set(fen, { animate: false }); b.setArrows(arrows);
+}
+async function runInsights() {
+  const I = S.ins; I.err = ''; I.status = '';
+  const st = t => { I.status = t; const e = $('#insStatus'); if (e) { e.textContent = t; e.classList.remove('err'); } };
+  if (I.tab === 'user') {
+    const name = (I.name || '').trim();
+    if (!name) { I.err = 'Enter your Chess.com username first.'; renderInsights(); return; }
+    st('Connecting to Chess.com…');
+    try {
+      const games = await fetchChessCom(name, +I.n, st);
+      if (!games.length) { I.err = `No standard games found for ${name}.`; renderInsights(); return; }
+      Object.assign(I, { games, user: name, src: 'chesscom', status: '', sel: null }); S.lastUser = name; save();
+    } catch (e) {
+      if (e.message === 'nouser') I.err = `Chess.com has no player called “${name}”. Check the spelling.`;
+      else { I.err = 'Couldn’t reach Chess.com from here: this preview runs in a sandbox that blocks outside requests. On your own domain the username connect works as is. For now, download your games from Chess.com (Archive → Download) and paste or upload the PGN.'; I.tab = 'pgn'; }
+    }
+  } else {
+    const games = splitPgn(I.pgn || '').map(normPgn).filter(Boolean);
+    if (!games.length) { I.err = 'No games found in that PGN. Paste the full text, including the [Event …] headers and the moves.'; renderInsights(); return; }
+    const cap = S.pro ? 200 : CONFIG.freeGames;
+    Object.assign(I, { games: games.slice(0, cap), user: (I.name || '').trim(), src: 'pgn', sel: null, status: games.length > cap ? `Analyzed the first ${cap} games (Pro analyzes up to 200).` : '' });
+    if (I.user) { S.lastUser = I.user; save(); }
+  }
+  renderInsights();
+}
+
+/* ---------- paywall, settings, modal ---------- */
+function modal(html) { $('#modal').innerHTML = `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`; const f = $('#modal .sheet [data-act]'); if (f) f.focus(); }
+function closeModal() { $('#modal').innerHTML = ''; }
+function openPaywall(c, i) {
+  S.plan = S.plan || 'year';
+  const total = S.courses.reduce((a, x) => a + x.lines.length, 0), P = CONFIG.prices, ln = c && i != null && c.lines[i] ? c.lines[i] : null;
+  S.pw = { c, i };
+  modal(`<div class="pw">
+    <span class="pill acc">${ico('star')} Mainline Pro</span>
+    <h2>${ln ? `Unlock “${esc(ln.name)}”` : 'Unlock every line'}</h2>
+    <p class="muted">${ln ? `Plus the rest of ${esc(c.name)} and every other course — ` : ''}${total} lines across ${S.courses.length} courses.</p>
+    <div class="plans" role="radiogroup" aria-label="Choose a plan">${[['year', 'Yearly', `$${P.year}`, `$${(P.year / 12).toFixed(2)} a month`], ['month', 'Monthly', `$${P.month}`, 'per month'], ['life', 'Lifetime', `$${P.life}`, 'pay once']].map(([k, n, p, sub]) => `<button type="button" role="radio" aria-checked="${S.plan === k}" class="plan ${S.plan === k ? 'on' : ''}" data-act="plan" data-p="${k}">${k === 'year' ? '<span class="tag">Best value</span>' : ''}<b>${n}</b><span class="num">${p}</span><small>${sub}</small></button>`).join('')}</div>
+    <ul class="feats"><li>${ico('check')} All ${total} lines, every move explained</li><li>${ico('check')} Practice and spaced review on every course</li><li>${ico('check')} Game insights on up to 200 games, with a drill for every leak</li><li>${ico('check')} New courses as they’re added</li></ul>
+    <div class="pw-a"><button class="btn main" type="button" data-act="checkout">${S.plan === 'life' ? 'Buy lifetime access' : `Start ${CONFIG.trialDays}-day free trial`}</button><button class="btn ghost" type="button" data-act="close">Not now</button></div>
+    <p class="pw-note" id="pwNote" hidden>Payments aren’t connected in this preview. On your live site this button opens Stripe Checkout for the selected plan. To try locked lines now, turn on Developer preview in Settings.</p>
+  </div>`);
+}
+const BOARDS = { walnut: ['#ecdcbf', '#b3875f'], green: ['#eeeed2', '#769656'], slate: ['#dee3e6', '#8ca2ad'], night: ['#cdd5e0', '#5d7190'] };
+function closePop() { $('#pop').innerHTML = ''; }
+function openSettings() {
+  if ($('#pop .pop')) { closePop(); return; }
+  const st = S.settings;
+  $('#pop').innerHTML = `<div class="pop" role="dialog" aria-label="Settings">
+    <h3>Settings</h3>
+    <label class="tog"><span>Sounds</span><input type="checkbox" id="setSound" ${st.sound ? 'checked' : ''}></label>
+    <label class="tog"><span>Board coordinates</span><input type="checkbox" id="setCoords" ${st.coords ? 'checked' : ''}></label>
+    <div class="set-r"><span>Board</span><div class="sw">${Object.entries(BOARDS).map(([k, [a, b]]) => `<button type="button" class="swb ${st.board === k ? 'on' : ''}" data-act="board" data-b="${k}" aria-label="${k} board" title="${k}" style="background:conic-gradient(${b} 0 25%,${a} 0 50%,${b} 0 75%,${a} 0)"></button>`).join('')}</div></div>
+    <label class="set-r" for="setSpeed"><span>Opponent speed</span><select id="setSpeed">${[['0.6', 'Slow'], ['1', 'Normal'], ['1.8', 'Fast']].map(([v, t]) => `<option value="${v}" ${String(st.speed) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <hr>
+    <label class="tog"><span>Developer preview<small>Unlocks every line to test the paywall flow. No payment involved.</small></span><input type="checkbox" id="setPro" ${S.pro ? 'checked' : ''}></label>
+    <button type="button" class="btn ghost sm" data-act="reset" id="resetBtn">Reset all progress</button>
+  </div>`;
+}
+function rerender() { if (S.sess) renderStudy(); else route(); }
+document.addEventListener('change', e => {
+  const t = e.target, st = S.settings;
+  if (t.id === 'setSound') st.sound = t.checked;
+  else if (t.id === 'setCoords') st.coords = t.checked;
+  else if (t.id === 'setSpeed') st.speed = +t.value;
+  else if (t.id === 'setPro') { S.pro = t.checked; save(); updateHeader(); S.keepScroll = true; rerender(); toast(S.pro ? 'Developer preview on: every line is unlocked.' : 'Developer preview off.'); return; }
+  else return;
+  save(); updateHeader();
+});
+document.addEventListener('click', e => {
+  if ($('#pop .pop') && !e.target.closest('.pop') && !e.target.closest('#setBtn')) closePop();
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, i = b.dataset.i != null ? +b.dataset.i : null;
+  const c = S.byId[b.dataset.c] || (S.sess && S.sess.c) || S.byId[S.cid];
+  switch (a) {
+    case 'try': { const cc = S.byId['italian-game'] || S.courses[0]; startSession(cc, 0, 'learn'); break; }
+    case 'filter': S.filter = b.dataset.f; $$('.chip[data-act=filter]').forEach(x => x.classList.toggle('on', x === b)); renderGrid(); break;
+    case 'resume': { const cc = S.byId[b.dataset.c]; startSession(cc, i, lineStatus(cc, i) === 'new' ? 'learn' : 'drill'); break; }
+    case 'sel': S.preview = { cid: c.id, i, ply: null }; S.sel = i; renderOverview(c); renderPreview(c); break;
+    case 'pv': { const L = lineSans(c, S.preview.i).length, cur = S.preview.ply == null ? L : S.preview.ply; S.preview.ply = Math.max(0, Math.min(L, cur + +b.dataset.d)); renderPreview(c); break; }
+    case 'pvj': S.preview.ply = +b.dataset.p; renderPreview(c); break;
+    case 'learn': startSession(c, i ?? 0, 'learn'); break;
+    case 'drill': startSession(c, i ?? 0, 'drill'); break;
+    case 'drill-due': { const k = c.lines.findIndex((L, j) => lineStatus(c, j) === 'due'); if (k >= 0) startSession(c, k, 'drill'); break; }
+    case 'unlock': openPaywall(c, i); break;
+    case 'star': { const k = S.starred.indexOf(c.id); if (k >= 0) S.starred.splice(k, 1); else S.starred.push(c.id); save(); renderOverview(c); toast(k >= 0 ? `Removed ${c.name} from your repertoire.` : `${c.name} is now part of your repertoire. Game insights will compare against it.`); break; }
+    case 'exit': { const q = S.sess && S.sess.queue; endSession(); if (q) renderReview(); else renderCourse(); break; }
+    case 'mode': { const s = S.sess; if (s && b.dataset.m !== (s.mode === 'learn' ? 'learn' : 'drill')) startSession(s.c, s.i, b.dataset.m, { queue: s.queue, startPly: s.startPly }); break; }
+    case 'hint': hint(); break;
+    case 'restart': case 'again': { const s = S.sess; if (s) { s.tok++; s.state = 'idle'; renderStudy(); } break; }
+    case 'flip': if (S.board) S.board.setOrient(S.board.orient === 'w' ? 'b' : 'w'); break;
+    case 'rv-start': { const items = dueList().map(x => ({ cid: x.c.id, i: x.i })); if (items.length) startSession(S.byId[items[0].cid], items[0].i, 'drill', { queue: { items, pos: 0 } }); break; }
+    case 'rv-next': { const q = S.sess.queue; q.pos++; const it = q.items[q.pos]; startSession(S.byId[it.cid], it.i, 'drill', { queue: q }); break; }
+    case 'scrim': if (e.target === b) closeModal(); break;
+    case 'close': closeModal(); break;
+    case 'plan': S.plan = b.dataset.p; openPaywall(S.pw && S.pw.c, S.pw && S.pw.i); break;
+    case 'checkout': $('#pwNote').hidden = false; break;
+    case 'board': S.settings.board = b.dataset.b; save(); updateHeader(); $$('.swb').forEach(x => x.classList.toggle('on', x === b)); break;
+    case 'reset': if (b.dataset.sure) { S.progress = {}; S.days = []; S.starred = []; save(); closePop(); S.keepScroll = true; rerender(); updateHeader(); toast('Progress reset.'); } else { b.dataset.sure = '1'; b.textContent = 'Tap again to erase all progress'; } break;
+    case 'ins-tab': S.ins.tab = b.dataset.t; S.ins.err = ''; renderInsights(); break;
+    case 'ins-f': S.ins[b.dataset.g] = b.dataset.v; S.ins.sel = null; S.keepScroll = true; renderInsights(); break;
+    case 'ins-sel': S.ins.sel = { k: b.dataset.k, i }; $$('.leak.on,.tbl tr.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); renderViewer(); if (innerWidth < 900) $('#viewer').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); break;
+    case 'ins-drill': startSession(c, i, 'drill', { startPly: +b.dataset.p }); break;
+    case 'ins-sample': Object.assign(S.ins, { src: 'sample', user: 'you', games: sampleGames(), sel: null, err: '', status: '' }); renderInsights(); break;
+  }
+});
+$('#proBtn').addEventListener('click', () => { if (S.pro) toast('Pro is active in this browser (developer preview).'); else openPaywall(); });
+$('#setBtn').addEventListener('click', openSettings);
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closePop(); return; }
+  if (e.target.closest('input,textarea,select') || $('#modal .scrim')) return;
+  if (e.key === 'Enter' && e.target.matches('tr[data-act]')) { e.target.click(); return; }
+  const s = S.sess;
+  if (s) { if (e.key === 'h') hint(); else if (e.key === 'f' && S.board) S.board.setOrient(S.board.orient === 'w' ? 'b' : 'w'); return; }
+  if (S.route === 'course' && S.preview && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const c = S.byId[S.cid], L = lineSans(c, S.preview.i).length, cur = S.preview.ply == null ? L : S.preview.ply; S.preview.ply = Math.max(0, Math.min(L, cur + (e.key === 'ArrowLeft' ? -1 : 1))); renderPreview(c); }
+});
+addEventListener('claude:export', e => { if ($('#grid')) e.detail.setRows('#grid', S.courses.map(c => ({ Course: c.name, 'You play': sideName(c.side), ECO: c.eco, Level: LEVEL[c.level], Lines: c.lines.length, 'Free lines': c.free, About: c.blurb }))); });
+
+/* ---------- boot ---------- */
+async function boot(data) {
+  load(); updateHeader();
+  try {
+    const [cr, sr] = await Promise.all([fetch('courses.json'), fetch('samples.json')]);
+    if (!cr.ok) throw new Error('courses');
+    S.courses = await cr.json(); S.samples = sr.ok ? await sr.json() : [];
+  } catch (e) { $('#app').innerHTML = '<div class="boot">Couldn’t load the courses. Reload the page to try again.</div>'; return; }
+  S.courses.forEach(prepCourse); S.byId = Object.fromEntries(S.courses.map(c => [c.id, c]));
+  const sv = data && data.sess, c = sv && S.byId[sv.cid];
+  if (c && c.lines[sv.i] && !locked(c, sv.i)) S.sess = new Sess(c, sv.i, sv.mode, { startPly: sv.ply || 0 });
+  route();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ sess: S.sess && !S.sess.done && !S.sess.queue ? { cid: S.sess.c.id, i: S.sess.i, mode: S.sess.mode, ply: S.sess.ply } : null }));
+if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
+}
+</script>
+</body>
+</html>

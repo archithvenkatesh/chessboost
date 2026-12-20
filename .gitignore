@@ -1,0 +1,4 @@
+node_modules/
+shots/
+vendor/
+.DS_Store

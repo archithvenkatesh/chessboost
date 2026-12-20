@@ -1,0 +1,17 @@
+{
+  "name": "mainline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Opening trainer: learn a chess repertoire by playing it, with explained mistakes, spaced repetition and Chess.com game insights.",
+  "scripts": {
+    "serve": "python3 -m http.server 8765 --directory site",
+    "build": "node tools/build.js",
+    "audit": "node tools/audit.js",
+    "samples": "node tools/samples.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "chess.js": "^0.10.3",
+    "puppeteer-core": "^23.11.1"
+  }
+}
