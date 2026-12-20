@@ -862,15 +862,15 @@
           "san": "Nf3"
         },
         {
-          "san": "Nd7",
-          "note": "Develop."
+          "san": "c6",
+          "note": "Support d5 first. ...Nd7 at once blocks the queen's defence of d5, and cxd5 then wins a pawn."
         },
         {
           "san": "Rc1"
         },
         {
-          "san": "c6",
-          "note": "Solid."
+          "san": "Nd7",
+          "note": "Now the knight can come out: the c6-pawn covers d5."
         }
       ],
       "plan": "Black has the bishop pair. Play ...dxc4 and ...e5, or ...b6 and ...Bb7, to open the position for the bishops."

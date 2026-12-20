@@ -400,18 +400,11 @@
           "san": "Nf6"
         },
         {
-          "san": "Nc3",
-          "note": "Develop."
-        },
-        {
-          "san": "Nxd5"
-        },
-        {
           "san": "e4",
-          "note": "Kick the knight."
+          "note": "Kick the knight before it can take on d5. If ...Nxe4, Qa4+ forks the king and the knight."
         }
       ],
-      "plan": "White leads in development. Play g3, Bg2 and O-O, and use the open centre."
+      "plan": "White keeps the extra d5-pawn. Develop with Nc3 and Bb5+ or Bc4, and castle. If Black takes on e4, Qa4+ wins the knight back."
     },
     {
       "id": "reti-6-b6",

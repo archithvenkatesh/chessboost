@@ -1045,7 +1045,10 @@
           "note": "Black is well developed."
         }
       ],
-      "plan": "Black has active pieces and White's centre has gone. Castle with ...O-O and play ...d6, then bring the c8-bishop out."
+      "plan": "Black has active pieces and White's centre has gone. Castle with ...O-O and play ...d6, then bring the c8-bishop out.",
+      "reviewed": {
+        "Ne7": "The main line, close to equal. An engine slightly prefers the sharper 5...Bc5."
+      }
     },
     {
       "id": "bishops-opening-2-bc4",

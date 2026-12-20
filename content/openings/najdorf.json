@@ -411,10 +411,10 @@
     },
     {
       "id": "english-attack-10-g4",
-      "name": "English Attack: 10.g4",
+      "name": "English Attack: 10.g4 d5",
       "chapter": "Main lines",
       "free": false,
-      "idea": "White pushes g4 before castling. ...b5 and ...Nbd7 reach the main line.",
+      "idea": "White pushes g4 before castling. Hit back in the centre at once with ...d5.",
       "moves": [
         {
           "san": "e4"
@@ -475,18 +475,11 @@
           "note": "White pushes before castling."
         },
         {
-          "san": "b5",
-          "note": "Start your own attack."
-        },
-        {
-          "san": "O-O-O"
-        },
-        {
-          "san": "Nbd7",
-          "note": "This is the main line."
+          "san": "d5",
+          "note": "Strike the centre: White's king is still on e1 and g4 has loosened the kingside."
         }
       ],
-      "plan": "The race: ...b4 and ...a5, while White pushes g5 and f4."
+      "plan": "Open the centre while White's king is still on e1. Recapture on d5 with a piece, then play ...Nc6 and ...Rc8, and aim at the loose g4-pawn."
     },
     {
       "id": "moscow-3-bb5-mainline",

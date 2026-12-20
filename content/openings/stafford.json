@@ -66,7 +66,10 @@
           "note": "Black prepares ...Ng4, with the h-pawn supporting the knight. White must stay accurate."
         }
       ],
-      "plan": "Black keeps the ...Ng4 idea alive and the h-pawn supports it. Play ...Ng4 or ...h4, and attack before White castles safely."
+      "plan": "Black keeps the ...Ng4 idea alive and the h-pawn supports it. Play ...Ng4 or ...h4, and attack before White castles safely.",
+      "reviewed": {
+        "Nc6": "The Stafford Gambit itself is objectively dubious. It is played for the traps that follow."
+      }
     },
     {
       "id": "against-3-bc4",
@@ -246,7 +249,10 @@
         "type": "set",
         "at": 10
       },
-      "plan": "Checkmate. The pattern: ...Bxf2+ drives the king to e2, and ...Bg4 mates because White's own pieces block the escape squares."
+      "plan": "Checkmate. The pattern: ...Bxf2+ drives the king to e2, and ...Bg4 mates because White's own pieces block the escape squares.",
+      "reviewed": {
+        "Nc6": "The Stafford Gambit itself is objectively dubious. It is played for the traps that follow."
+      }
     },
     {
       "id": "the-5-e5-trap",
@@ -285,7 +291,7 @@
         },
         {
           "san": "Ne4",
-          "note": "The knight jumps forward. White's natural d3 runs into a trap."
+          "note": "The knight jumps forward and sets a trap for d3. Objectively 5...Nd5 is safer; this move is played for the trick."
         },
         {
           "san": "d3"
@@ -322,7 +328,11 @@
         "at": 8,
         "gain": 3
       },
-      "plan": "Black has won the queen for a bishop. Keep it safe, castle long with ...O-O-O, and trade pieces."
+      "plan": "Black has won the queen for a bishop. Keep it safe, castle long with ...O-O-O, and trade pieces.",
+      "reviewed": {
+        "Nc6": "The Stafford Gambit itself is objectively dubious. It is played for the traps that follow.",
+        "Ne4": "Sets the trap. Objectively 5...Nd5 is safer."
+      }
     }
   ]
 }

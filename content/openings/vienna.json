@@ -384,18 +384,11 @@
           "san": "dxe5"
         },
         {
-          "san": "dxe5",
-          "note": "Recapture."
-        },
-        {
-          "san": "Qxd1+"
-        },
-        {
-          "san": "Nxd1",
-          "note": "Trade queens: the f4-pawn falls soon."
+          "san": "Qe2",
+          "note": "Pin the e5-pawn against Black's king: Nxe5 is coming, and the f4-pawn falls later."
         }
       ],
-      "plan": "White is ahead in development. Play Bd3 and O-O, and use the f-file."
+      "plan": "White wins back material with Nxe5, then takes the f4-pawn with the c1-bishop. Black's king is stuck in the centre."
     },
     {
       "id": "vienna-2-nc6-4-bc5",

@@ -616,16 +616,9 @@
         {
           "san": "Nxg6",
           "note": "Take the bishop pair."
-        },
-        {
-          "san": "hxg6"
-        },
-        {
-          "san": "Bd3",
-          "note": "Develop the last minor piece."
         }
       ],
-      "plan": "You have the bishop pair. Castle, play Bd3 and e3–e4, or Qc2 and h3. Black's doubled g-pawns are solid but your bishops tell."
+      "plan": "You have the bishop pair. After ...hxg6, play Be2 and O-O. Watch the ...c4 push: keep your queen and bishop off squares it can fork."
     },
     {
       "id": "vs-5-bg4-qb3",
@@ -967,18 +960,11 @@
           "san": "Bf5"
         },
         {
-          "san": "Ngf3",
-          "note": "Develops the second knight. Only Be2 and castling are left."
-        },
-        {
-          "san": "e6"
-        },
-        {
-          "san": "Be2",
-          "note": "White is solid with no weaknesses. Castling and a later e4 or Ne5 follow."
+          "san": "dxc5",
+          "note": "Take on c5 first, before Black can play ...c4 or ...e5. The queen must recapture or trade on b3."
         }
       ],
-      "plan": "Castle and keep the queens on if Black allows it. Take with Qxb6 when it opens the a-file for your rook, and play h3 or Nh4 to deal with the f5-bishop."
+      "plan": "If Black trades queens, axb3 gives your rook the a-file. If the queen takes on c5, play Ngf3, Be2 and O-O, and aim for e3–e4."
     },
     {
       "id": "against-the-kings-indian-setup",

@@ -375,7 +375,7 @@
       "chapter": "Sidelines",
       "free": true,
       "idea": "You lead in development and control the centre.",
-      "plan": "You lead in development and control the centre. Push f4 and e5, or storm with h4–g4–g5. Black is solid but passive.",
+      "plan": "Black's knight has to go back to g8 or out to h5. Develop with Bf4 or Bc4, castle long, and use your big lead in development.",
       "moves": [
         {
           "san": "e4"
@@ -415,22 +415,8 @@
           "san": "Be7"
         },
         {
-          "san": "Bc4",
-          "note": "Develop with an eye on f7. Bg5 and long castling are next."
-        },
-        {
-          "san": "O-O"
-        },
-        {
-          "san": "Bg5",
-          "note": "Pin the knight and add pressure."
-        },
-        {
-          "san": "d6"
-        },
-        {
-          "san": "O-O-O",
-          "note": "Castle long: your rooks join the centre and a kingside pawn storm becomes possible."
+          "san": "e5",
+          "note": "Kick the knight at once: it has no good square, and you gain more time."
         }
       ],
       "source": "mainline"

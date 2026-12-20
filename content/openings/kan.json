@@ -111,7 +111,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "The Hedgehog: be patient, complete development, then break with ...b5 or ...d5 at the right moment.",
-      "plan": "The Hedgehog: be patient, complete development, then break with ...b5 or ...d5 at the right moment.",
+      "plan": "Black is a pawn up. Finish development with ...d6, ...Be7 and ...Nd7, and keep the bishop on e4 or trade it for a knight.",
       "moves": [
         {
           "san": "e4"
@@ -170,15 +170,15 @@
           "san": "O-O"
         },
         {
-          "san": "d6",
-          "note": "Complete the hedgehog."
+          "san": "Nxe4",
+          "note": "Take: White castled before f3, so the e4-pawn is loose. After Nxe4 Bxe4 Black is a pawn up."
         },
         {
-          "san": "f3"
+          "san": "Nxe4"
         },
         {
-          "san": "Nbd7",
-          "note": "Covers e5 and c5. ...Be7 and ...O-O follow."
+          "san": "Bxe4",
+          "note": "Recapture. The bishop is safe on e4 and Black has won a pawn."
         }
       ],
       "source": "mainline"

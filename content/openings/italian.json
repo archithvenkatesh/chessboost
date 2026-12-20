@@ -450,86 +450,6 @@
       "plan": "The knight has gone back and f2 is safe. Continue with Nbd2, Nf1 and Ng3, and return the rook with Re1 later. The d3–d4 break is still your main plan."
     },
     {
-      "id": "fried-liver-8-ncb4",
-      "name": "Fried Liver: 8...Ncb4",
-      "chapter": "Main lines",
-      "free": false,
-      "idea": "Black defends d5 with the other knight. Qe4 keeps the pressure and prepares a3 and d4.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "Nc6"
-        },
-        {
-          "san": "Bc4"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "Ng5"
-        },
-        {
-          "san": "d5"
-        },
-        {
-          "san": "exd5"
-        },
-        {
-          "san": "Nxd5"
-        },
-        {
-          "san": "Nxf7"
-        },
-        {
-          "san": "Kxf7"
-        },
-        {
-          "san": "Qf3+"
-        },
-        {
-          "san": "Ke6"
-        },
-        {
-          "san": "Nc3"
-        },
-        {
-          "san": "Nb4",
-          "note": "The c6-knight defends d5 again, from b4."
-        },
-        {
-          "san": "Qe4",
-          "note": "Keep the pin on d5 and hit e5. The queen also prepares a3."
-        },
-        {
-          "san": "c6"
-        },
-        {
-          "san": "a3",
-          "note": "Kick the b4-knight away from d5."
-        },
-        {
-          "san": "Na6"
-        },
-        {
-          "san": "d4",
-          "note": "Open the centre while Black's king is still on e6."
-        }
-      ],
-      "plan": "Black's king is still on e6. Play d4 to open the centre, then O-O and Re1, and bring the bishop to f4 or g5. Every open line runs toward Black's king.",
-      "reviewed": {
-        "Nxf7": "The Fried Liver sacrifice. A short search sees only the lost knight; the attack on the king in the centre is the point, and it is well established in theory."
-      }
-    },
-    {
       "id": "fried-liver-8-nce7",
       "name": "Fried Liver: 8...Nce7",
       "chapter": "Main lines",
@@ -1253,11 +1173,11 @@
           "san": "Kd8"
         },
         {
-          "san": "Qf3",
-          "note": "The queen hits f7 and a8. White's position is easier to play."
+          "san": "O-O",
+          "note": "Castle: the king is safe and the rook joins. Black's attack has run out of pieces."
         }
       ],
-      "plan": "White is a piece up. Bring the pieces out with Nc3 and O-O, and keep the queen near the kingside. Give back material if it ends Black's attack."
+      "plan": "White is a piece up. Bring the pieces out with Nc3 and Qf3, and give back material if it ends Black's attack."
     },
     {
       "id": "two-knights-ulvestad-5-b5",
@@ -1562,34 +1482,32 @@
         },
         {
           "san": "a4",
-          "note": "Threatens a4-a5, hitting the b6-bishop. Gaining queenside space is White's main idea here."
+          "note": "Gains queenside space and prepares a4–a5 for later, when it hits the b6-bishop without allowing tactics."
         },
         {
           "san": "a6",
           "note": "Black keeps a home for the bishop on a7."
         },
         {
-          "san": "a5",
-          "note": "Pushes the bishop to a7, where it is passive until Black plays ...b5."
-        },
-        {
-          "san": "Ba7",
-          "note": "The bishop keeps the a7-g1 diagonal."
-        },
-        {
           "san": "Re1",
-          "note": "The rook supports e4 and clears f1 for the knight."
+          "note": "The rook supports e4 and clears f1 for the knight. Pushing a4–a5 at once runs into tactics against f2, so it waits."
         },
         {
-          "san": "O-O",
-          "note": "Black castles."
+          "san": "O-O"
+        },
+        {
+          "san": "h3",
+          "note": "Keep Black's pieces off g4 before the knight leaves d2."
+        },
+        {
+          "san": "h6"
         },
         {
           "san": "Nbd2",
-          "note": "The knight starts its trip to f1 and g3. With h3 next, White has the ideal Italian setup."
+          "note": "The knight starts its trip to f1 and g3. White has the ideal Italian setup."
         }
       ],
-      "plan": "The bishop on a7 is passive until Black breaks with ...b5. Bring the knight to g3, then choose between d4 and b4."
+      "plan": "Bring the knight round with Nf1 and Ng3, then choose between d3–d4 and b2–b4. Push a4–a5 once f2 is safe."
     },
     {
       "id": "philidor-style-3-d6-4-nf6",
@@ -1651,7 +1569,10 @@
           "san": "h3"
         }
       ],
-      "plan": "White has more space. Castle, play Re1 and f4 or Be3, and keep the knight on d4 strong."
+      "plan": "White has more space. Castle, play Re1 and f4 or Be3, and keep the knight on d4 strong.",
+      "reviewed": {
+        "d4": "5.d4 keeps a solid edge with a big centre. An engine prefers the sharper 5.Ng5."
+      }
     },
     {
       "id": "legal-trap-5-bxf3",
@@ -2060,11 +1981,11 @@
           "san": "bxc6"
         },
         {
-          "san": "Bd3",
-          "note": "Protect e4 so the c3-knight is free."
+          "san": "e5",
+          "note": "Kick the knight. With the bishop on c4 and Black's king in the centre, the e5 push is strong."
         }
       ],
-      "plan": "White has a lead in development. Castle with O-O, play Re1 and Bf4, and use the open e-file against Black's king, which is still in the centre."
+      "plan": "Black's knight must move and the e-file opens. Castle with O-O, then Qf3 or Qe2 and Re1, and aim at Black's king in the centre."
     },
     {
       "id": "pianissimo-6-bg4",

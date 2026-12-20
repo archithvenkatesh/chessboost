@@ -1598,7 +1598,10 @@
           "note": "Castle. e3–e4 is the main plan."
         }
       ],
-      "plan": "Black's queen and bishop pair need open lines. Play e3–e4 at the right moment, or Rc1 and Qe2, and keep the position closed."
+      "plan": "Black's queen and bishop pair need open lines. Play e3–e4 at the right moment, or Rc1 and Qe2, and keep the position closed.",
+      "reviewed": {
+        "e3": "6.e3 is solid and keeps an edge. An engine prefers 6.cxd5 at once."
+      }
     },
     {
       "id": "semi-slav-5-bd6",

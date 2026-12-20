@@ -1068,7 +1068,10 @@
           "note": "The last piece comes out. White is a pawn up and must defend carefully. This is a theoretical main line."
         }
       ],
-      "plan": "White is a pawn up and Black has attacking chances for it. Play a4 to open the a-file, Qf1 to cover g2, and Bd1 to bring the bishop back to the kingside."
+      "plan": "White is a pawn up and Black has attacking chances for it. Play a4 to open the a-file, Qf1 to cover g2, and Bd1 to bring the bishop back to the kingside.",
+      "reviewed": {
+        "Be3": "15.Be3 is the classical main line and fully sound. An engine slightly prefers 15.Re4."
+      }
     },
     {
       "id": "open-spanish-5-nxe4",

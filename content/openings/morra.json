@@ -399,10 +399,10 @@
     },
     {
       "id": "morra-3-d5",
-      "name": "3...d5",
+      "name": "3...d5: punishing 7...Qd7",
       "chapter": "Sidelines",
       "free": false,
-      "idea": "Black hits the centre. Take on d5 and recapture on d4 for a c3-Sicilian.",
+      "idea": "Black strikes at d4 at once. Recapture for a c3-Sicilian, and if the queen goes to d7, d5 and Bb5 win it.",
       "moves": [
         {
           "san": "e4"
@@ -449,14 +449,15 @@
           "note": "Gain a tempo on the queen."
         },
         {
-          "san": "Qd7"
+          "san": "Qd7",
+          "note": "A natural-looking mistake: the queen on d7 can be pinned."
         },
         {
-          "san": "Be2",
-          "note": "Develop."
+          "san": "d5",
+          "note": "Push: the c6-knight must move, and then Bb5 pins the d7-queen to the king."
         }
       ],
-      "plan": "White has an isolated pawn but active pieces. Play Nc3, Be2 and O-O, and push d5 when it works."
+      "plan": "After the knight moves, Bb5 pins the queen to the king and Black has to give material. If Black avoids that, you have a big lead in development."
     }
   ]
 }

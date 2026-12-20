@@ -232,7 +232,10 @@
           "note": "White wins the rook on a8 with a winning attack."
         }
       ],
-      "plan": "White has a crushing attack and extra pawns. Take more with Bxa8, keep the queen near Black's king, and bring the h1-rook in via h3."
+      "plan": "White has a crushing attack and extra pawns. Take more with Bxa8, keep the queen near Black's king, and bring the h1-rook in via h3.",
+      "reviewed": {
+        "h4": "The classic attacking move, still clearly winning. An engine finds the faster 8.Qg3+."
+      }
     },
     {
       "id": "latvian-gambit",

@@ -102,7 +102,10 @@
           "note": "Meet the queen on the e-file; Nd2 comes next."
         }
       ],
-      "source": "mainline"
+      "source": "mainline",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
     },
     {
       "id": "fischer-defence-3-d6",
@@ -150,7 +153,10 @@
           "note": "A surprising retreat. The knight returns via e2 or h3, and you’ll regain f4 with a big centre."
         }
       ],
-      "source": "mainline"
+      "source": "mainline",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
     },
     {
       "id": "modern-defence-3-d5",
@@ -206,7 +212,10 @@
           "note": "Take the centre. Material is level and Black’s f4 pawn is a long-term target."
         }
       ],
-      "source": "mainline"
+      "source": "mainline",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
     },
     {
       "id": "falkbeer-2-d5-3-exd5-exf4",
@@ -260,7 +269,10 @@
           "san": "d4"
         }
       ],
-      "source": "mainline"
+      "source": "mainline",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
     },
     {
       "id": "falkbeer-3-e4",
@@ -330,7 +342,10 @@
           "note": "Challenge Black’s strongest piece and unpin your king."
         }
       ],
-      "source": "mainline"
+      "source": "mainline",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
     },
     {
       "id": "kg-3-nf6",
@@ -377,7 +392,10 @@
           "note": "Support e5."
         }
       ],
-      "plan": "Play Qe2 and Bxf4, or Be2 and O-O. The h5-knight is offside."
+      "plan": "Play Qe2 and Bxf4, or Be2 and O-O. The h5-knight is offside.",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
     },
     {
       "id": "kgd-2-bc5",
@@ -439,7 +457,10 @@
           "note": "Recapture and develop."
         }
       ],
-      "plan": "White has the centre. Castle after Bd3, and keep the d4-pawn protected."
+      "plan": "White has the centre. Castle after Bd3, and keep the d4-pawn protected.",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
     }
   ]
 }
