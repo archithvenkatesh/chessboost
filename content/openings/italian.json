@@ -533,7 +533,8 @@
       ],
       "plan": "White has a lasting attack. Castle long with O-O-O, put a rook on e1, and take on e5 when it opens more lines toward Black's king.",
       "reviewed": {
-        "Nxf7": "The Fried Liver sacrifice. A short search sees only the lost knight; the attack on the king in the centre is the point, and it is well established in theory."
+        "Nxf7": "The Fried Liver sacrifice. A short search sees only the lost knight; the attack on the king in the centre is the point, and it is well established in theory.",
+        "Bg5": "10.Bg5 keeps a clear edge and follows the classic plan. An engine prefers 10.dxe5 at once."
       }
     },
     {

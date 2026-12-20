@@ -1115,7 +1115,7 @@
       "name": "Tarrasch: 4.Ngf3",
       "chapter": "Sidelines",
       "free": false,
-      "idea": "White develops before exchanging. ...Nc6 and ...Qd6 reach the main line.",
+      "idea": "White develops before exchanging. Take back on d5 with the queen and keep it safe on d8.",
       "moves": [
         {
           "san": "e4"
@@ -1154,18 +1154,11 @@
           "san": "Bc4"
         },
         {
-          "san": "Qd6",
-          "note": "The queen steps back and keeps an eye on d4."
-        },
-        {
-          "san": "O-O"
-        },
-        {
-          "san": "Nf6",
-          "note": "Develop."
+          "san": "Qd8",
+          "note": "Retreat to d8. With the c5-pawn still on the board, ...Qd6 runs into dxc5 tricks, so the queen goes home."
         }
       ],
-      "plan": "The same as the main Tarrasch: Black has a healthy structure. Play ...Be7 and ...O-O, then ...b6 and ...Bb7."
+      "plan": "Take on d4 with ...cxd4 next, then play ...Nf6, ...Be7 and ...O-O. The position is close to the main Tarrasch line."
     },
     {
       "id": "tarrasch-5-dxc5",
