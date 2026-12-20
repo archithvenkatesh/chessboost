@@ -2,22 +2,22 @@
   "version": 1,
   "openings": [
     "italian",
-    "ruy",
-    "scotch",
-    "vienna",
-    "opengames",
-    "morra",
-    "london",
-    "qgambit",
-    "caro",
     "najdorf",
+    "caro",
+    "london",
+    "ruy",
+    "qgambit",
     "french",
     "scandi",
     "blacke5",
-    "stafford",
     "kid",
+    "vienna",
+    "scotch",
     "qgd",
     "slav",
-    "nimzo"
+    "nimzo",
+    "morra",
+    "stafford",
+    "opengames"
   ]
 }

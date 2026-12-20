@@ -4,7 +4,7 @@ import { html, mount, on, $ } from '../ui/dom.js';
 import { staticBoard } from '../ui/board.js';
 import { START } from '../core/engine.js';
 
-const BOARDS = [['slate', 'Slate'], ['green', 'Green'], ['walnut', 'Walnut'], ['ice', 'Ice']];
+const BOARDS = [['steel', 'Steel'], ['slate', 'Slate'], ['green', 'Green'], ['walnut', 'Walnut']];
 const SPEEDS = [['fast', 'Fast'], ['normal', 'Normal'], ['slow', 'Slow']];
 
 export function preferencesView(root) {
@@ -12,6 +12,8 @@ export function preferencesView(root) {
   mount(root, html`<div class="page narrow">
     <header class="phead"><div><h1 class="h1">Preferences</h1><p class="lede">Saved in this browser.</p></div></header>
     <section class="card prefs">
+      <h2 class="h3">Theme</h2>
+      <div class="seg" role="group" aria-label="Theme">${[['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => html`<button data-theme-set="${k}" aria-pressed="${(s.theme || 'dark') === k}">${l}</button>`)}</div>
       <h2 class="h3">Board</h2>
       <div class="swatches">${BOARDS.map(([k, l]) => html`<button class="swatch" data-board="${k}" aria-pressed="${s.board === k}"><span>${l}</span></button>`)}</div>
       <label class="toggle"><input type="checkbox" id="coords" ${s.coords ? 'checked' : ''}><span>Show coordinates</span></label>
@@ -30,6 +32,7 @@ export function preferencesView(root) {
   const msg = t => { $('#pmsg', root).textContent = t; };
   let confirmReset = false;
   on(root, 'click', '[data-board]', (e, el) => { store.update(x => { x.settings.board = el.dataset.board; }); preferencesView(root); });
+  on(root, 'click', '[data-theme-set]', (e, el) => { store.update(x => { x.settings.theme = el.dataset.themeSet; }); document.documentElement.dataset.theme = el.dataset.themeSet; preferencesView(root); });
   on(root, 'click', '[data-speed]', (e, el) => { store.update(x => { x.settings.speed = el.dataset.speed; }); preferencesView(root); });
   $('#coords', root).addEventListener('change', e => store.update(x => { x.settings.coords = e.target.checked; }));
   on(root, 'click', '[data-act]', async (e, el) => {

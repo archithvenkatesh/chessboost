@@ -24,34 +24,28 @@ export function openingView(root, id) {
 
   mount(root, html`<div class="page">
     <a class="back" href="#openings">${icon('left', 16)} Openings</a>
-    <header class="ohead">
-      <div class="oh-text">
-        <div class="tags"><span class="side-badge ${o.side}">You play ${o.side === 'w' ? 'White' : 'Black'}</span><span class="tag">${o.eco}</span><span class="tag lvl">${o.level}</span>${o.styles.map(s => html`<span class="tag">${s}</span>`)}</div>
-        <h1 class="h1">${o.name}</h1>
-        <p class="mono oh-moves">${introMoves(b)}</p>
-        <p class="lede">${o.summary}</p>
-        <div class="oh-stats"><div><b>${p.total}</b><span>lines</span></div><div><b>${b.nodes.size}</b><span>positions</span></div><div><b>${p.learned}</b><span>learned</span></div><div><b>${p.strong}</b><span>strong</span></div></div>
-      </div>
-    </header>
-
-    <div class="olayout">
-      <div class="ocol">
-        <section class="card plan"><h2 class="h3">The plan</h2><p>${o.plan}</p><ul class="ideas">${o.ideas.map(i => html`<li>${i}</li>`)}</ul></section>
-        <section class="lines" aria-label="Lines">
-          ${chapters.map(ch => html`<div class="chapter"><h2 class="h3">${ch}</h2>${o.lines.map((l, i) => l.chapter !== ch ? '' : lineRow(b, l, i))}</div>`)}
-        </section>
-      </div>
-      <aside class="trainbox">
-        <div class="tb-board"><div id="preview"></div><p class="mono small muted" id="pvmoves">${introMoves(b)}</p></div>
-        <div class="card tb-card">
-          <h2 class="h3">Start a session</h2>
+    <div class="course">
+      <div class="course-main">
+        <header class="course-head">
+          <div class="tags"><span class="side-badge ${o.side}">${o.side === 'w' ? 'White' : 'Black'}</span><span class="tag">${o.eco}</span><span class="tag lvl">${o.level}</span>${o.styles.map(s => html`<span class="tag">${s}</span>`)}</div>
+          <h1 class="h1">${o.name}</h1>
+          <p class="mono oh-moves">${introMoves(b)}</p>
+          <p class="lede">${o.summary}</p>
+          <div class="oh-stats"><div><b>${p.total}</b><span>lines</span></div><div><b>${p.free}</b><span>free</span></div><div><b>${p.learned}</b><span>learned</span></div><div><b>${p.strong}</b><span>strong</span></div></div>
+        </header>
+        <section class="trainbox">
           <div class="seg full" role="group" aria-label="Mode">${Object.entries(MODES).map(([k, m]) => html`<button type="button" data-mode="${k}">${m.label}</button>`)}</div>
           <p class="muted small" id="mdesc"></p>
           <div class="stepper" id="stepper"><span>Lines</span><div><button type="button" data-step="-1" aria-label="Fewer lines">−</button><output id="cnt"></output><button type="button" data-step="1" aria-label="More lines">+</button></div></div>
           <p class="small" id="which"></p>
-          <button class="btn primary full" data-act="go">${icon('play', 16)} <span id="golabel">Start</span></button>
-        </div>
-      </aside>
+          <button class="btn primary lg full" data-act="go">${icon('play', 17)} <span id="golabel">Start</span></button>
+        </section>
+        <details class="about"><summary>How this opening works ${icon('right', 16)}</summary><div><p>${o.plan}</p><ul class="ideas">${o.ideas.map(i => html`<li>${i}</li>`)}</ul></div></details>
+        <section class="lines" aria-label="Lines">
+          ${chapters.map(ch => html`<div class="chapter"><h2 class="h3">${ch}</h2>${o.lines.map((l, i) => l.chapter !== ch ? '' : lineRow(b, l, i))}</div>`)}
+        </section>
+      </div>
+      <aside class="course-board"><div id="preview"></div><p class="mono pv" id="pvmoves">${introMoves(b)}</p></aside>
     </div>
   </div>`);
 

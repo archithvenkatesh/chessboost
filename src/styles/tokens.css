@@ -1,46 +1,70 @@
-/* ChessBoost design tokens. See docs/DESIGN.md before adding colours or sizes. */
+/* ChessBoost design tokens. Dark is the default; [data-theme=light] switches. See docs/DESIGN.md. */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#f5f5f3, #0d0f11);
-  --panel: light-dark(#ffffff, #14171a);
-  --panel-2: light-dark(#f0f0ec, #1a1e22);
-  --hover: light-dark(#ebebe6, #20252a);
-  --line: light-dark(#e2e2dc, #23282e);
-  --line-2: light-dark(#d4d4cc, #2e343b);
-  --text: light-dark(#111315, #e8ebee);
-  --muted: light-dark(#61666d, #8b939c);
-  --faint: light-dark(#8d9298, #5f676f);
+  color-scheme: dark;
+  --bg: #0e1013;
+  --panel: #16191e;
+  --panel-2: #1d2127;
+  --raise: #23282f;
+  --raise-edge: #0a0c0f;
+  --hover: #2a3038;
+  --line: #262b33;
+  --line-2: #323943;
+  --text: #f3f5f7;
+  --muted: #98a1ad;
+  --faint: #636c78;
 
-  --accent: #4a7dff;
-  --accent-hover: #3b6cf0;
-  --accent-ink: #ffffff;
-  --accent-soft: light-dark(#e9efff, #172238);
-  --good: light-dark(#13804a, #3fcf83);
-  --good-soft: light-dark(#e5f4eb, #12271c);
-  --bad: light-dark(#c63a22, #ff6d57);
-  --bad-soft: light-dark(#fbebe6, #2d1713);
-  --warn: light-dark(#9a5d00, #f0b44a);
-  --warn-soft: light-dark(#fbf1df, #2a2110);
-  --pro: #f0a92e;
+  --accent: #34d27b;
+  --accent-hover: #3ee086;
+  --accent-edge: #1d9653;
+  --accent-ink: #06140b;
+  --accent-soft: rgba(52, 210, 123, .12);
+  --good: #3ed584;
+  --good-soft: rgba(62, 213, 132, .12);
+  --bad: #ff6a55;
+  --bad-soft: rgba(255, 106, 85, .12);
+  --warn: #f5b546;
+  --warn-soft: rgba(245, 181, 70, .12);
+  --pro: #f5b546;
 
-  --arrow-good: #1fa35a;
-  --arrow-bad: #e5452c;
-  --arrow-hint: #4a7dff;
+  --arrow-good: #2fcf78;
+  --arrow-bad: #ff5a43;
+  --arrow-hint: #4f8bff;
 
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px light-dark(rgba(20, 24, 30, .06), rgba(0, 0, 0, .35));
-  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --side-w: 236px;
+  --radius: 16px;
+  --radius-sm: 11px;
+  --shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  --display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --side-w: 248px;
 }
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f3f4f6;
+  --panel: #ffffff;
+  --panel-2: #f1f3f5;
+  --raise: #ffffff;
+  --raise-edge: #d3d7dd;
+  --hover: #eef0f3;
+  --line: #e3e6ea;
+  --line-2: #d3d7dd;
+  --text: #0f1216;
+  --muted: #5d6570;
+  --faint: #8c939c;
+  --accent: #1fbf67;
+  --accent-hover: #22cc6e;
+  --accent-edge: #158a4a;
+  --accent-ink: #ffffff;
+  --good: #14894b;
+  --bad: #d13b23;
+  --warn: #a96500;
+  --shadow: 0 24px 60px rgba(20, 24, 30, .18);
+}
 
 /* Board themes: light square, dark square. */
+[data-board=steel] { --sq-l: #e6ebf2; --sq-d: #7590b1; }
 [data-board=slate] { --sq-l: #dee3e6; --sq-d: #8ca2ad; }
 [data-board=green] { --sq-l: #ebecd0; --sq-d: #739552; }
 [data-board=walnut] { --sq-l: #f0d9b5; --sq-d: #b58863; }
-[data-board=ice] { --sq-l: #edf1f5; --sq-d: #a9bccd; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

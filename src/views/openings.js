@@ -1,5 +1,6 @@
 /** Openings catalog: its own page, with filters, card grid and a sortable table. */
-import { ctx, progress, introMoves } from '../app.js';
+import { ctx, progress, introMoves, introFen } from '../app.js';
+import { staticBoard } from '../ui/board.js';
 import { GROUPS } from '../core/catalog.js';
 import { html, mount, on, $ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -14,7 +15,7 @@ export function openingsView(root) {
   const totalLines = all.reduce((a, b) => a + b.opening.lines.length, 0);
 
   mount(root, html`<div class="page">
-    <header class="phead"><div><h1 class="h1">Openings</h1><p class="lede">${all.length} courses and ${totalLines} lines. The main lines of every course are free.</p></div></header>
+    <header class="phead"><div><h1 class="h1">Openings</h1><p class="lede">${all.length} courses, ${totalLines} lines. Most played first. Main lines are free.</p></div></header>
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Side">${[['all', 'All'], ['w', 'White'], ['b', 'Black']].map(([k, l]) => html`<button type="button" data-side="${k}" aria-pressed="${f.side === k}">${l}</button>`)}</div>
       <label class="search">${icon('search', 18)}<input id="oq" type="search" placeholder="Search openings or lines" value="${f.q}" aria-label="Search openings"></label>
@@ -55,7 +56,7 @@ export function openingsView(root) {
     const th = (k, l) => html`<th><button class="th" data-sort="${k}" aria-pressed="${f.sort === k}">${l}</button></th>`;
     mount(out, html`<div class="tablewrap"><table class="otable"><thead><tr>${th('name', 'Opening')}<th>Starts with</th><th>Side</th><th>Style</th>${th('level', 'Level')}${th('lines', 'Lines')}${th('progress', 'Progress')}</tr></thead><tbody>
       ${list.map(b => { const o = b.opening, p = progress(b); return html`<tr data-href="#opening-${o.id}" tabindex="0">
-        <td><a href="#opening-${o.id}" class="tname">${o.name}</a><span class="muted small">${o.eco}</span></td>
+        <td><div class="tcell">${staticBoard(introFen(b), o.side)}<div><a href="#opening-${o.id}" class="tname">${o.name}</a><span class="muted small">${o.eco}</span></div></div></td>
         <td class="mono small">${introMoves(b)}</td>
         <td><span class="side-badge ${o.side}">${o.side === 'w' ? 'White' : 'Black'}</span></td>
         <td class="small">${o.styles.join(', ')}</td><td class="small">${o.level}</td>

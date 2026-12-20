@@ -7,6 +7,7 @@ import * as store from './core/store.js';
 import { ctx, setPaywall, dueLines } from './app.js';
 import { html, mount, $, $$ } from './ui/dom.js';
 import { icon } from './ui/icons.js';
+import { brand } from './ui/logo.js';
 import { homeView } from './views/home.js';
 import { openingsView } from './views/openings.js';
 import { openingView } from './views/opening.js';
@@ -48,16 +49,17 @@ function chrome() {
   $$('[data-due]').forEach(el => { el.textContent = n; el.hidden = !n; });
   const s = store.get();
   $('#proCard').innerHTML = String(s.pro
-    ? html`<div class="procard on">${icon('crown', 18)}<div><b>Pro active</b><span>Every line unlocked</span></div></div>`
-    : html`<a class="procard" href="#pro">${icon('crown', 18)}<div><b>Unlock every line</b><span>${ctx.catalog.built.reduce((a, b) => a + b.opening.lines.length, 0)} lines, all sidelines</span></div></a>`);
+    ? html`<a class="procard" href="#pro">${icon('crown', 18)}<div><b>Pro</b><span>All lines unlocked</span></div></a>`
+    : html`<a class="procard" href="#pro">${icon('crown', 18)}<div><b>Go Pro</b><span>All ${ctx.catalog.built.reduce((a, b) => a + b.opening.lines.length, 0)} lines</span></div></a>`);
 }
 
 function shell() {
   const nav = [['home', 'Home', 'home'], ['openings', 'Openings', 'book'], ['train', 'Train', 'target'], ['games', 'My games', 'chart']];
   mount($('#side'), html`
-    <a class="brand" href="#home" aria-label="ChessBoost home"><span class="mark" aria-hidden="true"></span>ChessBoost</a>
+    <a class="brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
     <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${icon(ic)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
     <div class="side-foot"><div id="proCard"></div><a class="navlink" href="#preferences" data-nav="preferences">${icon('sliders', 18)}<span>Preferences</span></a></div>`);
+  mount($('#topbrand'), brand());
   mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${icon(ic, 22)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
   const pw = $('#paywall');
   setPaywall(reason => {

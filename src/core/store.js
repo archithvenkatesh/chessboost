@@ -9,7 +9,7 @@ const DEFAULTS = () => ({
   version: 1,
   pro: false,
   srs: {},                 // { "italian/giuoco-pianissimo-main-line": Card }
-  settings: { board: 'slate', coords: true, speed: 'normal', sound: false },
+  settings: { board: 'steel', coords: true, speed: 'normal', sound: false, theme: 'dark' },
   profile: { chesscom: '' },
   activity: {},            // { "2026-12-19": movesPlayed }
   recent: [],              // opening ids, most recent first

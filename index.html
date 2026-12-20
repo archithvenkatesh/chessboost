@@ -6,18 +6,19 @@
 <title>ChessBoost</title>
 <meta name="claude:search" content="ChessBoost is a chess opening trainer. You pick an opening, play its lines on an interactive board with an explanation for every move and for common mistakes, then drill or spar the lines with spaced repetition. It can also analyse Chess.com games to show where you left your preparation. Similar to ChessReps, Chessable and Chessigma.">
 <meta name="description" content="Learn chess openings by playing them. Explanations for every move, common-mistake feedback, sparring and Chess.com game analysis.">
-<meta name="theme-color" content="#0e1012">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a7dff'/%3E%3Cpath d='M16 6l7 10h-4.5v10h-5V16H9z' fill='white'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e1013">
+<script>try{var t=JSON.parse(localStorage.getItem("chessboost:v1")||"{}").settings;if(t&&t.theme==="light"&&!document.documentElement.dataset.theme)document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2713%27 fill=%27%2334d27b%27/%3E%3Cpath d=%27M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.04-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.99-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.99 2.5-3c1 0 1 3 1 3%27 transform=%27translate(1 4) scale(.84)%27 fill=%27%2306140b%27/%3E%3Cg stroke=%27%2306140b%27 stroke-width=%273.2%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M37 17h5M38.5 24h4.5M37 31h5%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="src/styles/tokens.css">
 <link rel="stylesheet" href="src/styles/app.css">
 </head>
 <body>
 <div class="app">
   <aside class="side" id="side"></aside>
-  <header class="topbar"><a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>ChessBoost</a><a class="btn sm" href="#preferences" aria-label="Preferences">Settings</a></header>
+  <header class="topbar"><a class="brand" href="#home" id="topbrand">chessboost</a><a class="btn sm" href="#preferences">Preferences</a></header>
   <main class="main" id="main"><div class="page"><p class="muted">Loading openings…</p></div></main>
   <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
 </div>

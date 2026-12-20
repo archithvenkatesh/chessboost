@@ -1,36 +1,42 @@
 # Design system
 
-The look: calm, dense where it helps, generous where it matters. Neutral charcoal and off-white surfaces, one blue accent, the board as the hero. The interface should feel like a tool made by people who play chess, not a landing page.
+The look: dark charcoal surfaces, one green accent, chunky tactile controls and big boards. References: Chessigma (raised buttons, geometric display type, dark UI) and ChessReps (large board on every course card, most popular first). Short copy; the board does the talking.
 
 ## Tokens
 
-All colours, radii and fonts are CSS custom properties in `src/styles/tokens.css`. Every colour has a light and a dark value through `light-dark()`, and the app follows the system theme.
+All colours, radii and fonts are CSS custom properties in `src/styles/tokens.css`. Dark is the default; `[data-theme=light]` on `<html>` switches to light (Preferences > Theme, stored in `settings.theme`).
 
 | Token | Use |
 | --- | --- |
 | `--bg`, `--panel`, `--panel-2`, `--hover` | Page, cards, inset areas, hover |
 | `--line`, `--line-2` | Hairlines and control borders |
 | `--text`, `--muted`, `--faint` | Primary, secondary and tertiary text |
-| `--accent` (#4a7dff) | Primary actions, focus, the current item. One accent only. |
+| `--accent` (#34d27b), `--accent-edge`, `--accent-ink` | Primary actions, focus, the current item. One accent only. `-edge` is the 3px bottom border of raised controls, `-ink` the text on accent. |
+| `--raise`, `--raise-edge` | Raised controls (nav items, buttons, tiles) and their bottom edge |
 | `--good`, `--bad`, `--warn` and their `-soft` versions | Correct move, mistake, dubious move or due |
 | `--pro` | The Pro crown and upsells, nowhere else |
-| `--sq-l`, `--sq-d` | Board squares, set by `[data-board]` themes |
+| `--sq-l`, `--sq-d` | Board squares, set by `[data-board]` themes: steel (default), slate, green, walnut |
 
-Radius: 12px for cards, 8px for controls. Shadows only on overlays (modal sheet, dragged piece).
+Radius: 16–20px for cards, 11px for controls. Controls are tactile: a 3px darker bottom border that collapses on press (`translateY(2px)`). Shadows only on overlays, the hero board and boards in play.
+
+## Logo
+
+`src/ui/logo.js`: a green rounded square with the knight and three speed lines ("boost"). Wordmark: lowercase "chessboost" in Sora 700. The favicon in `index.html` is the same SVG. Do not redraw it per page; import `logo()` or `brand()`.
 
 ## Type
 
-- Geist for UI, Geist Mono for chess notation (move lists, moves inside sentences).
-- Sizes: page title 28–36px/600, section 20px/600, card title 16–18px/600, body 15px, small 13px. Never below 11px.
-- Tight letter-spacing on headings (`-0.02em`), normal on body.
+- Sora (`--display`) for headings and numbers, Manrope (`--font`) for UI and body, JetBrains Mono (`--mono`) for chess notation.
+- Sizes: hero 36–58px/700, page title 30–42px/700, section 21px/600, card title 21px/600, body 15px/500, small 13px. Never below 11px.
+- Tight letter-spacing on display type (`-0.03em` to `-0.04em`), normal on body. Labels are bold (700–800), not uppercase, except chapter labels.
 
 ## Components
 
-Buttons (`.btn`, `.btn.primary`, `.btn.sm`), segmented controls (`.seg`), chips (`.chip`), tags (`.tag`), side badges (`.side-badge`), status pills (`.status.new|learning|strong|due`), meters (`.meter`), cards (`.card`), the coach card (`.coach.good|bad|warn`), KPI tiles (`.kpi`). Reuse them; do not restyle them per page.
+Buttons (`.btn`, `.btn.primary`, `.btn.sm`, `.btn.lg`), course cards (`.ocard`: big board left, rank, title, moves, 2-line summary, `.segs` line-status bar, CTA), start tiles (`.start`), segmented controls (`.seg`), chips (`.chip`), tags (`.tag`), side badges (`.side-badge`), status pills (`.status.new|learning|strong|due`), meters (`.meter`), cards (`.card`), the coach card (`.coach.good|bad|warn`), KPI tiles (`.kpi`). Reuse them; do not restyle them per page.
 
 ## Layout
 
-- Desktop: 236px sidebar and a content column up to 1180px. Session view: board on the left, a 360px panel on the right.
+- Desktop: 248px sidebar and a content column up to 1200px. Course page: content left, sticky preview board right. Session view: board on the left, a 380px panel on the right.
+- Openings are always ordered by `popularity` (1 = most played) unless the user sorts otherwise.
 - Under 900px: top bar, bottom tab bar, single column. The board stays as large as the viewport allows.
 - Every page leads with its title and one line of context. One primary action per card.
 
