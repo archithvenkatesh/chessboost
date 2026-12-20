@@ -109,7 +109,8 @@
           "san": "O-O",
           "note": "White is better developed and the rook on f1 faces Black's king."
         }
-      ]
+      ],
+      "plan": "White has the half-open f-file and a lead in development. Take the strong knight with Bxe4 or bring the queen to h4 via Qe1, and attack down the f-file."
     },
     {
       "id": "vienna-gambit-accepted-3-exf4",
@@ -148,13 +149,14 @@
           "san": "Nf3",
           "note": "White prepares d4 and Bxf4 to regain the pawn with a big centre."
         }
-      ]
+      ],
+      "plan": "The e5-pawn cramps Black. Play d4 and Bc4, castle, and win back the f4-pawn with the c1-bishop. Black's undeveloped kingside is the target."
     },
     {
       "id": "against-2-nc6",
       "name": "Against 2...Nc6",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Develop the bishop to c4 and keep the centre solid.",
       "moves": [
         {
@@ -187,13 +189,14 @@
           "san": "Nf3",
           "note": "Develops, and castling comes next."
         }
-      ]
+      ],
+      "plan": "Castle with O-O, then Bg5 and Nd5 to use the d5-square. The pin on c3 is harmless while d3 holds e4."
     },
     {
       "id": "against-2-bc5",
       "name": "Against 2...Bc5",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Develop, then strike with d4 to gain time on the bishop.",
       "moves": [
         {
@@ -226,7 +229,219 @@
           "san": "Nxd4",
           "note": "The knight is strong in the centre and White has more space."
         }
-      ]
+      ],
+      "plan": "White has a space edge in the centre. Play Be3 and Qd2 with long castling, or Bc4 and short castling. Keep e4 defended against ...Nf6."
+    },
+    {
+      "id": "vienna-3-d6",
+      "name": "3...d6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black holds e5. Nf3 and Bb5 develop with pressure.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "d6",
+          "note": "Black keeps the pawn on e5."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bb5",
+          "note": "Pin the knight."
+        },
+        {
+          "san": "Bd7"
+        },
+        {
+          "san": "d3",
+          "note": "Solid."
+        }
+      ],
+      "plan": "White has more space. Play O-O and Qe1, or fxe5 to open the f-file."
+    },
+    {
+      "id": "vienna-5-nc6",
+      "name": "4...Nxe4 5.Nf3 Nc6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black develops instead of ...Be7. Bb5 pins and d4 builds the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "fxe5"
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops the knight."
+        },
+        {
+          "san": "Bb5",
+          "note": "Pin it."
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "d4",
+          "note": "Build the centre with tempo."
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "Bd2",
+          "note": "Develop and unpin."
+        }
+      ],
+      "plan": "White has the centre. Castle and play Bd3 or Qe2, and use the f-file."
+    },
+    {
+      "id": "vienna-3-exf4-5-d6",
+      "name": "3...exf4 4.e5 Ng8 5.Nf3 d6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black breaks at once. d4 and Bxf4 regain the pawn with a lead in development.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "exf4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Ng8"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d6",
+          "note": "Black hits e5 at once."
+        },
+        {
+          "san": "d4",
+          "note": "Build the centre."
+        },
+        {
+          "san": "dxe5"
+        },
+        {
+          "san": "dxe5",
+          "note": "Recapture."
+        },
+        {
+          "san": "Qxd1+"
+        },
+        {
+          "san": "Nxd1",
+          "note": "Trade queens: the f4-pawn falls soon."
+        }
+      ],
+      "plan": "White is ahead in development. Play Bd3 and O-O, and use the f-file."
+    },
+    {
+      "id": "vienna-2-nc6-4-bc5",
+      "name": "2...Nc6 3.Bc4 Nf6 4.d3 Bc5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black develops the bishop to c5. Nf3 and castling give an Italian-style game.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Bc5",
+          "note": "Black develops to c5."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "White plays Na4 to trade the c5-bishop, or Bg5 and Nd5."
     }
   ]
 }

@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Qd2 and f4 prepare a kingside break, while b4–b5 works on the queenside.",
-      "plan": "Your d5 knight is the star of the show.",
+      "plan": "Qd2 and f4 prepare a kingside break, while b4–b5 works on the queenside. Your d5 knight is the star of the show.",
       "moves": [
         {
           "san": "c4",
@@ -105,7 +105,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Choose between d3–d4 to open the centre or f4–f5 for a kingside attack.",
-      "plan": "Qd2 and Rab1 with b4 are good on the queenside.",
+      "plan": "Choose between d3–d4 to open the centre or f4–f5 for a kingside attack. Qd2 and Rab1 with b4 are good on the queenside.",
       "moves": [
         {
           "san": "c4"
@@ -175,9 +175,9 @@
       "id": "vs-king-s-indian-setups",
       "name": "vs King’s Indian setups",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Prepare f2–f4 with Be3 and Qd2 (or h3 + f4).",
-      "plan": "Black’s pieces are hemmed in by your light-square grip.",
+      "plan": "Prepare f2–f4 with Be3 and Qd2 (or h3 + f4). Black’s pieces are hemmed in by your light-square grip.",
       "moves": [
         {
           "san": "c4"
@@ -238,9 +238,9 @@
       "id": "vs-2-nf6-the-reversed-dragon",
       "name": "vs 2...Nf6: the Reversed Dragon",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "This is a Sicilian Dragon with an extra tempo for you.",
-      "plan": "Expand with b4–b5, Bb2 and Rc1, and use the half-open c-file.",
+      "plan": "This is a Sicilian Dragon with an extra tempo for you. Expand with b4–b5, Bb2 and Rc1, and use the half-open c-file.",
       "moves": [
         {
           "san": "c4"
@@ -304,6 +304,287 @@
         }
       ],
       "source": "mainline"
+    },
+    {
+      "id": "english-1-e6",
+      "name": "vs 1...e6",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "Black prepares ...d5. Nc3, cxd5 and d4 give a Carlsbad structure.",
+      "moves": [
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6",
+          "note": "Black prepares ...d5."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "cxd5",
+          "note": "Take."
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "d4",
+          "note": "A Carlsbad structure."
+        }
+      ],
+      "plan": "White has the minority attack: Rb1, b4 and b5. Play Bg5, e3 and Bd3 first."
+    },
+    {
+      "id": "english-1-c6",
+      "name": "vs 1...c6",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "Black prepares ...d5. e4 turns it into a Caro-Kann Panov.",
+      "moves": [
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6",
+          "note": "Black prepares ...d5."
+        },
+        {
+          "san": "e4",
+          "note": "Take the centre."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5",
+          "note": "Take."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "d4",
+          "note": "An isolated-pawn position."
+        }
+      ],
+      "plan": "White has an isolated pawn but active pieces. Play Nc3 and Nf3, and push d5 when it works."
+    },
+    {
+      "id": "english-1-nf6-2-e5",
+      "name": "vs 1...Nf6 2.Nc3 e5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black transposes to 1...e5. g3 and the Reversed Dragon.",
+      "moves": [
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "e5",
+          "note": "Black transposes."
+        },
+        {
+          "san": "g3"
+        }
+      ],
+      "plan": "The Reversed Dragon: Bg2, Nf3 and O-O, then a3 and b4."
+    },
+    {
+      "id": "flohr-mikenas",
+      "name": "Flohr–Mikenas: 2...e6 3.e4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black plays ...e6. e4 takes the centre and the knight must move.",
+      "moves": [
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "e6",
+          "note": "Black prepares ...d5."
+        },
+        {
+          "san": "e4",
+          "note": "Take the centre."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5",
+          "note": "Kick the knight."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exf6",
+          "note": "Take it."
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "bxc3",
+          "note": "Recapture."
+        },
+        {
+          "san": "Qxf6"
+        },
+        {
+          "san": "d4",
+          "note": "Build the centre."
+        }
+      ],
+      "plan": "White has the better centre. Play Nf3, Bd3 and O-O, and use the open b-file."
+    },
+    {
+      "id": "english-1-nf6-2-d5",
+      "name": "vs 1...Nf6 2.Nc3 d5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black plays a Grünfeld-style setup. cxd5 and g3.",
+      "moves": [
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5",
+          "note": "Black hits c4."
+        },
+        {
+          "san": "cxd5",
+          "note": "Take."
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Bg2",
+          "note": "Develop."
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "bxc3",
+          "note": "Recapture toward the centre."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Rb1",
+          "note": "The rook hits b7."
+        }
+      ],
+      "plan": "White has the long diagonal. Play Rb1, Nf3 and O-O, and push d4 when it is ready."
+    },
+    {
+      "id": "english-1-e5-2-bb4",
+      "name": "vs 1...e5 2.Nc3 Bb4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black pins at once. Nd5 attacks the bishop.",
+      "moves": [
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4",
+          "note": "Black pins."
+        },
+        {
+          "san": "Nd5",
+          "note": "Hit the bishop."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "d4",
+          "note": "Take the centre."
+        }
+      ],
+      "plan": "White has the centre. Play e4, Nf3 and Be2, and keep the d5-knight strong."
+    },
+    {
+      "id": "english-1-g6",
+      "name": "vs 1...g6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black fianchettoes. Nc3 and g3 transpose to the symmetrical line.",
+      "moves": [
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6",
+          "note": "Black fianchettoes."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Bg2",
+          "note": "Long diagonal."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "e4"
+        }
+      ],
+      "plan": "The Botvinnik setup: e4 and Nge2, then d3 and O-O."
     }
   ]
 }

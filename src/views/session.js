@@ -7,12 +7,13 @@ import { review, newCard } from '../core/srs.js';
 import { Round, planSession } from '../core/session.js';
 import { describeMove } from '../core/describe.js';
 import { moveLabel, numbered } from '../core/repertoire.js';
-import { ctx, cardKey, startSession, paywall } from '../app.js';
+import { ctx, cardKey, startSession, paywall, startMix } from '../app.js';
 import { html, mount, on, $, sleep, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { createBoard, arrowFor } from '../ui/board.js';
 import { dropdown, bindDropdown } from '../ui/controls.js';
-import { canAccess, trapLabel } from '../app.js';
+import { canAccess, trapLabel, lineStatus } from '../app.js';
+import { whatNext } from '../ui/whatnext.js';
 import { parseSquare } from '../core/engine.js';
 import { botMove, LEVELS } from '../core/search.js';
 
@@ -193,16 +194,21 @@ export function sessionView(root) {
       const title = S.trap ? (S.trap.type === 'avoid' ? 'Trap avoided' : `Trap complete: ${trapLabel(r.built.lines[spec.lines[0]]).toLowerCase()}`) : clean ? 'Line complete' : 'Line complete, with slips';
       turn('done', title);
       const lineSrc = !spec.fromGame && spec.lines.length === 1 ? o.lines[spec.lines[0]] : null;
-      coach('good', title, spec.fromGame ? (clean ? 'You found the right move and played the line to the end.' : 'Done. Play it once more to lock it in.') : clean ? (spec.mode === 'learn' ? 'Now train it from memory.' : 'No mistakes. The line moves up in your review schedule.') : `${plural(r.slips, 'slip')}. This line comes back for review soon.`,
-        html`${lineSrc?.plan ? html`<div class="reply plan-t"><b>What next</b> ${lineSrc.plan}</div>` : ''}<div class="row end-acts">${spec.fromGame
+      const wn = whatNext(lineSrc?.plan, r.c.fen(), r.side);
+      const learned = o.lines.map((l, i) => i).filter(i => canAccess(o.lines[i]) && lineStatus(o.id, o.lines[i]) !== 'new');
+      S.wnArrows = wn.arrows;
+      coach('good', title, spec.fromGame ? (clean ? 'You found the right move and played the line to the end.' : 'Done. Play it once more to lock it in.') : clean ? (spec.mode === 'learn' ? 'You have seen the whole line. Now play it from memory.' : 'No mistakes. The line moves up in your review schedule.') : `${plural(r.slips, 'slip')}. This line comes back for review soon.`,
+        html`${wn.block}<div class="row end-acts">${spec.fromGame
           ? html`<button class="btn sm primary" data-act="again1">${icon('refresh', 14)} Try again</button><a class="btn sm" href="#games">Back to games</a>`
-          : html`${spec.mode === 'learn' ? html`<button class="btn sm primary" data-act="mode-drill">${icon('target', 14)} Train it</button>` : html`<button class="btn sm primary" data-act="nextline">Next line ${icon('right', 14)}</button>`}
-            <button class="btn sm" data-act="again1">${icon('refresh', 14)} Again</button>${spec.mode === 'learn' ? html`<button class="btn sm" data-act="nextline">Next line ${icon('right', 14)}</button>` : ''}`}
-          <button class="btn sm" data-act="playon">${icon('bolt', 14)} Play on vs computer</button></div>`);
+          : html`${spec.mode === 'learn' ? html`<button class="btn sm primary" data-act="mode-drill">${icon('target', 14)} Train it from memory</button>` : html`<button class="btn sm primary" data-act="nextline">Next line ${icon('right', 14)}</button>`}
+            ${spec.mode === 'learn' ? html`<button class="btn sm" data-act="nextline">Learn next line ${icon('right', 14)}</button>` : html`<button class="btn sm" data-act="again1">${icon('refresh', 14)} Again</button>`}`}
+          <button class="btn sm" data-act="playon">${icon('bolt', 14)} Play on vs computer</button></div>
+        ${!spec.fromGame && learned.length >= 3 ? html`<button class="mixcta" data-act="mix">${icon('shuffle', 16)}<span><b>Train a mix</b><small>Your learned ${o.name} lines in random order</small></span>${icon('right', 16)}</button>` : ''}`);
+      board.arrows(wn.arrows);
       return;
     }
     coach('good', clean ? 'Line complete' : 'Line complete, with slips', `${spec.spar ? `That was ${name}.` : ''} ${clean ? 'No mistakes.' : `${plural(r.slips, 'slip')}: this line comes back for review soon.`}`,
-      html`${h?.note && spec.mode === 'learn' ? html`<div class="reply">${h.note}</div>` : ''}<div class="row"><button class="btn sm primary" data-act="next">${lastIdx ? 'See results' : 'Next round'} ${icon('right', 14)}</button></div>`);
+      html`${h?.note && spec.mode === 'learn' ? html`<div class="reply">${h.note}</div>` : ''}${(() => { const one = lines.length === 1 ? o.lines[lines[0]] : null; const wn = whatNext(one?.plan, r.c.fen(), r.side); S.wnArrows = wn.arrows; board.arrows(wn.arrows); return wn.block; })()}<div class="row"><button class="btn sm primary" data-act="next">${lastIdx ? 'See results' : 'Next round'} ${icon('right', 14)}</button></div>`);
     dots();
   }
 
@@ -231,6 +237,12 @@ export function sessionView(root) {
     else { board.arrows([arrowFor(s.edge.uci, 'g')]); coach('', `Hint · ${moveLabel(s.edge.san, S.round.ply)}`, s.edge.note || describeMove(S.round.c.fen(), s.edge.san)); }
   }
 
+  on(root, 'click', '[data-wn]', (e, el) => {
+    const on1 = !el.classList.contains('on');
+    root.querySelectorAll('[data-wn]').forEach(x => x.classList.remove('on'));
+    if (on1) el.classList.add('on');
+    board.arrows(on1 ? [arrowFor(el.dataset.wn, el.classList.contains('r') ? 'r' : 'g')] : (S.wnArrows || []));
+  });
   on(root, 'click', '[data-act]', (e, el) => {
     const a = el.dataset.act;
     if (a === 'hint') hint();
@@ -243,6 +255,7 @@ export function sessionView(root) {
     if (a === 'playon') startPlayOn();
     if (a === 'stopplay') { S.playon = false; board.interactive(null); turn('done', 'Stopped'); coach('', 'Game stopped', 'Press Again to replay the line.', html`<div class="row end-acts"><button class="btn sm primary" data-act="again1">${icon('refresh', 14)} Again</button>${plan.course ? html`<button class="btn sm" data-act="nextline">Next line ${icon('right', 14)}</button>` : ''}</div>`); }
     if (a === 'nextline') courseGo(1);
+    if (a === 'mix') { const cb = ctx.catalog.byId.get(plan.course?.id || S.round.built.opening.id), oo = cb.opening; const idx = oo.lines.map((l, i) => i).filter(i => canAccess(oo.lines[i]) && lineStatus(oo.id, oo.lines[i]) !== 'new'); startMix(cb, idx); }
     if (a === 'mode-drill') courseSwitch(plan.course.line, 'drill');
   });
   const key = e => {

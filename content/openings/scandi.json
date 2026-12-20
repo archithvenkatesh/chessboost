@@ -131,7 +131,67 @@
           "san": "Qc7",
           "note": "Black is solid and well developed. Next come ...O-O or ...b5 ideas."
         }
-      ]
+      ],
+      "plan": "Castle with ...O-O, then play ...b5 and ...Nb6 to gain queenside space, or ...Nd5 to hit the c3-bishop. Watch for d4–d5."
+    },
+    {
+      "id": "4-bc4",
+      "name": "4.Bc4",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Same setup as always: ...Nbd7, ...Be7 or ...Bb4, and ...O-O.",
+      "plan": "Same setup as always: ...Nbd7, ...Be7 or ...Bb4, and ...O-O. Watch for discovered attacks on your queen.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qa5"
+        },
+        {
+          "san": "Bc4",
+          "note": "White develops the bishop first."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop."
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "c6",
+          "note": "Secure d5 and give the queen room."
+        },
+        {
+          "san": "Bd2",
+          "note": "Watch out for Nd5 discovered attacks."
+        },
+        {
+          "san": "Bf5",
+          "note": "Develop; if Nd5, ...Qd8 is fine."
+        },
+        {
+          "san": "Nge2"
+        },
+        {
+          "san": "e6",
+          "note": "Solid. ...Bb4 or ...Nbd7 and ...Be7 come next."
+        }
+      ],
+      "source": "mainline"
     },
     {
       "id": "6-bd2-move-order",
@@ -189,13 +249,14 @@
         {
           "san": "Bb4"
         }
-      ]
+      ],
+      "plan": "Develop with ...Nbd7 and castle. If White plays a3, take with ...Bxc3 and keep the f6-knight aiming at d5 and e4."
     },
     {
       "id": "against-3-nf3",
       "name": "Against 3.Nf3",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Develop and pin.",
       "moves": [
         {
@@ -245,13 +306,14 @@
           "san": "Bh5",
           "note": "Black has an easy game."
         }
-      ]
+      ],
+      "plan": "Play ...Be7, castle long with ...O-O-O or short, and put a rook on d8 with ...Rd8 to press d4. The pin on f3 is Black's best asset, so keep it."
     },
     {
       "id": "advance-2-e5",
       "name": "Advance: 2.e5",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Develop the bishop and hit d4 with ...c5.",
       "moves": [
         {
@@ -289,74 +351,16 @@
           "san": "Nc6",
           "note": "Develops and adds pressure on d4."
         }
-      ]
-    },
-    {
-      "id": "4-bc4",
-      "name": "4.Bc4",
-      "chapter": "Main lines",
-      "free": true,
-      "idea": "Same setup as always: ...Nbd7, ...Be7 or ...Bb4, and ...O-O.",
-      "plan": "Watch for discovered attacks on your queen.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "d5"
-        },
-        {
-          "san": "exd5"
-        },
-        {
-          "san": "Qxd5"
-        },
-        {
-          "san": "Nc3"
-        },
-        {
-          "san": "Qa5"
-        },
-        {
-          "san": "Bc4",
-          "note": "White develops the bishop first."
-        },
-        {
-          "san": "Nf6",
-          "note": "Develop."
-        },
-        {
-          "san": "d3"
-        },
-        {
-          "san": "c6",
-          "note": "Secure d5 and give the queen room."
-        },
-        {
-          "san": "Bd2",
-          "note": "Watch out for Nd5 discovered attacks."
-        },
-        {
-          "san": "Bf5",
-          "note": "Develop; if Nd5, ...Qd8 is fine."
-        },
-        {
-          "san": "Nge2"
-        },
-        {
-          "san": "e6",
-          "note": "Solid. ...Bb4 or ...Nbd7 and ...Be7 come next."
-        }
       ],
-      "source": "mainline"
+      "plan": "A French Advance with Black's light bishop outside the chain. Play ...Qb6 and ...Nge7, then ...cxd4 and pressure on d4."
     },
     {
       "id": "2-nc3-the-push-2-d4",
       "name": "2.Nc3: the push 2...d4",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "You have more space in the centre.",
-      "plan": "Develop with ...Nc6, ...Nf6 and ...Bd6; your pawns on c5, d4 and e5 cramp White.",
+      "plan": "You have more space in the centre. Develop with ...Nc6, ...Nf6 and ...Bd6; your pawns on c5, d4 and e5 cramp White.",
       "moves": [
         {
           "san": "e4"
@@ -395,6 +399,374 @@
         }
       ],
       "source": "mainline"
+    },
+    {
+      "id": "5-bc4-move-order",
+      "name": "5.Bc4 move order",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops the bishop before Nf3. The same moves reach the main line.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qa5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bc4",
+          "note": "White develops the bishop first."
+        },
+        {
+          "san": "c6",
+          "note": "Give the queen a retreat and secure d5."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bf5"
+        }
+      ],
+      "plan": "This is the main line. Play ...e6, ...Bb4 and ...Nbd7, and meet Bd2 and Nd5 tricks with ...Qd8."
+    },
+    {
+      "id": "5-bd2-move-order",
+      "name": "5.Bd2 move order",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays Bd2 at once. ...c6 and ...Bf5 stay the same.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qa5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bd2",
+          "note": "White prepares Nd5 tricks."
+        },
+        {
+          "san": "c6",
+          "note": "Secure d5 and give the queen room on c7."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bf5"
+        }
+      ],
+      "plan": "Watch for Nd5 discovered attacks on your queen. Play ...e6, ...Bb4 and ...Nbd7, and castle."
+    },
+    {
+      "id": "8-nd5-trick",
+      "name": "7.Bd2 e6 8.Nd5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White uses the discovered attack. ...Qd8 and ...Qxf6 meet it calmly.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qa5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Bd2"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nd5",
+          "note": "The discovered attack on your queen."
+        },
+        {
+          "san": "Qd8",
+          "note": "Step back and keep the knight pinned against nothing."
+        },
+        {
+          "san": "Nxf6+"
+        },
+        {
+          "san": "Qxf6",
+          "note": "Recapture: the queen is active on f6."
+        }
+      ],
+      "plan": "Black is solid and has the two bishops' worth of activity. Play ...Nd7, ...Bd6 and ...O-O."
+    },
+    {
+      "id": "7-o-o",
+      "name": "7.O-O",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White castles before Bd2. ...e6 and ...Nbd7 keep the same setup.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qa5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "O-O",
+          "note": "White castles first."
+        },
+        {
+          "san": "e6",
+          "note": "Solid."
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develop and cover e5."
+        },
+        {
+          "san": "Bd2"
+        },
+        {
+          "san": "Qc7",
+          "note": "Step out of any Nd5 discovered attack."
+        }
+      ],
+      "plan": "Play ...Bb4 or ...Be7, castle, and keep the queen out of Nd5 tricks by moving it to c7 when needed."
+    },
+    {
+      "id": "3-d4",
+      "name": "3.d4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays d4 before Nc3. ...Nf6 and ...Bg4 reach the 3.Nf3 line.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "d4",
+          "note": "White does not hit the queen."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg4"
+        }
+      ],
+      "plan": "Black develops quickly. Play ...e6, ...Nc6 and ...O-O-O, and keep the pin on f3."
+    },
+    {
+      "id": "4-nf3-move-order",
+      "name": "3.Nc3 Qa5 4.Nf3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops the knight first. ...Nf6 and ...c6 transpose.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qa5"
+        },
+        {
+          "san": "Nf3",
+          "note": "White develops the knight first."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "c6"
+        }
+      ],
+      "plan": "The main line: play ...Bf5 or ...Bg4, ...e6 and ...Nbd7."
+    },
+    {
+      "id": "blackmar-diemer-2-d4",
+      "name": "2.d4: Blackmar–Diemer",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White gambits a pawn. Take it, return the e-pawn's ground with ...e6, and develop.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "d4",
+          "note": "The Blackmar–Diemer Gambit."
+        },
+        {
+          "san": "dxe4",
+          "note": "Take the pawn."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop and defend e4."
+        },
+        {
+          "san": "f3"
+        },
+        {
+          "san": "exf3",
+          "note": "Take again: White gets open lines for two pawns' worth of play, but only one is gone."
+        },
+        {
+          "san": "Nxf3"
+        },
+        {
+          "san": "e6",
+          "note": "The Euwe Defence: solid and safe."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "Black is a pawn up and solid. Play ...c5 or ...Nbd7 and ...b6, and keep the f6-knight ready to defend h7."
     }
   ]
 }

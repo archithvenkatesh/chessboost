@@ -115,353 +115,8 @@
           "san": "f4",
           "note": "Supports the e5-knight. White's plan now is Qf3 or Qe2, Rf1 and a kingside attack."
         }
-      ]
-    },
-    {
-      "id": "early-qb6",
-      "name": "Early ...Qb6",
-      "chapter": "Sidelines",
-      "free": false,
-      "idea": "Black hits b2. Defend with Qb3 and do not let the pawn go.",
-      "moves": [
-        {
-          "san": "d4"
-        },
-        {
-          "san": "d5"
-        },
-        {
-          "san": "Bf4"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "e3"
-        },
-        {
-          "san": "c5"
-        },
-        {
-          "san": "c3"
-        },
-        {
-          "san": "Qb6",
-          "note": "Black attacks the b2-pawn, which the f4-bishop has left undefended."
-        },
-        {
-          "san": "Qb3",
-          "note": "Offers a queen trade. If ...Qxb3 axb3 the a-file opens for White's rook and the doubled pawn controls c4.",
-          "mistakes": [
-            {
-              "san": "Nf3",
-              "kind": "dubious",
-              "why": "Natural, but now b2 falls. After ...Qxb2 the queen also takes c3, and White's development lead does not make up for two pawns.",
-              "punish": [
-                "Qxb2",
-                "Nbd2",
-                "Qxc3"
-              ]
-            }
-          ]
-        },
-        {
-          "san": "Nc6"
-        },
-        {
-          "san": "Nd2",
-          "note": "Develops and makes sure a queen trade on b3 can be met by Nxb3, improving the knight."
-        },
-        {
-          "san": "Bf5"
-        },
-        {
-          "san": "Ngf3",
-          "note": "Develops the second knight. Only Be2 and castling are left."
-        },
-        {
-          "san": "e6"
-        },
-        {
-          "san": "Be2",
-          "note": "White is solid with no weaknesses. Castling and a later e4 or Ne5 follow."
-        }
-      ]
-    },
-    {
-      "id": "against-the-kings-indian-setup",
-      "name": "Against the King’s Indian setup",
-      "chapter": "Sidelines",
-      "free": false,
-      "idea": "Same structure, with h3 to keep a home for the bishop.",
-      "moves": [
-        {
-          "san": "d4"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "Bf4"
-        },
-        {
-          "san": "g6"
-        },
-        {
-          "san": "e3"
-        },
-        {
-          "san": "Bg7"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "O-O"
-        },
-        {
-          "san": "Be2"
-        },
-        {
-          "san": "d6"
-        },
-        {
-          "san": "h3",
-          "note": "Gives the bishop a retreat on h2 when Black plays ...Nh5 or ...e5."
-        },
-        {
-          "san": "c5"
-        },
-        {
-          "san": "c3"
-        },
-        {
-          "san": "Nc6"
-        },
-        {
-          "san": "O-O",
-          "note": "White is solid, and Black's ...e5 break can be met calmly."
-        }
-      ]
-    },
-    {
-      "id": "against-2-bf5",
-      "name": "Against 2...Bf5",
-      "chapter": "Sidelines",
-      "free": false,
-      "idea": "Black copies the London. Develop and prepare c4.",
-      "moves": [
-        {
-          "san": "d4"
-        },
-        {
-          "san": "d5"
-        },
-        {
-          "san": "Bf4"
-        },
-        {
-          "san": "Bf5",
-          "note": "Black copies White's idea."
-        },
-        {
-          "san": "e3",
-          "note": "Supports d4 and opens the f1-bishop."
-        },
-        {
-          "san": "e6"
-        },
-        {
-          "san": "Nf3",
-          "note": "Develops and covers e5."
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "c4",
-          "note": "With Black's bishop gone from c8, b7 is weaker, so c4 and Qb3 are strong ideas."
-        },
-        {
-          "san": "Bb4+"
-        },
-        {
-          "san": "Nc3",
-          "note": "White keeps the centre and plans Qb3."
-        }
-      ]
-    },
-    {
-      "id": "against-the-queens-indian-setup",
-      "name": "Against the Queen’s Indian setup",
-      "chapter": "Sidelines",
-      "free": false,
-      "idea": "Same pyramid, with h3 to keep the bishop.",
-      "moves": [
-        {
-          "san": "d4"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "Bf4"
-        },
-        {
-          "san": "e6"
-        },
-        {
-          "san": "e3",
-          "note": "Supports d4 and opens the f1-bishop."
-        },
-        {
-          "san": "b6"
-        },
-        {
-          "san": "Nf3",
-          "note": "Develops and guards d4 and e5."
-        },
-        {
-          "san": "Bb7",
-          "note": "Black fianchettoes and controls e4."
-        },
-        {
-          "san": "h3",
-          "note": "Keeps a retreat on h2 for the bishop."
-        },
-        {
-          "san": "Be7"
-        },
-        {
-          "san": "Bd3",
-          "note": "The bishop fights for the e4-square."
-        },
-        {
-          "san": "O-O"
-        },
-        {
-          "san": "O-O",
-          "note": "White plans Nbd2, c4 or Qe2 and e4."
-        }
-      ]
-    },
-    {
-      "id": "against-the-dutch",
-      "name": "Against the Dutch",
-      "chapter": "Sidelines",
-      "free": false,
-      "idea": "Calm development, then fight for e4.",
-      "moves": [
-        {
-          "san": "d4"
-        },
-        {
-          "san": "f5",
-          "note": "The Dutch: Black grabs e4 from the side."
-        },
-        {
-          "san": "Bf4",
-          "note": "The London bishop works well, because Black's e5-square is weak."
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "e3",
-          "note": "Supports d4. The f4-bishop is already active, so White can build the usual setup."
-        },
-        {
-          "san": "e6"
-        },
-        {
-          "san": "Nf3",
-          "note": "Develops and covers e5, the square Black's Dutch setup wants to control."
-        },
-        {
-          "san": "b6"
-        },
-        {
-          "san": "h3",
-          "note": "Keeps a retreat for the bishop."
-        },
-        {
-          "san": "Bb7"
-        },
-        {
-          "san": "Nbd2",
-          "note": "Supports a later e4 break."
-        }
-      ]
-    },
-    {
-      "id": "englund-gambit",
-      "name": "Englund Gambit: 1...e5",
-      "chapter": "Traps",
-      "free": true,
-      "idea": "A trap-filled gambit. One natural bishop move loses at once, so learn the safe path.",
-      "moves": [
-        {
-          "san": "d4"
-        },
-        {
-          "san": "e5",
-          "note": "The Englund Gambit. Black gives a pawn to set traps; it is unsound against careful play."
-        },
-        {
-          "san": "dxe5",
-          "note": "Take the pawn."
-        },
-        {
-          "san": "Nc6",
-          "note": "Attacks e5."
-        },
-        {
-          "san": "Nf3",
-          "note": "Defends e5 and develops."
-        },
-        {
-          "san": "Qe7",
-          "note": "The main try. The queen attacks e5 and prepares ...Qb4+."
-        },
-        {
-          "san": "Bf4",
-          "note": "The natural London move, guarding e5 again. It is fine if you know the next moves."
-        },
-        {
-          "san": "Qb4+",
-          "note": "Checks and attacks b2."
-        },
-        {
-          "san": "Bd2",
-          "note": "Blocks the check and attacks the queen."
-        },
-        {
-          "san": "Qxb2",
-          "note": "Black grabs the b-pawn and eyes the a1-rook."
-        },
-        {
-          "san": "Nc3",
-          "note": "Develops and keeps everything safe: ...Qxa1 loses the queen to Qxa1. White threatens Rb1 and Nd5 next.",
-          "mistakes": [
-            {
-              "san": "Bc3",
-              "kind": "mistake",
-              "why": "The famous blunder. ...Bb4 pins the bishop, and after Qd2 Bxc3 Qxc3 the queen lands on c1 with mate, because White’s own pawns block the king.",
-              "punish": [
-                "Bb4",
-                "Qd2",
-                "Bxc3",
-                "Qxc3",
-                "Qc1#"
-              ]
-            }
-          ]
-        }
       ],
-      "trap": {
-        "type": "avoid",
-        "at": 1
-      }
+      "plan": "Castle with O-O, then bring the queen to f3 and h3 with Qf3, and swing a rook to f3 for a kingside attack. The e5-knight is the key piece."
     },
     {
       "id": "against-3-e6-bd6",
@@ -521,67 +176,8 @@
         {
           "san": "Bd3"
         }
-      ]
-    },
-    {
-      "id": "against-the-grunfeld-setup",
-      "name": "Against the Grünfeld setup",
-      "chapter": "Sidelines",
-      "free": false,
-      "idea": "Against ...g6 and ...d5, the same London build works: castle, c3, Nbd2.",
-      "moves": [
-        {
-          "san": "d4"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "Bf4"
-        },
-        {
-          "san": "g6"
-        },
-        {
-          "san": "e3"
-        },
-        {
-          "san": "Bg7"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "O-O"
-        },
-        {
-          "san": "Be2"
-        },
-        {
-          "san": "d5",
-          "note": "Black puts the pawn on d5 instead of d6, fighting for e4."
-        },
-        {
-          "san": "O-O",
-          "note": "Castle. The London setup holds against ...d5 too."
-        },
-        {
-          "san": "c5",
-          "note": "Black hits d4, the usual plan in these structures."
-        },
-        {
-          "san": "c3",
-          "note": "Supports d4. The f4-bishop stays outside the pawn chain."
-        },
-        {
-          "san": "Nc6",
-          "note": "Adds another attacker to d4."
-        },
-        {
-          "san": "Nbd2",
-          "note": "Develops and supports e4. White’s centre is solid and both sides finish development."
-        }
-      ]
+      ],
+      "plan": "Castle, then choose between Ne5 with f4, or Qe2 and e3–e4. Keep the bishop on g3: trading it with ...Bxg3 opens your h-file."
     },
     {
       "id": "vs-bf5-trade-the-good-bishop",
@@ -589,7 +185,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Prepare e3–e4 with Rfe1 or Rae1.",
-      "plan": "When it lands, Black’s d5 pawn is under fire and your pieces get the centre.",
+      "plan": "Prepare e3–e4 with Rfe1 or Rae1. When it lands, Black’s d5 pawn is under fire and your pieces get the centre.",
       "moves": [
         {
           "san": "d4"
@@ -665,7 +261,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Black’s ...c4 grabbed space but released the pressure on d4.",
-      "plan": "Undermine the chain with b3, or prepare e4. Your queen will come back to life on a3 or c2 later.",
+      "plan": "Black’s ...c4 grabbed space but released the pressure on d4. Undermine the chain with b3, or prepare e4. Your queen will come back to life on a3 or c2 later.",
       "moves": [
         {
           "san": "d4"
@@ -734,7 +330,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Against the King’s Indian setup, keep it compact: Re1, a4 and sometimes Bh2 + e4.",
-      "plan": "Black’s ...e5 break is met by dxe5, opening the d-file for your rooks.",
+      "plan": "Against the King’s Indian setup, keep it compact: Re1, a4 and sometimes Bh2 + e4. Black’s ...e5 break is met by dxe5, opening the d-file for your rooks.",
       "moves": [
         {
           "san": "d4"
@@ -799,67 +395,10 @@
       "source": "mainline"
     },
     {
-      "id": "vs-2-c5-trade-queens-win-the-a-file",
-      "name": "vs 2...c5: trade queens, win the a-file",
-      "chapter": "Sidelines",
-      "free": false,
-      "idea": "A queenless middlegame where your rook on the a-file and active bishops give a lasting edge.",
-      "plan": "Play Nc3, Bb5 and Ke2; target a7 and the c-file.",
-      "moves": [
-        {
-          "san": "d4"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "Bf4"
-        },
-        {
-          "san": "c5",
-          "note": "Black strikes at d4 straight away."
-        },
-        {
-          "san": "c3",
-          "note": "Support d4 with a pawn; the pyramid appears early."
-        },
-        {
-          "san": "Qb6",
-          "note": "Black eyes b2."
-        },
-        {
-          "san": "Qb3",
-          "note": "Offer the trade. Black’s queen was the only piece doing anything."
-        },
-        {
-          "san": "Qxb3"
-        },
-        {
-          "san": "axb3",
-          "note": "Recapture toward the centre: your rook already controls the half-open a-file."
-        },
-        {
-          "san": "cxd4"
-        },
-        {
-          "san": "cxd4",
-          "note": "A symmetrical structure, but your a-file and extra centre control give you the easier game."
-        },
-        {
-          "san": "Nc6"
-        },
-        {
-          "san": "e3",
-          "note": "Solid. Bb5, Nc3 and Ke2 follow in a comfortable endgame-like position."
-        }
-      ],
-      "source": "mainline"
-    },
-    {
       "id": "against-2-nf6-3-c5",
       "name": "Against ...c5 and ...cxd4",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "When Black trades on d4, recapture with the e-pawn and get free development.",
       "moves": [
         {
@@ -920,7 +459,7 @@
       "id": "against-2-c5",
       "name": "Against 2...c5",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Black hits d4 at once. Support it with e3 and c3 and you reach the main setup.",
       "moves": [
         {
@@ -1014,6 +553,759 @@
         }
       ],
       "plan": "Keep the bishop with Bg3 if Black offers ...Bd6, castle, and choose between Ne5 with f4 or a queenside expansion."
+    },
+    {
+      "id": "vs-5-bf5-qb3",
+      "name": "vs ...Bf5: 6.Qb3",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black's bishop has left the queenside, so hit b7 at once. Then Nh4 wins the bishop pair.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "Bf5",
+          "note": "Black develops the bishop to f5."
+        },
+        {
+          "san": "Qb3",
+          "note": "Hit b7 at once: the f5-bishop has left the queenside."
+        },
+        {
+          "san": "Qc8"
+        },
+        {
+          "san": "Ngf3",
+          "note": "Develop."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nh4",
+          "note": "Chase the f5-bishop: the knight trades it or wins the bishop pair."
+        },
+        {
+          "san": "Bg6"
+        },
+        {
+          "san": "Nxg6",
+          "note": "Take the bishop pair."
+        },
+        {
+          "san": "hxg6"
+        },
+        {
+          "san": "Bd3",
+          "note": "Develop the last minor piece."
+        }
+      ],
+      "plan": "You have the bishop pair. Castle, play Bd3 and e3–e4, or Qc2 and h3. Black's doubled g-pawns are solid but your bishops tell."
+    },
+    {
+      "id": "vs-5-bg4-qb3",
+      "name": "vs ...Bg4: 6.Qb3",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "The same idea: the bishop has left c8, so the b7-pawn is weak. Qb3, then h3 and Be2.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "Bg4",
+          "note": "Black develops the bishop to g4."
+        },
+        {
+          "san": "Qb3",
+          "note": "Hit b7 now that the bishop has left c8."
+        },
+        {
+          "san": "Qc8"
+        },
+        {
+          "san": "Ngf3",
+          "note": "Develop."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "h3",
+          "note": "Ask the bishop."
+        },
+        {
+          "san": "Bh5"
+        },
+        {
+          "san": "Be2",
+          "note": "Develop. Ne5 is next."
+        }
+      ],
+      "plan": "Castle and play Ne5 to trade the h5-bishop or win space. The b7-pawn stays a target while the queen is on b3."
+    },
+    {
+      "id": "vs-5-qb6-trade",
+      "name": "vs ...Qb6: trade queens",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black hits b2. Offer the queen trade: after axb3 the a-file is yours.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "Qb6",
+          "note": "Black eyes b2."
+        },
+        {
+          "san": "Qb3",
+          "note": "Offer the trade: b2 is safe."
+        },
+        {
+          "san": "Qxb3"
+        },
+        {
+          "san": "axb3",
+          "note": "Recapture toward the centre: your rook gets the a-file."
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "exd4",
+          "note": "Take with the e-pawn: the e-file opens and the c3–d4 chain stays."
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Ngf3",
+          "note": "Develop and cover e5."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nh4",
+          "note": "Chase the bishop and win the bishop pair."
+        }
+      ],
+      "plan": "A calm endgame where your rook on the a-file and active bishop give the easier game. Castle, play Bd3 or Be2 and Ra-file pressure, and target b7."
+    },
+    {
+      "id": "vs-3-e6-be7",
+      "name": "vs ...e6 and ...Be7",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black puts the bishop on e7 instead of d6. Bd3, castle, and Ne5 with Qf3.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nbd2"
+        },
+        {
+          "san": "Be7",
+          "note": "Black develops modestly; your bishop is not challenged."
+        },
+        {
+          "san": "Bd3",
+          "note": "Develop and aim at h7."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle. The kingside attack can start."
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "Ne5",
+          "note": "The knight takes the key square."
+        },
+        {
+          "san": "Bb7"
+        },
+        {
+          "san": "Qf3",
+          "note": "The queen joins the kingside attack."
+        }
+      ],
+      "plan": "The e5-knight leads a kingside attack. Play Qf3 or Qh5, f4 and Rf3, and keep the bishop on g3."
+    },
+    {
+      "id": "main-8-re8",
+      "name": "Main setup: 8...Re8",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black prepares ...e5. Ne5 and f4 stop it.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Ngf3"
+        },
+        {
+          "san": "Bd6"
+        },
+        {
+          "san": "Bg3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Re8",
+          "note": "Black prepares ...e5."
+        },
+        {
+          "san": "Ne5",
+          "note": "Take the e5-square first."
+        },
+        {
+          "san": "Qc7"
+        },
+        {
+          "san": "f4",
+          "note": "Hold the knight on e5."
+        }
+      ],
+      "plan": "The Stonewall-style attack: Qf3, Rf3 and g4."
+    },
+    {
+      "id": "early-qb6",
+      "name": "Early ...Qb6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black hits b2. Defend with Qb3 and do not let the pawn go.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Qb6",
+          "note": "Black attacks the b2-pawn, which the f4-bishop has left undefended."
+        },
+        {
+          "san": "Qb3",
+          "note": "Offers a queen trade. If ...Qxb3 axb3 the a-file opens for White's rook and the doubled pawn controls c4.",
+          "mistakes": [
+            {
+              "san": "Nf3",
+              "kind": "dubious",
+              "why": "Natural, but now b2 falls. After ...Qxb2 the queen also takes c3, and White's development lead does not make up for two pawns.",
+              "punish": [
+                "Qxb2",
+                "Nbd2",
+                "Qxc3"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nd2",
+          "note": "Develops and makes sure a queen trade on b3 can be met by Nxb3, improving the knight."
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Ngf3",
+          "note": "Develops the second knight. Only Be2 and castling are left."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Be2",
+          "note": "White is solid with no weaknesses. Castling and a later e4 or Ne5 follow."
+        }
+      ],
+      "plan": "Castle and keep the queens on if Black allows it. Take with Qxb6 when it opens the a-file for your rook, and play h3 or Nh4 to deal with the f5-bishop."
+    },
+    {
+      "id": "against-the-kings-indian-setup",
+      "name": "Against the King’s Indian setup",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Same structure, with h3 to keep a home for the bishop.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "h3",
+          "note": "Gives the bishop a retreat on h2 when Black plays ...Nh5 or ...e5."
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "O-O",
+          "note": "White is solid, and Black's ...e5 break can be met calmly."
+        }
+      ],
+      "plan": "Play Nbd2, then Re1 and e4, or a4 on the queenside. If Black plays ...e5, take with dxe5 and use the d-file."
+    },
+    {
+      "id": "against-2-bf5",
+      "name": "Against 2...Bf5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black copies the London. Develop and prepare c4.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Bf5",
+          "note": "Black copies White's idea."
+        },
+        {
+          "san": "e3",
+          "note": "Supports d4 and opens the f1-bishop."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and covers e5."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4",
+          "note": "With Black's bishop gone from c8, b7 is weaker, so c4 and Qb3 are strong ideas."
+        },
+        {
+          "san": "Bb4+"
+        },
+        {
+          "san": "Nc3",
+          "note": "White keeps the centre and plans Qb3."
+        }
+      ],
+      "plan": "White pressures b7 and d5. Play Qb3 next, with Rc1 or Bd3 to finish development."
+    },
+    {
+      "id": "against-the-queens-indian-setup",
+      "name": "Against the Queen’s Indian setup",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Same pyramid, with h3 to keep the bishop.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "e3",
+          "note": "Supports d4 and opens the f1-bishop."
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and guards d4 and e5."
+        },
+        {
+          "san": "Bb7",
+          "note": "Black fianchettoes and controls e4."
+        },
+        {
+          "san": "h3",
+          "note": "Keeps a retreat on h2 for the bishop."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Bd3",
+          "note": "The bishop fights for the e4-square."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "White plans Nbd2, c4 or Qe2 and e4."
+        }
+      ],
+      "plan": "Play c4 and Nc3 for a strong centre, or Nbd2 and Qe2 with e4. Black's b7-bishop is the piece to blunt."
+    },
+    {
+      "id": "against-the-dutch",
+      "name": "Against the Dutch",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Calm development, then fight for e4.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "f5",
+          "note": "The Dutch: Black grabs e4 from the side."
+        },
+        {
+          "san": "Bf4",
+          "note": "The London bishop works well, because Black's e5-square is weak."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3",
+          "note": "Supports d4. The f4-bishop is already active, so White can build the usual setup."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and covers e5, the square Black's Dutch setup wants to control."
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "h3",
+          "note": "Keeps a retreat for the bishop."
+        },
+        {
+          "san": "Bb7"
+        },
+        {
+          "san": "Nbd2",
+          "note": "Supports a later e4 break."
+        }
+      ],
+      "plan": "Play Bd3, c3 and O-O, then Ne5 or the e3–e4 break against Black's f5-pawn."
+    },
+    {
+      "id": "against-the-grunfeld-setup",
+      "name": "Against the Grünfeld setup",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Against ...g6 and ...d5, the same London build works: castle, c3, Nbd2.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "d5",
+          "note": "Black puts the pawn on d5 instead of d6, fighting for e4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle. The London setup holds against ...d5 too."
+        },
+        {
+          "san": "c5",
+          "note": "Black hits d4, the usual plan in these structures."
+        },
+        {
+          "san": "c3",
+          "note": "Supports d4. The f4-bishop stays outside the pawn chain."
+        },
+        {
+          "san": "Nc6",
+          "note": "Adds another attacker to d4."
+        },
+        {
+          "san": "Nbd2",
+          "note": "Develops and supports e4. White’s centre is solid and both sides finish development."
+        }
+      ],
+      "plan": "Play h3 to keep Black's bishop off g4, then Ne5, or dxc5 with b4 for queenside space."
+    },
+    {
+      "id": "vs-2-c5-trade-queens-win-the-a-file",
+      "name": "vs 2...c5: trade queens, win the a-file",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "A queenless middlegame where your rook on the a-file and active bishops give a lasting edge.",
+      "plan": "A queenless middlegame where your rook on the a-file and active bishops give a lasting edge. Play Nc3, Bb5 and Ke2; target a7 and the c-file.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "c5",
+          "note": "Black strikes at d4 straight away."
+        },
+        {
+          "san": "c3",
+          "note": "Support d4 with a pawn; the pyramid appears early."
+        },
+        {
+          "san": "Qb6",
+          "note": "Black eyes b2."
+        },
+        {
+          "san": "Qb3",
+          "note": "Offer the trade. Black’s queen was the only piece doing anything."
+        },
+        {
+          "san": "Qxb3"
+        },
+        {
+          "san": "axb3",
+          "note": "Recapture toward the centre: your rook already controls the half-open a-file."
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "cxd4",
+          "note": "A symmetrical structure, but your a-file and extra centre control give you the easier game."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "e3",
+          "note": "Solid. Bb5, Nc3 and Ke2 follow in a comfortable endgame-like position."
+        }
+      ],
+      "source": "mainline"
     },
     {
       "id": "against-1-d5-and-g6",
@@ -1122,6 +1414,707 @@
         }
       ],
       "plan": "Once Black plays ...d5 the position is the main line. If Black keeps the pawn on d6 or d7, expand with h3, Bd3 and e4."
+    },
+    {
+      "id": "vs-5-qb6-c4",
+      "name": "vs ...Qb6 and ...c4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black pushes ...c4 to gain space. Qc2 keeps b2 covered and you reach a known line.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "Qb6"
+        },
+        {
+          "san": "Qb3"
+        },
+        {
+          "san": "c4",
+          "note": "Black gains space with tempo on your queen."
+        },
+        {
+          "san": "Qc2",
+          "note": "The queen retreats and still covers b2."
+        }
+      ],
+      "plan": "Undermine Black's c4-pawn with b3, or prepare e4. Your queen comes back to life later."
+    },
+    {
+      "id": "vs-4-bd3-e6",
+      "name": "vs ...Bf5: 4...e6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black refuses to trade. Take on f5: the doubled pawns and the e6-hole are yours to target.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "e6",
+          "note": "Black lets you take on f5."
+        },
+        {
+          "san": "Bxf5",
+          "note": "Take: Black gets doubled pawns."
+        },
+        {
+          "san": "exf5"
+        },
+        {
+          "san": "Qd3",
+          "note": "The queen attacks f5 and eyes b5."
+        },
+        {
+          "san": "Qc8"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop."
+        },
+        {
+          "san": "Bd6"
+        },
+        {
+          "san": "Bxd6",
+          "note": "Trade the bishops: the dark squares around Black's king weaken."
+        },
+        {
+          "san": "cxd6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop and eye b5."
+        }
+      ],
+      "plan": "Black's f5-pawn is weak and e5 is a fine square for your knight. Play Nc3, Ne5 and Qb5, and aim at the light squares."
+    },
+    {
+      "id": "vs-2-nc6",
+      "name": "vs 2...Nc6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "A Chigorin-style setup. Build the pyramid with c3 before ...Nb4 becomes a nuisance.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops the knight in front of the c-pawn."
+        },
+        {
+          "san": "e3",
+          "note": "The same setup as always."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop."
+        },
+        {
+          "san": "Bg4"
+        },
+        {
+          "san": "c3",
+          "note": "Stop ...Nb4 and build the pyramid."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nbd2",
+          "note": "Develop and support e4."
+        },
+        {
+          "san": "Bd6"
+        },
+        {
+          "san": "Bg3",
+          "note": "Keep the bishop: ...Bxg3 would open your h-file."
+        }
+      ],
+      "plan": "The same London plan: Bd3, castle, then Ne5 or e3–e4. Keep the bishop on g3 if Black offers ...Bd6."
+    },
+    {
+      "id": "vs-3-e6-4-bd6",
+      "name": "vs 3...e6 and an early ...Bd6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black challenges the bishop at once. Bg3 keeps it, and Ne5 takes the key square.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bd6",
+          "note": "Black offers to trade bishops at once."
+        },
+        {
+          "san": "Bg3",
+          "note": "Keep it: if Black takes, hxg3 opens the h-file."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bd3",
+          "note": "Develop and aim at h7."
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "Nbd2",
+          "note": "Develop and support e4."
+        },
+        {
+          "san": "Bb7"
+        },
+        {
+          "san": "Ne5",
+          "note": "The knight takes the key square."
+        }
+      ],
+      "plan": "The e5-knight is strong. Play f4 or Qf3, castle, and choose between a kingside attack and c3 with a quiet build-up."
+    },
+    {
+      "id": "vs-1-nf6-2-b6",
+      "name": "vs 2...b6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The Queen's Indian setup by another move order. Same plan: e3, Nf3, h3, Bd3.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "b6",
+          "note": "Black heads for ...Bb7."
+        },
+        {
+          "san": "e3",
+          "note": "The same setup as always."
+        },
+        {
+          "san": "Bb7"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop and cover e5."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "h3"
+        }
+      ],
+      "plan": "The same as against the Queen's Indian setup: keep the bishops, castle, and choose between c4 and Nbd2 with e4."
+    },
+    {
+      "id": "vs-1-nf6-2-c5-3-cxd4",
+      "name": "vs 2...c5 3.c3 cxd4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black exchanges at once. Recapture with the c-pawn: a Caro-Kann Exchange shape with your bishop out.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "cxd4",
+          "note": "Black trades on d4."
+        },
+        {
+          "san": "cxd4",
+          "note": "Recapture: the structure is symmetrical and your bishop is already out."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e3",
+          "note": "Solid."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop."
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Bb5",
+          "note": "Pin the c6-knight."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop. Ne5 comes next."
+        }
+      ],
+      "plan": "The c-file is open and the position is symmetrical. Play Bb5 and Ne5 against the c6-knight, and Qa4 or O-O with Rc1."
+    },
+    {
+      "id": "vs-dutch-3-g6",
+      "name": "vs the Leningrad Dutch",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black fianchettoes. Develop, castle, then c4 makes ...e5 hard to achieve.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "f5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "g6",
+          "note": "The Leningrad setup."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Be2",
+          "note": "Modest and safe."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "c4",
+          "note": "Take space: Black's ...e5 is now harder because of your bishop."
+        }
+      ],
+      "plan": "Black's ...e5 break is the only plan, and your f4-bishop stops it. Play Nc3, h3 and b4, or Qb3 and Rd1, and keep e5 under control."
+    },
+    {
+      "id": "vs-1-g6",
+      "name": "vs 1...g6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The Modern move order. Same setup, and you reach the line against the King's Indian.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "g6",
+          "note": "Black fianchettoes first."
+        },
+        {
+          "san": "Bf4",
+          "note": "The same move against everything."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "e3",
+          "note": "Build the pyramid."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Be2",
+          "note": "Modest and safe."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "h3"
+        }
+      ],
+      "plan": "The plan against the King's Indian setup: h3, c3, Nbd2, and meet ...e5 with dxe5."
+    },
+    {
+      "id": "vs-1-e6",
+      "name": "vs 1...e6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black waits with ...e6. Bf4 and e3, and after ...d5 you are in the main setup.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "e6",
+          "note": "Black keeps the choice between ...d5 and ...f5."
+        },
+        {
+          "san": "Bf4",
+          "note": "Same move."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e3"
+        }
+      ],
+      "plan": "The London setup is reached: c3, Nd2 and Ngf3, then Bd3 and castle."
+    },
+    {
+      "id": "vs-qb6-5-qxb3",
+      "name": "vs the early ...Qb6: 5...Qxb3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black trades queens at once. axb3 opens the a-file.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Qb6"
+        },
+        {
+          "san": "Qb3"
+        },
+        {
+          "san": "Qxb3",
+          "note": "Black trades queens."
+        },
+        {
+          "san": "axb3",
+          "note": "Recapture: the a-file opens for your rook."
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "exd4",
+          "note": "The c3–d4 chain stays."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop."
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nh4",
+          "note": "Chase the bishop."
+        }
+      ],
+      "plan": "A calm position: Nh4 against the f5-bishop, Bd3 and Ke2."
+    },
+    {
+      "id": "vs-2-c5-3-cxd4",
+      "name": "vs 2...c5 3.e3 cxd4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black exchanges at once. exd4 and Qb3 hit b7.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "cxd4",
+          "note": "Black exchanges."
+        },
+        {
+          "san": "exd4",
+          "note": "Open the e-file."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "c3",
+          "note": "The pyramid."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bd3",
+          "note": "Develop."
+        },
+        {
+          "san": "Bg4"
+        },
+        {
+          "san": "Qb3",
+          "note": "Hit b7: the bishop has left the queenside."
+        }
+      ],
+      "plan": "The e-file is open. Castle, put a rook on e1, and use the e5-square for the knight."
+    },
+    {
+      "id": "vs-old-indian-2-d6",
+      "name": "vs 2...d6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The Old Indian setup. Nf3, e3 and the King's Indian line.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "d6",
+          "note": "Black prepares ...e5."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop and control e5."
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "e3",
+          "note": "The pyramid."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Be2",
+          "note": "Modest and safe."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "h3"
+        }
+      ],
+      "plan": "The same as against the King's Indian setup: Be2, h3, c3 and O-O."
+    },
+    {
+      "id": "englund-gambit",
+      "name": "Englund Gambit: 1...e5",
+      "chapter": "Traps",
+      "free": true,
+      "idea": "A trap-filled gambit. One natural bishop move loses at once, so learn the safe path.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "e5",
+          "note": "The Englund Gambit. Black gives a pawn to set traps; it is unsound against careful play."
+        },
+        {
+          "san": "dxe5",
+          "note": "Take the pawn."
+        },
+        {
+          "san": "Nc6",
+          "note": "Attacks e5."
+        },
+        {
+          "san": "Nf3",
+          "note": "Defends e5 and develops."
+        },
+        {
+          "san": "Qe7",
+          "note": "The main try. The queen attacks e5 and prepares ...Qb4+."
+        },
+        {
+          "san": "Bf4",
+          "note": "The natural London move, guarding e5 again. It is fine if you know the next moves."
+        },
+        {
+          "san": "Qb4+",
+          "note": "Checks and attacks b2."
+        },
+        {
+          "san": "Bd2",
+          "note": "Blocks the check and attacks the queen."
+        },
+        {
+          "san": "Qxb2",
+          "note": "Black grabs the b-pawn and eyes the a1-rook."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and keeps everything safe: ...Qxa1 loses the queen to Qxa1. White threatens Rb1 and Nd5 next.",
+          "mistakes": [
+            {
+              "san": "Bc3",
+              "kind": "mistake",
+              "why": "The famous blunder. ...Bb4 pins the bishop, and after Qd2 Bxc3 Qxc3 the queen lands on c1 with mate, because White’s own pawns block the king.",
+              "punish": [
+                "Bb4",
+                "Qd2",
+                "Bxc3",
+                "Qxc3",
+                "Qc1#"
+              ]
+            }
+          ]
+        }
+      ],
+      "trap": {
+        "type": "avoid",
+        "at": 1
+      },
+      "plan": "Black's queen is offside on b2. Play Rb1 to chase it, then e4, Bd3 and O-O with a big lead in development."
     }
   ]
 }

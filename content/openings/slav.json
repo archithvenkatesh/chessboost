@@ -101,7 +101,8 @@
           "san": "Nbd7",
           "note": "Prepares ...e5 or ...Ne4 to free the position."
         }
-      ]
+      ],
+      "plan": "After e3–e4 the bishop retreats with ...Bg6. Black then plays ...Bh5, ...Re8 and ...e5 to free the game."
     },
     {
       "id": "exchange-slav",
@@ -167,13 +168,14 @@
           "san": "e6",
           "note": "Black has a solid position with equal chances."
         }
-      ]
+      ],
+      "plan": "Symmetrical and equal. Play ...Bd6 or ...Be7, castle, and use the c-file with ...Rc8 and ...Qb6."
     },
     {
       "id": "against-4-e3",
       "name": "Against 4.e3",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Develop the bishop to f5 and accept the trade on g6.",
       "moves": [
         {
@@ -223,7 +225,506 @@
           "san": "hxg6",
           "note": "The open h-file compensates for the bishop pair."
         }
-      ]
+      ],
+      "plan": "The half-open h-file is useful. Play ...Nbd7 and ...Bd6, and take with ...dxc4 when it opens the position. The h-file helps if White castles short."
+    },
+    {
+      "id": "slav-6-ne5",
+      "name": "Slav: 6.Ne5",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "White wins back c4 with the knight. ...Nbd7 and ...e5 strike in the centre.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "dxc4"
+        },
+        {
+          "san": "a4"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Ne5",
+          "note": "White goes for the c4-pawn with the knight."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Challenge the knight."
+        },
+        {
+          "san": "Nxc4"
+        },
+        {
+          "san": "Qc7",
+          "note": "The queen supports ...e5."
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "e5",
+          "note": "Strike in the centre."
+        }
+      ],
+      "plan": "Black is active in the centre. Play ...exd4 or ...Be4, and develop with ...Bb4 and ...O-O."
+    },
+    {
+      "id": "slav-6-nh4",
+      "name": "Slav: 6.Nh4",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "White chases the bishop. ...Bc8 and ...e5 hit back in the centre.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "dxc4"
+        },
+        {
+          "san": "a4"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nh4",
+          "note": "White chases the bishop."
+        },
+        {
+          "san": "Bc8",
+          "note": "The bishop goes back and stays on the long diagonal."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "e5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "Bxc4"
+        },
+        {
+          "san": "exd4",
+          "note": "Open the position."
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop."
+        }
+      ],
+      "plan": "The bishop returns to the game via e6 or g4. Play ...Be7, ...O-O and ...Nbd7. White's d4-pawn is a target."
+    },
+    {
+      "id": "slav-5-e3",
+      "name": "Slav: 5.e3",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "White does not stop ...b5. Keep the pawn with ...b5 and ...b4.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "dxc4"
+        },
+        {
+          "san": "e3",
+          "note": "White does not stop ...b5."
+        },
+        {
+          "san": "b5",
+          "note": "Hold the c4-pawn."
+        },
+        {
+          "san": "a4"
+        },
+        {
+          "san": "b4",
+          "note": "Kick the knight."
+        },
+        {
+          "san": "Na2"
+        },
+        {
+          "san": "e6",
+          "note": "Solid."
+        },
+        {
+          "san": "Bxc4"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Black is a pawn up for now. Play ...Bb7, ...Nbd7 and ...c5, and do not worry about giving the pawn back for development."
+    },
+    {
+      "id": "slav-5-e4",
+      "name": "Slav: 5.e4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The Geller Gambit. ...b5 holds the pawn and ...Nd5 blockades.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "dxc4"
+        },
+        {
+          "san": "e4",
+          "note": "White gambits a pawn for the centre."
+        },
+        {
+          "san": "b5",
+          "note": "Hold the c4-pawn."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nd5",
+          "note": "The knight takes the outpost."
+        },
+        {
+          "san": "a4"
+        },
+        {
+          "san": "e6",
+          "note": "Solid."
+        }
+      ],
+      "plan": "Black is a pawn up. Play ...Bb7, ...c5 and ...Nc6, and keep the d5-knight strong."
+    },
+    {
+      "id": "slav-5-bd3",
+      "name": "Slav: 4.e3 Bf5 5.Bd3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White trades bishops. Take, then develop with ...e6 and ...Nbd7.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Bd3",
+          "note": "White offers the bishop trade."
+        },
+        {
+          "san": "Bxd3",
+          "note": "Take: the light bishops leave, which suits Black."
+        },
+        {
+          "san": "Qxd3"
+        },
+        {
+          "san": "e6",
+          "note": "Solid."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develop."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bd6",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Black is solid and equal. Play ...Bd6 and ...O-O, then ...e5 or ...dxc4 to free the game."
+    },
+    {
+      "id": "slav-5-cxd5",
+      "name": "Slav: 4.e3 Bf5 5.cxd5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White exchanges. ...cxd5 and ...e6 give a solid Exchange Slav.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "cxd5",
+          "note": "White exchanges in the centre."
+        },
+        {
+          "san": "cxd5",
+          "note": "Recapture."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "e6",
+          "note": "Solid."
+        },
+        {
+          "san": "Ne5"
+        },
+        {
+          "san": "Nfd7",
+          "note": "Challenge the knight."
+        }
+      ],
+      "plan": "Black is equal. Play ...Nc6, ...Bd6 and ...O-O, and use the c-file."
+    },
+    {
+      "id": "slav-4-qc2",
+      "name": "Slav: 4.Qc2",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White protects c4 with the queen. Take on c4 and hit the queen with ...Bf5.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Qc2",
+          "note": "White protects c4."
+        },
+        {
+          "san": "dxc4",
+          "note": "Take."
+        },
+        {
+          "san": "Qxc4"
+        },
+        {
+          "san": "Bf5",
+          "note": "Develop with tempo-like pressure on c2."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "e6",
+          "note": "Solid."
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Black develops with tempo. Play ...Be7 and ...O-O, then ...Bg4 or ...a5."
+    },
+    {
+      "id": "slav-3-nc3",
+      "name": "Slav: 3.Nc3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops the queen's knight first. ...Nf6 and ...dxc4 keep the main line.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nc3",
+          "note": "White develops the queen's knight."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "dxc4"
+        }
+      ],
+      "plan": "The main Slav: play ...Bf5, ...e6 and ...Bb4."
+    },
+    {
+      "id": "slav-3-e3",
+      "name": "Slav: 3.e3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays e3 at once. ...Nf6 and ...Bf5 develop the bishop before ...e6.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "e3",
+          "note": "A quiet move."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bf5"
+        }
+      ],
+      "plan": "Black has an easy Slav. Play ...e6, ...Nbd7 and ...Bd6, and challenge the centre with ...e5."
     }
   ]
 }

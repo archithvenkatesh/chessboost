@@ -6,7 +6,8 @@
  *    Selecting a line opens its Learn and Train buttons in place.
  */
 import * as store from '../core/store.js';
-import { ctx, progress, lineStatus, canAccess, introMoves, paywall, startSession, trapLabel, dueLines } from '../app.js';
+import { ctx, progress, lineStatus, canAccess, introMoves, paywall, startSession, trapLabel, dueLines, startMix } from '../app.js';
+import { whatNext } from '../ui/whatnext.js';
 import { planSession } from '../core/session.js';
 import { html, mount, on, $, $$, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -27,7 +28,8 @@ export function openingView(root, id) {
   if (!b) { location.hash = '#home'; return; }
   const o = b.opening, p = progress(b);
   store.touchRecent(id);
-  const S = { li: defaultLine(b), ply: 0 };
+  const S = { li: defaultLine(b), ply: 0, pick: null };
+  const learnedIdx = () => o.lines.map((l, i) => i).filter(i => canAccess(o.lines[i]) && lineStatus(o.id, o.lines[i]) !== 'new');
   const dueHere = dueLines().filter(d => d.built === b);
   const nextNew = o.lines.findIndex(l => canAccess(l) && lineStatus(o.id, l) === 'new');
   const starred = () => (store.get().starred || []).includes(o.id);
@@ -51,18 +53,24 @@ export function openingView(root, id) {
           <button class="iconbtn star ${starred() ? 'on' : ''}" data-act="star" aria-pressed="${starred()}" title="${starred() ? 'Remove from my repertoire' : 'Add to my repertoire'}">${icon('star', 20)}</button></div>
         <div class="tags"><span class="side-badge ${o.side}">You play ${o.side === 'w' ? 'White' : 'Black'}</span><span class="tag">${o.eco}</span><span class="tag">${o.level}</span></div>
         <p class="cp-plan">${o.plan}</p>
-        <div class="cp-prog"><div class="segs">${o.lines.map(l => html`<i class="${lineStatus(o.id, l)}"></i>`)}</div><span>${p.learned}/${p.total} learned${p.due ? html` · <b class="due-t">${p.due} due</b>` : ''}</span></div>
+        <div class="cp-prog"><div class="segs">${o.lines.map(l => html`<i class="${lineStatus(o.id, l)}"></i>`)}</div><span>${p.learned ? `${p.learned} learned` : 'Not started'}${p.due ? html` · <b class="due-t">${p.due} due</b>` : ''}</span></div>
         <div class="cp-cta">
           ${dueHere.length ? html`<button class="btn primary lg" data-act="review">${icon('clock', 17)} Review ${plural(dueHere.length, 'line')}</button>`
-            : nextNew >= 0 ? html`<button class="btn primary lg" data-act="learnnext">${icon('play', 17)} Learn next line</button>`
-            : html`<button class="btn primary lg" data-act="unlocknext">${icon('crown', 17)} Unlock all ${o.lines.length} lines</button>`}
-          ${p.learned >= 2 ? html`<button class="btn lg" data-act="spar">${icon('bolt', 16)} Spar</button>` : ''}
+            : nextNew >= 0 ? html`<button class="btn primary lg" data-act="learnnext">${icon('play', 17)} ${p.learned ? 'Learn next line' : 'Start learning'}</button>`
+            : html`<button class="btn primary lg pro" data-act="unlocknext">${icon('crown', 17)} Unlock every line</button>`}
+          <button class="btn lg" data-act="trainpick" ${p.learned ? '' : 'disabled'} title="${p.learned ? 'Choose lines and play them from memory in random order' : 'Learn a line first, then train it here'}">${icon('target', 17)} Train</button>
         </div>
+        ${p.learned ? '' : html`<p class="cp-how">${icon('bulb', 15)} <span><b>Learn</b> shows each move with an arrow and explains it. <b>Train</b> asks you to play the line from memory and takes back wrong moves.</span></p>`}
         <details class="ideas-d" ${p.learned ? '' : 'open'}><summary>Key ideas ${icon('down', 16)}</summary><ul class="ideas">${o.ideas.map(x => html`<li>${x}</li>`)}</ul></details>
         <div class="clist">
-          <h2 class="h3">Lines <em>${o.lines.length}</em></h2>
+          <div class="cl-head"><h2 class="h3">Lines</h2><span class="muted small">Main lines first, then the sidelines</span></div>
+          <div class="pickbar" id="pickbar" hidden>
+            <div><b>Choose lines to train</b><span class="muted small">They come in random order. You play each one from memory.</span></div>
+            <div class="row"><button class="btn sm" data-act="pickall">All learned</button><button class="btn sm" data-act="picknone">Clear</button><button class="btn sm ghost" data-act="pickcancel">Cancel</button></div>
+          </div>
           ${chapters.map(ch => html`<p class="chap">${ch}</p>${o.lines.map((l, i) => l.chapter !== ch ? '' : row(b, l, i))}`)}
         </div>
+        <div class="pickgo" id="pickgo" hidden><button class="btn primary lg" data-act="pickstart">${icon('shuffle', 17)} <span id="pickn">Train</span></button>${p.learned >= 2 ? html`<button class="btn lg" data-act="spar" title="Your opponent chooses the line, like a real game">${icon('bolt', 16)} Spar</button>` : ''}</div>
       </aside>
     </div>
   </div>`);
@@ -82,7 +90,10 @@ export function openingView(root, id) {
     if (n < plies.length) h += `<span class="locked-t">${icon('lock', 13)} ${plies.length - n} more moves with Pro</span>`;
     $('#xmoves', root).innerHTML = h;
     const cur = S.ply ? plies[S.ply - 1] : null;
-    $('#xnote', root).innerHTML = cur ? String(html`<b class="mono">${cur.san}</b> ${cur.edge.note || ''}`) : String(html`<span class="muted">${src.idea}</span>`);
+    const atEnd = S.ply === plies.length && n === plies.length;
+    const wn = atEnd ? whatNext(src.plan, l.finalFen, o.side) : null;
+    if (wn && wn.arrows.length && !(t && S.ply === t.at + 1)) board.arrows(wn.arrows);
+    $('#xnote', root).innerHTML = cur ? String(html`<b class="mono">${cur.san}</b> ${cur.edge.note || ''}${wn ? wn.block : ''}`) : String(html`<span class="muted">${src.idea}</span>`);
     $$('.lrow2', root).forEach(r => r.classList.toggle('sel', +r.dataset.li === S.li));
   }
   function select(i, toEnd = true) {
@@ -93,19 +104,41 @@ export function openingView(root, id) {
   }
   function run(mode, idx = S.li) {
     const l = o.lines[idx];
-    if (!canAccess(l)) return paywall({ built: b, line: l, index: idx, reason: `This line is part of Pro. ${o.lines.filter(x => x.free).length} lines of the ${o.name} are free.` });
+    if (!canAccess(l)) return paywall({ built: b, line: l, index: idx, reason: `This line is part of Pro. The main lines of the ${o.name} are free; Pro opens every sideline and trap.` });
     store.update(s => { s.lastLine = { ...(s.lastLine || {}), [o.id]: idx }; });
     startSession({ title: o.name, back: `#opening-${o.id}`, mode, lines: [idx], course: { id: o.id, line: idx, mode }, rounds: planSession({ built: b, lineIdx: [idx], mode }) });
   }
 
+  function pickUI() {
+    const on1 = !!S.pick, list = $('.clist', root);
+    list.classList.toggle('picking', on1);
+    $('#pickbar', root).hidden = !on1; $('#pickgo', root).hidden = !on1;
+    $$('.lrow2', root).forEach(r => r.classList.toggle('picked', on1 && S.pick.has(+r.dataset.li)));
+    if (on1) { const k = S.pick.size; $('#pickn', root).textContent = k ? `Train ${plural(k, 'line')} in random order` : 'Choose at least one line'; $('[data-act="pickstart"]', root).disabled = !k; }
+  }
+  on(root, 'click', '[data-wn]', (e, el) => {
+    const on1 = !el.classList.contains('on');
+    $$('[data-wn]', root).forEach(x => x.classList.remove('on'));
+    if (on1) { el.classList.add('on'); board.arrows([arrowFor(el.dataset.wn, el.classList.contains('r') ? 'r' : 'g')]); } else drawBoard();
+  });
   on(root, 'click', '[data-ply]', (e, el) => { S.ply = +el.dataset.ply; drawBoard(); });
   on(root, 'click', '[data-line]', (e, el) => select(S.li + +el.dataset.line));
-  on(root, 'click', '.lrow2', (e, el) => { if (!e.target.closest('button')) select(+el.dataset.li); });
+  on(root, 'click', '.lrow2', (e, el) => {
+    if (e.target.closest('button')) return;
+    const i = +el.dataset.li;
+    if (S.pick) { if (!canAccess(o.lines[i])) return paywall({ built: b, line: o.lines[i], index: i, reason: 'This line is part of Pro. Unlock it to add it to your training.' }); S.pick.has(i) ? S.pick.delete(i) : S.pick.add(i); pickUI(); return; }
+    select(i);
+  });
   on(root, 'click', '[data-run]', (e, el) => run(el.dataset.run, +el.dataset.li));
   on(root, 'click', '[data-act]', (e, el) => {
     const a = el.dataset.act;
     if (a === 'learnnext') run('learn', nextNew);
-    if (a === 'unlocknext') paywall({ built: b, reason: `You have learned every free line of the ${o.name}. Pro opens all ${o.lines.length}.` });
+    if (a === 'unlocknext') paywall({ built: b, reason: `You have learned every free line of the ${o.name}. Pro opens the rest, sidelines and traps included.` });
+    if (a === 'trainpick') { S.pick = new Set(learnedIdx()); pickUI(); $('#pickbar', root).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    if (a === 'pickall') { S.pick = new Set(learnedIdx()); pickUI(); }
+    if (a === 'picknone') { S.pick = new Set(); pickUI(); }
+    if (a === 'pickcancel') { S.pick = null; pickUI(); }
+    if (a === 'pickstart' && S.pick?.size) startMix(b, [...S.pick]);
     if (a === 'review') startSession({ title: o.name, back: `#opening-${o.id}`, rounds: dueHere.map(d => ({ built: b, lines: [d.index], mode: 'drill' })) });
     if (a === 'star') { store.toggleStar(o.id); const on2 = starred(); el.classList.toggle('on', on2); el.setAttribute('aria-pressed', on2); el.title = on2 ? 'Remove from my repertoire' : 'Add to my repertoire'; }
     if (a === 'spar') {
@@ -129,11 +162,13 @@ export function openingView(root, id) {
 }
 
 function row(b, l, i) {
-  const o = b.opening, ok = canAccess(l), st = lineStatus(o.id, l), n = Math.ceil(b.lines[i].plies.length / 2);
+  const o = b.opening, ok = canAccess(l), st = lineStatus(o.id, l), n = Math.ceil(b.lines[i].plies.length / 2), learned = st !== 'new';
   return html`<div class="lrow2 ${ok ? '' : 'locked'}" data-li="${i}" tabindex="0">
-    <span class="ln">${i + 1}</span>
+    <span class="ln"><span class="ln-n">${i + 1}</span><span class="ln-c">${icon('check2', 14)}</span></span>
     <div class="lr2-main"><b>${l.name}</b><span class="lr2-meta">${n} moves${l.trap ? html` · <span class="trapflag">${trapLabel(b.lines[i])}</span>` : ''}${l.free ? ' · free' : ''}</span>
-      <div class="lr2-open"><p>${l.idea}</p>${ok ? html`<div class="row"><button class="btn sm primary" data-run="learn" data-li="${i}">${icon('play', 13)} Learn</button><button class="btn sm" data-run="drill" data-li="${i}">${icon('target', 13)} Train</button></div>`
+      <div class="lr2-open"><p>${l.idea}</p>${ok ? html`<div class="row">${learned
+        ? html`<button class="btn sm primary" data-run="drill" data-li="${i}">${icon('target', 13)} Train from memory</button><button class="btn sm" data-run="learn" data-li="${i}">${icon('play', 13)} Learn again</button>`
+        : html`<button class="btn sm primary" data-run="learn" data-li="${i}">${icon('play', 13)} Learn</button><button class="btn sm" data-run="drill" data-li="${i}">${icon('target', 13)} Train</button>`}</div>`
         : html`<button class="btn sm pro" data-run="learn" data-li="${i}">${icon('crown', 13)} Unlock with Pro</button>`}</div></div>
     ${ok ? html`<span class="st ${st}">${STATUS[st]}</span>` : html`<span class="st pro">${icon('lock', 12)} Pro</span>`}
   </div>`;

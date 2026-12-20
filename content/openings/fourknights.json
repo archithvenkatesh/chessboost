@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "You have the bishop pair and central control.",
-      "plan": "Typical plans: Bf1 to cover the king, a4–a5 on the queenside, and Nh4–f5 ideas.",
+      "plan": "You have the bishop pair and central control. Typical plans: Bf1 to cover the king, a4–a5 on the queenside, and Nh4–f5 ideas.",
       "moves": [
         {
           "san": "e4",
@@ -117,7 +117,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Your pieces are better coordinated.",
-      "plan": "Typical plans: Bg5 or Be3, Qd2 and Rad1, keeping the centre under control.",
+      "plan": "Your pieces are better coordinated. Typical plans: Bg5 or Be3, Qd2 and Rad1, keeping the centre under control.",
       "moves": [
         {
           "san": "e4"
@@ -190,9 +190,9 @@
       "id": "4-d6-the-passive-setup",
       "name": "4...d6: the passive setup",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "You have more space and the half-open d-file.",
-      "plan": "Avoid trades so Black stays cramped; Bf4, Qd2 and Rad1 build up nicely.",
+      "plan": "You have more space and the half-open d-file. Avoid trades so Black stays cramped; Bf4, Qd2 and Rad1 build up nicely.",
       "moves": [
         {
           "san": "e4"
@@ -257,12 +257,250 @@
       "source": "mainline"
     },
     {
+      "id": "four-knights-4-bc5",
+      "name": "4...Bc5",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "Black develops actively. The fork trick Nxe5 and d4 wins the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "Bc5",
+          "note": "Black develops to c5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nxe5",
+          "note": "The fork trick: if ...Nxe5, d4 wins back the piece."
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "d4",
+          "note": "Fork the bishop and knight."
+        },
+        {
+          "san": "Bd6"
+        },
+        {
+          "san": "f4",
+          "note": "Win back the piece with interest."
+        }
+      ],
+      "plan": "White has the centre. Play f4 and e5 to push Black back, or Bd3 and Re1."
+    },
+    {
+      "id": "four-knights-4-a6",
+      "name": "4...a6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black asks the bishop. Take on c6 and win e5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "a6",
+          "note": "Black asks the bishop."
+        },
+        {
+          "san": "Bxc6",
+          "note": "Take."
+        },
+        {
+          "san": "dxc6"
+        },
+        {
+          "san": "Nxe5",
+          "note": "Win the pawn."
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "Nxe4",
+          "note": "Take back."
+        },
+        {
+          "san": "Qd4"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle: if ...Qxe5, Re1 pins the queen."
+        }
+      ],
+      "plan": "White is ahead in development. Castle, play Re1 and d4, and use the e-file."
+    },
+    {
+      "id": "four-knights-6-bxc3",
+      "name": "4...Bb4: 6...Bxc3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black takes on c3 earlier. The same plan: Bg5 and Re1.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Bxc3",
+          "note": "Black takes at once."
+        },
+        {
+          "san": "bxc3",
+          "note": "Recapture toward the centre."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the knight."
+        },
+        {
+          "san": "Qe7"
+        },
+        {
+          "san": "Re1"
+        }
+      ],
+      "plan": "This is the main line. Play Re1, d4 and Bc1 or Bh4, and keep the bishop pair."
+    },
+    {
+      "id": "four-knights-3-bc5",
+      "name": "3...Bc5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black skips ...Nf6. The fork trick Nxe5 wins the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bc5",
+          "note": "Black develops the bishop first."
+        },
+        {
+          "san": "Nxe5",
+          "note": "The fork trick."
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "d4",
+          "note": "Fork the bishop and knight."
+        },
+        {
+          "san": "Bd6"
+        },
+        {
+          "san": "dxe5",
+          "note": "Win back the piece."
+        },
+        {
+          "san": "Bxe5"
+        },
+        {
+          "san": "Bd3",
+          "note": "Develop."
+        }
+      ],
+      "plan": "White has the centre and the bishop pair. Castle and play f4."
+    },
+    {
       "id": "the-tarrasch-trap-7-o-o",
       "name": "The Tarrasch trap: 7...O-O?",
       "chapter": "Traps",
       "free": false,
       "idea": "After the rook moves, Be7 forks the f8 rook and the c5 knight.",
-      "plan": "You come out an exchange up in a simple endgame.",
+      "plan": "After the rook moves, Be7 forks the f8 rook and the c5 knight. You come out an exchange up in a simple endgame.",
       "moves": [
         {
           "san": "e4"

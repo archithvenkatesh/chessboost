@@ -153,7 +153,758 @@
           "san": "Ng3",
           "note": "The knight eyes f5, an excellent square near Black's king. Typical plans now are Nh4–f5, or b4 and Be3 to gain space on the queenside."
         }
-      ]
+      ],
+      "plan": "The knight has reached g3 and eyes f5. Next comes d3–d4 to open the centre, or b2–b4 to gain queenside space, with Be3 and Qc2 to finish development."
+    },
+    {
+      "id": "fried-liver-punishing-5-nxd5",
+      "name": "Fried Liver: punishing 5...Nxd5",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "A natural recapture that loses. Drag Black’s king into the open.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Ng5"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Nxd5",
+          "note": "A natural recapture, but it allows the famous sacrifice on f7. Black's best was 5...Na5."
+        },
+        {
+          "san": "Nxf7",
+          "note": "The Fried Liver sacrifice. The knight is given up to pull Black's king into the centre, where White's queen and bishop can attack it."
+        },
+        {
+          "san": "Kxf7"
+        },
+        {
+          "san": "Qf3+",
+          "note": "Check, and the d5-knight is now attacked twice: by the queen and by the c4-bishop."
+        },
+        {
+          "san": "Ke6",
+          "note": "The only way to keep the knight. If ...Kg8, Bxd5+ wins the piece back with a winning attack."
+        },
+        {
+          "san": "Nc3",
+          "note": "Brings another attacker to d5, which is pinned against Black’s king. Next comes d4, opening more lines. Black’s king is stuck in the centre and White’s attack is worth more than the piece."
+        }
+      ],
+      "reviewed": {
+        "Nxf7": "The Fried Liver sacrifice. A short search sees only the lost knight; the attack on the king in the centre is the point, and it is well established in theory."
+      },
+      "plan": "Black's king is stuck in the centre. Bring more pieces with O-O and d4, keep the pin on d5 with Nc3 and the c4-bishop, and add Re1. Black must give back material to survive."
+    },
+    {
+      "id": "giuoco-pianissimo-7-a5",
+      "name": "Giuoco Pianissimo: 7...a5",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black uses ...a5 instead of ...a6. White starts the knight tour at once.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "a5",
+          "note": "Black grabs space and stops b4 for good. The c5-bishop no longer needs a7 to hide."
+        },
+        {
+          "san": "h3",
+          "note": "Prophylaxis first: no ...Bg4 pin and no ...Ng4 jump toward f2."
+        },
+        {
+          "san": "h6",
+          "note": "Black does the same against Bg5."
+        },
+        {
+          "san": "Nbd2",
+          "note": "The knight starts the Italian route d2, f1, g3. It also covers c4 and e4."
+        }
+      ],
+      "plan": "With ...a5 in, the queenside expansion is off, so the play is in the centre. Play Nf1 and Ng3, then prepare d3–d4 with Be3 or Bb3."
+    },
+    {
+      "id": "pianissimo-9-ne7",
+      "name": "Giuoco Pianissimo: 9...Ne7",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black reroutes the c6-knight to g6. Keep building: Nbd2–f1–g3 and the d4 break.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "a6"
+        },
+        {
+          "san": "a4"
+        },
+        {
+          "san": "Ba7"
+        },
+        {
+          "san": "h3"
+        },
+        {
+          "san": "Ne7",
+          "note": "Black brings the knight to g6, where it covers f4 and e5."
+        },
+        {
+          "san": "Nbd2",
+          "note": "The same plan as always: the knight heads for f1 and g3."
+        },
+        {
+          "san": "Ng6"
+        },
+        {
+          "san": "Nf1",
+          "note": "With the rook on e1 guarding e4, the knight can leave d2."
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Ng3",
+          "note": "Your knight now matches Black's and eyes f5."
+        }
+      ],
+      "plan": "Both knights fight over f5 and f4. Play Bc2 or Ba2 to keep the bishop, then d3–d4 when your pieces are ready; the a4-pawn stops ...b5."
+    },
+    {
+      "id": "pianissimo-7-ng4",
+      "name": "Giuoco Pianissimo: 7...Ng4",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black jumps at f2. The calm reply 8.Re2 guards f2, and h3 sends the knight back.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "Ng4",
+          "note": "Black hits f2 twice, with the knight and the c5-bishop."
+        },
+        {
+          "san": "Re2",
+          "note": "The rook defends f2 along the second rank. It goes back to e1 once the knight is gone.",
+          "mistakes": [
+            {
+              "san": "h3",
+              "kind": "mistake",
+              "why": "This leaves f2 with only the king to defend it, and the king cannot take because of the c5-bishop. After 8...Nxf2 the knight forks your queen and the h3-pawn.",
+              "punish": [
+                "Nxf2"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "Kh8",
+          "note": "Black prepares ...f5."
+        },
+        {
+          "san": "h3",
+          "note": "Now the knight is kicked away."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nbd2",
+          "note": "The usual knight route begins: d2, f1, g3."
+        }
+      ],
+      "plan": "The knight has gone back and f2 is safe. Continue with Nbd2, Nf1 and Ng3, and return the rook with Re1 later. The d3–d4 break is still your main plan."
+    },
+    {
+      "id": "fried-liver-8-ncb4",
+      "name": "Fried Liver: 8...Ncb4",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black defends d5 with the other knight. Qe4 keeps the pressure and prepares a3 and d4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Ng5"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "Nxf7"
+        },
+        {
+          "san": "Kxf7"
+        },
+        {
+          "san": "Qf3+"
+        },
+        {
+          "san": "Ke6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nb4",
+          "note": "The c6-knight defends d5 again, from b4."
+        },
+        {
+          "san": "Qe4",
+          "note": "Keep the pin on d5 and hit e5. The queen also prepares a3."
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "a3",
+          "note": "Kick the b4-knight away from d5."
+        },
+        {
+          "san": "Na6"
+        },
+        {
+          "san": "d4",
+          "note": "Open the centre while Black's king is still on e6."
+        }
+      ],
+      "plan": "Black's king is still on e6. Play d4 to open the centre, then O-O and Re1, and bring the bishop to f4 or g5. Every open line runs toward Black's king.",
+      "reviewed": {
+        "Nxf7": "The Fried Liver sacrifice. A short search sees only the lost knight; the attack on the king in the centre is the point, and it is well established in theory."
+      }
+    },
+    {
+      "id": "fried-liver-8-nce7",
+      "name": "Fried Liver: 8...Nce7",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black guards d5 with the knight from e7. Open the centre with d4 and pin the knight with Bg5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Ng5"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "Nxf7"
+        },
+        {
+          "san": "Kxf7"
+        },
+        {
+          "san": "Qf3+"
+        },
+        {
+          "san": "Ke6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Ne7",
+          "note": "The knight defends d5 from e7."
+        },
+        {
+          "san": "d4",
+          "note": "Open the centre: Black's king is still on e6."
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the e7-knight. The defender of d5 cannot move."
+        },
+        {
+          "san": "h6"
+        },
+        {
+          "san": "Bxe7",
+          "note": "Remove the defender."
+        },
+        {
+          "san": "Bxe7"
+        },
+        {
+          "san": "O-O-O",
+          "note": "Castle long: the rook joins the attack on the d-file at once."
+        }
+      ],
+      "plan": "White has a lasting attack. Castle long with O-O-O, put a rook on e1, and take on e5 when it opens more lines toward Black's king.",
+      "reviewed": {
+        "Nxf7": "The Fried Liver sacrifice. A short search sees only the lost knight; the attack on the king in the centre is the point, and it is well established in theory."
+      }
+    },
+    {
+      "id": "pianissimo-10-be6",
+      "name": "Giuoco Pianissimo: 10...Be6",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black offers the bishop trade instead of ...Re8. Take, then expand with b4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "a6"
+        },
+        {
+          "san": "a4"
+        },
+        {
+          "san": "Ba7"
+        },
+        {
+          "san": "h3"
+        },
+        {
+          "san": "h6"
+        },
+        {
+          "san": "Nbd2"
+        },
+        {
+          "san": "Be6",
+          "note": "Black offers the trade before ...Re8."
+        },
+        {
+          "san": "Bxe6",
+          "note": "Take: Black gets doubled e-pawns."
+        },
+        {
+          "san": "fxe6"
+        },
+        {
+          "san": "b4",
+          "note": "Gain queenside space; b5 next kicks the c6-knight."
+        }
+      ],
+      "plan": "Black's doubled e-pawns are solid but slow. Play b4 and b5 to push the c6-knight away, then Nb3 or Nf1 and d4."
+    },
+    {
+      "id": "pianissimo-8-h6",
+      "name": "Giuoco Pianissimo: 8...h6",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black plays ...h6 before ...Ba7. h3 and Nbd2 reach the main line.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "a6"
+        },
+        {
+          "san": "a4"
+        },
+        {
+          "san": "h6",
+          "note": "Black stops Bg5 first."
+        },
+        {
+          "san": "h3",
+          "note": "The same move: keep Black's pieces off g4."
+        },
+        {
+          "san": "Ba7"
+        },
+        {
+          "san": "Nbd2"
+        }
+      ],
+      "plan": "This is the main line: Nf1, Ng3 and the d4 or b4 break."
+    },
+    {
+      "id": "pianissimo-6-a6",
+      "name": "Giuoco Pianissimo: 6...a6",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black prepares ...Ba7 before castling. a4 and Re1 reach the main line.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "a6",
+          "note": "Black keeps the bishop safe from b4 first."
+        },
+        {
+          "san": "a4",
+          "note": "Take queenside space."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Re1",
+          "note": "Support e4 and prepare Nbd2."
+        },
+        {
+          "san": "Ba7"
+        },
+        {
+          "san": "h3"
+        }
+      ],
+      "plan": "This is the main line: h3, Nbd2, Nf1 and Ng3."
+    },
+    {
+      "id": "pianissimo-9-re8",
+      "name": "Giuoco Pianissimo: 9...Re8",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black plays ...Re8 before ...h6. The same plan works.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "a6"
+        },
+        {
+          "san": "a4"
+        },
+        {
+          "san": "Ba7"
+        },
+        {
+          "san": "h3"
+        },
+        {
+          "san": "Re8",
+          "note": "Black puts the rook on e8 first."
+        },
+        {
+          "san": "Nbd2",
+          "note": "The knight starts its journey to g3."
+        },
+        {
+          "san": "h6"
+        },
+        {
+          "san": "Nf1"
+        }
+      ],
+      "plan": "The knight tour Nf1–g3, then d4 or b4."
     },
     {
       "id": "giuoco-piano-early-d5",
@@ -225,7 +976,8 @@
           "san": "Nbd2",
           "note": "The knight heads for e4 or f1, and the pressure on e5 stays."
         }
-      ]
+      ],
+      "plan": "The knight heads for e4 to hit the c5-bishop, then for g3 to chase the h5-bishop. Play Ne4, then Ng3, and target Black's e5-pawn once your pieces are active."
     },
     {
       "id": "two-knights-4-ng5-main-line",
@@ -316,69 +1068,8 @@
           "san": "Nxd3",
           "note": "White keeps the extra pawn. Black has the bishop pair and active pieces."
         }
-      ]
-    },
-    {
-      "id": "fried-liver-punishing-5-nxd5",
-      "name": "Fried Liver: punishing 5...Nxd5",
-      "chapter": "Main lines",
-      "free": true,
-      "idea": "A natural recapture that loses. Drag Black’s king into the open.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "Nc6"
-        },
-        {
-          "san": "Bc4"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "Ng5"
-        },
-        {
-          "san": "d5"
-        },
-        {
-          "san": "exd5"
-        },
-        {
-          "san": "Nxd5",
-          "note": "A natural recapture, but it allows the famous sacrifice on f7. Black's best was 5...Na5."
-        },
-        {
-          "san": "Nxf7",
-          "note": "The Fried Liver sacrifice. The knight is given up to pull Black's king into the centre, where White's queen and bishop can attack it."
-        },
-        {
-          "san": "Kxf7"
-        },
-        {
-          "san": "Qf3+",
-          "note": "Check, and the d5-knight is now attacked twice: by the queen and by the c4-bishop."
-        },
-        {
-          "san": "Ke6",
-          "note": "The only way to keep the knight. If ...Kg8, Bxd5+ wins the piece back with a winning attack."
-        },
-        {
-          "san": "Nc3",
-          "note": "Brings another attacker to d5, which is pinned against Black’s king. Next comes d4, opening more lines. Black’s king is stuck in the centre and White’s attack is worth more than the piece."
-        }
       ],
-      "reviewed": {
-        "Nxf7": "The Fried Liver sacrifice. A short search sees only the lost knight; the attack on the king in the centre is the point, and it is well established in theory."
-      }
+      "plan": "White is a pawn up. Castle with O-O, then play Nc3 and b3 with Bb2 to finish development. Black's compensation is activity, so trade pieces when you can."
     },
     {
       "id": "hungarian-defence-3-be7",
@@ -431,7 +1122,8 @@
           "san": "O-O",
           "note": "White has more space and a freer game."
         }
-      ]
+      ],
+      "plan": "White has more space. Play Re1 and a4, keep the centre, and push d5 if Black's knight stays on c6."
     },
     {
       "id": "hungarian-4-exd4",
@@ -490,7 +1182,8 @@
           "san": "h3",
           "note": "A useful waiting move: no ...Bg4, and a home for the king."
         }
-      ]
+      ],
+      "plan": "White's centre and space give an easy game. Continue with Re1, Bf4 and Qd2, and keep the d4-knight on its strong post."
     },
     {
       "id": "two-knights-fritz-5-nd4",
@@ -563,7 +1256,8 @@
           "san": "Qf3",
           "note": "The queen hits f7 and a8. White's position is easier to play."
         }
-      ]
+      ],
+      "plan": "White is a piece up. Bring the pieces out with Nc3 and O-O, and keep the queen near the kingside. Give back material if it ends Black's attack."
     },
     {
       "id": "two-knights-ulvestad-5-b5",
@@ -617,7 +1311,8 @@
             }
           ]
         }
-      ]
+      ],
+      "plan": "White is a pawn up for now. If Black plays ...Nxd5, take the b5-pawn with Bxb5. Otherwise bring out the pieces with d3 and Nc3 and keep the extra material."
     },
     {
       "id": "two-knights-traxler-4-bc5",
@@ -675,7 +1370,8 @@
       ],
       "reviewed": {
         "Bxf7+": "Chosen on purpose: 5.Nxf7 leads to wild complications after ...Bxf2+, while 5.Bxf7+ gives White a safe, lasting edge. A short search prefers Nxf7 because it cannot see the counterattack."
-      }
+      },
+      "plan": "White has won a pawn and the d5-bishop blocks Black's play. Castle with O-O, then play c3 and d4 to open the centre while Black's king is still on e7."
     },
     {
       "id": "giuoco-piano-4-d6",
@@ -742,216 +1438,8 @@
           "san": "O-O",
           "note": "White has the ideal two-pawn centre."
         }
-      ]
-    },
-    {
-      "id": "legal-trap-bxd1",
-      "name": "Légal’s mate: 6...Bxd1",
-      "chapter": "Traps",
-      "free": true,
-      "idea": "Against a passive ...d6 and ...Bg4, White gives up the queen and mates in two.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "Nc6"
-        },
-        {
-          "san": "Bc4"
-        },
-        {
-          "san": "d6",
-          "note": "A solid but passive reply. It supports e5 but shuts in the f8-bishop."
-        },
-        {
-          "san": "Nc3",
-          "note": "Develops and covers d5. Against a passive setup, quick development gives White the easier game."
-        },
-        {
-          "san": "Bg4",
-          "note": "Black pins the f3-knight to the queen."
-        },
-        {
-          "san": "h3",
-          "note": "Asks the bishop at once. Taking on f3 gives White the bishop pair; dropping back to h5 allows a trap."
-        },
-        {
-          "san": "Bh5",
-          "note": "Keeps the pin, but the bishop on h5 is now loose. That is what White exploits next."
-        },
-        {
-          "san": "Nxe5",
-          "note": "The knight walks out of the pin and grabs e5. If Black takes the queen, White mates. If Black takes the knight instead, White wins the h5-bishop and comes out a pawn up."
-        },
-        {
-          "san": "Bxd1",
-          "note": "Greedy. Black wins the queen and walks into mate in two."
-        },
-        {
-          "san": "Bxf7+",
-          "note": "Check. The bishop is protected by the e5-knight, so the king cannot take it.",
-          "mistakes": [
-            {
-              "san": "Kxd1",
-              "kind": "mistake",
-              "why": "Taking back the bishop leaves White a queen for a bishop down and throws away the mate. Check first with Bxf7+.",
-              "punish": [
-                "dxe5"
-              ]
-            }
-          ]
-        },
-        {
-          "san": "Ke7",
-          "note": "The only legal move."
-        },
-        {
-          "san": "Nd5#",
-          "note": "Mate. The d5-knight checks, the e5-knight covers d7, and the f7-bishop covers e6 and e8. This is Légal’s mate."
-        }
       ],
-      "trap": {
-        "type": "set",
-        "at": 11
-      }
-    },
-    {
-      "id": "legal-trap-nxe5",
-      "name": "Légal trap: 6...Nxe5",
-      "chapter": "Traps",
-      "free": false,
-      "idea": "The best defence to the trap. White still wins a pawn with a queen fork.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "Nc6"
-        },
-        {
-          "san": "Bc4"
-        },
-        {
-          "san": "d6"
-        },
-        {
-          "san": "Nc3"
-        },
-        {
-          "san": "Bg4"
-        },
-        {
-          "san": "h3"
-        },
-        {
-          "san": "Bh5"
-        },
-        {
-          "san": "Nxe5"
-        },
-        {
-          "san": "Nxe5",
-          "note": "The best try. Black takes the knight and leaves the queen alone."
-        },
-        {
-          "san": "Qxh5",
-          "note": "Picks up the bishop left on h5. The queen now hits the e5-knight and f7."
-        },
-        {
-          "san": "Nxc4",
-          "note": "Black takes the Italian bishop, but the knight on c4 can be won with a check."
-        },
-        {
-          "san": "Qb5+",
-          "note": "A fork: the queen checks along the diagonal and attacks the c4-knight."
-        },
-        {
-          "san": "c6",
-          "note": "Blocks the check."
-        },
-        {
-          "san": "Qxc4",
-          "note": "White wins the knight back and is a clean pawn up, with better development."
-        }
-      ],
-      "trap": {
-        "type": "set",
-        "at": 9,
-        "gain": 1
-      }
-    },
-    {
-      "id": "blackburne-shilling-3-nd4",
-      "name": "Blackburne Shilling: 3...Nd4",
-      "chapter": "Traps",
-      "free": true,
-      "idea": "A cheap trap that baits Nxe5. Trade knights instead and Black has nothing.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "Nc6"
-        },
-        {
-          "san": "Bc4"
-        },
-        {
-          "san": "Nd4",
-          "note": "The Blackburne Shilling Gambit. It leaves e5 undefended on purpose to bait Nxe5."
-        },
-        {
-          "san": "Nxd4",
-          "note": "Trade off the knight that jumped into the centre. The recapture pulls Black’s pawn to d4, where it becomes a target.",
-          "mistakes": [
-            {
-              "san": "Nxe5",
-              "kind": "mistake",
-              "why": "Takes the bait. ...Qg5 hits the knight and g2 at once, and Nxf7 runs into ...Qxg2, ...Qxe4+ and mate with ...Nf3.",
-              "punish": [
-                "Qg5",
-                "Nxf7",
-                "Qxg2",
-                "Rf1",
-                "Qxe4+",
-                "Be2",
-                "Nf3#"
-              ]
-            }
-          ]
-        },
-        {
-          "san": "exd4",
-          "note": "Black recaptures. The pawn on d4 cramps White a little but is hard to support."
-        },
-        {
-          "san": "O-O",
-          "note": "Castle, then play c3 to break up the d4-pawn. White is ahead in development and the gambit has gained Black nothing."
-        }
-      ],
-      "trap": {
-        "type": "avoid",
-        "at": 5
-      }
+      "plan": "White has the ideal centre with e4 and d4. Play Be3 and Re1, and push d5 or e5 at the right moment."
     },
     {
       "id": "giuoco-4-qe7",
@@ -1102,71 +1590,6 @@
         }
       ],
       "plan": "The bishop on a7 is passive until Black breaks with ...b5. Bring the knight to g3, then choose between d4 and b4."
-    },
-    {
-      "id": "giuoco-pianissimo-7-a5",
-      "name": "Giuoco Pianissimo: 7...a5",
-      "chapter": "Main lines",
-      "free": true,
-      "idea": "Black uses ...a5 instead of ...a6. White starts the knight tour at once.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "Nc6"
-        },
-        {
-          "san": "Bc4"
-        },
-        {
-          "san": "Bc5"
-        },
-        {
-          "san": "c3"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "d3"
-        },
-        {
-          "san": "d6"
-        },
-        {
-          "san": "O-O"
-        },
-        {
-          "san": "O-O"
-        },
-        {
-          "san": "Re1"
-        },
-        {
-          "san": "a5",
-          "note": "Black grabs space and stops b4 for good. The c5-bishop no longer needs a7 to hide."
-        },
-        {
-          "san": "h3",
-          "note": "Prophylaxis first: no ...Bg4 pin and no ...Ng4 jump toward f2."
-        },
-        {
-          "san": "h6",
-          "note": "Black does the same against Bg5."
-        },
-        {
-          "san": "Nbd2",
-          "note": "The knight starts the Italian route d2, f1, g3. It also covers c4 and e4."
-        }
-      ],
-      "plan": "With ...a5 played, b4 is off the table. Play Nf1 and Ng3, then prepare d4 with Be3 or Bb3."
     },
     {
       "id": "philidor-style-3-d6-4-nf6",
@@ -1363,6 +1786,562 @@
         }
       ],
       "plan": "White's centre gives a lasting space advantage. Keep Bg5, Re1 and d5 in mind, and watch f7 now that Black's g-pawn has moved."
+    },
+    {
+      "id": "pianissimo-7-be6",
+      "name": "Giuoco Pianissimo: 7...Be6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black offers to trade bishops. Take on e6 and the doubled e-pawns become targets for your queen.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "Be6",
+          "note": "Black challenges your best bishop."
+        },
+        {
+          "san": "Bxe6",
+          "note": "Take: it leaves Black with doubled pawns and a weak e6-pawn."
+        },
+        {
+          "san": "fxe6"
+        },
+        {
+          "san": "Qb3",
+          "note": "The queen hits b7 and e6 at once."
+        },
+        {
+          "san": "Qc8"
+        },
+        {
+          "san": "Nbd2",
+          "note": "Develop and head for f1. Black's position is solid but passive."
+        }
+      ],
+      "plan": "Black's e6-pawn and b7-pawn are the targets. Play Nf1 and Ng3, then b2–b4 or d3–d4. Black's open f-file is the only compensation, so keep f2 covered."
+    },
+    {
+      "id": "two-knights-6-bd7",
+      "name": "Two Knights: 6...Bd7",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black blocks the check with the bishop. Qe2 hits e5 and keeps the extra pawn.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Ng5"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Na5"
+        },
+        {
+          "san": "Bb5+"
+        },
+        {
+          "san": "Bd7",
+          "note": "Black blocks with the bishop instead of the usual ...c6."
+        },
+        {
+          "san": "Qe2",
+          "note": "The queen attacks the e5-pawn and keeps the pin."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop and protect d5."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle. Black has some activity but no clear way to win back the pawn."
+        }
+      ],
+      "plan": "White is a pawn up. Castle with O-O, then play d3 and Ne4 or Nge4 to trade off Black's active pieces. The a5-knight is offside, so keep it there."
+    },
+    {
+      "id": "two-knights-10-qd4",
+      "name": "Two Knights: 10...Qd4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The queen attacks the e5-knight and f2. f4 holds everything together.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Ng5"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Na5"
+        },
+        {
+          "san": "Bb5+"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "dxc6"
+        },
+        {
+          "san": "bxc6"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "h6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Ne5"
+        },
+        {
+          "san": "Qd4",
+          "note": "Black hits the e5-knight and eyes f2."
+        },
+        {
+          "san": "f4",
+          "note": "Support the knight. The pawn also stops ...Qxe5."
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "Rf1",
+          "note": "The rook covers f2 and the king can castle by hand later."
+        }
+      ],
+      "plan": "White keeps the extra pawn. Play c3 to kick the queen, then d4 and Be3. Black's queen and bishop are active, but they have no target once f2 is covered."
+    },
+    {
+      "id": "italian-3-h6",
+      "name": "Italian: 3...h6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "A slow move against ...Ng5 ideas. Punish it with d4 and quick development.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "h6",
+          "note": "Black stops Ng5 and Bg5 but loses time."
+        },
+        {
+          "san": "d4",
+          "note": "Open the centre while Black is behind in development."
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nxd4",
+          "note": "Recapture centrally."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Defend e4 and develop."
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "Nxc6",
+          "note": "Trade first so the knight cannot be pinned against d4 later."
+        },
+        {
+          "san": "bxc6"
+        },
+        {
+          "san": "Bd3",
+          "note": "Protect e4 so the c3-knight is free."
+        }
+      ],
+      "plan": "White has a lead in development. Castle with O-O, play Re1 and Bf4, and use the open e-file against Black's king, which is still in the centre."
+    },
+    {
+      "id": "pianissimo-6-bg4",
+      "name": "Giuoco Pianissimo: 6...Bg4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black pins the f3-knight. h3 asks the bishop and the usual plan follows.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bg4",
+          "note": "Black pins the knight."
+        },
+        {
+          "san": "h3",
+          "note": "Ask the bishop at once."
+        },
+        {
+          "san": "Bh5"
+        },
+        {
+          "san": "Nbd2",
+          "note": "Develop: the knight also protects f3."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Re1",
+          "note": "Prepare Nf1 and Ng3, which breaks the pin."
+        }
+      ],
+      "plan": "If Black keeps the pin, g4 is possible later, but the main plan is Nbd2–f1–g3 and d4."
+    },
+    {
+      "id": "legal-trap-bxd1",
+      "name": "Légal’s mate: 6...Bxd1",
+      "chapter": "Traps",
+      "free": true,
+      "idea": "Against a passive ...d6 and ...Bg4, White gives up the queen and mates in two.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "d6",
+          "note": "A solid but passive reply. It supports e5 but shuts in the f8-bishop."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and covers d5. Against a passive setup, quick development gives White the easier game."
+        },
+        {
+          "san": "Bg4",
+          "note": "Black pins the f3-knight to the queen."
+        },
+        {
+          "san": "h3",
+          "note": "Asks the bishop at once. Taking on f3 gives White the bishop pair; dropping back to h5 allows a trap."
+        },
+        {
+          "san": "Bh5",
+          "note": "Keeps the pin, but the bishop on h5 is now loose. That is what White exploits next."
+        },
+        {
+          "san": "Nxe5",
+          "note": "The knight walks out of the pin and grabs e5. If Black takes the queen, White mates. If Black takes the knight instead, White wins the h5-bishop and comes out a pawn up."
+        },
+        {
+          "san": "Bxd1",
+          "note": "Greedy. Black wins the queen and walks into mate in two."
+        },
+        {
+          "san": "Bxf7+",
+          "note": "Check. The bishop is protected by the e5-knight, so the king cannot take it.",
+          "mistakes": [
+            {
+              "san": "Kxd1",
+              "kind": "mistake",
+              "why": "Taking back the bishop leaves White a queen for a bishop down and throws away the mate. Check first with Bxf7+.",
+              "punish": [
+                "dxe5"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "Ke7",
+          "note": "The only legal move."
+        },
+        {
+          "san": "Nd5#",
+          "note": "Mate. The d5-knight checks, the e5-knight covers d7, and the f7-bishop covers e6 and e8. This is Légal’s mate."
+        }
+      ],
+      "trap": {
+        "type": "set",
+        "at": 11
+      },
+      "plan": "Checkmate. Remember the pattern: the pinned knight was never really pinned, because Bxf7+ and Nd5 use every white piece."
+    },
+    {
+      "id": "legal-trap-nxe5",
+      "name": "Légal trap: 6...Nxe5",
+      "chapter": "Traps",
+      "free": false,
+      "idea": "The best defence to the trap. White still wins a pawn with a queen fork.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bg4"
+        },
+        {
+          "san": "h3"
+        },
+        {
+          "san": "Bh5"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nxe5",
+          "note": "The best try. Black takes the knight and leaves the queen alone."
+        },
+        {
+          "san": "Qxh5",
+          "note": "Picks up the bishop left on h5. The queen now hits the e5-knight and f7."
+        },
+        {
+          "san": "Nxc4",
+          "note": "Black takes the Italian bishop, but the knight on c4 can be won with a check."
+        },
+        {
+          "san": "Qb5+",
+          "note": "A fork: the queen checks along the diagonal and attacks the c4-knight."
+        },
+        {
+          "san": "c6",
+          "note": "Blocks the check."
+        },
+        {
+          "san": "Qxc4",
+          "note": "White wins the knight back and is a clean pawn up, with better development."
+        }
+      ],
+      "trap": {
+        "type": "set",
+        "at": 9,
+        "gain": 1
+      },
+      "plan": "White has won a pawn and leads in development. Castle with O-O, play d3 and Be3, and keep Black's king in the centre."
+    },
+    {
+      "id": "blackburne-shilling-3-nd4",
+      "name": "Blackburne Shilling: 3...Nd4",
+      "chapter": "Traps",
+      "free": true,
+      "idea": "A cheap trap that baits Nxe5. Trade knights instead and Black has nothing.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nd4",
+          "note": "The Blackburne Shilling Gambit. It leaves e5 undefended on purpose to bait Nxe5."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Trade off the knight that jumped into the centre. The recapture pulls Black’s pawn to d4, where it becomes a target.",
+          "mistakes": [
+            {
+              "san": "Nxe5",
+              "kind": "mistake",
+              "why": "Takes the bait. ...Qg5 hits the knight and g2 at once, and Nxf7 runs into ...Qxg2, ...Qxe4+ and mate with ...Nf3.",
+              "punish": [
+                "Qg5",
+                "Nxf7",
+                "Qxg2",
+                "Rf1",
+                "Qxe4+",
+                "Be2",
+                "Nf3#"
+              ]
+            }
+          ]
+        },
+        {
+          "san": "exd4",
+          "note": "Black recaptures. The pawn on d4 cramps White a little but is hard to support."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle, then play c3 to break up the d4-pawn. White is ahead in development and the gambit has gained Black nothing."
+        }
+      ],
+      "trap": {
+        "type": "avoid",
+        "at": 5
+      },
+      "plan": "White is ahead in development and Black's d4-pawn is a target. Play c3 to open the c-file, then d3 and Re1 with pressure down the e-file."
     }
   ]
 }

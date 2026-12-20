@@ -91,7 +91,8 @@
           "san": "Ba5",
           "note": "The Karpov Variation: the bishop keeps the pin."
         }
-      ]
+      ],
+      "plan": "Black keeps the pin. Play ...a6 and ...b5, and take with ...cxd4 when it leaves White an isolated pawn."
     },
     {
       "id": "classical-4-qc2",
@@ -168,7 +169,8 @@
           "san": "Nbd7",
           "note": "Black is solid and well developed."
         }
-      ]
+      ],
+      "plan": "Black plays ...c5 and ...Rc8 to open lines, or ...dxc4 to free the b7-bishop. White's bishop pair is balanced by Black's development."
     },
     {
       "id": "samisch-4-a3",
@@ -238,14 +240,15 @@
           "san": "Ne8",
           "note": "Capablanca's idea: the knight avoids pins and prepares ...f5."
         }
-      ]
+      ],
+      "plan": "The knight goes to d6 to hit c4. Play ...Ba6 and ...Na5, and meet f4 with ...f5."
     },
     {
-      "id": "kmoch-4-f3",
-      "name": "Kmoch: 4.f3",
-      "chapter": "Sidelines",
+      "id": "rubinstein-5-nf3",
+      "name": "Rubinstein: 5.Nf3",
+      "chapter": "Main lines",
       "free": true,
-      "idea": "Strike with ...d5 and then ...e5.",
+      "idea": "White develops the knight before Bd3. ...d5 and ...c5 reach the main line.",
       "moves": [
         {
           "san": "d4"
@@ -264,176 +267,35 @@
         },
         {
           "san": "Bb4"
-        },
-        {
-          "san": "f3",
-          "note": "White prepares e4."
-        },
-        {
-          "san": "d5",
-          "note": "Hit the centre at once, so White's e4 never comes for free."
-        },
-        {
-          "san": "a3"
-        },
-        {
-          "san": "Be7",
-          "note": "The bishop steps back and Black keeps the bishop pair."
-        },
-        {
-          "san": "e4"
-        },
-        {
-          "san": "dxe4",
-          "note": "Take on e4. White has to recapture, and Black gets play against the centre with ...c5."
-        },
-        {
-          "san": "fxe4"
-        },
-        {
-          "san": "e5",
-          "note": "Hits the centre at once."
-        },
-        {
-          "san": "d5"
-        },
-        {
-          "san": "Bc5",
-          "note": "The bishop takes a strong diagonal."
-        }
-      ]
-    },
-    {
-      "id": "leningrad-4-bg5",
-      "name": "Leningrad: 4.Bg5",
-      "chapter": "Sidelines",
-      "free": false,
-      "idea": "Ask the bishop, then block with ...d6 and ...e5.",
-      "moves": [
-        {
-          "san": "d4"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "c4"
-        },
-        {
-          "san": "e6"
-        },
-        {
-          "san": "Nc3"
-        },
-        {
-          "san": "Bb4"
-        },
-        {
-          "san": "Bg5",
-          "note": "The Leningrad."
-        },
-        {
-          "san": "h6",
-          "note": "Ask the bishop at once."
-        },
-        {
-          "san": "Bh4"
-        },
-        {
-          "san": "c5",
-          "note": "Hit d4. Black's pieces press on the dark squares."
-        },
-        {
-          "san": "d5"
-        },
-        {
-          "san": "d6",
-          "note": "Supports c5 and e5 and builds a solid dark-square setup."
         },
         {
           "san": "e3"
         },
         {
-          "san": "Bxc3+",
-          "note": "Take the knight, so White's pawns are doubled."
+          "san": "O-O"
         },
         {
-          "san": "bxc3"
-        },
-        {
-          "san": "e5",
-          "note": "Black blocks the centre and plays against the doubled pawns."
-        }
-      ]
-    },
-    {
-      "id": "romanishin-4-nf3",
-      "name": "Romanishin: 4.Nf3",
-      "chapter": "Sidelines",
-      "free": false,
-      "idea": "Hit d4 with ...c5 and take on d5 with the knight.",
-      "moves": [
-        {
-          "san": "d4"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "c4"
-        },
-        {
-          "san": "e6"
-        },
-        {
-          "san": "Nc3"
-        },
-        {
-          "san": "Bb4"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "c5",
-          "note": "Hit the centre at once."
-        },
-        {
-          "san": "g3",
-          "note": "White fianchettoes."
-        },
-        {
-          "san": "cxd4",
-          "note": "Trade on d4."
-        },
-        {
-          "san": "Nxd4"
-        },
-        {
-          "san": "O-O",
-          "note": "King safety."
-        },
-        {
-          "san": "Bg2"
+          "san": "Nf3",
+          "note": "White develops the knight first."
         },
         {
           "san": "d5",
-          "note": "Strike in the centre while White's king is still uncastled."
+          "note": "Stake a claim in the centre."
         },
         {
-          "san": "cxd5"
+          "san": "Bd3"
         },
         {
-          "san": "Nxd5",
-          "note": "Black has a free and comfortable position."
+          "san": "c5"
         }
-      ]
+      ],
+      "plan": "This is the main line. Take on c4 when the d3-bishop has moved, play ...Nc6 and ...Ba5, and press d4."
     },
     {
       "id": "queens-indian-3-nf3",
       "name": "Queen’s Indian: 3.Nf3",
       "chapter": "Against 3.Nf3",
-      "free": false,
+      "free": true,
       "idea": "Fight for e4 with ...b6 and ...Ba6.",
       "moves": [
         {
@@ -512,7 +374,8 @@
           "san": "O-O",
           "note": "A solid, main-line position. Black plans ...Rc8 and ...c5 or ...b5."
         }
-      ]
+      ],
+      "plan": "Black has a solid position. Play ...c5 or ...Rc8 and ...b5, and the a6-bishop presses on c4."
     },
     {
       "id": "queens-indian-petrosian-4-a3",
@@ -582,7 +445,765 @@
           "san": "O-O",
           "note": "Black will hit the centre with ...c5."
         }
-      ]
+      ],
+      "plan": "Play ...c5 and ...Nd7, then ...cxd4 to open lines against White's centre."
+    },
+    {
+      "id": "queens-indian-4-nc3-bb4",
+      "name": "Queen's Indian: 4.Nc3 Bb4",
+      "chapter": "Against 3.Nf3",
+      "free": false,
+      "idea": "White allows a Nimzo-style pin. ...Bb7, ...h6 and ...g5 break the pin on f6.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "Nc3",
+          "note": "White allows the pin."
+        },
+        {
+          "san": "Bb4",
+          "note": "A Nimzo-Indian pin with ...b6 played."
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "Bb7",
+          "note": "Control e4."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "h6",
+          "note": "Ask the bishop."
+        },
+        {
+          "san": "Bh4"
+        },
+        {
+          "san": "g5",
+          "note": "Break the pin."
+        },
+        {
+          "san": "Bg3"
+        },
+        {
+          "san": "Ne4",
+          "note": "The knight takes e4."
+        }
+      ],
+      "plan": "Black controls e4. Play ...Bxc3+ and ...d6, then ...Nd7 and ...Qe7. White's pawns can become targets."
+    },
+    {
+      "id": "catalan-3-g3",
+      "name": "3.g3: Catalan",
+      "chapter": "Against 3.Nf3",
+      "free": false,
+      "idea": "White aims for a Catalan. ...d5, ...Be7 and ...dxc4 give Black active queenside play.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "g3",
+          "note": "White heads for a Catalan."
+        },
+        {
+          "san": "d5",
+          "note": "Take the centre."
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop solidly."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "dxc4",
+          "note": "Take the pawn."
+        },
+        {
+          "san": "Qc2"
+        },
+        {
+          "san": "a6",
+          "note": "Prepare ...b5."
+        },
+        {
+          "san": "Qxc4"
+        },
+        {
+          "san": "b5",
+          "note": "Gain space with tempo."
+        },
+        {
+          "san": "Qc2"
+        },
+        {
+          "san": "Bb7",
+          "note": "The bishop fights the g2-bishop."
+        }
+      ],
+      "plan": "Black has queenside space after ...b5. Play ...Bb7, ...Nbd7 and ...c5 to free the game."
+    },
+    {
+      "id": "queens-indian-4-e3",
+      "name": "Queen's Indian: 4.e3",
+      "chapter": "Against 3.Nf3",
+      "free": false,
+      "idea": "White plays a quiet setup. ...Bb7, ...d5 and ...Bd6 develop naturally.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "e3",
+          "note": "A quiet setup."
+        },
+        {
+          "san": "Bb7",
+          "note": "Control e4."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "d5",
+          "note": "Take the centre."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bd6",
+          "note": "Develop."
+        },
+        {
+          "san": "b3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Bb2"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Black is equal. Play ...c5 and ...Qe7, and meet Ne5 with ...Nbd7."
+    },
+    {
+      "id": "kmoch-4-f3",
+      "name": "Kmoch: 4.f3",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "Strike with ...d5 and then ...e5.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "f3",
+          "note": "White prepares e4."
+        },
+        {
+          "san": "d5",
+          "note": "Hit the centre at once, so White's e4 never comes for free."
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Be7",
+          "note": "The bishop steps back and Black keeps the bishop pair."
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "dxe4",
+          "note": "Take on e4. White has to recapture, and Black gets play against the centre with ...c5."
+        },
+        {
+          "san": "fxe4"
+        },
+        {
+          "san": "e5",
+          "note": "Hits the centre at once."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bc5",
+          "note": "The bishop takes a strong diagonal."
+        }
+      ],
+      "plan": "The c5-bishop eyes g1 and slows White's development. Castle with ...O-O, play ...a5, then bring the knight to c5 via ...Nbd7."
+    },
+    {
+      "id": "leningrad-4-bg5",
+      "name": "Leningrad: 4.Bg5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Ask the bishop, then block with ...d6 and ...e5.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "Bg5",
+          "note": "The Leningrad."
+        },
+        {
+          "san": "h6",
+          "note": "Ask the bishop at once."
+        },
+        {
+          "san": "Bh4"
+        },
+        {
+          "san": "c5",
+          "note": "Hit d4. Black's pieces press on the dark squares."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Supports c5 and e5 and builds a solid dark-square setup."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "Bxc3+",
+          "note": "Take the knight, so White's pawns are doubled."
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "e5",
+          "note": "Black blocks the centre and plays against the doubled pawns."
+        }
+      ],
+      "plan": "Black has a solid dark-square structure. Play ...Nbd7 and ...Qe7, and ...g5 to break the pin when it suits you."
+    },
+    {
+      "id": "romanishin-4-nf3",
+      "name": "Romanishin: 4.Nf3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Hit d4 with ...c5 and take on d5 with the knight.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c5",
+          "note": "Hit the centre at once."
+        },
+        {
+          "san": "g3",
+          "note": "White fianchettoes."
+        },
+        {
+          "san": "cxd4",
+          "note": "Trade on d4."
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "O-O",
+          "note": "King safety."
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "d5",
+          "note": "Strike in the centre while White's king is still uncastled."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5",
+          "note": "Black has a free and comfortable position."
+        }
+      ],
+      "plan": "Black is equal. Play ...Nc6 and ...Qb6, trade knights on d4, and use the open c-file."
+    },
+    {
+      "id": "rubinstein-5-ne2",
+      "name": "Rubinstein: 5.Ne2",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White avoids the doubled pawns. ...d5 and ...Be7 keep things simple.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Ne2",
+          "note": "White can recapture on c3 with the knight."
+        },
+        {
+          "san": "d5",
+          "note": "Take the centre."
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Be7",
+          "note": "The bishop retreats: no doubled pawns, but Black has gained time."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "exd5",
+          "note": "Recapture: an easy position."
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "c6",
+          "note": "Solid."
+        }
+      ],
+      "plan": "Black is solid. Play ...c5 or ...Nbd7 and ...c6, and use the e4-square."
+    },
+    {
+      "id": "classical-5-e4",
+      "name": "Classical: 4.Qc2 O-O 5.e4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White grabs the centre. ...d5 strikes back at once.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "Qc2"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "e4",
+          "note": "White builds a big centre."
+        },
+        {
+          "san": "d5",
+          "note": "Strike back at once."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Ne4",
+          "note": "The knight takes the outpost."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "c5",
+          "note": "Hit d4."
+        }
+      ],
+      "plan": "Black's e4-knight is strong. Play ...cxd4 and ...Nc6, and attack the centre before White castles."
+    },
+    {
+      "id": "classical-7-nf3",
+      "name": "Classical: 7.Nf3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops instead of pinning. ...Bb7 and ...d6 give a solid queenside fianchetto.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "Qc2"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Bxc3+"
+        },
+        {
+          "san": "Qxc3"
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "Nf3",
+          "note": "White develops quietly."
+        },
+        {
+          "san": "Bb7",
+          "note": "The bishop controls e4."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "d6",
+          "note": "Solid: ...Nbd7 next."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Black controls e4. Play ...Nbd7 and ...Ne4, or ...c5 and ...Rc8."
+    },
+    {
+      "id": "fianchetto-4-g3",
+      "name": "Fianchetto: 4.g3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White fianchettoes. ...d5 and ...dxc4 give Black easy play.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "g3",
+          "note": "White fianchettoes."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "d5",
+          "note": "Take the centre."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "dxc4",
+          "note": "Take: the bishop on g2 will want it back."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop and protect the c4-pawn indirectly."
+        }
+      ],
+      "plan": "Black keeps the c4-pawn for a while or returns it for development. Play ...Rb8 and ...b5, or ...a6."
+    },
+    {
+      "id": "spielmann-4-qb3",
+      "name": "Spielmann: 4.Qb3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White's queen protects c3. ...c5 and ...Nc6 develop with tempo.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "Qb3",
+          "note": "White protects c3 with the queen."
+        },
+        {
+          "san": "c5",
+          "note": "Hit d4."
+        },
+        {
+          "san": "dxc5"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop: the c5-pawn will be taken back."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Ne4",
+          "note": "The knight hits c3 and c5."
+        },
+        {
+          "san": "Bd2"
+        },
+        {
+          "san": "Nxc5",
+          "note": "Win the pawn back with tempo on the queen."
+        }
+      ],
+      "plan": "Black's pieces are active. Play ...f5 or ...b6 with ...Bb7, and use the c5-knight against White's queen."
+    },
+    {
+      "id": "nimzo-4-bd2",
+      "name": "4.Bd2",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White protects c3 with the bishop. ...O-O, ...d5 and ...c5 give an easy game.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "Bd2",
+          "note": "White guards the c3-knight."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "d5",
+          "note": "Take the centre."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c5",
+          "note": "Hit d4."
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Bxc3",
+          "note": "Give the bishop for the knight."
+        },
+        {
+          "san": "Bxc3"
+        },
+        {
+          "san": "Ne4",
+          "note": "The knight takes e4 and hits the c3-bishop."
+        }
+      ],
+      "plan": "Black is fully equal. Play ...Nc6 and ...b6, or ...dxc4 and ...e5. The c3-bishop is not very active."
     }
   ]
 }

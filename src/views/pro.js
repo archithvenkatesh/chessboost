@@ -18,7 +18,7 @@ function numbers() {
 /** What Pro adds, in the order a player feels it. */
 function benefits(n) {
   return [
-    ['layers', `${n.side} sidelines`, 'Every anti-Sicilian, gambit and offbeat reply, so you are never on your own after move 5.'],
+    ['layers', 'Every sideline', 'Every anti-Sicilian, gambit and offbeat reply, so you are never on your own after move 5.'],
     ['bolt', 'Spar your whole repertoire', 'Mixed rounds across every line and opening you know, the way a real opponent plays.'],
     ['chart', '300 games analysed, not 50', 'A much bigger sample of your Chess.com games, so repeated mistakes stand out clearly.'],
     ['target', 'Play every mistake again', 'Free shows your top 6. Pro turns every mistake into a position you can play from, sidelines included.'],
@@ -26,7 +26,8 @@ function benefits(n) {
 }
 
 const ROWS = [
-  ['Free lines in every course (6 to 8)', true, true],
+  ['Main lines of every opening', true, true],
+  ['Mixed training of the lines you learn', true, true],
   ['Explanations and common-mistake notes', true, true],
   ['Sidelines and surprise weapons', false, true],
   ['Spar across all your openings', false, true],
@@ -63,7 +64,7 @@ export function paywallSheet(ctxInfo) {
     <div class="pw-head">
       <span class="pro-badge">${icon('crown', 15)} ChessBoost Pro</span>
       <h2 class="h1" id="pwt">Know every line,<br>not just the main one.</h2>
-      <p class="muted">${info.reason || `You have ${n.free} free lines. Pro opens all ${n.lines} across ${n.courses} courses.`}</p>
+      <p class="muted">${info.reason || 'The main lines stay free. Pro opens every sideline, gambit and trap in every opening.'}</p>
     </div>
     ${locked ? html`<div class="pw-locked">
       ${staticBoard(info.built.lines[info.index]?.finalFen || introFen(info.built), info.built.opening.side)}
@@ -86,11 +87,11 @@ export function bindPeriod(root) {
 
 export function proView(root) {
   const n = numbers(), pro = store.get().pro;
-  const freeList = [`${n.free} free lines across ${n.courses} courses`, 'Every move explained', 'Common mistakes refuted on the board', 'Spaced-repetition review', 'Analysis of your last 50 Chess.com games', 'Play on against the computer'];
-  const proList = [`All ${n.lines} lines, sidelines and traps`, 'Spar your whole repertoire', 'Analysis of up to 300 games', 'Every game mistake, playable again', 'New lines as they are added'];
+  const freeList = ['The main lines of every opening', 'Every move explained', 'Common mistakes refuted on the board', 'Spaced-repetition review', 'Analysis of your last 50 Chess.com games', 'Play on against the computer'];
+  const proList = ['Every line, sideline and trap', 'Spar your whole repertoire', 'Analysis of up to 300 games', 'Every game mistake, playable again', 'New lines as they are added'];
   mount(root, html`<div class="page pro-page">
     <header class="pro-hero2"><span class="pro-badge">${icon('crown', 15)} ChessBoost Pro</span><h1 class="h1">Know every line, not just the main one.</h1>
-      <p class="lede">Start free with ${n.free} lines. Go Pro when you want the whole repertoire.</p></header>
+      <p class="lede">Start free with the main lines. Go Pro when you want the whole repertoire.</p></header>
     <section class="plans2">
       <article class="plan2">
         <h2>Free</h2><div class="price2"><b>$0</b><span>forever</span></div>
@@ -109,7 +110,7 @@ export function proView(root) {
     <section class="section"><h2 class="h2" style="margin-bottom:14px">Free and Pro, side by side</h2>${compare()}</section>
     <p class="muted small">Prototype: no payment is taken. The trial turns Pro on in this browser.</p>
     <section class="faq"><h2 class="h3">Questions</h2>
-      <details><summary>What stays free?</summary><p>Six to eight lines in every course, every explanation and mistake note inside them, review, play-on against the computer, and analysis of your last 50 games.</p></details>
+      <details><summary>What stays free?</summary><p>The main lines of every opening, every explanation and mistake note inside them, review, play-on against the computer, and analysis of your last 50 games.</p></details>
       <details><summary>How are the lines checked?</summary><p>Every move is checked for legality, every course gives one answer per position, every trap is proven by a search, and the engine check flags moves that lose material. Lines follow mainstream opening theory.</p></details>
       <details><summary>Can I cancel any time?</summary><p>Yes. Your progress stays, and your free lines stay free.</p></details>
     </section>

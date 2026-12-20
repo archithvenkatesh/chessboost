@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "White has central pressure and activity for the pawn.",
-      "plan": "Play ...Bg4, ...Nc6 and ...Rd8 to hit d4; your a-pawn wins endgames.",
+      "plan": "White has central pressure and activity for the pawn. Play ...Bg4, ...Nc6 and ...Rd8 to hit d4; your a-pawn wins endgames.",
       "moves": [
         {
           "san": "d4",
@@ -118,7 +118,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Trade White’s light-squared bishop with ...Bc4, put a rook on c8 and pressure d4.",
-      "plan": "White’s d4–d5 push is the main danger.",
+      "plan": "Trade White’s light-squared bishop with ...Bc4, put a rook on c8 and pressure d4. White’s d4–d5 push is the main danger.",
       "moves": [
         {
           "san": "d4"
@@ -215,7 +215,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Bb7 and ...Nbd7, pressure e4 and d4.",
-      "plan": "Your queenside space gives you a comfortable game.",
+      "plan": "Play ...Bb7 and ...Nbd7, pressure e4 and d4. Your queenside space gives you a comfortable game.",
       "moves": [
         {
           "san": "d4"
@@ -285,9 +285,9 @@
       "id": "4-bf4",
       "name": "4.Bf4",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Win back c5 with ...Qxc5, then develop with ...Nc6 and ...Rd8.",
-      "plan": "Your bishop on g7 dominates the long diagonal.",
+      "plan": "Win back c5 with ...Qxc5, then develop with ...Nc6 and ...Rd8. Your bishop on g7 dominates the long diagonal.",
       "moves": [
         {
           "san": "d4"
@@ -350,9 +350,9 @@
       "id": "fianchetto-3-nf3-and-g3",
       "name": "Fianchetto: 3.Nf3 and g3",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Play ...Nc6, ...cxd4 and ...Nb6.",
-      "plan": "Pressure d4 and fight for the long diagonal.",
+      "plan": "Play ...Nc6, ...cxd4 and ...Nb6. Pressure d4 and fight for the long diagonal.",
       "moves": [
         {
           "san": "d4"
@@ -403,6 +403,521 @@
         }
       ],
       "source": "mainline"
+    },
+    {
+      "id": "exchange-7-be3",
+      "name": "Exchange: 7.Be3",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "White develops the bishop. ...c5 and ...Qa5 trade queens into a good endgame.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Be3",
+          "note": "White develops the bishop."
+        },
+        {
+          "san": "c5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "Qd2"
+        },
+        {
+          "san": "Qa5",
+          "note": "Pin c3."
+        },
+        {
+          "san": "Rc1"
+        },
+        {
+          "san": "cxd4",
+          "note": "Open the c-file."
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "Qxd2+",
+          "note": "Trade queens."
+        },
+        {
+          "san": "Kxd2"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "Black is fine in the endgame. Play ...Nc6 or ...Nd7, ...Bd7 and ...Rc8."
+    },
+    {
+      "id": "exchange-8-be3",
+      "name": "Exchange: 7.Nf3 c5 8.Be3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops the bishop. ...Qa5 and the queen trade.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Be3",
+          "note": "White develops the bishop."
+        },
+        {
+          "san": "Qa5",
+          "note": "Pin c3."
+        },
+        {
+          "san": "Qd2"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop and press d4."
+        },
+        {
+          "san": "Rc1"
+        },
+        {
+          "san": "cxd4",
+          "note": "Open the c-file."
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "Qxd2+",
+          "note": "Trade queens."
+        },
+        {
+          "san": "Kxd2"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "Black is comfortable. Play ...Nc6, ...Bg4 and ...Rd8."
+    },
+    {
+      "id": "exchange-8-be2",
+      "name": "Exchange: 7.Nf3 c5 8.Be2",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops quietly. Castle and hit d4.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Be2",
+          "note": "White develops quietly."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop."
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Bg4",
+          "note": "Pin."
+        }
+      ],
+      "plan": "Black presses d4. Play ...Bg4, ...cxd4 and ...Na5, and the a-pawn later."
+    },
+    {
+      "id": "grunfeld-4-bg5",
+      "name": "4.Bg5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White pins the knight. ...Ne4 and ...Nxc3 hit the centre.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bg5",
+          "note": "White pins."
+        },
+        {
+          "san": "Ne4",
+          "note": "Jump out of the pin."
+        },
+        {
+          "san": "Bh4"
+        },
+        {
+          "san": "Nxc3",
+          "note": "Trade."
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "dxc4",
+          "note": "Take."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "Be6",
+          "note": "Develop and hold c4."
+        }
+      ],
+      "plan": "Black has the bishop pair and a solid centre. Play ...Bg7, ...O-O and ...c5."
+    },
+    {
+      "id": "grunfeld-5-bf4",
+      "name": "4.Nf3 Bg7 5.Bf4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays Bf4 with Nf3. Castle and hit d4 with ...c5.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Bf4",
+          "note": "White develops the bishop."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5",
+          "note": "Strike the centre."
+        }
+      ],
+      "plan": "Black is active. Play ...Qa5 and ...dxc4 when it suits you."
+    },
+    {
+      "id": "grunfeld-5-e3",
+      "name": "4.Nf3 Bg7 5.e3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays solidly. Castle and play ...c5.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "e3",
+          "note": "White plays solidly."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "c5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "cxd4",
+          "note": "Open the c-file."
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Black is equal. Play ...Nc6 and ...Bg4, and press d4."
+    },
+    {
+      "id": "grunfeld-3-f3",
+      "name": "3.f3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White prepares e4. ...d5 and ...Nb6 hit the centre.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "f3",
+          "note": "White prepares e4."
+        },
+        {
+          "san": "d5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5",
+          "note": "Recapture."
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nb6",
+          "note": "Retreat."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bg7",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Black hits the centre with ...Nc6, ...e5 or ...c5. White's f3 has weakened the dark squares."
+    },
+    {
+      "id": "grunfeld-3-g3",
+      "name": "3.g3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White fianchettoes. The same setup reaches the fianchetto line.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "g3",
+          "note": "White fianchettoes."
+        },
+        {
+          "san": "Bg7",
+          "note": "Develop."
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "d5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5",
+          "note": "Recapture."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "Black hits d4 with ...c5 and ...Nc6."
     }
   ]
 }

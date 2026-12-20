@@ -46,7 +46,7 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 
 - Sentence case everywhere, including buttons ("Start review", not "Start Review").
 - Plain verbs: Learn, Drill, Spar, Review, Analyse. British spelling in course content and UI ("Defence", "centre"), matching the existing content.
-- No emoji, no exclamation marks, no hype words, no fake numbers. If something is a prototype or sample data, say so once, in small text, next to it.
+- No emoji, no exclamation marks, no hype words, no fake numbers. Do not advertise line counts ("229 lines", "Unlock all 19 lines"): they read as filler and go stale. Say what the user gets instead ("Every line and sideline"). If something is a prototype or sample data, say so once, in small text, next to it.
 - Explain mistakes without blame: "Natural, but it drops the b7-pawn."
 
 ## Accessibility
@@ -56,9 +56,13 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 - Colour is never the only signal: mistakes also say "Mistake" in text, correct moves say "Correct".
 - Respect `prefers-reduced-motion` (tokens.css turns transitions off).
 
-## Screens (v0.4)
+## Screens (v0.5)
 
+- First visit: Home says what the app does in one sentence, shows three steps (Pick an opening, Learn it move by move, Train it from memory) and one primary button, "Try a free lesson", which starts the Italian main line in Learn mode. Returning users see "Pick up where you left off" and the Continue strip instead.
 - Home is the catalog: a one-line header, a "Continue" strip once the user has started, filter chips and the opening cards, most popular first. There is no separate Openings page (`#openings` shows Home).
 - Course page: board left (line name, previous/next line, moves, note), one panel right (title, star for My repertoire, one primary action, plan, key ideas, numbered lines that open in place).
+- Learn and Train sit side by side on the course page. Train opens a picker: rows get check boxes (learned lines pre-selected) and a sticky "Train N lines in random order" button starts a drill of each chosen line from memory. Spar (opponent picks the line) sits next to it.
+- The end of every line shows "What's next": the line's plan as points, with arrows on the board for the moves it names (green: aim for, red: watch for). Clicking a move chip shows that arrow alone. Then Train it, Next line and Play on vs computer.
+- On phones the catalog is two cards per row and the hero buttons stack.
 - Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`.
 - "Connect with Chess.com" uses a plain pawn mark, not Chess.com's logo. Their logo is their trademark: only use it with their brand assets and permission, and put the file in `assets/`.

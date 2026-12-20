@@ -148,7 +148,175 @@
           "san": "Ng6",
           "note": "Black's kingside attack races White's play on the c-file."
         }
-      ]
+      ],
+      "plan": "This is the race. Black attacks on the kingside with ...Rf7, ...Bf8 and ...h5, then ...g4, while White pushes on the queenside with cxd6 and Nb5."
+    },
+    {
+      "id": "classical-9-nd2",
+      "name": "Classical: 9.Nd2",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "White prepares b4 and c5. ...a5 slows it down and ...f5 starts your attack.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Ne7"
+        },
+        {
+          "san": "Nd2",
+          "note": "White prepares b4 and c5."
+        },
+        {
+          "san": "a5",
+          "note": "Slow down White's queenside play."
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Nd7",
+          "note": "The knight makes room for ...f5."
+        },
+        {
+          "san": "Rb1"
+        },
+        {
+          "san": "f5",
+          "note": "Start the kingside attack."
+        },
+        {
+          "san": "b4"
+        },
+        {
+          "san": "Kh8",
+          "note": "Step off the g8–a2 diagonal before the centre opens."
+        }
+      ],
+      "plan": "The race: Black attacks with ...f5, ...Nf6 and ...f4, then ...g5. White pushes b4 and c5. Keep the d7-knight flexible."
+    },
+    {
+      "id": "classical-9-b4",
+      "name": "Classical: Bayonet 9.b4",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "White pushes on the queenside at once. ...Nh5 prepares ...f5.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Ne7"
+        },
+        {
+          "san": "b4",
+          "note": "The Bayonet: White attacks at once."
+        },
+        {
+          "san": "Nh5",
+          "note": "The knight makes room for ...f5."
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "f5",
+          "note": "Strike on the kingside."
+        },
+        {
+          "san": "Ng5"
+        },
+        {
+          "san": "Nf6",
+          "note": "The knight returns and covers e4 and h5."
+        }
+      ],
+      "plan": "Black's ...f5 break is ready. Play ...Nf6 and ...f4 or ...fxe4, and keep the knight on h5 or f6 to attack the king."
     },
     {
       "id": "samisch-5-f3",
@@ -217,7 +385,8 @@
           "san": "Nd7",
           "note": "Brings another piece towards f6 and e5. White's king is on the queenside, so Black also considers ...a6 and ...b5."
         }
-      ]
+      ],
+      "plan": "Black's f5 break is under way. Play ...a6 and ...Ndf6, or ...f4 to gain kingside space, and keep the e5-pawn strong."
     },
     {
       "id": "four-pawns-attack",
@@ -294,7 +463,8 @@
           "san": "Nbd7",
           "note": "The knight heads for e5 or supports ...Re8 and ...c4."
         }
-      ]
+      ],
+      "plan": "Black presses e4. Play ...Re8 and ...a6, then ...b5 to break up White's centre. The g7-bishop is the key piece."
     },
     {
       "id": "fianchetto-variation",
@@ -364,7 +534,8 @@
           "san": "Qb6",
           "note": "Pressure on d4 and b2."
         }
-      ]
+      ],
+      "plan": "The queen presses d4 and b2. Take with ...exd4 and play ...Re8 to press e4, then ...Nc5 when the knight has a target."
     },
     {
       "id": "against-the-london",
@@ -428,7 +599,8 @@
           "san": "Re8",
           "note": "Supports ...e5, which will hit the bishop and open the centre."
         }
-      ]
+      ],
+      "plan": "Black prepares ...e5. Play ...e5 next. If White takes, recapture and use the d-file, or push on to e4 to gain space."
     },
     {
       "id": "petrosian-7-d5",
@@ -495,7 +667,8 @@
           "san": "Na6",
           "note": "The knight heads for c5."
         }
-      ]
+      ],
+      "plan": "The knight heads for c5. Play ...Qe8 and ...Nh7 to prepare the ...f5 break."
     },
     {
       "id": "exchange-7-dxe5",
@@ -562,7 +735,8 @@
           "san": "Re8",
           "note": "The rook protects e5 and the endgame is equal."
         }
-      ]
+      ],
+      "plan": "The queens are off and the position is level. Play ...c6, ...Na6 and ...Be6, and keep the d4-square under control."
     },
     {
       "id": "averbakh-6-bg5",
@@ -570,7 +744,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "Play ...Nbd7, ...Qb6 or ...a6 and ...b5.",
-      "plan": "Your pieces are active and White’s king isn’t safe yet.",
+      "plan": "Play ...Nbd7, ...Qb6 or ...a6 and ...b5. Your pieces are active and White’s king isn’t safe yet.",
       "moves": [
         {
           "san": "d4"
@@ -641,6 +815,361 @@
         }
       ],
       "source": "mainline"
+    },
+    {
+      "id": "gligoric-7-be3",
+      "name": "Gligorić: 7.Be3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops the bishop first. ...Ng4 kicks it and ...f6 gains time.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Be3",
+          "note": "White puts the bishop on e3."
+        },
+        {
+          "san": "Ng4",
+          "note": "Hit the bishop."
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "f6",
+          "note": "Kick it again."
+        },
+        {
+          "san": "Bh4"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop and press d4."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Ne7",
+          "note": "The knight heads for g6 or f5."
+        }
+      ],
+      "plan": "The centre will close after d5. Play ...Nd7 and ...f5, or ...h5 and ...Nh6 with ...f5 to attack."
+    },
+    {
+      "id": "makogonov-5-h3",
+      "name": "Makogonov: 5.h3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White stops ...Ng4 and ...Bg4. Take space with ...e5 and then ...a5 and ...Na6.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "h3",
+          "note": "White keeps your pieces off g4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e5",
+          "note": "Take space."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "a5",
+          "note": "Secure c5 for the knight."
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "Na6",
+          "note": "The knight heads for c5."
+        }
+      ],
+      "plan": "The knight goes to c5 via a6. Play ...Nh7 or ...Nd7 and ...f5, the usual King's Indian break."
+    },
+    {
+      "id": "samisch-7-nge2",
+      "name": "Sämisch: 7.Nge2",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White keeps the centre tension. ...c6 and ...Nbd7 prepare ...b5.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "f3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nge2",
+          "note": "White keeps the tension."
+        },
+        {
+          "san": "c6",
+          "note": "Prepare ...b5 and control d5."
+        },
+        {
+          "san": "Qd2"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develop."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "cxd5",
+          "note": "Open the c-file."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "a6",
+          "note": "Prepare ...b5."
+        }
+      ],
+      "plan": "Black plays on the queenside: ...b5 and ...Qa5 if White castles long, or ...exd4 and ...Re8 against e4."
+    },
+    {
+      "id": "four-pawns-8-dxe6",
+      "name": "Four Pawns: 8.dxe6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White exchanges on e6. ...fxe6 opens the f-file and ...Nc6–d4 follows.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "dxe6",
+          "note": "White takes on e6."
+        },
+        {
+          "san": "fxe6",
+          "note": "Recapture: the f-file opens against f4."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop and head for d4."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nd4",
+          "note": "The knight jumps into d4."
+        }
+      ],
+      "plan": "Black has the f-file and the d4-square. Play ...Nd4 and ...e5, or ...Qe7 and ...Rd8 against the d-pawn."
+    },
+    {
+      "id": "fianchetto-7-qc2",
+      "name": "Fianchetto: 7.Qc2",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White prepares Rd1. ...e5 and ...Re8 keep the tension.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nbd7"
+        },
+        {
+          "san": "Qc2",
+          "note": "White prepares Rd1."
+        },
+        {
+          "san": "e5",
+          "note": "Take the centre."
+        },
+        {
+          "san": "Rd1"
+        },
+        {
+          "san": "Re8",
+          "note": "Support e5 and prepare ...exd4."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "c6",
+          "note": "Control d5 and give the queen room."
+        }
+      ],
+      "plan": "Black plays ...c6, ...Qe7 and ...exd4 at the right moment, then ...Nc5 or ...Ne5."
     }
   ]
 }

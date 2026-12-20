@@ -58,7 +58,7 @@ function chrome() {
   const s = store.get();
   $('#proCard').innerHTML = String(s.pro
     ? html`<a class="procard" href="#pro">${icon('crown', 18)}<div><b>Pro</b><span>All lines unlocked</span></div></a>`
-    : html`<a class="procard" href="#pro">${icon('crown', 18)}<div><b>Go Pro</b><span>All ${ctx.catalog.built.reduce((a, b) => a + b.opening.lines.length, 0)} lines</span></div></a>`);
+    : html`<a class="procard" href="#pro">${icon('crown', 18)}<div><b>Go Pro</b><span>Every line and sideline</span></div></a>`);
 }
 
 function shell() {

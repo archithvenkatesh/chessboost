@@ -95,7 +95,8 @@
           "san": "O-O",
           "note": "Black is solid and ready for ...h6 and ...Re8."
         }
-      ]
+      ],
+      "plan": "Black is solid. Next come ...h6 and ...Re8, or ...Be6 to trade White's c4-bishop. The bishop on a7 is safe from d3–d4."
     },
     {
       "id": "italian-5-d4-central-break",
@@ -176,7 +177,8 @@
           "san": "Nxd5",
           "note": "Black has a comfortable game."
         }
-      ]
+      ],
+      "plan": "Black is comfortable: White's d4-pawn is isolated. Castle with ...O-O, then play ...Nf4 or ...Bg4 and blockade d5."
     },
     {
       "id": "italian-m-ller-attack",
@@ -258,7 +260,121 @@
           "san": "d6",
           "note": "Black has returned a pawn and has a sound position."
         }
-      ]
+      ],
+      "plan": "Black is a pawn up but must finish development. Meet Bg5 with ...Bxg5 and castle with ...O-O. The e7-knight and d6-pawn hold the centre."
+    },
+    {
+      "id": "evans-gambit",
+      "name": "Evans Gambit",
+      "chapter": "Italian",
+      "free": false,
+      "idea": "Take the pawn and retreat to e7.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "b4",
+          "note": "The Evans Gambit."
+        },
+        {
+          "san": "Bxb4",
+          "note": "Accept the gambit. Black is a pawn up and White gets a lead in development."
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Be7",
+          "note": "The safest retreat."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Na5",
+          "note": "Hits the c4-bishop."
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nxc4",
+          "note": "Take the bishop, White's most dangerous attacker."
+        },
+        {
+          "san": "Nxc4"
+        },
+        {
+          "san": "d5",
+          "note": "Black returns the pawn and frees the game."
+        }
+      ],
+      "plan": "Black has the bishop pair and a solid centre. Play ...Nf6 and castle, and take with ...dxe4 when it suits you."
+    },
+    {
+      "id": "italian-4-o-o",
+      "name": "Italian: 4.O-O",
+      "chapter": "Italian",
+      "free": false,
+      "idea": "White castles early. ...Nf6 and ...d6 reach the main line.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop and hit e4."
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d6",
+          "note": "Solid."
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "a6"
+        }
+      ],
+      "plan": "The main Giuoco: ...a6, ...Ba7, ...O-O and ...h6."
     },
     {
       "id": "spanish-berlin-endgame",
@@ -332,7 +448,8 @@
           "san": "Kxd8",
           "note": "Black's king is safe without queens. The bishop pair compensates for the doubled pawns."
         }
-      ]
+      ],
+      "plan": "Black has the bishop pair and a solid position. Play ...h6 and ...Ke8, or ...Be7, and the bishops become strong as the board opens."
     },
     {
       "id": "spanish-anti-berlin-4-d3",
@@ -395,7 +512,85 @@
           "san": "Ba7",
           "note": "Black is solid, with ...Ne7–g6 or ...b5 next."
         }
-      ]
+      ],
+      "plan": "Play ...Ne7 and ...Ng6, then ...h6 or ...Re8. The bishop on a7 is safe from d3–d4."
+    },
+    {
+      "id": "spanish-berlin-5-re1",
+      "name": "Spanish: Berlin 5.Re1",
+      "chapter": "Spanish",
+      "free": false,
+      "idea": "White recaptures with the rook. ...Nd6 and ...Be7 give a solid game.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "Re1",
+          "note": "White plays Re1."
+        },
+        {
+          "san": "Nd6",
+          "note": "Hit the b5-bishop."
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop."
+        },
+        {
+          "san": "Bf1"
+        },
+        {
+          "san": "Nxe5",
+          "note": "Trade."
+        },
+        {
+          "san": "Rxe5"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Bf6",
+          "note": "Hit the e5-rook."
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "Re8",
+          "note": "Take the e-file."
+        }
+      ],
+      "plan": "Black is equal. Play ...Re8, ...Bf8 and ...Ne8 or ...d5."
     },
     {
       "id": "scotch-mieses",
@@ -458,7 +653,8 @@
           "san": "Ba6",
           "note": "Pins c4 against White's queen."
         }
-      ]
+      ],
+      "plan": "White must defend c4. Black plays ...Nb6 or ...O-O-O, and ...g6 with ...Bg7 to pressure the e5-pawn."
     },
     {
       "id": "scotch-gambit-4-bc4",
@@ -514,14 +710,15 @@
           "san": "Bd7",
           "note": "Black is well placed."
         }
-      ]
+      ],
+      "plan": "Black's e4-knight is strong. Develop with ...Bc5 and castle, and keep the d5-pawn supported."
     },
     {
-      "id": "evans-gambit",
-      "name": "Evans Gambit",
-      "chapter": "Italian",
+      "id": "scotch-5-nc3",
+      "name": "Scotch: 5.Nc3",
+      "chapter": "Scotch",
       "free": false,
-      "idea": "Take the pawn and retreat to e7.",
+      "idea": "White develops instead of taking. ...Bb4 pins and reaches the Scotch Four Knights.",
       "moves": [
         {
           "san": "e4"
@@ -536,48 +733,26 @@
           "san": "Nc6"
         },
         {
-          "san": "Bc4"
-        },
-        {
-          "san": "Bc5"
-        },
-        {
-          "san": "b4",
-          "note": "The Evans Gambit."
-        },
-        {
-          "san": "Bxb4",
-          "note": "Accept the gambit. Black is a pawn up and White gets a lead in development."
-        },
-        {
-          "san": "c3"
-        },
-        {
-          "san": "Be7",
-          "note": "The safest retreat."
-        },
-        {
           "san": "d4"
         },
         {
-          "san": "Na5",
-          "note": "Hits the c4-bishop."
+          "san": "exd4"
         },
         {
-          "san": "Nxe5"
+          "san": "Nxd4"
         },
         {
-          "san": "Nxc4",
-          "note": "Take the bishop, White's most dangerous attacker."
+          "san": "Nf6"
         },
         {
-          "san": "Nxc4"
+          "san": "Nc3",
+          "note": "White develops."
         },
         {
-          "san": "d5",
-          "note": "Black returns the pawn and frees the game."
+          "san": "Bb4"
         }
-      ]
+      ],
+      "plan": "Black hits e4. Play ...O-O and ...d5 after Nxc6."
     },
     {
       "id": "vienna-3-f4-d5",
@@ -660,7 +835,8 @@
           "san": "Nc6",
           "note": "Black is fully developed."
         }
-      ]
+      ],
+      "plan": "Black has active pieces and pressure on d4. Play ...Bg4 and ...Qd7, and keep the e4-knight on its outpost."
     },
     {
       "id": "kings-gambit-modern-defence",
@@ -725,7 +901,8 @@
           "san": "O-O",
           "note": "Black has easy development."
         }
-      ]
+      ],
+      "plan": "Black is fully developed and the f4-pawn ties White down. Play ...Ne7 and ...Nd5 to hold f4, or ...Bg4 to press d4."
     },
     {
       "id": "four-knights-scotch-four-knights",
@@ -802,7 +979,8 @@
           "san": "c6",
           "note": "Black is solid."
         }
-      ]
+      ],
+      "plan": "Black is solid. Play ...h6 to ask the bishop, then ...Re8 and ...Bd6, and use the half-open b-file."
     },
     {
       "id": "ponziani-3-c3",
@@ -866,7 +1044,104 @@
           "san": "Bc5",
           "note": "Black is well developed."
         }
-      ]
+      ],
+      "plan": "Black has active pieces and White's centre has gone. Castle with ...O-O and play ...d6, then bring the c8-bishop out."
+    },
+    {
+      "id": "bishops-opening-2-bc4",
+      "name": "Bishop's Opening: 2.Bc4",
+      "chapter": "Others",
+      "free": false,
+      "idea": "White develops the bishop first. ...Nf6, ...c6 and ...d5 take the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bc4",
+          "note": "White develops the bishop first."
+        },
+        {
+          "san": "Nf6",
+          "note": "Hit e4."
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "c6",
+          "note": "Prepare ...d5."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5",
+          "note": "Take the centre."
+        },
+        {
+          "san": "Bb3"
+        },
+        {
+          "san": "Bd6",
+          "note": "Develop and support e5."
+        }
+      ],
+      "plan": "Black has a good centre. Play ...O-O and ...Nbd7, and ...a5–a4 to chase the bishop."
+    },
+    {
+      "id": "center-game-2-d4",
+      "name": "Centre Game: 2.d4 exd4 3.Qxd4",
+      "chapter": "Others",
+      "free": false,
+      "idea": "White brings the queen out early. ...Nc6 gains a tempo.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Qxd4",
+          "note": "White takes with the queen."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop with tempo."
+        },
+        {
+          "san": "Qe3"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4",
+          "note": "Pin."
+        },
+        {
+          "san": "Bd2"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "Black is ahead in development. Play ...d5 or ...Re8 and ...Bxc3 to open lines against White's king."
     },
     {
       "id": "danish-gambit-3-d5",
@@ -945,7 +1220,8 @@
           "san": "Qc4",
           "note": "Attacks d4 and c3 and covers f1, so White cannot castle. Black is comfortable."
         }
-      ]
+      ],
+      "plan": "Black's queen stops White from castling. Play ...O-O-O and ...Nge7, and press the d4-pawn."
     },
     {
       "id": "goring-gambit-4-d5",
@@ -1013,7 +1289,8 @@
         {
           "san": "Qc4"
         }
-      ]
+      ],
+      "plan": "Black's queen stops White from castling. Play ...O-O-O and ...Nge7, and press the d4-pawn."
     }
   ]
 }

@@ -102,7 +102,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Pressure d4 with ...Nc6, ...e5 and ...Bg4.",
-      "plan": "White’s c4 pawn is also a target for ...Na5 or ...Nb6.",
+      "plan": "Pressure d4 with ...Nc6, ...e5 and ...Bg4. White’s c4 pawn is also a target for ...Na5 or ...Nb6.",
       "moves": [
         {
           "san": "e4"
@@ -166,9 +166,9 @@
       "id": "four-pawns-attack",
       "name": "Four Pawns Attack",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Castle, then hit the centre with ...f6 or ...Bg4 and ...Nb4.",
-      "plan": "White’s big centre is also a big target.",
+      "plan": "Castle, then hit the centre with ...f6 or ...Bg4 and ...Nb4. White’s big centre is also a big target.",
       "moves": [
         {
           "san": "e4"
@@ -237,9 +237,9 @@
       "id": "2-nc3-the-scandinavian-twist",
       "name": "2.Nc3: the Scandinavian twist",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "An open position with equal material.",
-      "plan": "Develop quickly with ...Nc6, ...Bf5 and ...Qd7, and castle long.",
+      "plan": "An open position with equal material. Develop quickly with ...Nc6, ...Bf5 and ...Qd7, and castle long.",
       "moves": [
         {
           "san": "e4"
@@ -285,6 +285,194 @@
         }
       ],
       "source": "mainline"
+    },
+    {
+      "id": "modern-5-h3",
+      "name": "Modern: 5.h3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White asks the bishop. Take on f3 and hit the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nd5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg4"
+        },
+        {
+          "san": "h3",
+          "note": "White asks the bishop."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Take: the knight defended e5 and d4."
+        },
+        {
+          "san": "Qxf3"
+        },
+        {
+          "san": "dxe5",
+          "note": "Open the centre."
+        },
+        {
+          "san": "dxe5"
+        },
+        {
+          "san": "e6",
+          "note": "Solid."
+        },
+        {
+          "san": "Qe4"
+        },
+        {
+          "san": "Nd7",
+          "note": "Attack e5."
+        }
+      ],
+      "plan": "Black has a solid position. Play ...c6 and ...N7f6, and meet c4 with ...Nb6."
+    },
+    {
+      "id": "alekhine-3-c4",
+      "name": "3.c4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White kicks the knight early. ...Nb6 and ...d6 reach the main lines.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nd5"
+        },
+        {
+          "san": "c4",
+          "note": "White chases the knight."
+        },
+        {
+          "san": "Nb6",
+          "note": "Retreat to b6."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d6",
+          "note": "Challenge e5."
+        }
+      ],
+      "plan": "The same plans as the Exchange or Four Pawns: hit the centre with ...dxe5 or ...cxd6, ...Nc6 and ...Bf5."
+    },
+    {
+      "id": "alekhine-3-bc4",
+      "name": "3.Bc4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops the bishop. ...Nb6 and ...d6 hit the e5-pawn.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nd5"
+        },
+        {
+          "san": "Bc4",
+          "note": "White develops."
+        },
+        {
+          "san": "Nb6",
+          "note": "Kick the bishop."
+        },
+        {
+          "san": "Bb3"
+        },
+        {
+          "san": "d6",
+          "note": "Challenge e5."
+        },
+        {
+          "san": "exd6"
+        },
+        {
+          "san": "cxd6",
+          "note": "Recapture toward the centre."
+        }
+      ],
+      "plan": "Black challenges the centre. Play ...Nc6 and ...Bf5, and meet Qf3 or Qh5 tricks calmly."
+    },
+    {
+      "id": "alekhine-3-nc3",
+      "name": "3.Nc3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White offers a knight trade. Take and develop.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nd5"
+        },
+        {
+          "san": "Nc3",
+          "note": "White offers a trade."
+        },
+        {
+          "san": "Nxc3",
+          "note": "Take."
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "d6",
+          "note": "Challenge e5."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Black is solid. Play ...Nc6, ...g6 and ...Bg7, and press e5."
     }
   ]
 }

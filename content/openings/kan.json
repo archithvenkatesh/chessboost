@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Nc6, ...Bd7 and ...b5 or ...e5.",
-      "plan": "The g7 bishop makes White’s d4 and e5 squares hard to use.",
+      "plan": "Play ...Nc6, ...Bd7 and ...b5 or ...e5. The g7 bishop makes White’s d4 and e5 squares hard to use.",
       "moves": [
         {
           "san": "e4",
@@ -187,9 +187,9 @@
       "id": "5-nc3-the-kan-with-nc3",
       "name": "5.Nc3: the Kan with Nc3",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Play ...Nc6, ...b5 and ...Bb7.",
-      "plan": "Your king castles short when White’s attack is contained.",
+      "plan": "Play ...Nc6, ...b5 and ...Bb7. Your king castles short when White’s attack is contained.",
       "moves": [
         {
           "san": "e4"
@@ -255,10 +255,78 @@
       "source": "mainline"
     },
     {
+      "id": "kan-7-c4",
+      "name": "5.Bd3: 7.c4",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "White builds a Maróczy bind. ...d6, ...g6 and ...Bg7 reach the main setup.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "a6"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Qc7"
+        },
+        {
+          "san": "c4",
+          "note": "White builds a bind."
+        },
+        {
+          "san": "d6",
+          "note": "Control e5."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "g6",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "Kh1"
+        },
+        {
+          "san": "Bg7",
+          "note": "The bishop takes the long diagonal."
+        }
+      ],
+      "plan": "Black plays ...Nc6 and ...O-O, then ...b6 and ...Bb7. The g7-bishop hits d4."
+    },
+    {
       "id": "alapin-2-c3",
       "name": "Alapin: 2.c3",
       "chapter": "Anti-Sicilians",
-      "free": false,
+      "free": true,
       "idea": "Castle, play ...cxd4 at the right moment to give White an isolated pawn, and develop with ...Bg4 or ...Be6.",
       "plan": "Castle, play ...cxd4 at the right moment to give White an isolated pawn, and develop with ...Bg4 or ...Be6.",
       "moves": [
@@ -312,6 +380,206 @@
         }
       ],
       "source": "mainline"
+    },
+    {
+      "id": "kan-6-be2",
+      "name": "5.Nc3: 6.Be2",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops quietly. ...b5 and ...Bb7 gain queenside space.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "a6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qc7"
+        },
+        {
+          "san": "Be2",
+          "note": "A quiet setup."
+        },
+        {
+          "san": "b5",
+          "note": "Gain space."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bb7",
+          "note": "The bishop hits e4."
+        }
+      ],
+      "plan": "Black plays ...Nf6 and ...Bb4, or ...b4 to chase the c3-knight."
+    },
+    {
+      "id": "kan-2-c3",
+      "name": "2.c3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays the Alapin without Nf3. ...d5 and ...Qxd5 develop quickly.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "d5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5",
+          "note": "Recapture: the queen cannot be hit by Nc3."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6",
+          "note": "Solid."
+        }
+      ],
+      "plan": "Black is equal. Play ...Nc6, ...Be7 and ...O-O, and press d4."
+    },
+    {
+      "id": "kan-3-nc3",
+      "name": "3.Nc3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops the knight first. ...a6 and ...Qc7 transpose to the Kan.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3",
+          "note": "White develops the knight."
+        },
+        {
+          "san": "a6",
+          "note": "The Kan move."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4",
+          "note": "Take: the Open Sicilian."
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "Qc7"
+        }
+      ],
+      "plan": "This is the Kan with Nc3: ...Nf6, ...Bc5 or ...b5."
+    },
+    {
+      "id": "kan-3-d3",
+      "name": "3.d3: King's Indian Attack",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays a slow setup. ...Nc6, ...d5 and ...Nf6 take the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d3",
+          "note": "A King's Indian Attack setup."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop."
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "d5",
+          "note": "Take the centre."
+        },
+        {
+          "san": "Nbd2"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop."
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "Black has a good centre. Play ...b5 and ...a5 on the queenside while White prepares e5."
     }
   ]
 }

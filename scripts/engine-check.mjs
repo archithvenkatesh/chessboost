@@ -6,6 +6,7 @@
  *   node scripts/engine-check.mjs                 # all courses, depth 4
  *   node scripts/engine-check.mjs italian ruy     # some courses
  *   node scripts/engine-check.mjs --depth 5 --threshold 120
+ *   node scripts/engine-check.mjs italian --lines id-one,id-two   # only some lines
  *
  * A flag is not automatically a content error: gambits and planned sacrifices show up too. Lines whose
  * `gambit` field is true, and moves listed in a line's `reviewed` object ({ san: reason }), are reported
@@ -30,6 +31,7 @@ const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? +args[i + 1] 
 const sfIdx = args.indexOf('--stockfish');
 const sfPath = sfIdx >= 0 ? (args[sfIdx + 1] && !args[sfIdx + 1].startsWith('--') && !fs.existsSync(path.join(root, `content/openings/${args[sfIdx + 1]}.json`)) ? args[sfIdx + 1] : 'stockfish') : null;
 const depth = opt('--depth', sfPath ? 18 : 4), threshold = opt('--threshold', sfPath ? 80 : 150);
+const linesIdx = args.indexOf('--lines'), lineSet = linesIdx >= 0 ? new Set(args[linesIdx + 1].split(',')) : null; // --lines id,id: only these lines
 const only = args.filter((a, i) => !a.startsWith('--') && !(args[i - 1] || '').startsWith('--') && a !== sfPath);
 const ids = only.length ? only : JSON.parse(fs.readFileSync(path.join(root, 'content/index.json'))).openings;
 
@@ -59,6 +61,7 @@ for (const id of ids) {
   const b = buildOpening(o);
   const seen = new Set();
   for (const l of b.lines) {
+    if (lineSet && !lineSet.has(l.id)) continue;
     const src = o.lines.find(x => x.id === l.id);
     const sacs = new Set([...(src.sacrifices || []), ...Object.keys(src.reviewed || {})]);
     for (const [i, p] of l.plies.entries()) {

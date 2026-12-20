@@ -21,6 +21,154 @@
   ],
   "lines": [
     {
+      "id": "main-line-5-d3-bc5-6-be2",
+      "name": "Main line: 5.d3 Bc5 6.Be2",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Against careful play, push ...h5 and look for ...Ng4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nxc6"
+        },
+        {
+          "san": "dxc6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "Be2",
+          "note": "White covers g4."
+        },
+        {
+          "san": "h5",
+          "note": "Black prepares ...Ng4, with the h-pawn supporting the knight. White must stay accurate."
+        }
+      ],
+      "plan": "Black keeps the ...Ng4 idea alive and the h-pawn supports it. Play ...Ng4 or ...h4, and attack before White castles safely."
+    },
+    {
+      "id": "against-3-bc4",
+      "name": "Against 3.Bc4",
+      "chapter": "Other 3rd moves",
+      "free": false,
+      "idea": "Take on e4 and break with ...f6.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nxe4",
+          "note": "Take the pawn. The fork trick works because ...d5 is coming."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nxc3",
+          "note": "Take the knight. After dxc3 Black plays ...f6 to hold e5 and stays a pawn up."
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "f6",
+          "note": "Covers e5 and g5. Black is solid and a pawn up for now."
+        }
+      ],
+      "plan": "Black is a pawn up and ...f6 covers e5 and g5. Answer Nh4 with ...g6, play ...Qe7 and ...c6, and keep the knight out of f5."
+    },
+    {
+      "id": "against-3-d4",
+      "name": "Against 3.d4",
+      "chapter": "Other 3rd moves",
+      "free": false,
+      "idea": "The Steinitz Petrov: ...Nxe4 and ...d5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nxe4",
+          "note": "Counter-attack."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "d5",
+          "note": "Supports the e4-knight. This is the solid main line of the Petrov against 3.d4."
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nd7",
+          "note": "Challenges the strong e5-knight."
+        },
+        {
+          "san": "Nxd7"
+        },
+        {
+          "san": "Bxd7",
+          "note": "Recapture. Black has a solid, active position."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bd6",
+          "note": "Black has a sound position."
+        }
+      ],
+      "plan": "Equal and active. Castle with ...O-O, then bring the queen to h4 with ...Qh4."
+    },
+    {
       "id": "the-bg5-trap",
       "name": "The Bg5 trap",
       "chapter": "Traps",
@@ -97,7 +245,8 @@
       "trap": {
         "type": "set",
         "at": 10
-      }
+      },
+      "plan": "Checkmate. The pattern: ...Bxf2+ drives the king to e2, and ...Bg4 mates because White's own pieces block the escape squares."
     },
     {
       "id": "the-5-e5-trap",
@@ -172,152 +321,8 @@
         "type": "set",
         "at": 8,
         "gain": 3
-      }
-    },
-    {
-      "id": "main-line-5-d3-bc5-6-be2",
-      "name": "Main line: 5.d3 Bc5 6.Be2",
-      "chapter": "Main lines",
-      "free": true,
-      "idea": "Against careful play, push ...h5 and look for ...Ng4.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "Nxe5"
-        },
-        {
-          "san": "Nc6"
-        },
-        {
-          "san": "Nxc6"
-        },
-        {
-          "san": "dxc6"
-        },
-        {
-          "san": "d3"
-        },
-        {
-          "san": "Bc5"
-        },
-        {
-          "san": "Be2",
-          "note": "White covers g4."
-        },
-        {
-          "san": "h5",
-          "note": "Black prepares ...Ng4, with the h-pawn supporting the knight. White must stay accurate."
-        }
-      ]
-    },
-    {
-      "id": "against-3-bc4",
-      "name": "Against 3.Bc4",
-      "chapter": "Other 3rd moves",
-      "free": false,
-      "idea": "Take on e4 and break with ...f6.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "Bc4"
-        },
-        {
-          "san": "Nxe4",
-          "note": "Take the pawn. The fork trick works because ...d5 is coming."
-        },
-        {
-          "san": "Nc3"
-        },
-        {
-          "san": "Nxc3",
-          "note": "Take the knight. After dxc3 Black plays ...f6 to hold e5 and stays a pawn up."
-        },
-        {
-          "san": "dxc3"
-        },
-        {
-          "san": "f6",
-          "note": "Covers e5 and g5. Black is solid and a pawn up for now."
-        }
-      ]
-    },
-    {
-      "id": "against-3-d4",
-      "name": "Against 3.d4",
-      "chapter": "Other 3rd moves",
-      "free": false,
-      "idea": "The Steinitz Petrov: ...Nxe4 and ...d5.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "d4"
-        },
-        {
-          "san": "Nxe4",
-          "note": "Counter-attack."
-        },
-        {
-          "san": "Bd3"
-        },
-        {
-          "san": "d5",
-          "note": "Supports the e4-knight. This is the solid main line of the Petrov against 3.d4."
-        },
-        {
-          "san": "Nxe5"
-        },
-        {
-          "san": "Nd7",
-          "note": "Challenges the strong e5-knight."
-        },
-        {
-          "san": "Nxd7"
-        },
-        {
-          "san": "Bxd7",
-          "note": "Recapture. Black has a solid, active position."
-        },
-        {
-          "san": "O-O"
-        },
-        {
-          "san": "Bd6",
-          "note": "Black has a sound position."
-        }
-      ]
+      },
+      "plan": "Black has won the queen for a bishop. Keep it safe, castle long with ...O-O-O, and trade pieces."
     }
   ]
 }

@@ -49,7 +49,7 @@ for (const f of files) {
     if (!l.id || !/^[a-z0-9-]+$/.test(l.id)) err(file, `line "${l.name}" needs a kebab-case id`);
     if (ids.has(l.id)) err(file, `duplicate line id "${l.id}"`);
     ids.add(l.id);
-    if (!l.name || !l.idea || !l.chapter) err(file, `line "${l.id}" needs name, chapter and idea`);
+    if (!l.name || !l.idea || !l.chapter || !l.plan) err(file, `line "${l.id}" needs name, chapter, idea and plan`);
     if (l.trap && !['set', 'avoid'].includes(l.trap.type)) err(file, `line "${l.id}": trap.type must be "set" or "avoid"`);
   }
   const b = buildOpening(o);

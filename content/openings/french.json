@@ -78,7 +78,86 @@
           "san": "Na5",
           "note": "The knight aims at b3, a hole created by White's a3."
         }
-      ]
+      ],
+      "plan": "The ...c4 chain locks White's queenside and the knight eyes b3. Play ...Bd7, ...Ne7 and ...Nc6, then break with ...f6 to attack the e5-pawn."
+    },
+    {
+      "id": "winawer-7-nf3",
+      "name": "Winawer: 7.Nf3",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "The positional main line. Black pins c3, develops and locks the queenside with ...c4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Bxc3+"
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Ne7"
+        },
+        {
+          "san": "Nf3",
+          "note": "White develops instead of grabbing the g7-pawn."
+        },
+        {
+          "san": "Qa5",
+          "note": "Pins the c3-pawn and eyes a3."
+        },
+        {
+          "san": "Bd2",
+          "note": "Protects c3 and frees the queen."
+        },
+        {
+          "san": "Nbc6",
+          "note": "Develops and adds pressure to d4."
+        },
+        {
+          "san": "Be2",
+          "note": "Develops and prepares to castle."
+        },
+        {
+          "san": "Bd7",
+          "note": "Connects the pieces and prepares ...c4 or castling."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "c4",
+          "note": "Locks the queenside. Black’s pieces are safe on the light squares and White’s bishops have fewer targets."
+        }
+      ],
+      "plan": "The centre is locked. Play ...f6 to attack the e5-pawn, castle long with ...O-O-O, and use the f-file."
     },
     {
       "id": "advance-6-be2",
@@ -146,7 +225,8 @@
           "san": "Qa5+",
           "note": "Check, gaining time."
         }
-      ]
+      ],
+      "plan": "After Bd2 the queen can stay on a5. Black presses d4 with the f5-knight, ...Bd7 and ...Rc8, and White's a4-knight is offside."
     },
     {
       "id": "winawer-poisoned-pawn",
@@ -235,7 +315,8 @@
       ],
       "reviewed": {
         "Nbc6": "Main-line Poisoned Pawn theory: Black develops before taking on c3. A short search prefers grabbing material at once."
-      }
+      },
+      "plan": "Black plans ...O-O-O and ...dxc3, using the open g-file and pressure on c3. White's king has no safe home either."
     },
     {
       "id": "tarrasch-3-nd2-c5",
@@ -312,7 +393,8 @@
           "san": "a6",
           "note": "Stops Nb5 and Bb5+, and prepares ...b5. Black has a solid position with easy development."
         }
-      ]
+      ],
+      "plan": "Black has a healthy structure and easy development. Play ...Qc7, ...Be7 and ...O-O, then ...b5 and ...Bb7 to use the long diagonal."
     },
     {
       "id": "exchange-variation",
@@ -382,7 +464,8 @@
           "san": "c6",
           "note": "Both sides have a solid centre. Black can aim for ...Qc7 and ...Rae8."
         }
-      ]
+      ],
+      "plan": "Equal and symmetrical. Play ...Qc7 and ...Rfe8, bring the knight to g6 via f8, and trade into a comfortable endgame."
     },
     {
       "id": "kings-indian-attack",
@@ -446,7 +529,8 @@
           "san": "b5",
           "note": "Black's queenside expansion is the right plan against White's kingside play."
         }
-      ]
+      ],
+      "plan": "Keep rolling with ...a5, ...b4 and ...a4, and put the queen on c7 with ...Qc7 to watch e5. White's e5 push is met by ...Nd7."
     },
     {
       "id": "advance-milner-barry-6-bd3",
@@ -512,7 +596,8 @@
             }
           ]
         }
-      ]
+      ],
+      "plan": "If White castles, ...Nxd4 wins the d4-pawn and Black stays solid with ...Ne7 and ...Nc6. Do not grab more pawns than that."
     },
     {
       "id": "winawer-4-a3",
@@ -576,7 +661,8 @@
           "san": "Nbd7",
           "note": "Black develops and keeps the extra pawn for now."
         }
-      ]
+      ],
+      "plan": "Black is a pawn up and White's pawns are broken. Play ...b6 and ...c5 to hit the centre, and keep the king in the centre until it is clear where it is safe."
     },
     {
       "id": "winawer-4-ne2",
@@ -632,84 +718,8 @@
           "san": "O-O",
           "note": "Black has a solid position."
         }
-      ]
-    },
-    {
-      "id": "winawer-7-nf3",
-      "name": "Winawer: 7.Nf3",
-      "chapter": "Main lines",
-      "free": true,
-      "idea": "The positional main line. Black pins c3, develops and locks the queenside with ...c4.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e6"
-        },
-        {
-          "san": "d4"
-        },
-        {
-          "san": "d5"
-        },
-        {
-          "san": "Nc3"
-        },
-        {
-          "san": "Bb4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "c5"
-        },
-        {
-          "san": "a3"
-        },
-        {
-          "san": "Bxc3+"
-        },
-        {
-          "san": "bxc3"
-        },
-        {
-          "san": "Ne7"
-        },
-        {
-          "san": "Nf3",
-          "note": "White develops instead of grabbing the g7-pawn."
-        },
-        {
-          "san": "Qa5",
-          "note": "Pins the c3-pawn and eyes a3."
-        },
-        {
-          "san": "Bd2",
-          "note": "Protects c3 and frees the queen."
-        },
-        {
-          "san": "Nbc6",
-          "note": "Develops and adds pressure to d4."
-        },
-        {
-          "san": "Be2",
-          "note": "Develops and prepares to castle."
-        },
-        {
-          "san": "Bd7",
-          "note": "Connects the pieces and prepares ...c4 or castling."
-        },
-        {
-          "san": "O-O",
-          "note": "White castles."
-        },
-        {
-          "san": "c4",
-          "note": "Locks the queenside. Black’s pieces are safe on the light squares and White’s bishops have fewer targets."
-        }
-      ]
+      ],
+      "plan": "Black is solid. Play ...b6 and ...Bb7, and ...c5 to challenge d4. White's knights look active but have no targets."
     },
     {
       "id": "exchange-variation-mainline",
@@ -717,7 +727,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "Play ...Nc6 (or ...Nd7), ...Qd7 and ...Rae8.",
-      "plan": "Equal and easy to play, trade into a pleasant endgame or play for ...c5.",
+      "plan": "Play ...Nc6 (or ...Nd7), ...Qd7 and ...Rae8. Equal and easy to play, trade into a pleasant endgame or play for ...c5.",
       "moves": [
         {
           "san": "e4"
@@ -775,6 +785,633 @@
         }
       ],
       "source": "mainline"
+    },
+    {
+      "id": "advance-4-nf3",
+      "name": "Advance: 4.Nf3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White skips c3. Take on d4 and the centre has no pawn support.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Nf3",
+          "note": "White develops before c3."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop and press d4."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "cxd4",
+          "note": "Take: with no pawn on c3, White must recapture with a piece or give the pawn."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nge7",
+          "note": "The knight heads for g6 or f5."
+        },
+        {
+          "san": "Bf4"
+        },
+        {
+          "san": "Ng6",
+          "note": "Hit the e5-pawn and the f4-bishop."
+        },
+        {
+          "san": "Bg3"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop and prepare to castle."
+        }
+      ],
+      "plan": "White has given up d4. Bring the knight to g6 with ...Ng6 to hit e5, develop with ...Be7 and castle, then break with ...f6."
+    },
+    {
+      "id": "advance-4-dxc5",
+      "name": "Advance: 4.dxc5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White gives up the centre. Win the pawn back with ...Bxc5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "dxc5",
+          "note": "White takes on c5 and gives up the centre."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop. The pawn on c5 can be taken back."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bxc5",
+          "note": "Recapture with an active bishop."
+        }
+      ],
+      "plan": "The e5-pawn is weak without d4 behind it. Play ...Nge7 and ...Ng6, then ...f6 or ...Qc7 to win it."
+    },
+    {
+      "id": "advance-8-b3",
+      "name": "Advance: 6.Be2 cxd4 7.cxd4 Nh6 8.b3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White protects the queenside with b3. The knight lands on f5 and ...Bb4+ breaks White's castling.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Qb6"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "Nh6"
+        },
+        {
+          "san": "b3",
+          "note": "White prepares Bb2."
+        },
+        {
+          "san": "Nf5",
+          "note": "The knight presses d4."
+        },
+        {
+          "san": "Bb2"
+        },
+        {
+          "san": "Bb4+",
+          "note": "Check: White cannot castle easily."
+        },
+        {
+          "san": "Kf1"
+        },
+        {
+          "san": "Be7",
+          "note": "The bishop returns. White's king has lost the right to castle."
+        }
+      ],
+      "plan": "White's king is stuck in the centre. Play ...O-O and ...f6, and keep pressure on d4 with the f5-knight and the queen."
+    },
+    {
+      "id": "winawer-7-h4",
+      "name": "Winawer: 7.h4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White pushes the h-pawn to cramp the kingside. Develop fast and hit the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Bxc3+"
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Ne7"
+        },
+        {
+          "san": "h4",
+          "note": "White gains kingside space."
+        },
+        {
+          "san": "Nbc6",
+          "note": "Develop and press d4."
+        },
+        {
+          "san": "h5"
+        },
+        {
+          "san": "Qa5",
+          "note": "The queen hits c3 and pins it."
+        },
+        {
+          "san": "Bd2"
+        },
+        {
+          "san": "Bd7",
+          "note": "Develop and prepare ...c4 and long castling."
+        }
+      ],
+      "plan": "Black's play is on the queenside and in the centre. Play ...Bd7, ...c4 and ...O-O-O, and use the a5-queen against c3."
+    },
+    {
+      "id": "winawer-7-a4",
+      "name": "Winawer: 7.a4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White prepares Ba3. Develop calmly and break with ...f6.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Bxc3+"
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Ne7"
+        },
+        {
+          "san": "a4",
+          "note": "White plans Ba3."
+        },
+        {
+          "san": "Nbc6",
+          "note": "Develop."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bd7",
+          "note": "Develop and connect the rooks."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "Qc7",
+          "note": "The queen watches e5."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "f6",
+          "note": "Strike at the e5-pawn."
+        }
+      ],
+      "plan": "Play ...f6 to attack the e5-pawn, and castle short. The c4-square and White's doubled c-pawns are long-term targets."
+    },
+    {
+      "id": "tarrasch-4-ngf3",
+      "name": "Tarrasch: 4.Ngf3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops before exchanging. ...Nc6 and ...Qd6 reach the main line.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Ngf3",
+          "note": "White develops before taking on d5."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop and press d4."
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5",
+          "note": "Recapture with the queen: no isolated pawn."
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Qd6",
+          "note": "The queen steps back and keeps an eye on d4."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop."
+        }
+      ],
+      "plan": "The same as the main Tarrasch: Black has a healthy structure. Play ...Be7 and ...O-O, then ...b6 and ...Bb7."
+    },
+    {
+      "id": "tarrasch-5-dxc5",
+      "name": "Tarrasch: 5.dxc5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White trades on c5. Take back with the bishop and develop.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "dxc5",
+          "note": "White exchanges in the centre."
+        },
+        {
+          "san": "Bxc5",
+          "note": "Recapture with a good bishop."
+        },
+        {
+          "san": "Ngf3"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop. Black is comfortable."
+        }
+      ],
+      "plan": "Black is active and equal. Castle, play ...Nc6 and ...b6 with ...Bb7, and use the open d-file."
+    },
+    {
+      "id": "exchange-4-c4",
+      "name": "Exchange: 4.c4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays for an isolated pawn. Pin with ...Bb4 and develop.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "c4",
+          "note": "White hits d5."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop and support d5."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Bb4",
+          "note": "Pin the knight."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "dxc4",
+          "note": "Take: White's d4-pawn becomes isolated."
+        },
+        {
+          "san": "Bxc4"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develop."
+        }
+      ],
+      "plan": "White's d4-pawn can become isolated. Play ...dxc4 at the right moment, ...Nc6 and ...Bg4, and blockade d5."
+    },
+    {
+      "id": "kia-8-e5",
+      "name": "King's Indian Attack: 8.e5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White grabs space. ...Nd7 and ...b5 start the queenside race.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nd2"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Ngf3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "e5",
+          "note": "White kicks the knight."
+        },
+        {
+          "san": "Nd7",
+          "note": "The knight goes to d7, ready for ...b5 and ...Qc7."
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "b5",
+          "note": "Start the queenside race."
+        }
+      ],
+      "plan": "Roll the queenside pawns with ...a5, ...b4 and ...a4. White attacks with h4 and Nf1; keep ...Nd7 ready to defend f6."
+    },
+    {
+      "id": "two-knights-2-nf3-3-nc3",
+      "name": "2.Nf3 d5 3.Nc3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops instead of d4. ...Nf6 and ...c5 take the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5",
+          "note": "Strike the centre as always."
+        },
+        {
+          "san": "Nc3",
+          "note": "White develops both knights."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop and hit e4."
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nfd7",
+          "note": "The knight drops back to d7, ready for ...c5."
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "c5",
+          "note": "Strike the centre."
+        },
+        {
+          "san": "dxc5"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop: the c5-pawn will fall."
+        }
+      ],
+      "plan": "Black has a good French. Play ...Nc6, ...Qc7 and ...Bxc5 or ...Nxc5, and push ...d4 to gain space."
     }
   ]
 }

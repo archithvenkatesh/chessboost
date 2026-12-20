@@ -21,6 +21,9 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 | Add lines from a text file | `npm run add-lines -- content/drafts/<file>.txt` then `--write` (format in the script header) |
 | Add notes to existing moves | `npm run add-notes -- <file>.txt --write` |
 | Re-pick free lines (6 to 8 per course) | `npm run free-lines -- --write` |
+| Set line plans and see their arrows | `npm run add-plans -- content/drafts/<file>.txt` then `--write` |
+| Put lines in chapter order | `npm run order-lines` |
+| Engine-check only some lines | `node scripts/engine-check.mjs <course> --lines id,id` |
 | Import Sai's Mainline lines | `node scripts/import-mainline.mjs /path/to/mainline --write` |
 | Regenerate the full line list | `npm run index` (writes `docs/LINES.md`; CI fails if it is stale) |
 

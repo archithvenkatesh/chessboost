@@ -115,7 +115,8 @@
           "san": "Be3",
           "note": "White has active pieces and the d5-square as compensation for the pawn."
         }
-      ]
+      ],
+      "plan": "Play Rac1 and a3, then Bb3 or Nd5 when the moment comes. Black is solid but cramped, and the d5-square is yours."
     },
     {
       "id": "declined-3-nf6",
@@ -176,13 +177,14 @@
           "san": "Bb5",
           "note": "Pins the c6-knight and keeps pressure on e5."
         }
-      ]
+      ],
+      "plan": "An Alapin-type position. Castle with O-O, then Nc3 and Re1, and keep the e5-pawn or trade it for active pieces."
     },
     {
       "id": "declined-3-d3",
       "name": "Declined: 3...d3",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Black returns the pawn. Take it and gain space with c4.",
       "moves": [
         {
@@ -215,7 +217,246 @@
           "san": "c4",
           "note": "A Maróczy-style bind: White controls d5."
         }
-      ]
+      ],
+      "plan": "White has a Maróczy-style bind. Play Nc3, Nf3 and O-O, and keep control of d5."
+    },
+    {
+      "id": "siberian-6-a6",
+      "name": "6...a6",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "Black stops Nb5. Castle and pin with Bg5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "a6",
+          "note": "Black stops Nb5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the knight."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Qe2",
+          "note": "Prepare Rfd1."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Rfd1",
+          "note": "The rook takes the d-file."
+        }
+      ],
+      "plan": "White has the lead in development. Play Qe2 and Rfd1, and look for Nd5 or e5 to open lines."
+    },
+    {
+      "id": "morra-5-e6",
+      "name": "5...e6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black plays ...e6 and ...a6. Castle and pin the e7-knight with Bg5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6",
+          "note": "Black plays ...e6 before ...d6."
+        },
+        {
+          "san": "Bc4",
+          "note": "Develop and aim at e6."
+        },
+        {
+          "san": "a6"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Nge7"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the knight."
+        }
+      ],
+      "plan": "White has the lead in development. Play Qe2 and Rfd1, and use the d-file against d6."
+    },
+    {
+      "id": "morra-4-d6",
+      "name": "4...d6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black plays ...d6 first. Bc4, Nf3 and the main line.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "d6",
+          "note": "Black plays ...d6 first."
+        },
+        {
+          "san": "Bc4",
+          "note": "Develop."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nf3",
+          "note": "This is the main line."
+        }
+      ],
+      "plan": "This is the main line. Castle, play Qe2 and Rd1, and look for Nd5 or e5."
+    },
+    {
+      "id": "morra-3-d5",
+      "name": "3...d5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black hits the centre. Take on d5 and recapture on d4 for a c3-Sicilian.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "d5",
+          "note": "Black strikes at once."
+        },
+        {
+          "san": "exd5",
+          "note": "Take."
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "cxd4",
+          "note": "Recapture."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop."
+        },
+        {
+          "san": "Bg4"
+        },
+        {
+          "san": "Nc3",
+          "note": "Gain a tempo on the queen."
+        },
+        {
+          "san": "Qd7"
+        },
+        {
+          "san": "Be2",
+          "note": "Develop."
+        }
+      ],
+      "plan": "White has an isolated pawn but active pieces. Play Nc3, Be2 and O-O, and push d5 when it works."
     }
   ]
 }

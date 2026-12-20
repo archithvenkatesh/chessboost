@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "A Queen’s Gambit Accepted structure where you keep d2–d4 in reserve.",
-      "plan": "Qe2, Nc3 and Rd1 build pressure in the centre.",
+      "plan": "A Queen’s Gambit Accepted structure where you keep d2–d4 in reserve. Qe2, Nc3 and Rd1 build pressure in the centre.",
       "moves": [
         {
           "san": "Nf3",
@@ -92,7 +92,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "You gain time chasing Black’s queen.",
-      "plan": "Be2, O-O and the f4 break give you a pleasant, active position.",
+      "plan": "You gain time chasing Black’s queen. Be2, O-O and the f4 break give you a pleasant, active position.",
       "moves": [
         {
           "san": "Nf3"
@@ -155,7 +155,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "A flexible Catalan-like position.",
-      "plan": "Nc3, Qe2 and Rd1, or cxd5 and d4 to create an isolated pawn for Black.",
+      "plan": "A flexible Catalan-like position. Nc3, Qe2 and Rd1, or cxd5 and d4 to create an isolated pawn for Black.",
       "moves": [
         {
           "san": "Nf3"
@@ -216,7 +216,7 @@
       "id": "2-c6-vs-the-slav-setup",
       "name": "2...c6: vs the Slav setup",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Play d3, Nbd2 and Re1, then e2–e4 at the right moment to challenge Black’s centre.",
       "plan": "Play d3, Nbd2 and Re1, then e2–e4 at the right moment to challenge Black’s centre.",
       "moves": [
@@ -272,7 +272,7 @@
       "id": "1-nf6-vs-king-s-indian-setups",
       "name": "1...Nf6: vs King’s Indian setups",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Rb1, a3 and b4–b5 open the queenside, where your g2 bishop and c4 pawn support the attack.",
       "plan": "Rb1, a3 and b4–b5 open the queenside, where your g2 bishop and c4 pawn support the attack.",
       "moves": [
@@ -323,6 +323,330 @@
         }
       ],
       "source": "mainline"
+    },
+    {
+      "id": "reti-2-nf6",
+      "name": "1...d5 2.c4 Nf6",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "Black ignores the pressure. Take on d5 and fianchetto.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "cxd5",
+          "note": "Take."
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Bg2",
+          "note": "Long diagonal."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "White has a lead in development. Play Nc3 and d4 for the centre, or b3 and Bb2."
+    },
+    {
+      "id": "reti-2-c5",
+      "name": "1...d5 2.c4 c5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black copies. Take on d5 and develop with tempo.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Black copies."
+        },
+        {
+          "san": "cxd5",
+          "note": "Take."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop."
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "e4",
+          "note": "Kick the knight."
+        }
+      ],
+      "plan": "White leads in development. Play g3, Bg2 and O-O, and use the open centre."
+    },
+    {
+      "id": "reti-6-b6",
+      "name": "2...e6: 6...b6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black fianchettoes too. Bb2, e3 and Nc3 keep the squeeze.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "b3"
+        },
+        {
+          "san": "b6",
+          "note": "Black fianchettoes too."
+        },
+        {
+          "san": "Bb2",
+          "note": "Long diagonal."
+        },
+        {
+          "san": "Bb7"
+        },
+        {
+          "san": "e3",
+          "note": "Solid."
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Play Qe2, Rd1 and d4, or cxd5 and d4 to fix a target. The b2-bishop is the key piece."
+    },
+    {
+      "id": "reti-4-dxc4",
+      "name": "2...e6: 4...dxc4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black takes on c4. Qa4+ wins it back.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "dxc4",
+          "note": "Black takes the pawn."
+        },
+        {
+          "san": "Qa4+",
+          "note": "Check: the pawn will come back."
+        },
+        {
+          "san": "Nbd7"
+        },
+        {
+          "san": "Qxc4",
+          "note": "Regain it."
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "White is comfortable. Castle, play Nc3 and d4, and use the g2-bishop."
+    },
+    {
+      "id": "reti-1-c5",
+      "name": "vs 1...c5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "An English by transposition. c4 and g3.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c5",
+          "note": "Black plays a Sicilian-style move."
+        },
+        {
+          "san": "c4",
+          "note": "An English structure."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Bg2",
+          "note": "Long diagonal."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "Play Nc3, Bg2 and O-O, then d4 or a3 and b4."
+    },
+    {
+      "id": "reti-1-f5",
+      "name": "vs 1...f5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The Dutch. Fianchetto and c4.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "f5",
+          "note": "The Dutch."
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bg2",
+          "note": "Long diagonal."
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "c4",
+          "note": "Take space."
+        }
+      ],
+      "plan": "White's g2-bishop is strong. Play Nc3 and d4, and look for the e4 break."
+    },
+    {
+      "id": "reti-1-nf6-2-e6",
+      "name": "vs 1...Nf6 2.c4 e6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black prepares ...d5. g3 and Bg2 reach the double fianchetto line.",
+      "moves": [
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6",
+          "note": "Black prepares ...d5."
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bg2"
+        }
+      ],
+      "plan": "The double fianchetto squeeze: b3 and Bb2, then Nc3 or e3."
     }
   ]
 }

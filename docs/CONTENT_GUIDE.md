@@ -100,6 +100,20 @@ e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 {Opponent note.} d3 {Why we play this.} [=O-O]
 
 Every student move needs a note, one to three sentences on why it is played. `npm run stats` shows the count per course; it should stay at zero.
 
+### The plan ("What's next")
+
+Every line needs a `plan`: two or three sentences on what to aim for after the last move. The trainer and the course page show it as points when the line ends, and draw the moves it names as arrows (green for the student's ideas, red for one opponent idea to watch for). A move becomes an arrow only when it is legal in the final position, so the arrows are always real moves. To be read as a move it must be written as one:
+
+- piece moves and captures: `Nf5`, `Rfe1`, `Bxf4`, `O-O`, `...Qb6` (Black's moves take the dots);
+- pawn levers with the start square: `d3–d4`, `b2–b4`;
+- a bare pawn move such as `d4` only after *play, push, with, then, and, or*, a comma, and not before *square, outpost, pawn, file*.
+
+So write "the d5 outpost" for a square and "then d4" or "d3–d4" for a move. `npm run add-plans -- file.txt` sets plans from `line-id | plan` rows and prints the arrows each one draws; reword a plan when an arrow is wrong. A capture written with `x` must really capture.
+
+### Line order
+
+Lines are shown in file order, and `npm run check` keeps that order: Main lines first, then named chapters (for example Anti-Sicilians), then Sidelines, then Traps. `npm run order-lines` fixes it after adding lines. Ids never change, so progress is safe.
+
 ## Engine-reviewed choices
 
 When the engine check flags a move that is right anyway (a sacrifice, or a practical choice over a messier engine line), record why on the line, so the next reviewer does not "fix" it:

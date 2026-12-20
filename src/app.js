@@ -4,6 +4,7 @@
  */
 import * as store from './core/store.js';
 import { isDue, isStrong } from './core/srs.js';
+import { planSession } from './core/session.js';
 
 export const ctx = {
   catalog: null,     // { built, byId, books } from core/catalog.js
@@ -78,6 +79,12 @@ export const go = hash => { if (location.hash === hash) window.dispatchEvent(new
 let paywallFn = () => {};
 export const setPaywall = fn => { paywallFn = fn; };
 export const paywall = reason => paywallFn(reason);
+
+/** Trains a set of lines of one opening in random order, each from memory. */
+export function startMix(built, lineIdx) {
+  const o = built.opening;
+  startSession({ title: `${o.name}: mixed training`, back: `#opening-${o.id}`, mode: 'drill', lines: lineIdx, rounds: planSession({ built, lineIdx, mode: 'drill' }) });
+}
 
 /** Starts a training session from any view. rounds: [{ built, lines, mode, spar?, startFen? }] */
 export function startSession(plan) {

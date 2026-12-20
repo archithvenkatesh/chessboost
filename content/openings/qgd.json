@@ -136,13 +136,239 @@
           "san": "Ra7",
           "note": "Black's rook defends along the second rank."
         }
-      ]
+      ],
+      "plan": "The rook on a7 can swing along the seventh rank. Keep the hanging pawns with ...Nd7 and ...Rb7, and push ...c4 or ...d4 when it frees the position."
+    },
+    {
+      "id": "orthodox-the-tartakower",
+      "name": "Orthodox: the Tartakower",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Play ...c5 to free your game, or ...Re8, ...c6 and ...Nd7.",
+      "plan": "Play ...c5 to free your game, or ...Re8, ...c6 and ...Nd7. The bishop pair and solid structure make you comfortable.",
+      "moves": [
+        {
+          "san": "d4",
+          "note": "White takes the centre."
+        },
+        {
+          "san": "d5",
+          "note": "Claim your share."
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop and support d5."
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "h6"
+        },
+        {
+          "san": "Bh4"
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "Bb7",
+          "note": "Your “bad” bishop gets a good diagonal."
+        },
+        {
+          "san": "Bxf6"
+        },
+        {
+          "san": "Bxf6",
+          "note": "Recapture with the bishop; you have the bishop pair."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "exd5",
+          "note": "A solid structure; ...c5 is your main break."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "exchange-variation-mainline",
+      "name": "Exchange Variation",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Defend against the minority attack with ...a5 or ...Ne4, and look for ...Ne4 and ...f5 kingside play.",
+      "plan": "Defend against the minority attack with ...a5 or ...Ne4, and look for ...Ne4 and ...f5 kingside play. White’s e4 break is met by ...dxe4.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "cxd5",
+          "note": "The Exchange: White fixes the structure."
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "Be7",
+          "note": "Unpin."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Nbd7"
+        },
+        {
+          "san": "Nge2"
+        },
+        {
+          "san": "Re8",
+          "note": "Take the e-file."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "c6",
+          "note": "Secure d5."
+        },
+        {
+          "san": "Qc2"
+        },
+        {
+          "san": "Nf8",
+          "note": "The knight heads for g6 or e6, defending the kingside."
+        }
+      ],
+      "source": "mainline"
+    },
+    {
+      "id": "5-bf4-line",
+      "name": "5.Bf4 line",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Play ...Re8, ...e5 and ...d4 to activate your pieces.",
+      "plan": "Play ...Re8, ...e5 and ...d4 to activate your pieces. You have an isolated pawn but very active play.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop."
+        },
+        {
+          "san": "Bf4",
+          "note": "White puts the bishop on f4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "dxc5"
+        },
+        {
+          "san": "Bxc5",
+          "note": "Recapture."
+        },
+        {
+          "san": "Qc2"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop."
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Qa5"
+        }
+      ],
+      "source": "mainline"
     },
     {
       "id": "exchange-variation",
       "name": "Exchange Variation",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Counter the minority attack.",
       "moves": [
         {
@@ -222,13 +448,14 @@
           "san": "Nf8",
           "note": "The knight heads for g6 or e6."
         }
-      ]
+      ],
+      "plan": "The knight goes to g6 or e6. Meet the minority attack with ...a5, and look for ...Ne4 with ...f5 on the kingside."
     },
     {
       "id": "catalan",
       "name": "Catalan",
       "chapter": "Sidelines",
-      "free": false,
+      "free": true,
       "idea": "Take on c4 and develop the queenside.",
       "moves": [
         {
@@ -293,7 +520,8 @@
           "san": "Bb7",
           "note": "Black has completed development and controls the long diagonal."
         }
-      ]
+      ],
+      "plan": "Black has queenside space. Play ...Nbd7 and ...c5 to free the game. White aims for a4 and Bg5."
     },
     {
       "id": "against-the-london",
@@ -357,7 +585,8 @@
           "san": "b6",
           "note": "Prepares ...Bb7, the best diagonal for the light-squared bishop."
         }
-      ]
+      ],
+      "plan": "Play ...Bb7 and ...Qc7, and meet Ne5 with ...Nd7. The ...c4 push gains queenside space."
     },
     {
       "id": "against-5-bf4",
@@ -425,23 +654,21 @@
           "san": "Qa5",
           "note": "Pins the c3-knight."
         }
-      ]
+      ],
+      "plan": "Black's pieces are active. Play ...Rd8 and ...Bd7, and free the position with ...dxc4 or ...Ne4. An isolated pawn after ...dxc4 is no worry with this much activity."
     },
     {
-      "id": "orthodox-the-tartakower",
-      "name": "Orthodox: the Tartakower",
-      "chapter": "Main lines",
-      "free": true,
-      "idea": "Play ...c5 to free your game, or ...Re8, ...c6 and ...Nd7.",
-      "plan": "The bishop pair and solid structure make you comfortable.",
+      "id": "tartakower-8-bd3",
+      "name": "Tartakower: 8.Bd3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White develops before taking on d5. ...Bb7 and ...Nbd7 complete development.",
       "moves": [
         {
-          "san": "d4",
-          "note": "White takes the centre."
+          "san": "d4"
         },
         {
-          "san": "d5",
-          "note": "Claim your share."
+          "san": "d5"
         },
         {
           "san": "c4"
@@ -453,8 +680,7 @@
           "san": "Nc3"
         },
         {
-          "san": "Nf6",
-          "note": "Develop and support d5."
+          "san": "Nf6"
         },
         {
           "san": "Bg5"
@@ -466,8 +692,7 @@
           "san": "e3"
         },
         {
-          "san": "O-O",
-          "note": "Castle."
+          "san": "O-O"
         },
         {
           "san": "Nf3"
@@ -482,36 +707,36 @@
           "san": "b6"
         },
         {
-          "san": "Be2"
+          "san": "Bd3",
+          "note": "White develops the bishop."
         },
         {
           "san": "Bb7",
-          "note": "Your “bad” bishop gets a good diagonal."
+          "note": "The bishop eyes e4."
         },
         {
-          "san": "Bxf6"
+          "san": "O-O"
         },
         {
-          "san": "Bxf6",
-          "note": "Recapture with the bishop; you have the bishop pair."
+          "san": "Nbd7",
+          "note": "Develop."
         },
         {
-          "san": "cxd5"
+          "san": "Qe2"
         },
         {
-          "san": "exd5",
-          "note": "A solid structure; ...c5 is your main break."
+          "san": "c5",
+          "note": "Free the game."
         }
       ],
-      "source": "mainline"
+      "plan": "Black plays ...c5 or ...Ne4 to free the game. The b7-bishop and pressure on e4 are Black's assets."
     },
     {
-      "id": "exchange-variation-mainline",
-      "name": "Exchange Variation",
-      "chapter": "Main lines",
-      "free": true,
-      "idea": "Defend against the minority attack with ...a5 or ...Ne4, and look for ...Ne4 and ...f5 kingside play.",
-      "plan": "White’s e4 break is met by ...dxe4.",
+      "id": "tartakower-8-rc1",
+      "name": "Tartakower: 8.Rc1",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White puts the rook on the c-file. Take on c4 and play ...c5.",
       "moves": [
         {
           "san": "d4"
@@ -532,18 +757,99 @@
           "san": "Nf6"
         },
         {
-          "san": "cxd5",
-          "note": "The Exchange: White fixes the structure."
+          "san": "Bg5"
         },
         {
-          "san": "exd5"
+          "san": "Be7"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "h6"
+        },
+        {
+          "san": "Bh4"
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "Rc1",
+          "note": "White prepares to put pressure on c-file."
+        },
+        {
+          "san": "Bb7",
+          "note": "Develop."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "dxc4",
+          "note": "Take while White's bishop is on e2."
+        },
+        {
+          "san": "Bxc4"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develop."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "c5",
+          "note": "Free the game."
+        }
+      ],
+      "plan": "Black is equal. Play ...Rc8 and ...Qe8, and use the b7-bishop on the long diagonal."
+    },
+    {
+      "id": "qgd-5-bxf6",
+      "name": "QGD: 5.Bxf6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White gives up the bishop at once. ...Bxf6, ...Nd7 and ...c6 give a solid game.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
         },
         {
           "san": "Bg5"
         },
         {
-          "san": "Be7",
-          "note": "Unpin."
+          "san": "Be7"
+        },
+        {
+          "san": "Bxf6",
+          "note": "White trades the bishop at once."
+        },
+        {
+          "san": "Bxf6",
+          "note": "Recapture: you have the bishop pair."
         },
         {
           "san": "e3"
@@ -553,42 +859,28 @@
           "note": "Castle."
         },
         {
-          "san": "Bd3"
+          "san": "Nf3"
         },
         {
-          "san": "Nbd7"
+          "san": "Nd7",
+          "note": "Develop."
         },
         {
-          "san": "Nge2"
-        },
-        {
-          "san": "Re8",
-          "note": "Take the e-file."
-        },
-        {
-          "san": "O-O"
+          "san": "Rc1"
         },
         {
           "san": "c6",
-          "note": "Secure d5."
-        },
-        {
-          "san": "Qc2"
-        },
-        {
-          "san": "Nf8",
-          "note": "The knight heads for g6 or e6, defending the kingside."
+          "note": "Solid."
         }
       ],
-      "source": "mainline"
+      "plan": "Black has the bishop pair. Play ...dxc4 and ...e5, or ...b6 and ...Bb7, to open the position for the bishops."
     },
     {
-      "id": "5-bf4-line",
-      "name": "5.Bf4 line",
-      "chapter": "Main lines",
-      "free": true,
-      "idea": "Play ...Re8, ...e5 and ...d4 to activate your pieces.",
-      "plan": "You have an isolated pawn but very active play.",
+      "id": "qgd-4-nf3-move-order",
+      "name": "QGD: 4.Nf3 Be7 5.Bg5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays Nf3 before Bg5. The same setup reaches the main line.",
       "moves": [
         {
           "san": "d4"
@@ -612,12 +904,11 @@
           "san": "Nf3"
         },
         {
-          "san": "Be7",
-          "note": "Develop."
+          "san": "Be7"
         },
         {
-          "san": "Bf4",
-          "note": "White puts the bishop on f4."
+          "san": "Bg5",
+          "note": "White transposes."
         },
         {
           "san": "O-O",
@@ -627,30 +918,150 @@
           "san": "e3"
         },
         {
-          "san": "c5"
+          "san": "h6"
+        }
+      ],
+      "plan": "This is the main line. Play ...b6 for the Tartakower or ...Ne4 for the Lasker."
+    },
+    {
+      "id": "exchange-8-qc2",
+      "name": "Exchange: 8.Qc2",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays Qc2 first. ...Re8, ...c6 and ...Nf8 reach the main line.",
+      "moves": [
+        {
+          "san": "d4"
         },
         {
-          "san": "dxc5"
+          "san": "d5"
         },
         {
-          "san": "Bxc5",
-          "note": "Recapture."
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Nbd7"
+        },
+        {
+          "san": "Qc2",
+          "note": "White plays Qc2 first."
+        },
+        {
+          "san": "Re8",
+          "note": "Take the e-file."
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c6",
+          "note": "Secure d5."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nf8"
+        }
+      ],
+      "plan": "The minority attack is coming. Meet it with ...a5, and look for ...Ne4 and ...f5 on the kingside."
+    },
+    {
+      "id": "catalan-8-a4",
+      "name": "Catalan: 8.a4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White stops ...b5. ...Bd7 and ...Bc6 give the bishop a fine diagonal.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "g3"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "dxc4"
         },
         {
           "san": "Qc2"
         },
         {
-          "san": "Nc6",
-          "note": "Develop."
+          "san": "a6"
         },
         {
-          "san": "a3"
+          "san": "a4",
+          "note": "White stops ...b5."
         },
         {
-          "san": "Qa5"
+          "san": "Bd7",
+          "note": "The bishop heads for c6."
+        },
+        {
+          "san": "Qxc4"
+        },
+        {
+          "san": "Bc6",
+          "note": "The bishop takes the long diagonal."
         }
       ],
-      "source": "mainline"
+      "plan": "The c6-bishop fights the g2-bishop. Play ...Nbd7, ...Bd5 and ...c5 to free the game."
     }
   ]
 }

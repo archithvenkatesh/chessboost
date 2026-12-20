@@ -27,20 +27,21 @@ const match = (b, f, q, starred) => {
 export function homeView(root) {
   const s = store.get(), v = ctx.openingsView;
   const all = ctx.catalog.built.slice().sort((a, b) => a.opening.popularity - b.opening.popularity);
-  const lines = all.reduce((a, b) => a + b.opening.lines.length, 0), free = all.reduce((a, b) => a + b.opening.lines.filter(l => l.free).length, 0);
   const started = startedOpenings(), due = dueLines();
   const starred = new Set(s.starred || []);
   if (!FILTERS.some(([k]) => k === v.filter)) v.filter = 'all';
 
   mount(root, html`<div class="page home">
-    <header class="hero2">
+    <header class="hero2 ${started.length ? 'back' : 'new'}">
       <div>
         <h1 class="h1">${started.length ? 'Pick up where you left off' : 'Learn openings by playing them'}</h1>
-        <p class="lede">${all.length} openings, ${lines} lines, every move explained. ${free} lines are free.</p>
+        <p class="lede">${started.length ? 'Your openings are below. Learn a new line, or train the ones you know from memory.' : 'Choose an opening and play the moves on a real board. Every move is explained, wrong moves are taken back, and lines come back for review until you know them.'}</p>
+        ${started.length ? '' : html`<ol class="steps3"><li><b>1</b>Pick an opening</li><li><b>2</b>Learn it move by move</li><li><b>3</b>Train it from memory</li></ol>`}
       </div>
       <div class="row hero2-cta">
-        ${due.length ? html`<button class="btn primary" data-act="review">${icon('clock', 16)} Review ${plural(due.length, 'line')}</button>` : ''}
-        <a class="btn ${due.length ? '' : 'primary'} cc-btn" href="#games">${chesscomMark()} ${s.profile.chesscom ? 'My Chess.com games' : 'Connect with Chess.com'}</a>
+        ${due.length ? html`<button class="btn primary lg" data-act="review">${icon('clock', 16)} Review ${plural(due.length, 'line')}</button>`
+          : started.length ? '' : html`<button class="btn primary lg" data-act="try">${icon('play', 16)} Try a free lesson</button>`}
+        <a class="btn lg cc-btn" href="#games">${chesscomMark()} ${s.profile.chesscom ? 'My Chess.com games' : 'Analyse my Chess.com games'}</a>
       </div>
     </header>
 
@@ -49,7 +50,7 @@ export function homeView(root) {
       return html`<article class="scard">
         <a href="#opening-${o.id}" class="scard-board">${staticBoard(introFen(b), o.side)}</a>
         <div class="scard-body"><a href="#opening-${o.id}" class="scard-name">${o.name}</a>
-          <div class="meter tight"><div class="bar"><i style="width:${p.learned / p.total * 100}%"></i></div><span>${p.learned}/${p.total}</span></div>
+          <div class="meter tight"><div class="bar"><i style="width:${p.learned / p.total * 100}%"></i></div><span>${p.learned} learned</span></div>
           ${nl >= 0 ? html`<button class="btn sm primary" data-act="learn" data-id="${o.id}" data-li="${nl}">${icon('play', 14)} Next line</button>` : html`<a class="btn sm" href="#opening-${o.id}">Open</a>`}</div>
       </article>`;
     })}</section>` : ''}
@@ -74,6 +75,10 @@ export function homeView(root) {
     const b = ctx.catalog.byId.get(el.dataset.id), li = +el.dataset.li;
     startSession({ title: b.opening.name, back: `#opening-${b.opening.id}`, mode: 'learn', lines: [li], course: { id: b.opening.id, line: li, mode: 'learn' }, rounds: planSession({ built: b, lineIdx: [li], mode: 'learn' }) });
   });
+  on(root, 'click', '[data-act="try"]', () => {
+    const b = ctx.catalog.byId.get('italian');
+    startSession({ title: b.opening.name, back: `#opening-${b.opening.id}`, mode: 'learn', lines: [0], course: { id: 'italian', line: 0, mode: 'learn' }, rounds: planSession({ built: b, lineIdx: [0], mode: 'learn' }) });
+  });
   on(root, 'click', '[data-act="review"]', () => startSession({ title: 'Review', back: '#train', rounds: due.map(d => ({ built: d.built, lines: [d.index], mode: 'drill' })) }));
   draw();
 }
@@ -91,8 +96,8 @@ export function openingCard(b, starred = false) {
       <p class="mono oc-moves">${introMoves(b)}</p>
       <p class="oc-sum">${o.summary}</p>
       <div class="oc-foot">
-        <div class="segs">${o.lines.map(l => html`<i class="${lineStatus(o.id, l)}"></i>`)}</div>
-        <div class="oc-count"><span class="side-badge ${o.side}">${o.side === 'w' ? 'White' : 'Black'}</span><span>${p.total} lines${traps ? ` · ${traps} traps` : ''}</span><span class="${p.learned ? '' : 'free-c'}">${p.learned ? `${p.learned} learned` : `${p.free} free`}</span></div>
+        ${p.learned ? html`<div class="meter tight"><div class="bar"><i style="width:${p.learned / p.total * 100}%"></i></div></div>` : ''}
+        <div class="oc-count"><span class="side-badge ${o.side}">${o.side === 'w' ? 'White' : 'Black'}</span><span class="tag">${o.level}</span>${traps ? html`<span class="tag trapt">${icon('flag', 12)} Traps</span>` : ''}<span class="${p.learned ? '' : 'free-c'}">${p.learned ? `${p.learned} learned` : 'Free to start'}</span></div>
       </div>
     </div></a>`;
 }

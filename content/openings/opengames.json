@@ -99,66 +99,8 @@
           "san": "O-O-O",
           "note": "White castles queenside and plans a kingside pawn storm with h4 and g4."
         }
-      ]
-    },
-    {
-      "id": "petrov-punishing-3-nxe4",
-      "name": "Petrov: punishing 3...Nxe4",
-      "chapter": "Traps",
-      "free": true,
-      "idea": "Qe2 exploits Black’s copycat move.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "Nf6"
-        },
-        {
-          "san": "Nxe5"
-        },
-        {
-          "san": "Nxe4",
-          "note": "Copying White is a mistake."
-        },
-        {
-          "san": "Qe2",
-          "note": "The threat is Qxe4. If Black retreats with ...Nf6??, Nc6+ is a discovered check that wins Black's queen."
-        },
-        {
-          "san": "Qe7",
-          "note": "The only good defence."
-        },
-        {
-          "san": "Qxe4",
-          "note": "Takes the knight. Black wins the piece back with ...d6, because the e5-knight is pinned to White's queen."
-        },
-        {
-          "san": "d6"
-        },
-        {
-          "san": "d4",
-          "note": "Defends the pinned knight."
-        },
-        {
-          "san": "dxe5"
-        },
-        {
-          "san": "dxe5",
-          "note": "White is a pawn up, and Black's queen will have to move again."
-        }
       ],
-      "trap": {
-        "type": "set",
-        "at": 5,
-        "gain": 1
-      }
+      "plan": "White castled long to attack. Push h4 and then g4–g5, and bring the rooks to the centre. Black's king castles into the storm or stays in the middle."
     },
     {
       "id": "philidor-lion-setup",
@@ -220,7 +162,327 @@
           "san": "a4",
           "note": "Stops ...b5, which would gain space and hit the bishop."
         }
-      ]
+      ],
+      "plan": "a4 stops Black's queenside expansion. Now play h3, Ba2 and Be3, keeping the central tension. Black is solid but passive."
+    },
+    {
+      "id": "damiano-punishing-3-fxe5",
+      "name": "Damiano: the king hunt after 3...fxe5",
+      "chapter": "Attacking lines",
+      "free": true,
+      "idea": "Sacrifice on e5 and hunt the king.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "f6",
+          "note": "The Damiano Defence: this weakens Black's king."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Sacrifice the knight."
+        },
+        {
+          "san": "fxe5",
+          "note": "Taking loses."
+        },
+        {
+          "san": "Qh5+"
+        },
+        {
+          "san": "Ke7"
+        },
+        {
+          "san": "Qxe5+",
+          "note": "Check again, picking up a pawn and keeping the king in the open."
+        },
+        {
+          "san": "Kf7"
+        },
+        {
+          "san": "Bc4+",
+          "note": "The king is in the open."
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bxd5+",
+          "note": "Another check. White has three pawns for the knight and a strong attack."
+        },
+        {
+          "san": "Kg6"
+        },
+        {
+          "san": "h4",
+          "note": "Threatens h5 mate."
+        },
+        {
+          "san": "h5"
+        },
+        {
+          "san": "Bxb7",
+          "note": "White wins the rook on a8 with a winning attack."
+        }
+      ],
+      "plan": "White has a crushing attack and extra pawns. Take more with Bxa8, keep the queen near Black's king, and bring the h1-rook in via h3."
+    },
+    {
+      "id": "latvian-gambit",
+      "name": "Latvian Gambit",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "Take on e5, play d4 and Nc4, and develop.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "f5",
+          "note": "The Latvian Gambit: a risky counter-attack."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Grab the centre pawn."
+        },
+        {
+          "san": "Qf6"
+        },
+        {
+          "san": "d4",
+          "note": "Defends the knight with a pawn."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nc4",
+          "note": "The knight retreats to a safe square."
+        },
+        {
+          "san": "fxe4"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and attacks e4."
+        },
+        {
+          "san": "Qg6"
+        },
+        {
+          "san": "f3",
+          "note": "Opens lines and challenges e4. White is clearly better."
+        }
+      ],
+      "plan": "Open the position with fxe4, or take back with the queen after ...exf3, and develop with Bd3 and O-O."
+    },
+    {
+      "id": "damiano-3-qe7",
+      "name": "Damiano: 3...Qe7",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black’s best defence. Retreat and develop.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "f6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Qe7",
+          "note": "Black's best: the queen attacks the e5-knight and will win back the e4-pawn."
+        },
+        {
+          "san": "Nf3",
+          "note": "Retreat the knight."
+        },
+        {
+          "san": "Qxe4+"
+        },
+        {
+          "san": "Be2",
+          "note": "White is ahead in development and Black's queen is exposed."
+        }
+      ],
+      "plan": "White is ahead in development. Castle with O-O, then Re1 and Nc3 with pressure on Black's queen."
+    },
+    {
+      "id": "elephant-gambit-2-d5",
+      "name": "Elephant Gambit: 2...d5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black hits e4 at once. Take on d5: after ...e4, Qe2 hits the e-pawn.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5",
+          "note": "The Elephant Gambit."
+        },
+        {
+          "san": "exd5",
+          "note": "Take."
+        },
+        {
+          "san": "e4"
+        },
+        {
+          "san": "Qe2",
+          "note": "Hit the e4-pawn."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3",
+          "note": "Open the centre."
+        }
+      ],
+      "plan": "White is a pawn up. Play d3 and Nc3, and win the e4-pawn or open the centre."
+    },
+    {
+      "id": "philidor-3-exd4",
+      "name": "Philidor: 3...exd4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black gives up the centre. Recapture and develop with Nc3, Bf4 and Qd2.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "exd4",
+          "note": "Black gives up the centre."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Recapture."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Bf4",
+          "note": "Develop actively."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Qd2",
+          "note": "Prepare long castling."
+        }
+      ],
+      "plan": "White has more space. Castle long and push g4–g5, or castle short and play f4."
+    },
+    {
+      "id": "petrov-punishing-3-nxe4",
+      "name": "Petrov: punishing 3...Nxe4",
+      "chapter": "Traps",
+      "free": true,
+      "idea": "Qe2 exploits Black’s copycat move.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nxe4",
+          "note": "Copying White is a mistake."
+        },
+        {
+          "san": "Qe2",
+          "note": "The threat is Qxe4. If Black retreats with ...Nf6??, Nc6+ is a discovered check that wins Black's queen."
+        },
+        {
+          "san": "Qe7",
+          "note": "The only good defence."
+        },
+        {
+          "san": "Qxe4",
+          "note": "Takes the knight. Black wins the piece back with ...d6, because the e5-knight is pinned to White's queen."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4",
+          "note": "Defends the pinned knight."
+        },
+        {
+          "san": "dxe5"
+        },
+        {
+          "san": "dxe5",
+          "note": "White is a pawn up, and Black's queen will have to move again."
+        }
+      ],
+      "trap": {
+        "type": "set",
+        "at": 5,
+        "gain": 1
+      },
+      "plan": "White is a pawn up. Develop with Nc3, Bf4 and long castling, and use the e5-pawn to cramp Black."
     },
     {
       "id": "philidor-punishing-3-nd7",
@@ -302,61 +564,8 @@
         "type": "set",
         "at": 7,
         "gain": 1
-      }
-    },
-    {
-      "id": "latvian-gambit",
-      "name": "Latvian Gambit",
-      "chapter": "Sidelines",
-      "free": true,
-      "idea": "Take on e5, play d4 and Nc4, and develop.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "f5",
-          "note": "The Latvian Gambit: a risky counter-attack."
-        },
-        {
-          "san": "Nxe5",
-          "note": "Grab the centre pawn."
-        },
-        {
-          "san": "Qf6"
-        },
-        {
-          "san": "d4",
-          "note": "Defends the knight with a pawn."
-        },
-        {
-          "san": "d6"
-        },
-        {
-          "san": "Nc4",
-          "note": "The knight retreats to a safe square."
-        },
-        {
-          "san": "fxe4"
-        },
-        {
-          "san": "Nc3",
-          "note": "Develops and attacks e4."
-        },
-        {
-          "san": "Qg6"
-        },
-        {
-          "san": "f3",
-          "note": "Opens lines and challenges e4. White is clearly better."
-        }
-      ]
+      },
+      "plan": "White is a pawn up in an endgame. Play Nc4 or Nf3, then f3 and Ke2, and attack the e5-pawn."
     },
     {
       "id": "damiano-5-g6-wins-the-rook",
@@ -408,114 +617,8 @@
           "san": "Qxh8",
           "note": "White wins the rook. White has a rook and two pawns for the knight."
         }
-      ]
-    },
-    {
-      "id": "damiano-punishing-3-fxe5",
-      "name": "Damiano: the king hunt after 3...fxe5",
-      "chapter": "Attacking lines",
-      "free": false,
-      "idea": "Sacrifice on e5 and hunt the king.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "f6",
-          "note": "The Damiano Defence: this weakens Black's king."
-        },
-        {
-          "san": "Nxe5",
-          "note": "Sacrifice the knight."
-        },
-        {
-          "san": "fxe5",
-          "note": "Taking loses."
-        },
-        {
-          "san": "Qh5+"
-        },
-        {
-          "san": "Ke7"
-        },
-        {
-          "san": "Qxe5+",
-          "note": "Check again, picking up a pawn and keeping the king in the open."
-        },
-        {
-          "san": "Kf7"
-        },
-        {
-          "san": "Bc4+",
-          "note": "The king is in the open."
-        },
-        {
-          "san": "d5"
-        },
-        {
-          "san": "Bxd5+",
-          "note": "Another check. White has three pawns for the knight and a strong attack."
-        },
-        {
-          "san": "Kg6"
-        },
-        {
-          "san": "h4",
-          "note": "Threatens h5 mate."
-        },
-        {
-          "san": "h5"
-        },
-        {
-          "san": "Bxb7",
-          "note": "White wins the rook on a8 with a winning attack."
-        }
-      ]
-    },
-    {
-      "id": "damiano-3-qe7",
-      "name": "Damiano: 3...Qe7",
-      "chapter": "Sidelines",
-      "free": false,
-      "idea": "Black’s best defence. Retreat and develop.",
-      "moves": [
-        {
-          "san": "e4"
-        },
-        {
-          "san": "e5"
-        },
-        {
-          "san": "Nf3"
-        },
-        {
-          "san": "f6"
-        },
-        {
-          "san": "Nxe5"
-        },
-        {
-          "san": "Qe7",
-          "note": "Black's best: the queen attacks the e5-knight and will win back the e4-pawn."
-        },
-        {
-          "san": "Nf3",
-          "note": "Retreat the knight."
-        },
-        {
-          "san": "Qxe4+"
-        },
-        {
-          "san": "Be2",
-          "note": "White is ahead in development and Black's queen is exposed."
-        }
-      ]
+      ],
+      "plan": "White is a rook up. Move the queen to safety when it is attacked, develop with Nc3 and d4, and trade pieces."
     },
     {
       "id": "stafford-gambit-safe-setup",
@@ -593,7 +696,8 @@
             }
           ]
         }
-      ]
+      ],
+      "plan": "Castle with O-O and Black's tricks on f2 are over. Then develop with Nc3 and Be3 and enjoy the extra pawn."
     }
   ]
 }

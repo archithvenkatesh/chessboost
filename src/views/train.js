@@ -1,7 +1,7 @@
 /** Train hub: review queue, sparring across openings, drills from your own games, and the schedule. */
 import * as store from '../core/store.js';
 import { dueInDays } from '../core/srs.js';
-import { ctx, dueLines, startedOpenings, progress, lineStatus, canAccess, startSession, trapLabel, paywall } from '../app.js';
+import { ctx, dueLines, startedOpenings, progress, lineStatus, canAccess, startSession, trapLabel, paywall, startMix } from '../app.js';
 import { planSession } from '../core/session.js';
 import { staticBoard, arrowFor } from '../ui/board.js';
 import { shuffle } from '../core/session.js';
@@ -52,8 +52,8 @@ export function trainView(root) {
     <div class="two">
       <section class="card"><h2 class="h3">Your openings</h2>
         ${started.length ? html`<div class="tlist">${started.map(b => { const p = progress(b), n = learnedIdx(b).length; return html`<div class="trow">
-          <div><a href="#opening-${b.opening.id}"><b>${b.opening.name}</b></a><div class="meter tight"><div class="bar"><i style="width:${p.learned / p.total * 100}%"></i></div><span>${p.learned}/${p.total} learned · ${p.strong} strong</span></div></div>
-          <button class="btn sm" data-act="spar" data-id="${b.opening.id}" ${n ? '' : 'disabled'}>${icon('bolt', 14)} Spar ${Math.min(5, Math.max(3, n))}</button></div>`; })}</div>`
+          <div><a href="#opening-${b.opening.id}"><b>${b.opening.name}</b></a><div class="meter tight"><div class="bar"><i style="width:${p.learned / p.total * 100}%"></i></div><span>${p.learned} learned · ${p.strong} strong</span></div></div>
+          <div class="row"><button class="btn sm primary" data-act="mix" data-id="${b.opening.id}" ${n ? '' : 'disabled'} title="Every line you have learned, in random order">${icon('shuffle', 14)} Mix</button><a class="btn sm" href="#opening-${b.opening.id}" title="Choose which lines to train">Choose lines</a><button class="btn sm" data-act="spar" data-id="${b.opening.id}" ${n ? '' : 'disabled'}>${icon('bolt', 14)} Spar</button></div></div>`; })}</div>`
           : html`<p class="muted">Start a course and it shows up here.</p><a class="btn" href="#openings">Browse openings</a>`}
       </section>
       <section class="card"><h2 class="h3">Next 7 days</h2>
@@ -72,6 +72,7 @@ export function trainView(root) {
     const a = el.dataset.act;
     if (a === 'review') startSession({ title: 'Review', back: '#train', rounds: due.map(d => ({ built: d.built, lines: [d.index], mode: 'drill' })) });
     if (a === 'games') startSession({ title: 'Your game mistakes', back: '#games', rounds: gameRounds });
+    if (a === 'mix') { const b = ctx.catalog.byId.get(el.dataset.id); startMix(b, learnedIdx(b)); }
     if (a === 'spar') {
       const b = ctx.catalog.byId.get(el.dataset.id), idx = learnedIdx(b);
       startSession({ title: b.opening.name, back: '#train', mode: 'spar', lines: idx, rounds: Array.from({ length: Math.min(5, Math.max(3, idx.length)) }, () => ({ built: b, lines: idx, mode: 'drill', spar: true })) });

@@ -35,7 +35,7 @@
     },
     "eco": {
       "type": "string",
-      "description": "ECO code or range, e.g. C50–C55."
+      "description": "ECO code or range, e.g. C50\u2013C55."
     },
     "group": {
       "enum": [
@@ -100,6 +100,7 @@
           "chapter",
           "free",
           "idea",
+          "plan",
           "moves"
         ],
         "properties": {
@@ -161,7 +162,7 @@
                       },
                       "why": {
                         "type": "string",
-                        "description": "Concrete reason it is worse. 1–3 sentences."
+                        "description": "Concrete reason it is worse. 1\u20133 sentences."
                       },
                       "punish": {
                         "type": "array",
@@ -200,6 +201,10 @@
                 "description": "Material lead (pawn = 1) the student has at the end of the line after the opponent's best forcing replies. Default 2. Not needed when the line ends in mate."
               }
             }
+          },
+          "plan": {
+            "type": "string",
+            "description": "What's next, shown when the line ends: two or three sentences on what to aim for. Moves written as moves (Nf5, ...c5, d3\u2013d4) are drawn as arrows when they are legal in the final position."
           }
         }
       }

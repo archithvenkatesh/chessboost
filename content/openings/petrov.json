@@ -124,7 +124,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "White attacks on the kingside; you counter with ...c5, ...b5 and ...Qa5.",
-      "plan": "The position is roughly equal.",
+      "plan": "White attacks on the kingside; you counter with ...c5, ...b5 and ...Qa5. The position is roughly equal.",
       "moves": [
         {
           "san": "e4"
@@ -195,7 +195,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Qc7 or ...Qh4 and ...Rae8.",
-      "plan": "White’s c3/d4 pawns can become targets.",
+      "plan": "Play ...Qc7 or ...Qh4 and ...Rae8. White’s c3/d4 pawns can become targets.",
       "moves": [
         {
           "san": "e4"
@@ -280,9 +280,9 @@
       "id": "3-nc3-scotch-four-knights",
       "name": "3.Nc3: Scotch Four Knights",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Equal: develop with ...Bd6 or ...Be7, ...h6 and ...Re8.",
-      "plan": "Your centre is a strength.",
+      "plan": "Equal: develop with ...Bd6 or ...Be7, ...h6 and ...Re8. Your centre is a strength.",
       "moves": [
         {
           "san": "e4"
@@ -360,9 +360,9 @@
       "id": "4-bb5-spanish-four-knights",
       "name": "4.Bb5: Spanish Four Knights",
       "chapter": "Main lines",
-      "free": false,
+      "free": true,
       "idea": "Play ...c5 or ...Rd8 and ...c6.",
-      "plan": "White has the bishop pair, but your position is solid and easy to play.",
+      "plan": "Play ...c5 or ...Rd8 and ...c6. White has the bishop pair, but your position is solid and easy to play.",
       "moves": [
         {
           "san": "e4"
@@ -434,6 +434,444 @@
         }
       ],
       "source": "mainline"
+    },
+    {
+      "id": "petrov-5-qe2",
+      "name": "5.Qe2",
+      "chapter": "Sidelines",
+      "free": true,
+      "idea": "White pins the knight. ...Qe7 meets the pin and the queens come off.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "Qe2",
+          "note": "White pins the knight."
+        },
+        {
+          "san": "Qe7",
+          "note": "Meet the pin."
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Nf6",
+          "note": "The knight returns."
+        },
+        {
+          "san": "Bg5"
+        },
+        {
+          "san": "Qxe2+",
+          "note": "Trade queens."
+        },
+        {
+          "san": "Bxe2"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop."
+        }
+      ],
+      "plan": "The endgame is equal. Play ...Nc6, ...Bd7 and ...O-O-O."
+    },
+    {
+      "id": "petrov-5-c4",
+      "name": "5.c4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White grabs space. ...Nc6 and ...Be7 develop calmly.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "c4",
+          "note": "White grabs space."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nxc3",
+          "note": "Trade knights."
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Black is solid. Castle, play ...Bf5 or ...Bg4, and ...Re8."
+    },
+    {
+      "id": "petrov-cochrane-4-nxf7",
+      "name": "Cochrane Gambit: 4.Nxf7",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White sacrifices the knight. Take and develop: Black is a piece up.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nxf7",
+          "note": "The Cochrane Gambit."
+        },
+        {
+          "san": "Kxf7",
+          "note": "Take: you are a piece up."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "c5",
+          "note": "Stop d4."
+        },
+        {
+          "san": "Bc4+"
+        },
+        {
+          "san": "Be6",
+          "note": "Block the check."
+        },
+        {
+          "san": "Bxe6+"
+        },
+        {
+          "san": "Kxe6",
+          "note": "The king is safe enough."
+        }
+      ],
+      "plan": "Black is a piece for two pawns up. Play ...Nc6, ...Kg8 and ...Qe8, and get the king safe."
+    },
+    {
+      "id": "petrov-3-bc4",
+      "name": "3.Bc4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White ignores e5. Take on e4 and play ...f6.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bc4",
+          "note": "White ignores e5."
+        },
+        {
+          "san": "Nxe4",
+          "note": "Take."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nxc3",
+          "note": "Trade."
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "f6",
+          "note": "Cover e5 and g5."
+        }
+      ],
+      "plan": "Black is a pawn up. Play ...g6, ...Qe7 and ...c6, and keep the white knight out of f5."
+    },
+    {
+      "id": "petrov-3-d3",
+      "name": "3.d3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays quietly. ...Nc6 and ...d5 take the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d3",
+          "note": "A quiet move."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "d5",
+          "note": "Take the centre."
+        },
+        {
+          "san": "Nbd2"
+        },
+        {
+          "san": "Bc5",
+          "note": "Develop."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "Black has an easy game. Castle, play ...Re8 and ...a5."
+    },
+    {
+      "id": "petrov-8-re1",
+      "name": "Classical: 8.Re1",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White plays Re1 instead of c4. ...Bg4 and ...f5 hold the e4-knight.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Re1",
+          "note": "White plays Re1."
+        },
+        {
+          "san": "Bg4",
+          "note": "Develop and pin."
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "f5",
+          "note": "Support the e4-knight."
+        },
+        {
+          "san": "Nbd2"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle."
+        }
+      ],
+      "plan": "Black is solid. Play ...Bd6 and ...Qd7, and keep the e4-knight supported."
+    },
+    {
+      "id": "petrov-10-a3",
+      "name": "Classical: 10.a3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "White kicks the b4-knight. ...Nc6 and ...Qxd5 keep the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nxe4"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Bd3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Nb4"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "a3",
+          "note": "White kicks the knight."
+        },
+        {
+          "san": "Nc6",
+          "note": "Return to c6."
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Qxd5",
+          "note": "Recapture."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nxc3",
+          "note": "Trade."
+        },
+        {
+          "san": "bxc3"
+        },
+        {
+          "san": "Bf5",
+          "note": "Develop."
+        }
+      ],
+      "plan": "Black is equal. Play ...Bf5 and ...Rad8."
     }
   ]
 }
