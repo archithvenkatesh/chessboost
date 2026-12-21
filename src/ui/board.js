@@ -120,7 +120,8 @@ export function createBoard(el, opts = {}) {
     if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return;
     const r = el.getBoundingClientRect(), w = r.width / 8;
     drag.moved = true; drag.pc.el.classList.add('drag');
-    drag.pc.el.style.transform = `translate(${e.clientX - r.left - w / 2}px,${e.clientY - r.top - w / 2}px)`;
+    // Scale inside the same transform, after the move, so the piece stays centred under the pointer.
+    drag.pc.el.style.transform = `translate(${e.clientX - r.left - w / 2}px,${e.clientY - r.top - w / 2}px) scale(1.1)`;
     const s = sqFromEvent(e), o = s >= 0 && s !== drag.s && canGo(drag.s, s) ? s : -1;
     if (o !== over) { over = o; decorate(); }
   });
