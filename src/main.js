@@ -142,8 +142,12 @@ function shell() {
   addEventListener('keydown', e => { if (e.key === 'Escape') pw.hidden = true; });
 }
 
+// "Install as an app": the browser offers it once the site qualifies; Preferences shows the button.
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.cbInstall = e; });
+
 async function boot() {
   installErrorLog();
+  cloud.captureRedirect();
   try {
     const [catalog, names] = await Promise.all([loadCatalog('content'), loadNames().catch(() => null)]);
     ctx.catalog = catalog; ctx.names = names;

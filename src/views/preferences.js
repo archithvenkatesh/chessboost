@@ -81,6 +81,7 @@ export function preferencesView(root) {
           <h2 class="h3">About</h2>
           <div class="about-links"><a href="#credits">${icon('heart', 15)} Credits and licences</a><a href="#privacy">${icon('shield', 15)} Privacy</a><a href="#terms">${icon('file', 15)} Terms</a><a href="https://github.com/archithvenkatesh/chessboost" target="_blank" rel="noopener">${icon('link', 15)} Source code</a></div>
           <p class="muted small">Engine: <span id="engname">checking…</span>. Opening names and statistics: Lichess (CC0).</p>
+          ${window.cbInstall ? html`<button class="btn sm primary" data-act="install">${icon('download', 14)} Install ChessBoost as an app</button>` : ''}
         </section>
       </div>
       <aside class="pf-preview">
@@ -119,6 +120,7 @@ export function preferencesView(root) {
     if (a === 'logout') { if (cloud.enabled()) await cloud.signOut(); else store.update(x => { x.account = null; }); redraw(); }
     if (a === 'errors') { box.value = errorReport(); msg('Diagnostics copied below. Send them to us with what you were doing.'); try { await navigator.clipboard.writeText(box.value); } catch { box.select(); } }
     if (a === 'builder') openBuilder(0);
+    if (a === 'install' && window.cbInstall) { window.cbInstall.prompt(); window.cbInstall = null; el.remove(); }
     if (a === 'pvreset') { bd.set(SAMPLE, 'f1c4'); bd.interactive('w'); }
     if (a === 'disconnect') { store.update(x => { x.profile.chesscom = ''; x.profile.avatar = ''; }); redraw(); }
     if (a === 'copy') { box.value = JSON.stringify(store.get()); try { await navigator.clipboard.writeText(box.value); msg('Copied.'); } catch { box.select(); msg('Select the text above and copy it.'); } }
