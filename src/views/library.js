@@ -3,7 +3,8 @@
  *   #library          families of openings, search across every name, ECO code and move order
  *   #lib-<slug>       one opening: board with Stockfish bar, the move table for the position on the board
  *                     (click a move or play it on the board), its variations, and "Make a course"
- * makeDbCourse() builds a database course (core/autocourse.js), saves it and opens it.
+ * Opening pages link to the verified courses that cover the position. makeDbCourse() (database courses,
+ * core/autocourse.js) is kept for later but not offered in the app.
  */
 import * as store from '../core/store.js';
 import { Chess } from '../core/engine.js';
@@ -39,7 +40,7 @@ export function libraryView(root) {
     mount(root, html`<div class="page lib">
       <header class="lib-head">
         <div><span class="eyebrow">${icon('compass', 14)} Explorer</span><h1 class="h1">Every opening</h1>
-          <p class="muted">Every named opening, with the moves rated players choose and how they score. ${M ? html`<span class="src-note">From rated Lichess games (${M.month || 'recent'}, average rating ${M.min} to ${M.max}), scored by Stockfish.</span>` : html`<span class="src-note">Move statistics appear once the explorer data is published.</span>`}</p></div>
+          <p class="muted">Every named opening, with the moves rated players choose and how they score. ${M ? html`<span class="src-note">Statistics from rated Lichess games, scored by Stockfish.</span>` : ''}</p></div>
         <label class="lib-search">${icon('search', 18)}<input id="lq" type="search" placeholder="Search a name, ECO code or moves: Najdorf, B90, e4 c5" value="${LV.q}" autocomplete="off"></label>
       </header>
       <div class="chips" role="group" aria-label="First move" id="lfirst">${FIRST.map(([k, l]) => html`<button class="chip" data-first="${k}" aria-pressed="${LV.first === k}">${l}</button>`)}</div>
@@ -52,7 +53,7 @@ export function libraryView(root) {
         const qm = q.replace(/\d+\.(\.\.)?/g, ' ').trim().split(/\s+/).join(' ');
         const hits = names.list.filter(e => firstOk(e) && (e.name.toLowerCase().includes(q) || e.eco.toLowerCase() === q || e.moves.join(' ').toLowerCase().startsWith(qm)))
           .sort((a, b) => ((popular?.[b.hash] || 0) - (popular?.[a.hash] || 0)) || a.moves.length - b.moves.length);
-        mount($('#lres', root), hits.length ? html`<p class="muted small">${plural(hits.length, 'opening')}</p><div class="lib-rows">${hits.slice(0, 80).map(e => row(e, popular))}</div>`
+        mount($('#lres', root), hits.length ? html`<div class="lib-rows">${hits.slice(0, 80).map(e => row(e, popular))}</div>`
           : html`<p class="muted empty">No opening matches “${LV.q}”.</p>`);
         return;
       }
@@ -60,7 +61,7 @@ export function libraryView(root) {
       mount($('#lres', root), html`<div class="lib-grid">${list.slice(0, LV.shown).map(f => html`<a class="fam" href="#lib-${f.base.slug}">
           ${staticBoard(fenOf(f.base.moves), f.base.moves.length % 2 === 0 ? 'b' : 'w', 'thumb')}
           <span class="fam-t"><b>${f.name}</b><small class="mono">${numbered(f.base.moves)}</small>
-          <small class="muted">${f.list.length > 1 ? `${f.list.length} variations` : f.base.eco}${f.games ? ` · ${k1000(f.games)} games` : ''}</small></span></a>`)}</div>
+          <small class="muted">${f.base.eco}</small></span></a>`)}</div>
         ${list.length > LV.shown ? html`<div class="center"><button class="btn" data-act="more">Show more openings</button></div>` : ''}`);
     };
     draw();
@@ -73,7 +74,7 @@ export function libraryView(root) {
 }
 
 const row = (e, popular) => html`<a class="lib-row" href="#lib-${e.slug}">${staticBoard(fenOf(e.moves), 'w', 'thumb')}
-  <span><b>${e.name}</b><small class="mono muted">${numbered(e.moves)}</small></span><span class="tag">${e.eco}</span>${popular?.[e.hash] ? html`<small class="muted">${k1000(popular[e.hash])} games</small>` : ''}</a>`;
+  <span><b>${e.name}</b><small class="mono muted">${numbered(e.moves)}</small></span><span class="tag">${e.eco}</span></a>`;
 
 /** One opening, with the explorer for whatever position is on the board. */
 export function libEntryView(root, slug) {
@@ -101,10 +102,10 @@ export function libEntryView(root, slug) {
           <a class="back" href="#library">${icon('left', 16)} Every opening</a>
           ${parents.length ? html`<p class="crumbs small">${parents.map(p => html`<a href="#lib-${p.slug}">${p.variation || p.family}</a> › `)}</p>` : ''}
           <div class="cp-title"><div><h1 class="h1">${e.name}</h1><p class="mono muted small">${numbered(e.moves)}</p></div></div>
-          <div class="tags"><span class="tag">${e.eco}</span><span id="lgames"></span></div>
+          <div class="tags"><span class="tag">${e.eco}</span></div>
           <div id="lcourse"></div>
           <div class="xp"><div class="cl-head"><h2 class="h3">Moves played here</h2><span class="muted small" id="lxsrc"></span></div><div id="lxt"></div></div>
-          ${children.length ? html`<details class="ideas-d" open><summary>Variations ${icon('down', 16)}</summary><div class="lib-vars">${children.slice(0, 24).map(x => html`<a href="#lib-${x.slug}"><b>${(e.variation ? x.variation.replace(e.variation, '').replace(/^[,\s]+/, '') : x.variation) || x.variation || 'Main line'}</b><small class="mono muted">${numbered(x.moves.slice(e.moves.length), e.moves.length)}</small></a>`)}${children.length > 24 ? html`<p class="muted small">and ${children.length - 24} more: search for them in the Explorer.</p>` : ''}</div></details>` : ''}
+          ${children.length ? html`<details class="ideas-d" open><summary>Variations ${icon('down', 16)}</summary><div class="lib-vars">${children.slice(0, 24).map(x => html`<a href="#lib-${x.slug}"><b>${(e.variation ? x.variation.replace(e.variation, '').replace(/^[,\s]+/, '') : x.variation) || x.variation || 'Main line'}</b><small class="mono muted">${numbered(x.moves.slice(e.moves.length), e.moves.length)}</small></a>`)}${children.length > 24 ? html`<p class="muted small">More variations are in the Explorer search.</p>` : ''}</div></details>` : ''}
         </aside>
       </div></div>`);
 
@@ -118,12 +119,9 @@ export function libEntryView(root, slug) {
       const s = store.get(), verified = [];
       const key = new Chess(fenOf(e.moves)).key();
       for (const side of ['w', 'b']) for (const ent of ctx.catalog.books[side].get(key) || []) if (!ent.opening.generated && !verified.some(v => v.id === ent.opening.id)) verified.push(ent.opening);
-      const mine = ['w', 'b'].map(side => ({ side, id: courseId(e, side), has: !!s.dbCourses?.[courseId(e, side)] }));
       mount($('#lcourse', root), html`<div class="lc">
         ${verified.length ? html`<div class="lc-ver">${verified.slice(0, 2).map(o => html`<a class="lc-card ok" href="#opening-${o.id}">${icon('check', 16)}<span><b>${o.name}</b><small>Verified course · every move explained</small></span>${icon('right', 16)}</a>`)}</div>` : ''}
-        <div class="lc-make">
-          ${mine.map(m => m.has ? html`<a class="lc-btn" href="#opening-${m.id}">${icon('play', 16)}<span><b>Your ${m.side === 'w' ? 'White' : 'Black'} course</b><small>Open it</small></span></a>`
-            : html`<button class="lc-btn ${M ? '' : 'off'}" data-mk="${m.side}" ${M ? '' : 'disabled title="Needs the explorer data"'}>${icon('plus', 16)}<span><b>Train as ${m.side === 'w' ? 'White' : 'Black'}</b><small>Build a course from the database</small></span></button>`)}
+        ${verified.length ? '' : html`<p class="muted small lc-none">No course covers this opening yet. The moves below show what players choose.</p>`}
         </div></div>`);
     }
 
@@ -137,17 +135,15 @@ export function libEntryView(root, slug) {
       $('#lmoves', root).innerHTML = String(html`${numbered(S.moves)}`) || '&nbsp;';
       const ex = S.ex = await lookup(fen);
       if (!alive) return;
-      if (S.moves.join() === e.moves.join() && ex) $('#lgames', root).innerHTML = String(html`<span class="tag">${k1000(ex.games)} games</span>`);
-      $('#lxsrc', root).textContent = M ? `${M.month || ''} · ${M.min}–${M.max}` : '';
       if (!M) { mount($('#lxt', root), html`<p class="muted small">The move statistics are being built from the Lichess database and appear here when they are published.</p>`); board.arrows([]); return; }
       if (!ex) { mount($('#lxt', root), html`<p class="muted small">Too few games reach this position for statistics. Stockfish's bar still works.</p>`); board.arrows([]); return; }
       board.arrows(ex.moves.slice(0, 3).map((m, i) => { const d = new Chess(fen), mv = d.move(m.san); return arrowFor(uci(mv), i === 0 ? 'g' : 'b'); }));
       mount($('#lxt', root), html`<div class="xt">
-        <div class="xt-h"><span>Move</span><span>Games</span><span>White · Draw · Black</span></div>
+        <div class="xt-h"><span>Move</span><span>Played</span><span>White · Draw · Black</span></div>
         ${ex.moves.map(m => html`<button class="xt-r" data-san="${m.san}"><b class="mono">${m.san}${ex.best === m.san ? html`<i class="sf" title="Stockfish's choice">${icon('check', 11)}</i>` : ''}</b>
-          <span class="xt-n"><i style="width:${Math.max(3, Math.round(m.share * 100))}%"></i><em>${Math.round(m.share * 100)}%</em><small>${k1000(m.n)}</small></span>
+          <span class="xt-n"><i style="width:${Math.max(3, Math.round(m.share * 100))}%"></i><em>${Math.round(m.share * 100)}%</em></span>
           <span class="wdl3"><i class="W" style="flex:${m.w || 0.01}">${m.w / m.n >= 0.12 ? Math.round(m.w / m.n * 100) + '%' : ''}</i><i class="D" style="flex:${m.d || 0.01}">${m.d / m.n >= 0.12 ? Math.round(m.d / m.n * 100) + '%' : ''}</i><i class="B" style="flex:${m.b || 0.01}">${m.b / m.n >= 0.12 ? Math.round(m.b / m.n * 100) + '%' : ''}</i></span></button>`)}
-        <div class="xt-f muted small">${k1000(ex.games)} games${ex.cp != null ? html` · Stockfish ${fmt(ex.cp)}${ex.best ? `, best ${ex.best}` : ''}` : ''}</div></div>`);
+        ${ex.cp != null ? html`<div class="xt-f muted small">Stockfish ${fmt(ex.cp)}${ex.best ? `, best move ${ex.best}` : ''}</div>` : ''}</div>`);
     }
     function onMove(from, to) {
       const c = new Chess(); for (const m of S.moves) c.move(m);
@@ -163,7 +159,6 @@ export function libEntryView(root, slug) {
       if (a === 'flip') { S.orient = S.orient === 'w' ? 'b' : 'w'; board.orient(S.orient); return; }
       show();
     });
-    on(root, 'click', '[data-mk]', (ev, el) => makeDbCourse(e.slug, el.dataset.mk, el));
     const key = ev => { if (ev.target.closest('input')) return; if (ev.key === 'ArrowLeft' && S.moves.length) { S.moves.pop(); show(); } };
     addEventListener('keydown', key);
     cleanupBoard = () => removeEventListener('keydown', key);

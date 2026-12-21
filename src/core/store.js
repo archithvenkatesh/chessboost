@@ -19,6 +19,7 @@ const DEFAULTS = () => ({
   starred: [],             // opening ids in "My repertoire"
   lastLine: {},            // { openingId: lineIndex } last line opened per course
   bot: 2,                  // "Play on" level (see core/search.js LEVELS)
+  gamesCheck: null,        // course ids My games checks against; null = every course
   dbCourses: {},           // { "db-sicilian-defense-b": course JSON } database courses the user created
   updatedAt: 0,            // last local change (ms), for sync
 });

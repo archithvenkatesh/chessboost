@@ -1,0 +1,695 @@
+{
+ "id": "alapin",
+ "name": "Alapin Sicilian",
+ "side": "w",
+ "eco": "B22",
+ "group": "e4",
+ "family": "1.e4 c5",
+ "level": "Beginner",
+ "styles": [
+  "Solid",
+  "Low theory"
+ ],
+ "popularity": 27,
+ "intro": 3,
+ "summary": "Meet the Sicilian with 2.c3 and build the big centre with d4.",
+ "plan": "Play c3 and d4 to build a two-pawn centre the Sicilian is meant to stop. Develop quickly with Nf3, Bc4 or Bd3 and castle; many lines give White an isolated d-pawn with easy, active piece play.",
+ "ideas": [
+  "2.c3 prepares d4, so White gets a full centre without the Open Sicilian theory.",
+  "Against 2...Nf6 push e5 and chase the knight; against 2...d5 take and develop with tempo on the queen.",
+  "Expect an isolated d-pawn: keep pieces on, aim them at the kingside and use e5 and d5 as outposts."
+ ],
+ "lines": [
+  {
+   "id": "nf6-nc6-bc4",
+   "name": "2...Nf6: 5...Nc6 6.Bc4",
+   "chapter": "Main lines",
+   "free": true,
+   "idea": "The main line: chase the knight, then build an isolated d-pawn position with active pieces.",
+   "moves": [
+    {
+     "san": "e4",
+     "note": "The Alapin starts with the usual king's pawn."
+    },
+    {
+     "san": "c5",
+     "note": "The Sicilian: Black fights for d4 from the side."
+    },
+    {
+     "san": "c3",
+     "note": "Prepares d4. If Black takes on d4, White recaptures with the c-pawn and keeps two pawns in the centre."
+    },
+    {
+     "san": "Nf6",
+     "note": "The most testing reply: it attacks e4 at once, before d4 comes."
+    },
+    {
+     "san": "e5",
+     "note": "Gains space and drives the knight away. The pawn on e5 takes f6 and d6 from Black's pieces."
+    },
+    {
+     "san": "Nd5",
+     "note": "The knight is safe in the centre for now."
+    },
+    {
+     "san": "d4",
+     "note": "Builds the centre and opens the c1-bishop. Black's c-pawn is attacked."
+    },
+    {
+     "san": "cxd4",
+     "note": "Black trades the c-pawn for White's d-pawn."
+    },
+    {
+     "san": "Nf3",
+     "note": "Develops first and keeps the option of taking on d4 with the c-pawn or the queen. The knight also protects e5.",
+     "alts": [
+      "cxd4"
+     ]
+    },
+    {
+     "san": "Nc6",
+     "note": "Develops and adds a second attacker to e5."
+    },
+    {
+     "san": "Bc4",
+     "note": "Attacks the knight on d5. The bishop is aggressive on c4 and eyes f7."
+    },
+    {
+     "san": "Nb6",
+     "note": "The knight retreats and attacks the bishop."
+    },
+    {
+     "san": "Bb3",
+     "note": "Keeps the bishop on the a2-g8 diagonal, where it presses on f7 and d5."
+    },
+    {
+     "san": "d5",
+     "note": "Black strikes at the centre before White can take on d4."
+    },
+    {
+     "san": "exd6",
+     "note": "Taking en passant opens the position while White is ahead in development."
+    },
+    {
+     "san": "Qxd6",
+     "note": "Black recaptures and develops the queen."
+    },
+    {
+     "san": "O-O",
+     "note": "Castles and gets ready for Re1 and Na3 or Nxd4. White's king is safe before the position opens."
+    },
+    {
+     "san": "Be6",
+     "note": "Black offers to trade White's strong bishop."
+    },
+    {
+     "san": "Bxe6",
+     "note": "White trades, so Black gets doubled e-pawns or brings the queen to e6."
+    },
+    {
+     "san": "Qxe6"
+    },
+    {
+     "san": "Nxd4",
+     "note": "Wins the pawn back. White is well developed and Black's king is still in the centre."
+    },
+    {
+     "san": "Nxd4"
+    },
+    {
+     "san": "cxd4",
+     "note": "Recaptures with the pawn, getting an isolated d-pawn with open lines and quick development."
+    }
+   ],
+   "plan": "Recapture on d4 when it suits you, keep the bishop on the b1-h7 or a2-g8 diagonal and play Nc3, Re1 and Qe2. The d4 pawn supports a knight on e5, and d4-d5 is the break to look for."
+  },
+  {
+   "id": "nf6-e6",
+   "name": "2...Nf6: 5...e6",
+   "chapter": "Main lines",
+   "free": true,
+   "idea": "Black plays solidly with ...e6; White takes on d4 and develops normally.",
+   "moves": [
+    {
+     "san": "e4"
+    },
+    {
+     "san": "c5"
+    },
+    {
+     "san": "c3"
+    },
+    {
+     "san": "Nf6"
+    },
+    {
+     "san": "e5"
+    },
+    {
+     "san": "Nd5"
+    },
+    {
+     "san": "d4"
+    },
+    {
+     "san": "cxd4"
+    },
+    {
+     "san": "Nf3"
+    },
+    {
+     "san": "e6",
+     "note": "A solid setup that opens the f8-bishop."
+    },
+    {
+     "san": "cxd4",
+     "note": "Now White recaptures with the pawn and has two pawns in the centre."
+    },
+    {
+     "san": "d6",
+     "note": "Black attacks the e5 pawn."
+    },
+    {
+     "san": "Bc4",
+     "note": "Attacks the knight on d5 and develops. Black usually answers with ...Nc6 or ...Nb6."
+    },
+    {
+     "san": "Nc6",
+     "note": "Develops and adds pressure on e5 and d4."
+    },
+    {
+     "san": "O-O",
+     "note": "Castles quickly. White does not mind exchanges on e5 because the pieces are ready."
+    },
+    {
+     "san": "Be7",
+     "note": "Develops and prepares castling."
+    },
+    {
+     "san": "Qe2",
+     "note": "Protects e5 indirectly and connects the rooks. Rd1 or Nc3 come next."
+    },
+    {
+     "san": "O-O",
+     "note": "Black castles."
+    },
+    {
+     "san": "Nc3",
+     "note": "Develops the last minor piece and challenges the knight on d5."
+    }
+   ],
+   "plan": "Play Bc4 or Bd3, Nc3, O-O and Qe2. The pawn on e5 cramps Black; keep it protected and look at Ng5 and Qg4 ideas against the black king."
+  },
+  {
+   "id": "d5-bg4",
+   "name": "2...d5: 5...Bg4",
+   "chapter": "Main lines",
+   "free": true,
+   "idea": "Black takes on d5 with the queen and pins the knight.",
+   "moves": [
+    {
+     "san": "e4"
+    },
+    {
+     "san": "c5"
+    },
+    {
+     "san": "c3"
+    },
+    {
+     "san": "d5",
+     "note": "Black hits e4 straight away."
+    },
+    {
+     "san": "exd5",
+     "note": "Takes, so the black queen comes out early."
+    },
+    {
+     "san": "Qxd5",
+     "note": "The queen is centralised, but it will be attacked."
+    },
+    {
+     "san": "d4",
+     "note": "Builds the centre. The pawn on c3 protects d4."
+    },
+    {
+     "san": "Nf6",
+     "note": "Develops and protects the queen."
+    },
+    {
+     "san": "Nf3",
+     "note": "Develops and protects d4.",
+     "mistakes": [
+      {
+       "san": "dxc5",
+       "kind": "mistake",
+       "why": "Lets Black trade queens with check, and White loses the right to castle",
+       "punish": [
+        "Qxd1+",
+        "Kxd1",
+        "e5"
+       ]
+      }
+     ]
+    },
+    {
+     "san": "Bg4",
+     "note": "Pins the knight against the queen."
+    },
+    {
+     "san": "Be2",
+     "note": "Breaks the pin calmly and prepares castling."
+    },
+    {
+     "san": "e6",
+     "note": "Opens the f8-bishop."
+    },
+    {
+     "san": "O-O",
+     "note": "Castles. The king is safe and the rooks can come to the centre."
+    },
+    {
+     "san": "Nc6",
+     "note": "Develops and adds pressure on d4."
+    },
+    {
+     "san": "Be3",
+     "note": "Protects d4 a second time and develops."
+    },
+    {
+     "san": "cxd4",
+     "note": "Black clears the c-file."
+    },
+    {
+     "san": "cxd4",
+     "note": "Recaptures, leaving White with an isolated d-pawn and good development."
+    },
+    {
+     "san": "Be7",
+     "note": "Black finishes the kingside."
+    },
+    {
+     "san": "Nc3",
+     "note": "Develops with tempo on the queen."
+    }
+   ],
+   "plan": "Finish development with Be3, Nc3 and Rc1. Black's queen will have to move again when the knight comes to c3; the d4 pawn gives White more space."
+  },
+  {
+   "id": "d5-e6",
+   "name": "2...d5: 5...e6",
+   "chapter": "Main lines",
+   "free": true,
+   "idea": "The solid setup: Black keeps the bishop at home and plays ...e6.",
+   "moves": [
+    {
+     "san": "e4"
+    },
+    {
+     "san": "c5"
+    },
+    {
+     "san": "c3"
+    },
+    {
+     "san": "d5"
+    },
+    {
+     "san": "exd5"
+    },
+    {
+     "san": "Qxd5"
+    },
+    {
+     "san": "d4"
+    },
+    {
+     "san": "Nf6"
+    },
+    {
+     "san": "Nf3"
+    },
+    {
+     "san": "e6",
+     "note": "Solid: Black keeps the queen on d5 and develops the kingside."
+    },
+    {
+     "san": "Be2",
+     "note": "Develops and gets ready to castle. The bishop on e2 also stops ...Bg4 ideas."
+    },
+    {
+     "san": "Nc6",
+     "note": "Develops and hits d4."
+    },
+    {
+     "san": "O-O",
+     "note": "Castles before taking action in the centre."
+    },
+    {
+     "san": "cxd4",
+     "note": "Black clears the c-file."
+    },
+    {
+     "san": "cxd4",
+     "note": "Recaptures. White has the isolated d-pawn and free development."
+    },
+    {
+     "san": "Be7",
+     "note": "Black develops and prepares to castle."
+    },
+    {
+     "san": "Nc3",
+     "note": "Develops with tempo on the queen."
+    }
+   ],
+   "plan": "Castle, then Nc3 with tempo on the queen. Aim the bishops at Black's king and play Be3, Rc1 and Qd2."
+  },
+  {
+   "id": "e6",
+   "name": "2...e6",
+   "chapter": "Sidelines",
+   "free": false,
+   "idea": "Black plays a French-style setup; White grabs the centre.",
+   "moves": [
+    {
+     "san": "e4"
+    },
+    {
+     "san": "c5"
+    },
+    {
+     "san": "c3"
+    },
+    {
+     "san": "e6",
+     "note": "A French-style move: Black prepares ...d5."
+    },
+    {
+     "san": "d4",
+     "note": "Takes the centre."
+    },
+    {
+     "san": "d5",
+     "note": "Black challenges e4."
+    },
+    {
+     "san": "exd5",
+     "note": "Opens the e-file and gives the position a symmetrical structure."
+    },
+    {
+     "san": "exd5",
+     "note": "Recaptures."
+    },
+    {
+     "san": "Nf3",
+     "note": "Develops and attacks nothing yet, but prepares Bb5 and dxc5."
+    },
+    {
+     "san": "Nc6",
+     "note": "Develops and protects d4 and e5."
+    },
+    {
+     "san": "Bb5",
+     "note": "Pins the knight and develops with a threat to take on c6."
+    },
+    {
+     "san": "Bd6",
+     "note": "Develops and protects the c5 pawn indirectly."
+    },
+    {
+     "san": "O-O",
+     "note": "Castles quickly."
+    },
+    {
+     "san": "Ne7",
+     "note": "Black develops and gets ready to castle."
+    },
+    {
+     "san": "dxc5",
+     "note": "Takes now, so Black's bishop has to recapture and the d5 pawn becomes isolated."
+    },
+    {
+     "san": "Bxc5",
+     "note": "Black recaptures."
+    },
+    {
+     "san": "Nbd2",
+     "note": "Develops and heads for b3, where it attacks the bishop and the d4 square."
+    }
+   ],
+   "plan": "Develop with Bb5 or Bd3, castle and play dxc5 at the right moment. Black's pawn on d5 can become a target."
+  },
+  {
+   "id": "d6",
+   "name": "2...d6",
+   "chapter": "Sidelines",
+   "free": false,
+   "idea": "A flexible reply; White builds the centre and develops calmly.",
+   "moves": [
+    {
+     "san": "e4"
+    },
+    {
+     "san": "c5"
+    },
+    {
+     "san": "c3"
+    },
+    {
+     "san": "d6",
+     "note": "Prepares ...Nf6 without allowing e5 with tempo."
+    },
+    {
+     "san": "d4",
+     "note": "Builds the centre."
+    },
+    {
+     "san": "Nf6",
+     "note": "Attacks e4."
+    },
+    {
+     "san": "Bd3",
+     "note": "Protects e4 and develops."
+    },
+    {
+     "san": "g6",
+     "note": "Black prepares a fianchetto."
+    },
+    {
+     "san": "Nf3",
+     "note": "Develops and protects d4."
+    },
+    {
+     "san": "Bg7",
+     "note": "The bishop aims at the centre."
+    },
+    {
+     "san": "O-O",
+     "note": "Castles."
+    },
+    {
+     "san": "O-O",
+     "note": "Black castles too."
+    },
+    {
+     "san": "h3",
+     "note": "Takes g4 from Black's bishop and knight."
+    },
+    {
+     "san": "Nc6",
+     "note": "Develops and hits d4."
+    },
+    {
+     "san": "Re1",
+     "note": "Protects e4 and supports a later e5 or d5."
+    }
+   ],
+   "plan": "Castle, play h3 and Re1, and keep the centre with d4 and e4. If Black takes on d4, recapture with the c-pawn."
+  },
+  {
+   "id": "nc6",
+   "name": "2...Nc6",
+   "chapter": "Sidelines",
+   "free": false,
+   "idea": "Black develops first; White still plays d4.",
+   "moves": [
+    {
+     "san": "e4"
+    },
+    {
+     "san": "c5"
+    },
+    {
+     "san": "c3"
+    },
+    {
+     "san": "Nc6",
+     "note": "Develops and keeps an eye on d4."
+    },
+    {
+     "san": "d4",
+     "note": "Builds the centre."
+    },
+    {
+     "san": "d5",
+     "note": "Black hits e4 at once."
+    },
+    {
+     "san": "exd5",
+     "note": "Takes."
+    },
+    {
+     "san": "Qxd5",
+     "note": "Recaptures with the queen."
+    },
+    {
+     "san": "Nf3",
+     "note": "Develops and protects d4."
+    },
+    {
+     "san": "Bg4",
+     "note": "Pins the knight."
+    },
+    {
+     "san": "Be2",
+     "note": "Breaks the pin and prepares castling."
+    },
+    {
+     "san": "cxd4",
+     "note": "Black clears the c-file."
+    },
+    {
+     "san": "cxd4",
+     "note": "Recaptures and keeps the centre."
+    },
+    {
+     "san": "e6",
+     "note": "Opens the bishop."
+    },
+    {
+     "san": "Nc3",
+     "note": "Develops with tempo on the queen."
+    }
+   ],
+   "plan": "Finish development with Be2, O-O and Nc3. The isolated d-pawn gives White space and open lines."
+  },
+  {
+   "id": "g6",
+   "name": "2...g6",
+   "chapter": "Sidelines",
+   "free": false,
+   "idea": "A fianchetto setup; White takes the centre and gains space with e5.",
+   "moves": [
+    {
+     "san": "e4"
+    },
+    {
+     "san": "c5"
+    },
+    {
+     "san": "c3"
+    },
+    {
+     "san": "g6",
+     "note": "Black prepares ...Bg7."
+    },
+    {
+     "san": "d4",
+     "note": "Takes the centre."
+    },
+    {
+     "san": "cxd4",
+     "note": "Black trades on d4 at once."
+    },
+    {
+     "san": "cxd4",
+     "note": "Recaptures with two pawns in the centre."
+    },
+    {
+     "san": "d5",
+     "note": "Black challenges e4."
+    },
+    {
+     "san": "e5",
+     "note": "Gains space and keeps the centre closed, so the bishop on g7 bites on granite."
+    },
+    {
+     "san": "Nc6",
+     "note": "Develops and attacks d4."
+    },
+    {
+     "san": "Nc3",
+     "note": "Develops and protects d5 and e4."
+    },
+    {
+     "san": "Bg7",
+     "note": "Black finishes the fianchetto."
+    },
+    {
+     "san": "Nf3",
+     "note": "Develops and protects d4."
+    }
+   ],
+   "plan": "Develop with Nf3, Be2 and O-O. The pawn on e5 takes f6 from the knight and gives White more space."
+  },
+  {
+   "id": "e5",
+   "name": "2...e5",
+   "chapter": "Sidelines",
+   "free": false,
+   "idea": "Black closes the centre; White develops like in the Italian.",
+   "moves": [
+    {
+     "san": "e4"
+    },
+    {
+     "san": "c5"
+    },
+    {
+     "san": "c3"
+    },
+    {
+     "san": "e5",
+     "note": "Black takes d4 under control with pawns."
+    },
+    {
+     "san": "Nf3",
+     "note": "Develops and attacks e5."
+    },
+    {
+     "san": "Nc6",
+     "note": "Protects e5."
+    },
+    {
+     "san": "Bc4",
+     "note": "Aims at f7, as in the Italian Game."
+    },
+    {
+     "san": "Nf6",
+     "note": "Develops and attacks e4."
+    },
+    {
+     "san": "d3",
+     "note": "Protects e4 and keeps a solid centre."
+    },
+    {
+     "san": "Be7",
+     "note": "Develops."
+    },
+    {
+     "san": "O-O",
+     "note": "Castles."
+    },
+    {
+     "san": "O-O",
+     "note": "Black castles."
+    },
+    {
+     "san": "Re1",
+     "note": "Supports e4 and prepares d4."
+    }
+   ],
+   "plan": "Play d3 or d4 at the right time, castle and play Re1. White gets a comfortable Italian-style position."
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "id": "dutch",
+ "name": "Dutch Stonewall",
+ "side": "b",
+ "eco": "A84–A90",
+ "group": "vs-d4",
+ "family": "1.d4 f5",
+ "level": "Intermediate",
+ "styles": [
+  "Attacking",
+  "Solid"
+ ],
+ "popularity": 32,
+ "intro": 2,
+ "summary": "Answer 1.d4 with ...f5 and build the Stonewall: d5, e6, f5 and c6.",
+ "plan": "Play ...f5, ...Nf6, ...e6, ...d5 and ...c6 to build a rock-solid wall on the light squares, then aim the dark-squared bishop and the pieces at White’s king. The knight often jumps to e4.",
+ "ideas": [
+  "...f5 fights for e4 from move one and gives Black kingside chances.",
+  "The Stonewall pawns (c6, d5, e6, f5) make e4 a permanent outpost for a knight.",
+  "The weak square is e5 and the bishop on c8; trade White’s dark-squared bishop when you can, and develop the c8-bishop via b7 or d7."
+ ],
+ "lines": [
+  {
+   "id": "stonewall-b3",
+   "name": "Stonewall: 7.b3",
+   "chapter": "Main lines",
+   "free": true,
+   "idea": "White plays b3 and Ba3 or Bb2; Black develops with ...Qe7 and ...b6.",
+   "moves": [
+    {
+     "san": "d4",
+     "note": "White's queen pawn."
+    },
+    {
+     "san": "f5",
+     "note": "The Dutch: Black fights for e4 and plans kingside play."
+    },
+    {
+     "san": "g3",
+     "note": "White's main setup: the bishop goes to g2 to hit e4 and d5."
+    },
+    {
+     "san": "Nf6",
+     "note": "Develops and controls e4."
+    },
+    {
+     "san": "Bg2",
+     "note": "The bishop on the long diagonal."
+    },
+    {
+     "san": "e6",
+     "note": "Prepares ...d5 and opens the bishop."
+    },
+    {
+     "san": "Nf3",
+     "note": "Develops."
+    },
+    {
+     "san": "d5",
+     "note": "The Stonewall: d5 and f5 together control e4 for good."
+    },
+    {
+     "san": "O-O",
+     "note": "White castles."
+    },
+    {
+     "san": "Bd6",
+     "note": "The bishop takes its best diagonal, aiming at h2."
+    },
+    {
+     "san": "c4",
+     "note": "White attacks d5."
+    },
+    {
+     "san": "c6",
+     "note": "Completes the Stonewall. d5 is solid now."
+    },
+    {
+     "san": "b3",
+     "note": "White prepares Ba3 to trade the good dark-squared bishop."
+    },
+    {
+     "san": "Qe7",
+     "note": "Stops Ba3 from trading bishops and protects e6."
+    },
+    {
+     "san": "Bb2",
+     "note": "The bishop looks along the long diagonal."
+    },
+    {
+     "san": "b6",
+     "note": "Prepares ...Bb7 and gets the light-squared bishop into play."
+    },
+    {
+     "san": "Nbd2",
+     "note": "White develops."
+    },
+    {
+     "san": "Bb7",
+     "note": "The bishop is outside the pawn chain."
+    },
+    {
+     "san": "Ne5",
+     "note": "White's knight takes the outpost on e5."
+    },
+    {
+     "san": "O-O",
+     "note": "Black castles. Next comes ...Nbd7 to challenge the knight on e5."
+    }
+   ],
+   "plan": "Play ...Bb7 or ...Bd7, then ...Nbd7 and ...Ne4. The knight on e4 is the pride of the Stonewall; attack with ...g5 or ...Rf6 when White's pieces leave the kingside."
+  },
+  {
+   "id": "stonewall-bf4",
+   "name": "Stonewall: 7.Bf4",
+   "chapter": "Main lines",
+   "free": true,
+   "idea": "White trades the dark-squared bishops; Black recaptures and keeps the wall.",
+   "moves": [
+    {
+     "san": "d4"
+    },
+    {
+     "san": "f5"
+    },
+    {
+     "san": "g3"
+    },
+    {
+     "san": "Nf6"
+    },
+    {
+     "san": "Bg2"
+    },
+    {
+     "san": "e6"
+    },
+    {
+     "san": "Nf3"
+    },
+    {
+     "san": "d5"
+    },
+    {
+     "san": "O-O"
+    },
+    {
+     "san": "Bd6"
+    },
+    {
+     "san": "c4"
+    },
+    {
+     "san": "c6"
+    },
+    {
+     "san": "Bf4",
+     "note": "White offers the trade of Black's good bishop."
+    },
+    {
+     "san": "Bxf4",
+     "note": "Black takes, because ...Be7 would be passive."
+    },
+    {
+     "san": "gxf4",
+     "note": "White recaptures with doubled pawns but keeps control of e5."
+    },
+    {
+     "san": "O-O",
+     "note": "Black castles. Next come ...Nd7 and ...Ne4."
+    },
+    {
+     "san": "e3",
+     "note": "White protects f4."
+    },
+    {
+     "san": "Ne4",
+     "note": "The knight takes its outpost on e4."
+    }
+   ],
+   "plan": "Play ...Ne4, ...Nd7 and ...g5 or ...Rf6. White's doubled pawns after gxf4 leave holes; Black's knights use e4 and f6."
+  },
+  {
+   "id": "c4",
+   "name": "2.c4",
+   "chapter": "Main lines",
+   "free": true,
+   "idea": "White plays c4 early; Black still builds the Stonewall.",
+   "moves": [
+    {
+     "san": "d4"
+    },
+    {
+     "san": "f5"
+    },
+    {
+     "san": "c4",
+     "note": "White gains queenside space."
+    },
+    {
+     "san": "Nf6",
+     "note": "Develops."
+    },
+    {
+     "san": "Nc3",
+     "note": "White develops and covers e4."
+    },
+    {
+     "san": "e6",
+     "note": "Black prepares ...d5."
+    },
+    {
+     "san": "Nf3",
+     "note": "Develops."
+    },
+    {
+     "san": "d5",
+     "note": "The Stonewall again."
+    },
+    {
+     "san": "e3",
+     "note": "White plays solidly."
+    },
+    {
+     "san": "c6",
+     "note": "Completes the wall."
+    },
+    {
+     "san": "Bd3",
+     "note": "White aims the bishop at f5."
+    },
+    {
+     "san": "Bd6",
+     "note": "Black's best bishop on its best diagonal."
+    },
+    {
+     "san": "O-O",
+     "note": "White castles."
+    },
+    {
+     "san": "O-O",
+     "note": "Black castles."
+    }
+   ],
+   "plan": "Castle, then play ...Ne4 and ...Qe7. The plan is the same as in the main line."
+  },
+  {
+   "id": "bg5",
+   "name": "2.Bg5",
+   "chapter": "Sidelines",
+   "free": false,
+   "idea": "White attacks with the bishop before Black can play ...Nf6.",
+   "moves": [
+    {
+     "san": "d4"
+    },
+    {
+     "san": "f5"
+    },
+    {
+     "san": "Bg5",
+     "note": "White attacks e7 and prevents ...Nf6 without the bishop trade."
+    },
+    {
+     "san": "h6",
+     "note": "Black asks the bishop at once."
+    },
+    {
+     "san": "Bh4",
+     "note": "The bishop keeps the pin idea."
+    },
+    {
+     "san": "g5",
+     "note": "Black chases it away for good."
+    },
+    {
+     "san": "Bg3",
+     "note": "The bishop retreats."
+    },
+    {
+     "san": "Nf6",
+     "note": "Develops. Black has gained space on the kingside.",
+     "mistakes": [
+      {
+       "san": "f4",
+       "kind": "mistake",
+       "why": "It looks active, but it weakens the e8-h5 diagonal. After e3 the bishop is attacked twice, and if Black takes on g3, Qh5 is mate.",
+       "punish": [
+        "e3",
+        "fxg3",
+        "Qh5#"
+       ]
+      }
+     ]
+    },
+    {
+     "san": "e3",
+     "note": "White prepares Bd3."
+    },
+    {
+     "san": "d6",
+     "note": "Black supports ...e5 and protects e5 and c5."
+    }
+   ],
+   "plan": "Keep the bishop pair and play ...Bg7 and ...c5. Do not push ...f4 too soon: Black's king is airy."
+  },
+  {
+   "id": "staunton",
+   "name": "2.e4: Staunton Gambit",
+   "chapter": "Sidelines",
+   "free": false,
+   "idea": "White gives a pawn for quick development; Black takes it and returns it at the right moment.",
+   "moves": [
+    {
+     "san": "d4"
+    },
+    {
+     "san": "f5"
+    },
+    {
+     "san": "e4",
+     "note": "The Staunton Gambit: White offers a pawn for development."
+    },
+    {
+     "san": "fxe4",
+     "note": "Black accepts."
+    },
+    {
+     "san": "Nc3",
+     "note": "White attacks e4 again."
+    },
+    {
+     "san": "Nf6",
+     "note": "Black protects e4."
+    },
+    {
+     "san": "Bg5",
+     "note": "White pins the knight and prepares to win back e4."
+    },
+    {
+     "san": "Nc6",
+     "note": "Black develops and hits d4."
+    },
+    {
+     "san": "d5",
+     "note": "White gains space with tempo."
+    },
+    {
+     "san": "Ne5",
+     "note": "The knight goes to the centre."
+    },
+    {
+     "san": "Qd4",
+     "note": "White attacks e5 and e4."
+    },
+    {
+     "san": "Nf7",
+     "note": "The knight retreats safely and guards g5 and e5."
+    },
+    {
+     "san": "Bxf6",
+     "note": "White trades to win back the e4 pawn."
+    },
+    {
+     "san": "exf6",
+     "note": "Black recaptures and opens the e-file."
+    },
+    {
+     "san": "Nxe4",
+     "note": "White gets the pawn back."
+    },
+    {
+     "san": "f5",
+     "note": "Black gains space with tempo on the knight."
+    }
+   ],
+   "plan": "Play ...Nf7, ...e5 or ...Be7 and castle. Black has a pawn more or a solid position; the e4 pawn often goes back."
+  },
+  {
+   "id": "nc3",
+   "name": "2.Nc3",
+   "chapter": "Sidelines",
+   "free": false,
+   "idea": "White plays Nc3 to prepare e4; Black blocks with ...d5.",
+   "moves": [
+    {
+     "san": "d4"
+    },
+    {
+     "san": "f5"
+    },
+    {
+     "san": "Nc3",
+     "note": "White prepares e4."
+    },
+    {
+     "san": "d5",
+     "note": "Black stops e4 for good."
+    },
+    {
+     "san": "Bf4",
+     "note": "White develops."
+    },
+    {
+     "san": "Nf6",
+     "note": "Develops."
+    },
+    {
+     "san": "e3",
+     "note": "White plays solidly."
+    },
+    {
+     "san": "e6",
+     "note": "Opens the bishop."
+    },
+    {
+     "san": "Nf3",
+     "note": "Develops."
+    },
+    {
+     "san": "Bd6",
+     "note": "Black challenges the bishop on f4."
+    },
+    {
+     "san": "Ne5",
+     "note": "White's knight takes e5."
+    },
+    {
+     "san": "O-O",
+     "note": "Black castles."
+    }
+   ],
+   "plan": "Castle and play ...c5 or ...Ne4. Black controls e4 and has an easy position."
+  }
+ ]
+}

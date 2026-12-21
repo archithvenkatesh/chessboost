@@ -10,7 +10,6 @@ import { analyseGames } from '../core/insights.js';
 import { fetchRecentGames, ChessComError } from '../core/chesscom.js';
 import { numbered, moveLabel, buildBook } from '../core/repertoire.js';
 import { ctx, paywall, startSession, canAccess, allBuilt } from '../app.js';
-import { makeDbCourse } from './library.js';
 import { gameMistakeRounds } from './train.js';
 import { html, mount, on, $, $$, plural, sleep } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -22,7 +21,7 @@ import { chesscomMark } from './home.js';
 
 const FREE_GAMES = 50, PRO_GAMES = 300, FREE_MISTAKES = 6;
 let filter = 'all';
-const GF = { tc: 'all', color: 'both', scope: 'all', res: 'all' }; // game filters
+const GF = { tc: 'all', color: 'both', res: 'all' }; // game filters
 const TC = { bullet: ['bolt', 'Bullet'], blitz: ['flame', 'Blitz'], rapid: ['clock', 'Rapid'], daily: ['calendar', 'Daily'] };
 const RES = { W: 'Won', L: 'Lost', D: 'Draw', '-': 'Unfinished' };
 
@@ -151,10 +150,12 @@ const skeleton = () => html`<div class="ggrid2 skel">${Array.from({ length: 8 },
 
 /** Runs the analysis with the current filters and stores it (with the raw games, so filters can re-run it). */
 function analyse(src) {
-  const starred = new Set(store.get().starred || []);
-  const mine = () => allBuilt().filter(b => starred.has(b.opening.id));
-  const books = GF.scope === 'mine' && starred.size ? { w: buildBook(mine(), 'w'), b: buildBook(mine(), 'b') } : ctx.catalog.books;
+  const ids = checkIds();
+  const sel = ids ? allBuilt().filter(b => ids.has(b.opening.id)) : null;
+  const books = sel ? { w: buildBook(sel, 'w'), b: buildBook(sel, 'b') } : ctx.catalog.books;
   const A = analyseGames(src.raw, src.user, books, ctx.names);
+  // Against every course too, so an opening outside the selection can point to the course that covers it.
+  A.full = new Map((sel ? analyseGames(src.raw, src.user, ctx.catalog.books, ctx.names).games : A.games).map(g => [g.headers, g]));
   const all = A.games;
   A.games = all.filter(g => (GF.tc === 'all' || g.tc === GF.tc) && (GF.color === 'both' || g.color === GF.color) && (GF.res === 'all' || g.res === GF.res));
   const keep = new Set(A.games.map(g => g.headers));
@@ -163,6 +164,50 @@ function analyse(src) {
   A.src = src; A.sample = src.sample;
   ctx.analysis = A;
   return A;
+}
+
+/** The courses My games checks against (null = all of them). */
+function checkIds() { const c = store.get().gamesCheck; return c && c.length ? new Set(c.filter(id => ctx.catalog.byId.has(id))) : null; }
+const coverOf = (A, g) => { const f = A.full?.get(g.headers); return f && f.openingId && f.status !== 'other' ? ctx.catalog.byId.get(f.openingId) : null; };
+
+/** Sheet to choose the courses My games checks against. */
+function openCheck(onDone) {
+  const pw = document.getElementById('paywall'), cur = checkIds(), starred = store.get().starred || [];
+  const pick = new Set(cur || allBuilt().map(b => b.opening.id));
+  const tile = b => html`<button class="ck-t" data-ck="${b.opening.id}" aria-pressed="${pick.has(b.opening.id)}"><span class="ck-box">${icon('check', 13)}</span><span><b>${b.opening.name}</b><small>${b.opening.family}</small></span></button>`;
+  const side = s => allBuilt().filter(b => b.opening.side === s).sort((a, b) => a.opening.popularity - b.opening.popularity);
+  mount(pw, html`<div class="sheet ck-sheet" role="dialog" aria-modal="true" aria-labelledby="cktitle">
+    <button class="iconbtn close" data-act="close" aria-label="Close">${icon('x', 18)}</button>
+    <h2 class="h2" id="cktitle">Check my games against</h2>
+    <p class="muted">Pick the openings you play. Each game is compared with these courses only, so you see exactly where you left your own repertoire.</p>
+    <div class="ck-quick"><button class="btn sm" data-q="all">All courses</button>${starred.length ? html`<button class="btn sm" data-q="mine">${icon('star', 13)} My repertoire</button>` : ''}<button class="btn sm ghost" data-q="none">Clear</button></div>
+    <h3 class="h3">As White</h3><div class="ck-grid">${side('w').map(tile)}</div>
+    <h3 class="h3">As Black</h3><div class="ck-grid">${side('b').map(tile)}</div>
+    <div class="ck-foot"><button class="btn primary lg" data-act="ckdone">Check my games</button></div>
+  </div>`);
+  pw.hidden = false;
+  const sync = () => $$('[data-ck]', pw).forEach(t => t.setAttribute('aria-pressed', pick.has(t.dataset.ck)));
+  pw.onclick = e => {
+    const t = e.target.closest('[data-ck],[data-q],[data-act]');
+    if (!t && e.target === pw) { pw.hidden = true; return; }
+    if (!t) return;
+    if (t.dataset.ck) { pick.has(t.dataset.ck) ? pick.delete(t.dataset.ck) : pick.add(t.dataset.ck); sync(); }
+    if (t.dataset.q) { pick.clear(); (t.dataset.q === 'all' ? allBuilt().map(b => b.opening.id) : t.dataset.q === 'mine' ? starred : []).forEach(id => pick.add(id)); sync(); }
+    if (t.dataset.act === 'close') pw.hidden = true;
+    if (t.dataset.act === 'ckdone') {
+      if (!pick.size) return toastNone(pw);
+      const all = pick.size === allBuilt().length;
+      store.update(s => { s.gamesCheck = all ? null : [...pick]; });
+      pw.hidden = true; onDone();
+    }
+  };
+}
+function toastNone(pw) { const f = $('.ck-foot', pw); if (!$('.err', f)) f.insertAdjacentHTML('afterbegin', '<span class="err small">Pick at least one opening.</span>'); }
+function checkLabel() {
+  const ids = checkIds();
+  if (!ids) return 'All courses';
+  const names = [...ids].map(id => ctx.catalog.byId.get(id).opening.name);
+  return names.length <= 2 ? names.join(' and ') : `${names.slice(0, 2).join(', ')} and ${names.length - 2} more`;
 }
 
 /** Lines of the course that reach a deviation and that this user may open. */
@@ -204,13 +249,14 @@ function uncovered(A) {
   }
   const list = [...by.values()].sort((a, b) => b.games.length - a.games.length).slice(0, 6);
   if (!list.length) return '';
-  return html`<section class="gx-ops"><div class="shead"><h2 class="h3">Not in your courses yet</h2><span class="muted small">Openings from your games. Build a course for any of them.</span></div>
+  const sel = !!checkIds();
+  return html`<section class="gx-ops"><div class="shead"><h2 class="h3">${sel ? 'Outside the openings you picked' : 'Not in your courses yet'}</h2><span class="muted small">${sel ? 'Openings from your games that you are not checking. Add one to see where you left it.' : 'Openings from your games that no course covers yet.'}</span></div>
     <div class="gx-opgrid">${list.map((o, i) => {
       const g = o.games[0], e = ctx.names.bySlug.get(slugOf(o.name)) || ctx.names.bySlug.get(g.named.slug), n = o.games.length, sc = Math.round((o.W + o.D / 2) / n * 100);
       return html`<div class="opcard unc" data-unc="${i}" data-slug="${e.slug}" data-side="${o.color}">${staticBoard(fenAfter(e.moves, e.moves.length), o.color, 'thumb')}
         <span class="opc-t"><b>${o.name}</b><small>${plural(n, 'game')} as ${o.color === 'w' ? 'White' : 'Black'} · ${sc}% score</small>
         <span class="wdl-bar sm"><i class="W" style="flex:${o.W || 0.001}"></i><i class="D" style="flex:${o.D || 0.001}"></i><i class="L" style="flex:${o.L || 0.001}"></i></span>
-        <span class="row"><button class="btn sm primary" data-mk>${icon('plus', 13)} Make a course</button><a class="btn sm ghost" href="#lib-${e.slug}">Explore</a></span></span></div>`; })}</div></section>`;
+        <span class="row">${(() => { const cb = o.games.map(x => coverOf(A, x)).find(Boolean); return cb ? html`<small class="unc-by">Covered by <b>${cb.opening.name}</b></small><button class="btn sm primary" data-add="${cb.opening.id}">${icon('plus', 13)} Add to checks</button>` : html`<span class="muted small">No course for it yet</span>`; })()}<a class="btn sm ghost" href="#lib-${e.slug}">Explore</a></span></span></div>`; })}</div></section>`;
 }
 const slugOf = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -229,7 +275,6 @@ function results(root) {
   const left = A.games.filter(g => g.status === 'you'), stayed = A.games.filter(g => g.inBook > 0 && g.status !== 'you');
   const sIn = score(stayed), sOut = score(left);
   const W = A.games.filter(g => g.res === 'W').length, D = A.games.filter(g => g.res === 'D').length, L = A.games.filter(g => g.res === 'L').length;
-  const starredN = (store.get().starred || []).length;
   const chip = (key, v, label, count, ic) => html`<button class="chip" data-gf="${key}:${v}" aria-pressed="${GF[key] === v}">${ic ? icon(ic, 14) : ''}${label}${count !== undefined ? html`<em>${count}</em>` : ''}</button>`;
   mount(out, html`
     <section class="gx-stats2">
@@ -245,7 +290,7 @@ function results(root) {
       <div class="chips" role="group" aria-label="Result">${chip('res', 'all', 'Any')}${chip('res', 'W', 'Won')}${chip('res', 'L', 'Lost')}${chip('res', 'D', 'Drawn')}</div>
       <span class="gx-sep"></span>
       ${dropdown({ id: 'gfcolor', label: 'Colour', value: GF.color, options: [['both', 'Both'], ['w', 'White'], ['b', 'Black']] })}
-      ${dropdown({ id: 'gfscope', label: 'Courses', value: GF.scope, options: [['all', 'All'], ['mine', `My repertoire (${starredN})`]] })}
+      <button class="gx-check" data-act="check">${icon('target', 15)}<span><small>Checking against</small><b>${checkLabel()}</b></span>${icon('down', 15)}</button>
     </div>
     ${openings(A)}
     ${uncovered(A)}
@@ -257,16 +302,13 @@ function results(root) {
     <div class="ggrid2" id="ggrid"></div>`);
 
   bindDropdown(out, 'gfcolor', v => { GF.color = v; analyse(A.src); results(root); });
-  bindDropdown(out, 'gfscope', v => {
-    if (v === 'mine' && !(store.get().starred || []).length) { mount($('#gview', out), html`<p class="notice">${icon('star', 16)} Star openings on their course pages to build "My repertoire" first.</p>`); return; }
-    GF.scope = v; analyse(A.src); results(root);
-  });
+  on(out, 'click', '[data-act="check"]', () => openCheck(() => { analyse(A.src); results(root); }));
+  on(out, 'click', '[data-add]', (e, el) => { const id = el.dataset.add; store.update(s => { s.gamesCheck = [...new Set([...(s.gamesCheck || []), id])]; }); analyse(A.src); results(root); });
   on(out, 'click', '[data-op]', (e, el) => {
     const id = el.dataset.op, list = mistakes.filter(x => x.g.openingId === id);
     if (e.target.closest('[data-op-drill]') && list.length) { const r = gameMistakeRounds({ deviations: [...new Set(list.map(x => A.deviations[x.di]))] }); if (r.length) return startSession({ title: 'Your game mistakes', back: '#games', rounds: r }); }
     location.hash = '#opening-' + id;
   });
-  on(out, 'click', '[data-mk]', (e, el) => { const c = el.closest('[data-slug]'); makeDbCourse(c.dataset.slug, c.dataset.side, el); });
   const grid = $('#ggrid', out);
   const draw = () => {
     $$('[data-filter]', out).forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
@@ -354,8 +396,8 @@ function openGame(out, x, nextOf) {
         ${alts.length ? html`<div class="prep-row"><span class="muted small">Also good</span><span>${alts.map(a => html`<span class="mv">${moveLabel(a, d.ply)}</span> `)}</span></div>` : ''}
         ${cont.length > 1 ? html`<div class="prep-cont"><span class="muted small">The course continues</span><div class="mono" id="gvc2">${cont.map((p, i) => html`<button class="mv-b ${p.by === g.color ? 'me' : ''}" data-ci="${i + 1}">${i === 0 || (d.ply + i) % 2 === 0 ? `${Math.floor((d.ply + i) / 2) + 1}${(d.ply + i) % 2 ? '...' : '.'}` : ''}${p.san}</button>`)}</div>
           <button class="btn sm" data-gv="playcourse">${icon('play', 14)} Play the course moves</button></div>` : ''}
-      </div>` : html`<div class="coach">${g.status === 'them' ? html`<div class="who">Your opponent left the book</div><div class="msg">On move ${Math.floor(g.at / 2) + 1} your opponent played ${g.moves[g.at]}, which your courses do not cover yet.</div>` : (!g.openingId || g.status === 'other') && g.named ? html`<div class="who">Not in your courses yet</div><div class="msg">This game was the ${g.named.name}. Build a course for it from the database, or explore its main moves.</div>
-          <div class="row"><button class="btn sm primary" data-gv="mk">${icon('plus', 14)} Make a ${g.color === 'w' ? 'White' : 'Black'} course</button><a class="btn sm" href="#lib-${g.named.slug}">${icon('book', 14)} Explore</a></div>` : html`<div class="who">No mistake in this game</div><div class="msg">You stayed inside your preparation for ${Math.ceil(book / 2)} moves.</div>`}</div>`}
+      </div>` : html`<div class="coach">${g.status === 'them' ? html`<div class="who">Your opponent left the book</div><div class="msg">On move ${Math.floor(g.at / 2) + 1} your opponent played ${g.moves[g.at]}, which your courses do not cover yet.</div>` : (!g.openingId || g.status === 'other') && g.named ? html`<div class="who">Not in your courses yet</div><div class="msg">This game was the ${g.named.name}.${coverOf(ctx.analysis, g) ? ` The ${coverOf(ctx.analysis, g).opening.name} course covers it: add it to your checks to see where you left it.` : ' No course covers it yet; you can explore its main moves.'}</div>
+          <div class="row">${coverOf(ctx.analysis, g) ? html`<button class="btn sm primary" data-gv="add">${icon('plus', 14)} Check against ${coverOf(ctx.analysis, g).opening.name}</button>` : ''}<a class="btn sm" href="#lib-${g.named.slug}">${icon('book', 14)} Explore</a></div>` : html`<div class="who">No mistake in this game</div><div class="msg">You stayed inside your preparation for ${Math.ceil(book / 2)} moves.</div>`}</div>`}
       <div class="row gv-acts">
         ${d ? html`<button class="btn primary lg" data-gv="try">${icon('play', 17)} Try from here</button>` : g.openingId ? html`<a class="btn" href="#opening-${g.openingId}">Open course</a>` : ''}
         <button class="btn" data-gv="next">Next game ${icon('right', 16)}</button>
@@ -397,7 +439,7 @@ function openGame(out, x, nextOf) {
     if (a === 'playcourse') { stop(); S.mode = 'course'; S.ci = 0; timer = setInterval(() => { S.ci++; show(); if (S.ci >= cont.length) stop(); }, 700); return; }
     if (a === 'close') { mount(box, ''); $$('.gcard2.sel', out).forEach(c2 => c2.classList.remove('sel')); return; }
     if (a === 'try') return playFrom(d);
-    if (a === 'mk') return makeDbCourse(g.named.slug, g.color, t);
+    if (a === 'add') { const cb = coverOf(ctx.analysis, g); store.update(s => { s.gamesCheck = [...new Set([...(s.gamesCheck || []), cb.opening.id])]; }); analyse(ctx.analysis.src); return results(document.getElementById('main')); }
     if (a === 'next') { const nx = nextOf(); const el = $(`.gcard2[data-g="${nx.i}"]`, out); el ? el.click() : openGame(out, nx, nextOf); return; }
     show();
   };

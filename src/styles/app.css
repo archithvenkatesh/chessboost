@@ -1342,3 +1342,27 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 .credit span:first-child { flex: 1; display: flex; flex-direction: column; gap: 3px; } .credit small { color: var(--muted); line-height: 1.4; }
 .credit:hover { border-color: var(--line-2); }
 @media (max-width: 720px) { .lc-make { grid-template-columns: 1fr; } .lib-row { grid-template-columns: 48px 1fr auto; } .lib-row > small { display: none; } .xpromo { flex-wrap: wrap; } }
+
+/* ---------- v9.1: My games course picker ---------- */
+.gx-check { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px 0 14px; border-radius: 12px; background: var(--raise); border: 0; border-bottom: 3px solid var(--raise-edge); color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+.gx-check:hover { filter: brightness(1.08); }
+.gx-check > svg:first-child { color: var(--accent); }
+.gx-check span { display: flex; flex-direction: column; line-height: 1.15; max-width: 260px; }
+.gx-check small { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.gx-check b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ck-sheet { width: min(760px, 94vw); max-height: 88vh; overflow: auto; }
+.ck-sheet .h3 { margin: 18px 0 8px; }
+.ck-quick { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.ck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.ck-t { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); border-bottom-width: 3px; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .12s, background .12s; }
+.ck-t span:last-child { display: flex; flex-direction: column; min-width: 0; } .ck-t small { color: var(--muted); font-size: 12px; }
+.ck-box { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line-2); color: transparent; }
+.ck-t[aria-pressed="true"] { border-color: var(--accent); background: rgba(129, 182, 76, .12); }
+.ck-t[aria-pressed="true"] .ck-box { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ck-foot { position: sticky; bottom: -1px; display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 14px 0 2px; margin-top: 16px; background: linear-gradient(transparent, var(--panel) 30%); }
+.ck-foot .err { color: var(--bad); }
+.lc-none { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--panel-2); }
+.gx-check small { white-space: nowrap; }
+.gx-check span { min-width: 150px; }
+.opcard.unc .row { flex-wrap: wrap; align-items: center; }
+.unc-by { flex-basis: 100%; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

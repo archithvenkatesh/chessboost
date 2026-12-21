@@ -38,7 +38,11 @@ Run the steps locally on any PGN: `node scripts/explorer/count.mjs --games 10000
 `src/core/explorer.js` reads the shards on demand (one small file per position, cached). With no data it returns
 `null` and the app says the statistics are not published yet.
 
-## Database courses
+## Database courses (built, not offered in the app)
+
+The team chose hand-written courses for the common openings instead, so the app does not show the
+"Make a course" buttons. The code below stays for later.
+
 
 `src/core/autocourse.js` builds a course for any named opening and side from the explorer:
 

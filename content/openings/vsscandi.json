@@ -1,0 +1,510 @@
+{
+  "id": "vsscandi",
+  "name": "Anti-Scandinavian",
+  "side": "w",
+  "eco": "B01",
+  "group": "e4",
+  "family": "1.e4 d5",
+  "level": "Beginner",
+  "styles": [
+    "Classical",
+    "Low theory"
+  ],
+  "popularity": 30,
+  "intro": 4,
+  "summary": "Take on d5, hit the queen with Nc3 and develop with tempo.",
+  "plan": "Take on d5 and attack the queen with Nc3, then build the classic centre with d4 and Nf3. Develop fast, castle, and use the time Black spends with the queen.",
+  "ideas": [
+    "Every queen move by Black is a free developing move for White.",
+    "d4, Nf3, Bc4 or Bd3 and O-O work against almost every Scandinavian setup.",
+    "Against the bishop on f5 or g4, h3 and g4 or Ne5 gain space with tempo."
+  ],
+  "lines": [
+    {
+      "id": "qa5-bf5",
+      "name": "3...Qa5 with ...Bf5",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "The main line: White develops, castles long and uses the extra time.",
+      "moves": [
+        {
+          "san": "e4",
+          "note": "The king's pawn."
+        },
+        {
+          "san": "d5",
+          "note": "The Scandinavian: Black challenges e4 at once."
+        },
+        {
+          "san": "exd5",
+          "note": "Takes the pawn."
+        },
+        {
+          "san": "Qxd5",
+          "note": "Black recaptures with the queen."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops with tempo: the queen has to move again."
+        },
+        {
+          "san": "Qa5",
+          "note": "The main square: the queen pins the c3-knight and stays out of reach of most pieces."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre while the queen is busy."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and protects d4."
+        },
+        {
+          "san": "Bf5",
+          "note": "Develops the bishop outside the pawn chain."
+        },
+        {
+          "san": "Bd2",
+          "note": "Unpins the c3-knight, so it can jump to d5 or b5 with tempo on the queen."
+        },
+        {
+          "san": "c6",
+          "note": "Gives the queen a retreat on c7 and d8 and covers d5 and b5."
+        },
+        {
+          "san": "Bc4",
+          "note": "Develops actively towards f7 and d5."
+        },
+        {
+          "san": "e6",
+          "note": "Black supports d5 and opens the f8-bishop."
+        },
+        {
+          "san": "Qe2",
+          "note": "Prepares long castling and supports Nd5 ideas."
+        },
+        {
+          "san": "Bb4",
+          "note": "Black pins the knight again."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Castles long, so the rook supports d4 and d5 at once."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "a3",
+          "note": "Asks the bishop to decide, and makes room for Ka2 or Kb1 later."
+        }
+      ],
+      "plan": "Play Kb1 and Ne5 or d5 when it works. The black queen on a5 will be harassed by Nd5 and b4 ideas, and White's lead in development grows."
+    },
+    {
+      "id": "qa5-c6-bg4",
+      "name": "3...Qa5 with ...c6 and ...Bg4",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black pins the knight; White gains space with h3 and g4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qa5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c6",
+          "note": "Black supports the queen and prepares ...Bf5 or ...Bg4."
+        },
+        {
+          "san": "Bc4",
+          "note": "Develops actively."
+        },
+        {
+          "san": "Bg4",
+          "note": "Black pins the knight."
+        },
+        {
+          "san": "h3",
+          "note": "Asks the bishop to choose."
+        },
+        {
+          "san": "Bh5",
+          "note": "The bishop keeps the pin."
+        },
+        {
+          "san": "g4",
+          "note": "Breaks the pin with gain of space."
+        },
+        {
+          "san": "Bg6",
+          "note": "The bishop retreats."
+        },
+        {
+          "san": "Ne5",
+          "note": "The knight jumps to a strong central square and attacks the bishop."
+        }
+      ],
+      "plan": "Play h4 to trap or chase the bishop, then Bd2 and Qe2. Black's light-squared bishop is short of squares."
+    },
+    {
+      "id": "qd6",
+      "name": "3...Qd6",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "The modern Scandinavian: the queen on d6 controls e5 and f4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qd6",
+          "note": "The queen takes e5 and f4 under control."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops."
+        },
+        {
+          "san": "a6",
+          "note": "Takes b5 from White's knight and bishop."
+        },
+        {
+          "san": "g3",
+          "note": "Prepares Bg2, which aims down the long diagonal at Black’s queenside. Bf4 can come later with tempo on the queen."
+        },
+        {
+          "san": "Bg4",
+          "note": "Develops and pins."
+        },
+        {
+          "san": "Bg2",
+          "note": "Develops and protects the king's side."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and attacks d4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles. Black's pieces have used time, White is ready for Bf4 and d5."
+        }
+      ],
+      "plan": "Castle, play Re1 and Bf4 at the right moment, and look at Nb5 or Ne4 to hit the queen again."
+    },
+    {
+      "id": "qa5-bg4",
+      "name": "3...Qa5 with 5...Bg4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black pins the knight without ...c6; the same h3 and g4 idea works.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qa5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg4",
+          "note": "The pin on the knight."
+        },
+        {
+          "san": "h3",
+          "note": "Asks the bishop to choose."
+        },
+        {
+          "san": "Bh5",
+          "note": "Keeps the pin."
+        },
+        {
+          "san": "g4",
+          "note": "Breaks the pin and gains space."
+        },
+        {
+          "san": "Bg6",
+          "note": "Retreats."
+        },
+        {
+          "san": "Ne5",
+          "note": "Attacks the bishop from a central square."
+        },
+        {
+          "san": "c6",
+          "note": "Black makes room on c7 for the queen."
+        },
+        {
+          "san": "h4",
+          "note": "Threatens h5, trapping the bishop on g6."
+        }
+      ],
+      "plan": "Play h4 next, threatening h5 to trap the bishop. Then Bd2 and Bg2 complete development."
+    },
+    {
+      "id": "qd8",
+      "name": "3...Qd8",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The safest retreat; White gets a free, easy centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qd8",
+          "note": "The queen goes home: safe but passive."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops."
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the knight."
+        },
+        {
+          "san": "h3",
+          "note": "Asks the bishop to choose."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Black gives up the bishop for the knight to save time."
+        },
+        {
+          "san": "Qxf3",
+          "note": "Recaptures with the queen, which eyes b7."
+        },
+        {
+          "san": "c6",
+          "note": "Protects b7."
+        },
+        {
+          "san": "Be3",
+          "note": "Develops and protects d4."
+        },
+        {
+          "san": "e6",
+          "note": "Opens the bishop."
+        },
+        {
+          "san": "Bd3",
+          "note": "Develops. White has the bishop pair and more space."
+        }
+      ],
+      "plan": "Play Bd3 and O-O, then Qe2 and Rad1. White has more space and quicker development."
+    },
+    {
+      "id": "nf6",
+      "name": "2...Nf6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The Modern Scandinavian: Black takes back with the knight later.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops and will take d5 with the knight."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre while the knight recaptures."
+        },
+        {
+          "san": "Nxd5",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops."
+        },
+        {
+          "san": "g6",
+          "note": "Black prepares a fianchetto."
+        },
+        {
+          "san": "c4",
+          "note": "Gains space with tempo on the knight."
+        },
+        {
+          "san": "Nb6",
+          "note": "The knight retreats."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and controls d5."
+        },
+        {
+          "san": "Bg7",
+          "note": "Black finishes the fianchetto."
+        },
+        {
+          "san": "h3",
+          "note": "Takes g4 from the bishop, so Be3 can come without ...Ng4."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Be3",
+          "note": "Develops and protects d4 and c5."
+        }
+      ],
+      "plan": "Play c4 and Nc3 for a big centre, then h3 and Be3. Black's pieces will be pushed back."
+    },
+    {
+      "id": "qe5",
+      "name": "3...Qe5+",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "A check that loses time; White blocks with the bishop and develops.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qe5+",
+          "note": "The check gains nothing: the queen is exposed on e5."
+        },
+        {
+          "san": "Be2",
+          "note": "Blocks the check with a developing move."
+        },
+        {
+          "san": "Bg4",
+          "note": "Black tries to trade the bishop."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre with tempo on the queen."
+        },
+        {
+          "san": "Bxe2",
+          "note": "Black trades."
+        },
+        {
+          "san": "Ngxe2",
+          "note": "Recaptures, keeping c3 for the other knight and preparing O-O."
+        },
+        {
+          "san": "Qa5",
+          "note": "The queen moves again."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles. White is well ahead in development."
+        }
+      ],
+      "plan": "Play d4 and Nf3 with tempo on the queen, then castle. The queen will keep losing time."
+    }
+  ]
+}

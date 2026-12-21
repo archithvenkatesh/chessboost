@@ -64,7 +64,7 @@ export function homeView(root) {
     </div>
     <div class="ogrid cat" id="cat"></div>
     <div id="libhits"></div>
-    <a class="xpromo" href="#library">${icon('compass', 22)}<span><b>Your opening is not here?</b><small>Every named opening is in the Explorer, with the moves players choose. Build a course for any of them in one click.</small></span><span class="btn">Open the Explorer ${icon('right', 15)}</span></a>
+    <a class="xpromo" href="#library">${icon('compass', 22)}<span><b>Your opening is not here?</b><small>Every named opening is in the Explorer, with the moves rated players choose and Stockfish's view.</small></span><span class="btn">Open the Explorer ${icon('right', 15)}</span></a>
   </div>`);
 
   const draw = () => {
