@@ -718,6 +718,9 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "Ask the bishop, then block with ...d6 and ...e5.",
+      "reviewed": {
+        "d6": "Main line. A depth 14 check preferred 6...Nxd5, but at depth 24 6...d6 is within 0.1 of the best move."
+      },
       "moves": [
         {
           "san": "d4"
@@ -1090,6 +1093,9 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "White's queen protects c3. ...c5 and ...Nc6 develop with tempo.",
+      "reviewed": {
+        "Nxc5": "Established theory. A depth 14 check put 7...Nxd2 0.8 ahead, but at depth 26 the gap is 0.3."
+      },
       "moves": [
         {
           "san": "d4"

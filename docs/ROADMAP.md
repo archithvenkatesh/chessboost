@@ -51,3 +51,4 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 Add bugs and content errors here if you are not fixing them yourself.
 
 - Sandboxed previews (such as Claude artifacts) block the Chess.com API; the import only works on a real domain. PGN paste works everywhere.
+- The published explorer data has no `named.json` (it is written by `scripts/explorer/evaluate.mjs`), so the Explorer sorts openings by how many named variations they have, not by popularity, and the browser logs a 404. Run "Build opening explorer" in Actions again to publish it.
