@@ -1298,7 +1298,7 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 .xt-r b { font-size: 14.5px; display: inline-flex; align-items: center; gap: 5px; }
 .xt-r .sf { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 5px; background: var(--accent); color: var(--accent-ink); }
 .xt-n { position: relative; display: flex; align-items: center; gap: 8px; height: 22px; }
-.xt-n i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--raise); }
+.xt-n i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: rgba(129, 182, 76, .3); }
 .xt-n em, .xt-n small { position: relative; font-style: normal; font-size: 12.5px; font-weight: 800; padding-left: 7px; }
 .xt-n small { color: var(--muted); font-weight: 600; padding-left: 0; margin-left: auto; }
 .wdl3 { display: flex; height: 22px; border-radius: 6px; overflow: hidden; font-size: 11px; font-weight: 800; }

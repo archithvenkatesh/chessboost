@@ -104,7 +104,7 @@ export function libEntryView(root, slug) {
           <div class="tags"><span class="tag">${e.eco}</span><span id="lgames"></span></div>
           <div id="lcourse"></div>
           <div class="xp"><div class="cl-head"><h2 class="h3">Moves played here</h2><span class="muted small" id="lxsrc"></span></div><div id="lxt"></div></div>
-          ${children.length ? html`<details class="ideas-d" open><summary>Variations ${icon('down', 16)}</summary><div class="lib-vars">${children.slice(0, 24).map(x => html`<a href="#lib-${x.slug}"><b>${x.variation.replace(e.variation, '').replace(/^[,\s]+/, '') || x.variation}</b><small class="mono muted">${numbered(x.moves.slice(e.moves.length), e.moves.length)}</small></a>`)}${children.length > 24 ? html`<p class="muted small">and ${children.length - 24} more: search for them in the Explorer.</p>` : ''}</div></details>` : ''}
+          ${children.length ? html`<details class="ideas-d" open><summary>Variations ${icon('down', 16)}</summary><div class="lib-vars">${children.slice(0, 24).map(x => html`<a href="#lib-${x.slug}"><b>${(e.variation ? x.variation.replace(e.variation, '').replace(/^[,\s]+/, '') : x.variation) || x.variation || 'Main line'}</b><small class="mono muted">${numbered(x.moves.slice(e.moves.length), e.moves.length)}</small></a>`)}${children.length > 24 ? html`<p class="muted small">and ${children.length - 24} more: search for them in the Explorer.</p>` : ''}</div></details>` : ''}
         </aside>
       </div></div>`);
 
