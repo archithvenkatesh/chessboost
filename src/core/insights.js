@@ -5,6 +5,7 @@
  */
 import { Chess } from './engine.js';
 import { uci } from './repertoire.js';
+import { nameMoves } from './names.js';
 
 export const resultFor = (res, color) => res === '1/2-1/2' ? 'D' : res === '*' || !res ? '-' : (res === '1-0') === (color === 'w') ? 'W' : 'L';
 
@@ -46,8 +47,9 @@ export function inferUser(games) {
  * @param {{headers: object, moves: string[]}[]} games
  * @param {string} user
  * @param {{w: Map, b: Map}} books  From buildBook().
+ * @param {object} [names]  makeNames() result: when given, every game gets its full opening name (game.named).
  */
-export function analyseGames(games, user, books) {
+export function analyseGames(games, user, books, names) {
   user = (user || inferUser(games)).toLowerCase();
   const out = { user, games: [], deviations: [], surprises: [], openings: [], bookPlies: 0, leftFirst: 0 };
   const devs = new Map(), surprises = new Map(), openings = new Map();
@@ -74,8 +76,8 @@ export function analyseGames(games, user, books) {
       if (!entries.length) { status = inBook ? 'end' : 'none'; break; }
       const byUser = (i % 2 === 0 ? 'w' : 'b') === color;
       if (byUser && entries.some(e => e.node.alts?.has(mv.san))) { status = 'alt'; break; }
-      // Until you have played two moves of a course, a different move just means a different opening.
-      if (byUser && own < 2) { status = 'other'; break; }
+      // Until you have played two moves of a course, a different move (yours or theirs) just means a different opening.
+      if (own < 2) { status = 'other'; break; }
       if (byUser) {
         status = 'you';
         const inCourse = entries.filter(e => e.edge.by === color && (!cands || cands.has(e.opening.id)));
@@ -96,10 +98,12 @@ export function analyseGames(games, user, books) {
     }
     if (status === 'none' && inBook && inBook === g.moves.length) status = 'end';
     out.bookPlies += inBook; if (status === 'you') out.leftFirst++;
-    const res = resultFor(h.Result, color), on = openingName(h);
+    const nm = names ? nameMoves(names, g.moves) : null;
+    const named = nm ? { name: nm.entry.name, family: nm.entry.family, eco: nm.entry.eco, slug: nm.entry.slug, ply: nm.ply } : null;
+    const res = resultFor(h.Result, color), on = named ? named.family : openingName(h);
     if (!openings.has(on)) openings.set(on, { name: on, W: 0, D: 0, L: 0, n: 0 });
     const o = openings.get(on); o.n++; if (res in o) o[res]++;
-    out.games.push({ headers: h, moves: g.moves, tc: timeClass(h), color, res, status, at, inBook, openingId, opening: on, opponent: color === 'w' ? h.Black : h.White });
+    out.games.push({ headers: h, moves: g.moves, tc: timeClass(h), color, res, status, at, inBook, openingId, opening: on, named, opponent: color === 'w' ? h.Black : h.White });
   }
   out.deviations = [...devs.values()].sort((a, b) => b.games.length - a.games.length || a.ply - b.ply);
   out.surprises = [...surprises.values()].sort((a, b) => b.count - a.count);

@@ -22,6 +22,12 @@ import { openAuth } from './views/auth.js';
 import { ACHIEVEMENTS, unlocked } from './core/achievements.js';
 import { toast } from './ui/toast.js';
 import { fetchNewGames } from './core/chesscom.js';
+import { libraryView, libEntryView } from './views/library.js';
+import { legalView } from './views/legal.js';
+import { loadNames } from './core/names.js';
+import { addGenerated } from './app.js';
+import * as cloud from './core/cloud.js';
+import { installErrorLog } from './core/errors.js';
 
 // Achievements: a toast for each newly unlocked one.
 function checkBadges() {
@@ -57,8 +63,11 @@ const ROUTES = [
   [/^pro$/, () => proView],
   [/^preferences$/, () => preferencesView],
   [/^(account|login|signup)$/, () => homeView],
+  [/^library$/, () => libraryView],
+  [/^lib-([a-z0-9-]+)$/, () => libEntryView],
+  [/^(privacy|terms|credits)$/, () => legalView],
 ];
-const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', pro: 'pro', preferences: 'preferences' };
+const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
 
 function route() {
   if (cleanup) { try { cleanup(); } catch { /* view already gone */ } cleanup = null; }
@@ -110,7 +119,7 @@ function chrome() {
 }
 
 function shell() {
-  const nav = [['home', 'Openings', 'book'], ['train', 'Train', 'target'], ['games', 'My games', 'chart']];
+  const nav = [['home', 'Courses', 'book'], ['library', 'Explorer', 'compass'], ['train', 'Train', 'target'], ['games', 'My games', 'chart']];
   mount($('#side'), html`
     <a class="brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
     <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${icon(ic)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
@@ -134,8 +143,12 @@ function shell() {
 }
 
 async function boot() {
+  installErrorLog();
   try {
-    ctx.catalog = await loadCatalog('content');
+    const [catalog, names] = await Promise.all([loadCatalog('content'), loadNames().catch(() => null)]);
+    ctx.catalog = catalog; ctx.names = names;
+    // Database courses the user built earlier.
+    for (const json of Object.values(store.get().dbCourses || {})) { try { addGenerated(json); } catch (err) { console.warn('database course skipped', json.id, err); } }
   } catch (e) {
     main.innerHTML = '<div class="page"><h1 class="h1">Could not load the openings</h1><p class="muted">Serve the folder over HTTP (npm start) instead of opening the file directly.</p></div>';
     console.error(e);
@@ -145,6 +158,7 @@ async function boot() {
   store.subscribe(chrome);
   store.subscribe(checkBadges); checkBadges();
   setTimeout(checkNewGames, 2500);
+  cloud.start();
   addEventListener('hashchange', route);
   route();
   document.body.classList.add('ready');

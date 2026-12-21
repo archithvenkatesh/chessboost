@@ -27,6 +27,10 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 | Engine-check only some lines | `node scripts/engine-check.mjs <course> --lines id,id` |
 | Import Sai's Mainline lines | `node scripts/import-mainline.mjs /path/to/mainline --write` |
 | Regenerate the full line list | `npm run index` (writes `docs/LINES.md`; CI fails if it is stale) |
+| Rebuild the opening names after updating `vendor/chess-openings/` | `npm run openings` |
+| Get the explorer data and Stockfish for local work | `npm run fetch-data` (copies the `data-explorer` and `data-engine` branches) |
+| Rebuild the explorer data | Actions > Build opening explorer > Run workflow (see `docs/EXPLORER.md`) |
+| Browser smoke test | `npm start`, then `python tests/e2e/smoke.py` (CI runs it) |
 
 `docs/LINES.md` lists every course and line with its full moves. Read it first when you need to know what the repertoire already covers.
 
@@ -35,7 +39,7 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 ## Hard rules
 
 1. **No build step and no runtime dependencies.** The app is plain ES modules served as static files. Do not add npm packages, bundlers, frameworks or TypeScript without a ROADMAP decision recorded in `docs/ROADMAP.md`. Dev-only tools need the same approval.
-2. **`src/core/` stays pure.** No `document`, `window`, `localStorage` or `fetch` in core files, except `catalog.js`, `chesscom.js` and `store.js`, which are the only I/O boundaries. Everything in core must be testable with `node --test`.
+2. **`src/core/` stays pure.** No `document`, `window`, `localStorage` or `fetch` in core files, except these I/O boundaries: `catalog.js`, `chesscom.js`, `store.js`, `names.js` (`loadNames` only), `explorer.js` (through its replaceable loader), `stockfish.js`, `cloud.js` and `errors.js`. Keep their logic in pure functions (`makeNames`, `merge`, `generateCourse`) so it stays testable with `node --test`.
 3. **Never rename a published line `id` or opening `id`.** Progress is stored as `"<openingId>/<lineId>"`. To retire a line, keep its id and change its content, or write a migration in `store.js`.
 4. **Chess accuracy beats volume.** Do not add a move, note or mistake you are not sure of. If you cannot verify a line against an engine or a reputable source, leave it out and add a note to the ROADMAP instead. Never invent evaluations, game references or player names.
 5. **One repertoire move per position per course.** The validator enforces this. If two lines need different answers to the same position, they belong in different courses.
@@ -51,7 +55,8 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 - New opening: `content/openings/<id>.json` and its id in `content/index.json`. Follow `docs/CONTENT_GUIDE.md`.
 - Traps: a line with a `trap` field (see `docs/CONTENT_GUIDE.md`). The validator proves each trap with `src/core/verify.js`.
 - Top bar (streak, daily goal, profile): `src/ui/topbar.js`. Opening badges: `src/ui/badge.js`. Themed dropdown: `src/ui/controls.js`.
-- Routes are plain hashes (`#opening-italian`). Avoid the reserved names `settings`, `sidebar`, `customize`, `upgrade`, `downloads`.
+- Opening names, explorer data, database courses and browser Stockfish: `docs/EXPLORER.md`. Accounts and sync: `docs/ACCOUNTS.md`.
+- Routes are plain hashes (`#opening-italian`). `404.html` turns readable paths (`/opening/italian`, `/library/<slug>`) into them. Avoid the reserved names `settings`, `sidebar`, `customize`, `upgrade`, `downloads`.
 
 ## Definition of done
 

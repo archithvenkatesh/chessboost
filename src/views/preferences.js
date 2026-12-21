@@ -3,6 +3,9 @@
  * computer level, theme, the Chess.com account, and progress export and reset.
  */
 import * as store from '../core/store.js';
+import * as cloud from '../core/cloud.js';
+import { errorReport } from '../core/errors.js';
+import { engineName } from '../ui/evalbar.js';
 import { html, mount, on, $ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { staticBoard, createBoard } from '../ui/board.js';
@@ -53,7 +56,7 @@ export function preferencesView(root) {
           <h2 class="h3">Account</h2>
           <div class="acct">
             <span class="acct-av">${icon('user', 18)}</span>
-            <div class="acct-t"><b>${st.account ? st.account.name : 'Guest'}</b><small>${st.account ? st.account.email : 'Create a free account to keep your progress'}</small></div>
+            <div class="acct-t"><b>${st.account ? st.account.name : 'Guest'}</b><small>${st.account ? html`${st.account.email}${cloud.enabled() && cloud.user() ? html` · <span class="ok-t">${icon('check', 11)} Synced${cloud.status.last ? ` ${new Date(cloud.status.last).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}</span>` : cloud.enabled() ? '' : ' · saved in this browser'}` : cloud.enabled() ? 'Create a free account to keep your progress on every device' : 'Create a free account to keep your progress'}</small>${cloud.status.error ? html`<small class="err-t">${cloud.status.error}</small>` : ''}</div>
             ${st.account ? html`<button class="btn sm" data-act="logout">Log out</button>` : html`<button class="btn sm primary" data-act="signup">Sign up</button><button class="btn sm" data-act="login">Log in</button>`}
           </div>
           <div class="acct">
@@ -71,8 +74,13 @@ export function preferencesView(root) {
           <h2 class="h3">Progress</h2>
           <p class="muted small">Copy your progress to move it to another browser, or paste a copy to restore it.</p>
           <textarea id="pjson" spellcheck="false" aria-label="Progress data"></textarea>
-          <div class="row"><button class="btn sm" data-act="copy">Copy progress</button><button class="btn sm" data-act="restore">Restore from text</button><button class="btn sm danger" data-act="reset">Reset all progress</button></div>
+          <div class="row"><button class="btn sm" data-act="copy">Copy progress</button><button class="btn sm" data-act="restore">Restore from text</button><button class="btn sm danger" data-act="reset">Reset all progress</button><button class="btn sm ghost" data-act="errors">${icon('alert', 14)} Report a problem</button></div>
           <p class="small" id="pmsg" aria-live="polite"></p>
+        </section>
+        <section class="card prefs">
+          <h2 class="h3">About</h2>
+          <div class="about-links"><a href="#credits">${icon('heart', 15)} Credits and licences</a><a href="#privacy">${icon('shield', 15)} Privacy</a><a href="#terms">${icon('file', 15)} Terms</a><a href="https://github.com/archithvenkatesh/chessboost" target="_blank" rel="noopener">${icon('link', 15)} Source code</a></div>
+          <p class="muted small">Engine: <span id="engname">checking…</span>. Opening names and statistics: Lichess (CC0).</p>
         </section>
       </div>
       <aside class="pf-preview">
@@ -108,7 +116,8 @@ export function preferencesView(root) {
   on(root, 'click', '[data-act]', async (e, el) => {
     const a = el.dataset.act, box = $('#pjson', root);
     if (a === 'signup' || a === 'login') { openAuth(a); const u0 = store.subscribe(() => { u0(); redraw(); }); }
-    if (a === 'logout') { store.update(x => { x.account = null; }); redraw(); }
+    if (a === 'logout') { if (cloud.enabled()) await cloud.signOut(); else store.update(x => { x.account = null; }); redraw(); }
+    if (a === 'errors') { box.value = errorReport(); msg('Diagnostics copied below. Send them to us with what you were doing.'); try { await navigator.clipboard.writeText(box.value); } catch { box.select(); } }
     if (a === 'builder') openBuilder(0);
     if (a === 'pvreset') { bd.set(SAMPLE, 'f1c4'); bd.interactive('w'); }
     if (a === 'disconnect') { store.update(x => { x.profile.chesscom = ''; x.profile.avatar = ''; }); redraw(); }
@@ -117,4 +126,5 @@ export function preferencesView(root) {
     if (a === 'reset') { if (!confirmReset) { confirmReset = true; el.textContent = 'Click again to erase everything'; return; } store.reset(); msg('All progress was reset.'); redraw(); }
   });
   if (p.chesscom && !p.avatar) fetchAvatar(p.chesscom);
+  engineName().then(n => { const el = $('#engname', root); if (el) el.textContent = n; });
 }

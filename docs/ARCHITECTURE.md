@@ -16,7 +16,7 @@ views/*.js  <── app.js (ctx, helpers) <───┘
                      └─ core/chesscom.js (API)
 ```
 
-- **core/** is pure and covered by `node --test`. Only `catalog.js` (fetch), `chesscom.js` (fetch) and `store.js` (localStorage) touch I/O.
+- **core/** is pure and covered by `node --test`. The I/O boundaries are `catalog.js`, `chesscom.js`, `store.js`, `names.js` (`loadNames`), `explorer.js` (replaceable loader), `stockfish.js` (worker), `cloud.js` (Supabase) and `errors.js` (local error log).
 - **ui/** holds reusable widgets with no app knowledge.
 - **views/** render pages and handle events. Each view is `fooView(root, ...routeArgs)` and may return a cleanup function.
 - **app.js** is the shared context: the loaded catalog, the session hand-off between views, and helpers such as `lineStatus()` and `dueLines()`.
@@ -66,7 +66,24 @@ All writes go through `update(fn)`; subscribers re-render chrome (the due badge,
 
 Plain hashes: `#home`, `#openings`, `#opening-<id>`, `#session`, `#train`, `#games`, `#pro`, `#preferences`. `#session` reads its plan from `ctx.session`; after a reload it shows an empty state.
 
+## Data and services
+
+```
+content/openings/*.json ──► catalog.js ──► verified courses ─┐
+store.dbCourses ──────────► addGenerated() ──► database courses ┼─► ctx.catalog (built, generated, byId, books)
+data/openings.json ───────► names.js ──► every opening name ─────┼─► My games names, Explorer, course naming
+data/explorer/*.json ─────► explorer.js ──► move statistics ─────┴─► Explorer, autocourse.js
+assets/engine/stockfish.* ► stockfish.js ──► eval bar (fallback: eval.worker.js)
+store.js ◄──► cloud.js ◄──► Supabase (auth + public.progress), only when src/config.js is filled in
+```
+
+- Explorer data and Stockfish are built by GitHub Actions onto their own branches (`data-explorer`, `data-engine`)
+  so the main history stays small; the Pages workflow assembles the site from main plus those branches.
+- `sw.js` serves the last copy of every file when offline; the deploy stamps it with the commit.
+- Details: `docs/EXPLORER.md`, `docs/ACCOUNTS.md`.
+
 ## Known limits
 
-- Progress is local to the browser until accounts exist (ROADMAP).
+- Progress is local to the browser until a Supabase project is configured (`docs/ACCOUNTS.md`).
+- Database courses are only as deep as the explorer data (positions with 50+ games in the sample month).
 - The Chess.com API is called from the browser. It allows cross-origin requests, but sandboxed previews block outside requests, so the import only works on a real domain.

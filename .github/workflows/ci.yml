@@ -14,6 +14,25 @@ jobs:
       - name: Validate content, run tests, check docs/LINES.md
         run: npm run check
 
+  # Opens every screen in Chromium at desktop and phone width and fails on any page error.
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: pip install -q playwright && python -m playwright install --with-deps chromium
+      - name: Smoke test
+        run: |
+          node scripts/serve.mjs > serve.log 2>&1 &
+          sleep 1
+          python tests/e2e/smoke.py
+
   # Stockfish review of every repertoire move. Informational: it never blocks a merge, because planned
   # sacrifices and deliberate choices show up too. Read the report under the run's Artifacts.
   stockfish:

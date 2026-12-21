@@ -2,7 +2,7 @@
 
 Learn chess openings by playing them. Every move comes with the idea behind it, common mistakes are explained and refuted on the board, and your own Chess.com games show exactly where you leave your preparation.
 
-**Status:** working prototype, v0.1. 18 courses, 122 lines, 1,528 positions, 653 written explanations, 38 common-mistake explanations. Billing and accounts are not connected yet: Pro is a local switch (see `docs/ROADMAP.md`).
+**Status:** v0.9. 26 verified courses with every move explained, every named opening (about 3,900) in the Explorer with statistics from the Lichess database, database courses for any opening, and Stockfish in the browser. Accounts are coded (Supabase) and wait for a project (`docs/ACCOUNTS.md`); billing is not connected yet, so Pro is a local switch (`docs/ROADMAP.md`).
 
 ## Features
 
@@ -15,6 +15,10 @@ Learn chess openings by playing them. Every move comes with the idea behind it, 
 - **Mistake feedback:** known wrong moves get a specific explanation and a "show why on the board" replay of the refutation.
 - **Spaced repetition** (Leitner boxes: 1, 3, 7, 16, 35, 80 days) and a review queue.
 - **My games:** import recent Chess.com games (or paste a PGN). See repeated deviations, the correct move with its explanation, and drill those positions.
+- **Explorer:** every named opening, searchable by name, ECO code or moves, with the moves rated Lichess players choose, how they score and Stockfish's view.
+- **Database courses:** a course for any opening and side, built from those statistics and checked by Stockfish, labelled as not yet reviewed.
+- **Engine bar:** Stockfish 17.1 (WebAssembly) beside the board.
+- **Accounts and sync** with Supabase, install as an app, offline support.
 - Free/Pro split: main lines free, sidelines Pro.
 
 ## Quick start
@@ -27,7 +31,9 @@ npm run check      # validate content + run tests (what CI runs)
 npm run stats      # content coverage per opening
 ```
 
-The app is static: `index.html`, `src/` and `content/`. Any static host works. A GitHub Pages workflow is included (`.github/workflows/pages.yml`): enable Pages with "GitHub Actions" as the source.
+For the explorer data and Stockfish locally, run `npm run fetch-data` once (see `docs/EXPLORER.md`).
+
+The app is static: `index.html`, `src/`, `content/`, `data/` and `assets/`. Any static host works. A GitHub Pages workflow is included (`.github/workflows/pages.yml`): enable Pages with "GitHub Actions" as the source.
 
 ## Project layout
 

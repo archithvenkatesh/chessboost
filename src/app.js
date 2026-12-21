@@ -5,9 +5,11 @@
 import * as store from './core/store.js';
 import { isDue, isStrong } from './core/srs.js';
 import { planSession } from './core/session.js';
+import { buildOpening, buildBook } from './core/repertoire.js';
 
 export const ctx = {
-  catalog: null,     // { built, byId, books } from core/catalog.js
+  catalog: null,     // { built, byId, books, generated } from core/catalog.js; generated = database courses
+  names: null,       // every named opening (core/names.js), loaded after boot
   session: null,     // plan handed from a view to #session
   analysis: null,    // last game analysis (in memory)
   openingsView: { filter: 'all', q: '' },
@@ -36,10 +38,24 @@ export function progress(built) {
   };
 }
 
+/** Verified courses plus the database courses the user created. */
+export const allBuilt = () => ctx.catalog.generated?.length ? ctx.catalog.built.concat(ctx.catalog.generated) : ctx.catalog.built;
+
+/** Adds (or replaces) a database course in the catalog and rebuilds the books My games uses. */
+export function addGenerated(json) {
+  const cat = ctx.catalog, b = buildOpening(json);
+  if (b.errors.length) throw new Error(b.errors[0]);
+  cat.generated = (cat.generated || []).filter(x => x.opening.id !== json.id).concat(b);
+  cat.byId.set(json.id, b);
+  const all = allBuilt();
+  cat.books = { w: buildBook(all, 'w'), b: buildBook(all, 'b') };
+  return b;
+}
+
 /** Every due line the user can access, oldest first: [{ built, index }] */
 export function dueLines() {
   const s = store.get(), out = [];
-  for (const b of ctx.catalog.built) b.opening.lines.forEach((l, i) => {
+  for (const b of allBuilt()) b.opening.lines.forEach((l, i) => {
     const c = s.srs[cardKey(b.opening.id, l.id)];
     if (c && isDue(c) && canAccess(l)) out.push({ built: b, index: i, due: c.due });
   });
@@ -48,7 +64,7 @@ export function dueLines() {
 
 export function startedOpenings() {
   const s = store.get();
-  return ctx.catalog.built.filter(b => b.opening.lines.some(l => s.srs[cardKey(b.opening.id, l.id)]));
+  return allBuilt().filter(b => b.opening.lines.some(l => s.srs[cardKey(b.opening.id, l.id)]));
 }
 
 /** Intro moves of an opening, e.g. "1.e4 e5 2.Nf3 Nc6 3.Bc4". */

@@ -1,9 +1,12 @@
 /**
  * Sign up and log in. A sheet that opens after the first lines (see maybeAskToSignUp) and from the
- * sidebar, Preferences and #account. There is no server yet (docs/ROADMAP.md: Accounts and sync):
- * the name and email are kept in this browser, the password is never stored, and the sheet says so.
+ * sidebar, Preferences and #account. With a Supabase project in src/config.js it creates real accounts and
+ * syncs progress (core/cloud.js). Without one it is a preview: the name and email stay in this browser,
+ * the password is never stored, and the sheet says so.
  */
 import * as store from '../core/store.js';
+import * as cloud from '../core/cloud.js';
+import { SUPABASE } from '../config.js';
 import { html, mount, $ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { staticBoard, arrowFor } from '../ui/board.js';
@@ -20,15 +23,16 @@ export function authSheet(mode = 'signup', reason = '') {
       <div class="seg" role="tablist"><button type="button" data-auth="signup" aria-pressed="${up}">Create account</button><button type="button" data-auth="login" aria-pressed="${!up}">Log in</button></div>
       <h2 class="h2" id="autht">${up ? 'Save your progress' : 'Welcome back'}</h2>
       <p class="muted small">${reason || (up ? 'Free, and it takes ten seconds. Your lines and streak come with you.' : 'Log in to carry on where you left off.')}</p>
-      <button type="button" class="btn full gbtn" data-act="google">${googleMark()} Continue with Google</button>
-      <div class="or"><span>or</span></div>
+      ${!cloud.enabled() || SUPABASE.google ? html`<button type="button" class="btn full gbtn" data-act="google">${googleMark()} Continue with Google</button>
+      <div class="or"><span>or</span></div>` : ''}
       ${up ? html`<label class="fld"><span>Name</span><input name="name" autocomplete="name" placeholder="Your name"></label>` : ''}
       <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
       <label class="fld"><span>Password</span><input name="password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${up ? 'At least 8 characters' : 'Your password'}" required minlength="8"></label>
       <p class="auth-err small" id="autherr" aria-live="polite"></p>
       <button class="btn primary lg full" type="submit">${up ? 'Create free account' : 'Log in'}</button>
+      ${!up && cloud.enabled() ? html`<button type="button" class="linkbtn" data-act="forgot">Forgot your password?</button>` : ''}
       <button type="button" class="linkbtn auth-later" data-act="close">${up ? 'Maybe later' : 'Cancel'}</button>
-      <p class="muted small auth-note">${icon('lock', 12)} Preview: accounts are not live yet. Your name and email stay in this browser, and the password is not stored or sent anywhere.</p>
+      <p class="muted small auth-note">${icon('lock', 12)} ${cloud.enabled() ? html`Your password goes straight to our sign-in service and is never stored by the app. By continuing you agree to the <a href="#terms" data-act="close">terms</a> and <a href="#privacy" data-act="close">privacy policy</a>.` : 'Preview: accounts are not live yet. Your name and email stay in this browser, and the password is not stored or sent anywhere.'}</p>
     </form>
   </div>`;
 }
@@ -42,16 +46,27 @@ export function openAuth(mode = 'signup', reason = '') {
     const a = e.target.closest('[data-act],[data-auth]');
     if (e.target === pw || a?.dataset.act === 'close') { pw.hidden = true; pw.onclick = null; return; }
     if (a?.dataset.auth) return openAuth(a.dataset.auth, reason);
-    if (a?.dataset.act === 'google') $('#autherr', pw).textContent = 'Google sign-in arrives with accounts. For now, use email.';
+    if (a?.dataset.act === 'google') { if (cloud.enabled()) return cloud.google(); $('#autherr', pw).textContent = 'Google sign-in arrives with accounts. For now, use email.'; }
+    if (a?.dataset.act === 'forgot') {
+      const email = String($('[name=email]', pw).value || '').trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('#autherr', pw).textContent = 'Enter your email above first.'; return; }
+      cloud.resetPassword(email).then(() => { $('#autherr', pw).textContent = 'Check your email for a link to set a new password.'; }, x => { $('#autherr', pw).textContent = x.message; });
+    }
   };
-  $('#authf', pw).addEventListener('submit', e => {
+  $('#authf', pw).addEventListener('submit', async e => {
     e.preventDefault();
     const f = new FormData(e.target), email = String(f.get('email') || '').trim(), pass = String(f.get('password') || '');
     const err = t => { $('#autherr', pw).textContent = t; };
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err('Enter a valid email address.');
     if (pass.length < 8) return err('The password needs at least 8 characters.');
     const name = String(f.get('name') || '').trim() || store.get().account?.name || email.split('@')[0];
-    store.update(s => { s.account = { name, email, since: s.account?.since || Date.now() }; });
+    if (cloud.enabled()) {
+      const btn = $('[type=submit]', pw); btn.disabled = true;
+      try {
+        if (mode === 'signup' && await cloud.signUp(email, pass, name) === 'confirm-email') { btn.disabled = false; return err(`Almost done: open the link we sent to ${email}, then log in.`); }
+        if (mode !== 'signup') await cloud.signIn(email, pass);
+      } catch (x) { btn.disabled = false; return err(/invalid login/i.test(x.message) ? 'That email and password do not match.' : x.message); }
+    } else store.update(s => { s.account = { name, email, since: s.account?.since || Date.now() }; });
     pw.hidden = true; pw.onclick = null;
   });
   setTimeout(() => $(mode === 'signup' ? '[name=name]' : '[name=email]', pw)?.focus(), 50);

@@ -15,7 +15,9 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 - [ ] **Write the missing notes.** About 250 student moves still use the factual fallback (`npm run stats`). Start with free lines, then the most popular courses. *Done when:* every free line has a written note on every student move, and `stats` shows under 100 fallbacks overall.
 - [ ] **More common mistakes.** Target three verified mistakes per line in main lines (currently 38 across the catalog). Follow the rules in `docs/CONTENT_GUIDE.md`.
 - [ ] **More traps**, each provable by `verify.js`: Siberian trap (Morra, once the correct reply is confirmed), Rubinstein trap (QGD), Fishing Pole (Ruy, Black side), Elephant trap for the QGD course.
-- [ ] **Accounts and sync.** The sign-up and log-in sheet exists (`src/views/auth.js`) and keeps only name and email in the browser; wire it to the backend. The top bar already shows a profile chip tied to the Chess.com username; real sign-in replaces that. Email and Google sign-in, server-side progress, merge of local progress on first sign-in. Proposed stack: Supabase (auth + Postgres), so the frontend stays static. *Done when:* progress survives a new browser after sign-in.
+- [x] **Every opening** (v0.9): all named openings from Lichess (`data/openings.json`), the Explorer (`#library`) with move statistics from the Lichess database and Stockfish scores, database courses for any opening and side, and full opening names in My games. See `docs/EXPLORER.md`.
+- [x] **Stockfish in the browser** (v0.9) for the eval bar, with the built-in engine as fallback.
+- [ ] **Accounts and sync.** Code done in v0.9 (`src/core/cloud.js`, Supabase over fetch, email and optional Google sign-in, merge on sign-in, upload after changes). *Remaining:* create the Supabase project and fill in `src/config.js` (steps in `docs/ACCOUNTS.md`). *Done when:* progress survives a new browser after sign-in.
 - [ ] **Billing.** Stripe Checkout for Pro ($29/year, $4.99/month are placeholders). A webhook sets `pro` on the account. Remove the local Pro switch. *Done when:* a test-mode purchase unlocks Pro across devices.
 
 ## Next
@@ -23,16 +25,19 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 - [ ] **Lichess import** beside Chess.com (`https://lichess.org/api/games/user/<name>` with `Accept: application/x-ndjson` or PGN).
 - [ ] **Remember the analysis.** Store a compact version of the last analysis (deviations only) so Home and Train can show it after a reload.
 - [ ] **More courses**, in this order: Grünfeld, Pirc/Modern, Accelerated Dragon, English Opening, Catalan (White), Jobava London, King's Gambit, Dutch (Black), anti-French and anti-Caro systems for White.
-- [ ] **Opponent move choice by popularity.** Weight spar picks by how often club players choose each move (Lichess explorer data cached in content), so practice matches real games.
+- [ ] **Opponent move choice by popularity.** Weight spar picks by how often club players choose each move, using `core/explorer.js` (the data now exists), so practice matches real games.
+- [ ] **Explorer by rating band.** Build the explorer for several bands (1200-1600, 1600-2000, 2000+) and pick the band from the player's level.
+- [ ] **Verified courses from database courses.** Promote the most built database courses to written courses in `content/`, with real explanations.
 - [ ] **Sound and haptics** for moves, captures, correct and wrong, off by default, toggle in Preferences.
-- [ ] **End-to-end tests** with Playwright: learn a free line, make a known mistake, view the refutation, finish a session, analyse the sample games.
+- [ ] **More end-to-end tests.** `tests/e2e/smoke.py` opens every screen in CI; add: make a known mistake, view the refutation, finish a session.
 
 ## Later
 
-- [ ] PWA: offline content, install prompt.
+- [x] PWA (v0.9): `manifest.webmanifest`, icons and `sw.js` (network first, cached copy offline). *Next:* an install button in Preferences.
 - [ ] Course editor for coaches (visual tree editor that writes the same JSON).
 - [ ] Localisation (content stays in English first; UI strings move to a dictionary).
-- [ ] Privacy-respecting analytics: session completions, line completion rates, paywall views.
+- [ ] Privacy-respecting analytics: session completions, line completion rates, paywall views. Errors are already logged on the device (`core/errors.js`, sent by the user from Preferences); forward them to a hosted tracker when one is chosen.
+- [ ] Have the privacy and terms pages (`src/views/legal.js`) reviewed before billing goes live.
 
 ## Decisions
 

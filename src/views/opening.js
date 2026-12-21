@@ -14,6 +14,7 @@ import { icon } from '../ui/icons.js';
 import { createBoard, arrowFor } from '../ui/board.js';
 import { createEvalBar } from '../ui/evalbar.js';
 import { openingBadge } from '../ui/badge.js';
+import { makeDbCourse } from './library.js';
 
 const STATUS = { new: 'New', learning: 'Learning', strong: 'Strong', due: 'Due' };
 
@@ -49,11 +50,11 @@ export function openingView(root, id) {
       </section>
 
       <aside class="cpanel">
-        <a class="back" href="#home">${icon('left', 16)} All openings</a>
+        <a class="back" href="${o.generated ? `#lib-${o.generated.from}` : '#home'}">${icon('left', 16)} ${o.generated ? 'Back to the explorer' : 'All openings'}</a>
         <div class="cp-title">${openingBadge(b, 'lg')}<div><h1 class="h1">${o.name}</h1><p class="mono muted small">${introMoves(b)}</p></div>
           <button class="iconbtn star ${starred() ? 'on' : ''}" data-act="star" aria-pressed="${starred()}" title="${starred() ? 'Remove from my repertoire' : 'Add to my repertoire'}">${icon('star', 20)}</button></div>
         <div class="tags"><span class="side-badge ${o.side}">You play ${o.side === 'w' ? 'White' : 'Black'}</span><span class="tag">${o.eco}</span><span class="tag">${o.level}</span></div>
-        <p class="cp-plan">${o.plan}</p>
+        ${o.generated ? html`<div class="gen-note">${icon('database', 16)}<span><b>From the database, not yet reviewed</b><small>Built from ${o.generated.games.toLocaleString('en-US')} rated Lichess games${o.generated.month ? ` (${o.generated.month})` : ''}. Moves are checked by Stockfish; the notes are statistics, not a coach's explanations.</small></span><button class="btn sm ghost" data-act="rebuild" title="Build it again from the latest data">${icon('refresh', 14)}</button></div>` : html`<p class="cp-plan">${o.plan}</p>`}
         <div class="cp-prog"><div class="segs">${o.lines.map(l => html`<i class="${lineStatus(o.id, l)}"></i>`)}</div><span>${p.learned ? `${p.learned} learned` : 'Not started'}${p.due ? html` · <b class="due-t">${p.due} due</b>` : ''}</span></div>
         <div class="cp-cta">
           ${dueHere.length ? html`<button class="btn primary lg" data-act="review">${icon('clock', 17)} Review ${plural(dueHere.length, 'line')}</button>`
@@ -142,6 +143,10 @@ export function openingView(root, id) {
     if (a === 'pickcancel') { S.pick = null; pickUI(); }
     if (a === 'pickstart' && S.pick?.size) startMix(b, [...S.pick]);
     if (a === 'review') startSession({ title: o.name, back: `#opening-${o.id}`, rounds: dueHere.map(d => ({ built: b, lines: [d.index], mode: 'drill' })) });
+    if (a === 'rebuild') {
+      store.update(x => { delete x.dbCourses[o.id]; });
+      return makeDbCourse(o.generated.from, o.side, el);
+    }
     if (a === 'star') { store.toggleStar(o.id); const on2 = starred(); el.classList.toggle('on', on2); el.setAttribute('aria-pressed', on2); el.title = on2 ? 'Remove from my repertoire' : 'Add to my repertoire'; }
     if (a === 'spar') {
       const idx = o.lines.map((l, i) => i).filter(i => canAccess(o.lines[i]) && lineStatus(o.id, o.lines[i]) !== 'new');

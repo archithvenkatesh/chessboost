@@ -9,7 +9,8 @@ import { Chess, parsePGN } from '../core/engine.js';
 import { analyseGames } from '../core/insights.js';
 import { fetchRecentGames, ChessComError } from '../core/chesscom.js';
 import { numbered, moveLabel, buildBook } from '../core/repertoire.js';
-import { ctx, paywall, startSession, canAccess } from '../app.js';
+import { ctx, paywall, startSession, canAccess, allBuilt } from '../app.js';
+import { makeDbCourse } from './library.js';
 import { gameMistakeRounds } from './train.js';
 import { html, mount, on, $, $$, plural, sleep } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -151,8 +152,9 @@ const skeleton = () => html`<div class="ggrid2 skel">${Array.from({ length: 8 },
 /** Runs the analysis with the current filters and stores it (with the raw games, so filters can re-run it). */
 function analyse(src) {
   const starred = new Set(store.get().starred || []);
-  const books = GF.scope === 'mine' && starred.size ? { w: buildBook(ctx.catalog.built.filter(b => starred.has(b.opening.id)), 'w'), b: buildBook(ctx.catalog.built.filter(b => starred.has(b.opening.id)), 'b') } : ctx.catalog.books;
-  const A = analyseGames(src.raw, src.user, books);
+  const mine = () => allBuilt().filter(b => starred.has(b.opening.id));
+  const books = GF.scope === 'mine' && starred.size ? { w: buildBook(mine(), 'w'), b: buildBook(mine(), 'b') } : ctx.catalog.books;
+  const A = analyseGames(src.raw, src.user, books, ctx.names);
   const all = A.games;
   A.games = all.filter(g => (GF.tc === 'all' || g.tc === GF.tc) && (GF.color === 'both' || g.color === GF.color) && (GF.res === 'all' || g.res === GF.res));
   const keep = new Set(A.games.map(g => g.headers));
@@ -188,6 +190,30 @@ function openings(A) {
         ${o.left ? html`<span class="btn sm primary" data-op-drill>${icon('target', 13)} Fix these</span>` : ''}</span></button>`; })}</div></section>`;
 }
 
+/** The broad name used to group games: "Sicilian Defense: Alapin Variation" rather than every sub-variation. */
+function groupName(nm) { const [fam, rest = ''] = nm.name.split(/:\s*/, 2); const v = rest.split(',')[0]; return v ? `${fam}: ${v}` : fam; }
+/** Openings you played that no course covers: grouped, with a button that builds a database course. */
+function uncovered(A) {
+  if (!ctx.names) return '';
+  const by = new Map();
+  for (const g of A.games) {
+    if ((g.openingId && g.status !== 'other') || !g.named || g.status === 'you') continue;
+    const k = groupName(g.named) + '|' + g.color;
+    const o = by.get(k) || { name: groupName(g.named), color: g.color, games: [], W: 0, D: 0, L: 0 };
+    o.games.push(g); if (g.res in o) o[g.res]++; by.set(k, o);
+  }
+  const list = [...by.values()].sort((a, b) => b.games.length - a.games.length).slice(0, 6);
+  if (!list.length) return '';
+  return html`<section class="gx-ops"><div class="shead"><h2 class="h3">Not in your courses yet</h2><span class="muted small">Openings from your games. Build a course for any of them.</span></div>
+    <div class="gx-opgrid">${list.map((o, i) => {
+      const g = o.games[0], e = ctx.names.bySlug.get(slugOf(o.name)) || ctx.names.bySlug.get(g.named.slug), n = o.games.length, sc = Math.round((o.W + o.D / 2) / n * 100);
+      return html`<div class="opcard unc" data-unc="${i}" data-slug="${e.slug}" data-side="${o.color}">${staticBoard(fenAfter(e.moves, e.moves.length), o.color, 'thumb')}
+        <span class="opc-t"><b>${o.name}</b><small>${plural(n, 'game')} as ${o.color === 'w' ? 'White' : 'Black'} · ${sc}% score</small>
+        <span class="wdl-bar sm"><i class="W" style="flex:${o.W || 0.001}"></i><i class="D" style="flex:${o.D || 0.001}"></i><i class="L" style="flex:${o.L || 0.001}"></i></span>
+        <span class="row"><button class="btn sm primary" data-mk>${icon('plus', 13)} Make a course</button><a class="btn sm ghost" href="#lib-${e.slug}">Explore</a></span></span></div>`; })}</div></section>`;
+}
+const slugOf = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 function results(root) {
   const A = ctx.analysis, out = $('#results', root);
   if (!A || !A.src) return; // analysis from an older version of the page
@@ -222,6 +248,7 @@ function results(root) {
       ${dropdown({ id: 'gfscope', label: 'Courses', value: GF.scope, options: [['all', 'All'], ['mine', `My repertoire (${starredN})`]] })}
     </div>
     ${openings(A)}
+    ${uncovered(A)}
     <div class="g-bar">
       <div class="seg" role="group" aria-label="Show"><button data-filter="all" aria-pressed="${filter === 'all'}">All games <em>${A.games.length}</em></button><button data-filter="mistakes" aria-pressed="${filter === 'mistakes'}">Left my prep <em>${mistakes.length}</em></button></div>
       ${rounds.length ? html`<button class="btn primary" data-act="drillall">${icon('target', 16)} Play all ${plural(rounds.length, 'mistake')}</button>` : ''}
@@ -239,6 +266,7 @@ function results(root) {
     if (e.target.closest('[data-op-drill]') && list.length) { const r = gameMistakeRounds({ deviations: [...new Set(list.map(x => A.deviations[x.di]))] }); if (r.length) return startSession({ title: 'Your game mistakes', back: '#games', rounds: r }); }
     location.hash = '#opening-' + id;
   });
+  on(out, 'click', '[data-mk]', (e, el) => { const c = el.closest('[data-slug]'); makeDbCourse(c.dataset.slug, c.dataset.side, el); });
   const grid = $('#ggrid', out);
   const draw = () => {
     $$('[data-filter]', out).forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
@@ -257,14 +285,14 @@ function results(root) {
         : html`<span class="gc-foot gc-dev"><span><i class="dot-r"></i>You played <b>${moveLabel(d.played, d.ply)}</b></span><span><i class="dot-g"></i>Course plays <b>${moveLabel(e.edge.san, d.ply)}</b></span></span>`;
     } else {
       board = staticBoard(fenAfter(g.moves, g.inBook), g.color, 'thumb', []);
-      foot = html`<span class="gc-foot muted">${g.status === 'them' ? `Opponent left the book, move ${Math.floor(g.at / 2) + 1}` : g.status === 'other' ? 'An opening your courses do not cover yet' : g.status === 'end' || g.status === 'alt' ? 'Stayed in your preparation' : g.inBook ? `In book for ${Math.ceil(g.inBook / 2)} moves` : 'Not covered by your courses'}</span>`;
+      foot = html`<span class="gc-foot muted">${g.status === 'them' ? `Opponent left the book, move ${Math.floor(g.at / 2) + 1}` : g.status === 'end' || g.status === 'alt' ? 'Stayed in your preparation' : g.inBook && g.status !== 'other' ? `In book for ${Math.ceil(g.inBook / 2)} moves` : 'Not in your courses yet'}</span>`;
     }
     return html`<button class="gcard2 ${d ? 'has-mistake' : ''} ${lock ? 'locked' : ''}" data-g="${i}">
       <div class="gc-board">${board}<span class="res ${g.res}">${RES[g.res] || g.res}</span>${d && !lock ? html`<span class="gc-try">${icon('play', 15)} Try from here</span>` : ''}</div>
       <div class="gc-meta">
         <div class="gc-who"><span class="side-dot ${g.color}"></span><b>${g.opponent}</b>${opp ? html`<span class="muted">(${opp})</span>` : ''}</div>
         <div class="gc-sub">${tc ? html`<span>${icon(tc[0], 12)} ${tc[1]}</span>` : ''}${dateOf(g) ? html`<span>${dateOf(g)}</span>` : ''}</div>
-        <div class="gc-open">${g.opening}</div>
+        <div class="gc-open" title="${g.named?.name || g.opening}">${g.named ? html`<span class="eco">${g.named.eco}</span> ${g.named.name}` : g.opening}</div>
         ${foot}
       </div></button>`;
   }
@@ -317,7 +345,7 @@ function openGame(out, x, nextOf) {
     </div>
     <div class="gv-panel">
       <div class="row between"><span class="gv-title"><span class="res ${g.res}">${RES[g.res] || g.res}</span> vs <b>${g.opponent}</b> <span class="muted small">${dateOf(g)}</span></span><button class="iconbtn" data-gv="close" aria-label="Close">${icon('x', 18)}</button></div>
-      <p class="muted small">${g.opening}${TC[g.tc] ? ` · ${TC[g.tc][1]}` : ''}</p>
+      <p class="muted small">${g.named ? html`<a class="gv-name" href="#lib-${g.named.slug}">${g.named.eco} · ${g.named.name}</a>` : g.opening}${TC[g.tc] ? ` · ${TC[g.tc][1]}` : ''}</p>
       <div class="gv-moves mono" id="gvm"></div>
       ${d ? html`<div class="prep">
         <div class="prep-h">${icon('target', 16)} <b>Your prep</b></div>
@@ -326,7 +354,8 @@ function openGame(out, x, nextOf) {
         ${alts.length ? html`<div class="prep-row"><span class="muted small">Also good</span><span>${alts.map(a => html`<span class="mv">${moveLabel(a, d.ply)}</span> `)}</span></div>` : ''}
         ${cont.length > 1 ? html`<div class="prep-cont"><span class="muted small">The course continues</span><div class="mono" id="gvc2">${cont.map((p, i) => html`<button class="mv-b ${p.by === g.color ? 'me' : ''}" data-ci="${i + 1}">${i === 0 || (d.ply + i) % 2 === 0 ? `${Math.floor((d.ply + i) / 2) + 1}${(d.ply + i) % 2 ? '...' : '.'}` : ''}${p.san}</button>`)}</div>
           <button class="btn sm" data-gv="playcourse">${icon('play', 14)} Play the course moves</button></div>` : ''}
-      </div>` : html`<div class="coach">${g.status === 'them' ? html`<div class="who">Your opponent left the book</div><div class="msg">On move ${Math.floor(g.at / 2) + 1} your opponent played ${g.moves[g.at]}, which your courses do not cover yet.</div>` : html`<div class="who">No mistake in this game</div><div class="msg">You stayed inside your preparation for ${Math.ceil(book / 2)} moves.</div>`}</div>`}
+      </div>` : html`<div class="coach">${g.status === 'them' ? html`<div class="who">Your opponent left the book</div><div class="msg">On move ${Math.floor(g.at / 2) + 1} your opponent played ${g.moves[g.at]}, which your courses do not cover yet.</div>` : (!g.openingId || g.status === 'other') && g.named ? html`<div class="who">Not in your courses yet</div><div class="msg">This game was the ${g.named.name}. Build a course for it from the database, or explore its main moves.</div>
+          <div class="row"><button class="btn sm primary" data-gv="mk">${icon('plus', 14)} Make a ${g.color === 'w' ? 'White' : 'Black'} course</button><a class="btn sm" href="#lib-${g.named.slug}">${icon('book', 14)} Explore</a></div>` : html`<div class="who">No mistake in this game</div><div class="msg">You stayed inside your preparation for ${Math.ceil(book / 2)} moves.</div>`}</div>`}
       <div class="row gv-acts">
         ${d ? html`<button class="btn primary lg" data-gv="try">${icon('play', 17)} Try from here</button>` : g.openingId ? html`<a class="btn" href="#opening-${g.openingId}">Open course</a>` : ''}
         <button class="btn" data-gv="next">Next game ${icon('right', 16)}</button>
@@ -368,6 +397,7 @@ function openGame(out, x, nextOf) {
     if (a === 'playcourse') { stop(); S.mode = 'course'; S.ci = 0; timer = setInterval(() => { S.ci++; show(); if (S.ci >= cont.length) stop(); }, 700); return; }
     if (a === 'close') { mount(box, ''); $$('.gcard2.sel', out).forEach(c2 => c2.classList.remove('sel')); return; }
     if (a === 'try') return playFrom(d);
+    if (a === 'mk') return makeDbCourse(g.named.slug, g.color, t);
     if (a === 'next') { const nx = nextOf(); const el = $(`.gcard2[data-g="${nx.i}"]`, out); el ? el.click() : openGame(out, nx, nextOf); return; }
     show();
   };

@@ -19,6 +19,8 @@ const DEFAULTS = () => ({
   starred: [],             // opening ids in "My repertoire"
   lastLine: {},            // { openingId: lineIndex } last line opened per course
   bot: 2,                  // "Play on" level (see core/search.js LEVELS)
+  dbCourses: {},           // { "db-sicilian-defense-b": course JSON } database courses the user created
+  updatedAt: 0,            // last local change (ms), for sync
 });
 
 function load() {
@@ -34,14 +36,20 @@ function load() {
 let state = load();
 
 export const get = () => state;
-export function update(fn) {
+export function update(fn, opts = {}) {
   const next = structuredClone(state);
   fn(next);
+  if (!opts.keepTime) next.updatedAt = Date.now();
   state = next;
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage unavailable: keep in memory */ }
   listeners.forEach(l => l(state));
 }
 export const subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
+/** Replaces the whole state (sync download). Missing keys get their defaults. */
+export function replace(s) {
+  const d = DEFAULTS();
+  update(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, d, s, { settings: { ...d.settings, ...(s.settings || {}) }, profile: { ...d.profile, ...(s.profile || {}) } }); }, { keepTime: true });
+}
 export function reset() { update(s => Object.assign(s, DEFAULTS())); }
 
 /** Local calendar date, never UTC. */

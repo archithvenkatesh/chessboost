@@ -8,9 +8,10 @@
  * Output: data/explorer/<000..1ff>.json, each { "<position id>": [games, score, best, [[san, w, d, b], ...]] }
  *   score: centipawns from White's point of view; mate in n is +-(10000 - n). null without Stockfish.
  *   best:  Stockfish's move in SAN.
- * plus data/explorer/meta.json with the source month, game count, rating band and engine settings.
+ * plus data/explorer/meta.json with the source month, game count, rating band and engine settings,
+ * and data/explorer/named.json: { "<position id>": games } for every named opening in the data.
  */
-import { createReadStream, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { createReadStream, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { spawn } from 'node:child_process';
 import { cpus } from 'node:os';
@@ -82,5 +83,9 @@ for (let i = 0; i < SHARDS; i++) {
   const s = i.toString(16).padStart(3, '0'), j = JSON.stringify(shards.get(s) || {});
   writeFileSync(`${OUT}/${s}.json`, j); bytes += j.length;
 }
+// Games that reached each named opening, so the app can sort the opening list by popularity.
+const byHash = new Map(positions.map(p => [p.h, p.n])), named = {};
+for (const [, , , h] of JSON.parse(readFileSync(new URL('../../data/openings.json', import.meta.url), 'utf8')).list) if (byHash.has(h)) named[h] = byHash.get(h);
+writeFileSync(`${OUT}/named.json`, JSON.stringify(named));
 writeFileSync(`${OUT}/meta.json`, JSON.stringify({ ...meta, month: MONTH, nodes: NODES, built: new Date().toISOString().slice(0, 10), source: 'database.lichess.org (CC0)' }, null, 1) + '\n');
 console.error(`wrote ${positions.length} positions in ${SHARDS} shards, ${(bytes / 1e6).toFixed(1)} MB, ${((Date.now() - t0) / 60000).toFixed(1)} min`);

@@ -3,7 +3,7 @@
  * big-board card with simple filters, most popular first. Like a shop window: pick one and start.
  */
 import * as store from '../core/store.js';
-import { ctx, progress, dueLines, startedOpenings, introFen, introMoves, lineStatus, canAccess, startSession } from '../app.js';
+import { ctx, allBuilt, progress, dueLines, startedOpenings, introFen, introMoves, lineStatus, canAccess, startSession } from '../app.js';
 import { html, mount, on, $, $$, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { staticBoard } from '../ui/board.js';
@@ -28,7 +28,7 @@ const match = (b, f, q, starred) => {
 
 export function homeView(root) {
   const s = store.get(), v = ctx.openingsView;
-  const all = ctx.catalog.built.slice().sort((a, b) => a.opening.popularity - b.opening.popularity);
+  const all = allBuilt().slice().sort((a, b) => a.opening.popularity - b.opening.popularity);
   const started = startedOpenings(), due = dueLines();
   const starred = new Set(s.starred || []);
   if (!FILTERS.some(([k]) => k === v.filter)) v.filter = 'all';
@@ -63,13 +63,18 @@ export function homeView(root) {
       <label class="search sm">${icon('search', 17)}<input id="oq" type="search" placeholder="Search openings" value="${v.q || ''}" aria-label="Search openings"></label>
     </div>
     <div class="ogrid cat" id="cat"></div>
+    <div id="libhits"></div>
+    <a class="xpromo" href="#library">${icon('compass', 22)}<span><b>Your opening is not here?</b><small>Every named opening is in the Explorer, with the moves players choose. Build a course for any of them in one click.</small></span><span class="btn">Open the Explorer ${icon('right', 15)}</span></a>
   </div>`);
 
   const draw = () => {
     const q = (v.q || '').trim().toLowerCase();
-    const list = all.filter(b => match(b, v.filter, q, starred));
+    const list = all.filter(b => (!b.opening.generated || v.filter === 'mine' || q) && match(b, v.filter, q, starred));
     $$('[data-f]', root).forEach(x => x.setAttribute('aria-pressed', x.dataset.f === v.filter));
-    mount($('#cat', root), list.length ? html`${list.map(b => openingCard(b, starred.has(b.opening.id)))}` : html`<p class="muted empty">No openings match. <button class="linkbtn" data-act="clear">Show all</button></p>`);
+    mount($('#cat', root), list.length ? html`${list.map(b => openingCard(b, starred.has(b.opening.id)))}` : html`<p class="muted empty">No course matches. <button class="linkbtn" data-act="clear">Show all</button></p>`);
+    const hits = q.length >= 3 && ctx.names ? ctx.names.list.filter(e => e.name.toLowerCase().includes(q)).sort((a, b) => a.moves.length - b.moves.length).slice(0, 8) : [];
+    mount($('#libhits', root), hits.length ? html`<section class="libhits"><div class="shead"><h2 class="h3">In the Explorer</h2><a class="linkbtn" href="#library">Search every opening</a></div>
+      <div class="lh-row">${hits.map(e => html`<a class="lh" href="#lib-${e.slug}"><span class="tag">${e.eco}</span><b>${e.name}</b></a>`)}</div></section>` : '');
   };
   on(root, 'click', '[data-f]', (e, el) => { v.filter = el.dataset.f; draw(); });
   on(root, 'click', '[data-act="clear"]', () => { v.filter = 'all'; v.q = ''; $('#oq', root).value = ''; draw(); });
