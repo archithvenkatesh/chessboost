@@ -1,9 +1,13 @@
 /**
  * Engine evaluation bar, as on Chess.com and Lichess: a vertical bar beside the board, white from the
- * bottom when White is better. The number shows pawns (+1.2) or mate (M3). Evaluations come from the
- * built-in engine in a worker (src/core/eval.worker.js), a few moves deep: a guide, not Stockfish.
+ * bottom when White is better. The number shows pawns (+1.2) or mate (M3). Evaluations come from Stockfish
+ * (core/stockfish.js) when its files are deployed, otherwise from the built-in engine in a worker
+ * (src/core/eval.worker.js), a few moves deep.
  */
 import { get } from '../core/store.js';
+import { analyse, available } from '../core/stockfish.js';
+import { Chess } from '../core/engine.js';
+import { uci } from '../core/repertoire.js';
 
 const MATE = 90000;
 let worker = null, seq = 0;
@@ -16,8 +20,19 @@ function engine() {
   } catch { worker = false; }
   return worker;
 }
-/** @returns {Promise<{cp:number,best:string}|null>} */
-export function evaluate(fen, depth = 4) {
+/** @returns {Promise<{cp:number,best:string,engine:string}|null>} Stockfish first, the built-in engine if it is missing. */
+export async function evaluate(fen, depth = 4) {
+  if (await available()) {
+    const r = await analyse(fen);
+    if (r) {
+      const c = new Chess(fen), m = c.moves().find(x => uci(x) === r.bestUci);
+      return { fen, cp: r.cp, best: m ? c.san(m) : '', bestUci: r.bestUci, depth: r.depth, engine: 'stockfish' };
+    }
+  }
+  return builtin(fen, depth);
+}
+export const engineName = async () => (await available()) ? 'Stockfish 17.1' : 'Built-in engine';
+function builtin(fen, depth) {
   const w = engine(); if (!w) return Promise.resolve(null);
   const id = ++seq;
   return new Promise(res => { waiting.set(id, d => res(d.error ? null : d)); w.postMessage({ id, fen, depth }); });
@@ -41,6 +56,7 @@ export function createEvalBar(el, orient = 'w') {
       const r = await evaluate(fen);
       if (my !== token || !r) return null;
       el.classList.remove('busy'); api.last = r; draw(r.cp);
+      el.title = `${r.engine === 'stockfish' ? `Stockfish 17.1, depth ${r.depth}` : 'Built-in engine (Stockfish not loaded)'}${r.best ? ` · best ${r.best}` : ''}`;
       return r;
     },
   };

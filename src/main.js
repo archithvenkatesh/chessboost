@@ -148,5 +148,7 @@ async function boot() {
   addEventListener('hashchange', route);
   route();
   document.body.classList.add('ready');
+  // Offline support and "install as an app" (sw.js). Skipped on file:// and in embedded previews.
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 boot();

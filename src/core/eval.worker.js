@@ -8,6 +8,6 @@ self.onmessage = e => {
     const turn = new Chess(fen).turn;
     const r = new Searcher({ maxNodes: 120000 }).search(fen, { depth });
     const white = turn === 'w' ? r.score : -r.score; // centipawns from White's side
-    self.postMessage({ id, fen, cp: white, best: r.san, bestUci: r.uci });
+    self.postMessage({ id, fen, cp: white, best: r.san, bestUci: r.uci, engine: 'builtin' });
   } catch (err) { self.postMessage({ id, fen, error: String(err) }); }
 };

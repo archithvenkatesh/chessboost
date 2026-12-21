@@ -12,7 +12,7 @@
     "test": "node --test tests/*.test.mjs",
     "validate": "node scripts/validate-content.mjs",
     "stats": "node scripts/validate-content.mjs --stats",
-    "check": "node scripts/validate-content.mjs && node scripts/order-lines.mjs --check && node --test tests/*.test.mjs && node scripts/build-index.mjs --check",
+    "check": "node scripts/validate-content.mjs && node scripts/build-openings.mjs --check && node scripts/order-lines.mjs --check && node --test tests/*.test.mjs && node scripts/build-index.mjs --check",
     "new-line": "node scripts/new-line.mjs",
     "audit": "node scripts/audit-content.mjs",
     "index": "node scripts/build-index.mjs",
@@ -20,6 +20,8 @@
     "add-lines": "node scripts/add-lines.mjs",
     "free-lines": "node scripts/free-lines.mjs",
     "order-lines": "node scripts/order-lines.mjs --write",
-    "add-plans": "node scripts/add-plans.mjs"
+    "add-plans": "node scripts/add-plans.mjs",
+    "openings": "node scripts/build-openings.mjs",
+    "fetch-data": "sh scripts/fetch-data.sh"
   }
 }

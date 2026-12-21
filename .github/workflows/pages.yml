@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # New explorer data or a new Stockfish build redeploys the site.
+  workflow_run:
+    workflows: ['Build opening explorer', 'Package Stockfish for the browser']
+    types: [completed]
 permissions:
   contents: read
   pages: write
@@ -18,12 +22,33 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: npm run check
+      - name: Explorer data (data-explorer branch, if built)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: data-explorer
+          path: _explorer
+      - name: Stockfish (data-engine branch, if built)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: data-engine
+          path: _engine
       - name: Collect site files
-        run: mkdir -p _site && cp -r index.html src content _site/
+        run: |
+          mkdir -p _site
+          cp -r index.html 404.html manifest.webmanifest sw.js src content data assets _site/
+          if [ -d _explorer ]; then rm -rf _explorer/.git && mkdir -p _site/data/explorer && cp -r _explorer/. _site/data/explorer/; fi
+          if [ -d _engine ]; then rm -rf _engine/.git && mkdir -p _site/assets/engine && cp -r _engine/. _site/assets/engine/; fi
+          # Version the service worker cache with the commit, so a deploy replaces old files.
+          sed -i "s/__BUILD__/${GITHUB_SHA::8}/" _site/sw.js
+          du -sh _site _site/* | sort -h | tail -8
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

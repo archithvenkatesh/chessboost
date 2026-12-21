@@ -1,0 +1,35 @@
+name: Package Stockfish for the browser
+# Fetches the single-threaded lite WebAssembly build of Stockfish 17.1 (github.com/nmrugg/stockfish.js, GPL-3.0)
+# from npm and publishes it to the data-engine branch. The Pages workflow copies it to /assets/engine on the site.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch and rename
+        run: |
+          mkdir -p /tmp/sf /tmp/engine && cd /tmp/sf
+          npm pack stockfish@17.1.0 --silent
+          tar xzf stockfish-*.tgz
+          find package -type f | sort
+          JS=$(find package -type f -name '*lite-single*.js' | head -1)
+          WASM=$(find package -type f -name '*lite-single*.wasm' | head -1)
+          test -n "$JS" && test -n "$WASM"
+          cp "$JS" /tmp/engine/stockfish.js
+          cp "$WASM" /tmp/engine/stockfish.wasm
+          for f in package/Copying.txt package/COPYING package/COPYING.txt package/LICENSE package/README.md; do [ -f "$f" ] && cp "$f" /tmp/engine/; done
+          printf 'Stockfish 17.1 lite single-threaded WebAssembly build by Nathan Rugg, from the npm package stockfish@17.1.0.\nLicence: GPL-3.0. Source code: https://github.com/nmrugg/stockfish.js and https://github.com/official-stockfish/Stockfish\nOriginal files: %s, %s\n' "$(basename "$JS")" "$(basename "$WASM")" > /tmp/engine/SOURCE.txt
+          ls -la /tmp/engine
+      - name: Publish to the data-engine branch
+        run: |
+          cd /tmp/engine
+          git init -q -b data-engine
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Stockfish 17.1 lite single (WebAssembly)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-engine

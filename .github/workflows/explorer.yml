@@ -1,0 +1,69 @@
+name: Build opening explorer
+# Counts moves in one month of rated Lichess games, scores every common position with Stockfish and publishes
+# the result to the data-explorer branch. The Pages workflow copies that branch to /data/explorer on the site.
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'Lichess database month, YYYY-MM (empty: the latest published month)'
+        default: ''
+      games:
+        description: 'Games to keep (rated Blitz, Rapid, Classical, average rating 1600-2400)'
+        default: '1000000'
+      min_games:
+        description: 'Keep positions reached in at least this many games'
+        default: '50'
+      nodes:
+        description: 'Stockfish nodes per position (0 = no engine scores)'
+        default: '150000'
+  schedule:
+    - cron: '23 6 9 * *' # monthly, after Lichess publishes the previous month
+permissions:
+  contents: write
+concurrency:
+  group: explorer
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Stockfish and zstd
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq stockfish zstd
+      - name: Pick the month
+        id: m
+        run: |
+          M="${{ inputs.month }}"
+          if [ -z "$M" ]; then
+            for k in 1 2 3; do
+              C=$(date -u -d "$(date -u +%Y-%m-15) -$k month" +%Y-%m)
+              if curl -sfI "https://database.lichess.org/standard/lichess_db_standard_rated_$C.pgn.zst" > /dev/null; then M=$C; break; fi
+            done
+          fi
+          test -n "$M"
+          echo "month=$M" >> "$GITHUB_OUTPUT"
+          echo "Using $M"
+      - name: Count moves (streams the file and stops once enough games are kept)
+        run: |
+          set +o pipefail
+          curl -sL "https://database.lichess.org/standard/lichess_db_standard_rated_${{ steps.m.outputs.month }}.pgn.zst" \
+            | zstdcat 2> /dev/null \
+            | node --max-old-space-size=12000 scripts/explorer/count.mjs --games "${{ inputs.games || '1000000' }}" --out counts.tsv
+          test -s counts.tsv
+          tail -1 counts.tsv
+      - name: Select positions
+        run: node --max-old-space-size=12000 scripts/explorer/select.mjs --in counts.tsv --out positions.jsonl --min-games "${{ inputs.min_games || '50' }}"
+      - name: Stockfish scores and shard files
+        run: node scripts/explorer/evaluate.mjs --in positions.jsonl --out /tmp/explorer --stockfish /usr/games/stockfish --nodes "${{ inputs.nodes || '150000' }}" --month "${{ steps.m.outputs.month }}"
+      - name: Publish to the data-explorer branch
+        run: |
+          cp vendor/chess-openings/COPYING.txt /tmp/explorer/LICENSE-games-CC0.txt
+          cd /tmp/explorer
+          git init -q -b data-explorer
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Explorer data: ${{ steps.m.outputs.month }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-explorer
