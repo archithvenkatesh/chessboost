@@ -1,0 +1,12 @@
+{
+ "games": 1000000,
+ "min": 1600,
+ "max": 2400,
+ "plies": 26,
+ "minGames": 50,
+ "positions": 17003,
+ "month": "2026-11",
+ "nodes": 150000,
+ "built": "2026-12-21",
+ "source": "database.lichess.org (CC0)"
+}
