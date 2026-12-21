@@ -1,0 +1,3 @@
+Stockfish 17.1 lite single-threaded WebAssembly build by Nathan Rugg, from the npm package stockfish@17.1.0.
+Licence: GPL-3.0. Source code: https://github.com/nmrugg/stockfish.js and https://github.com/official-stockfish/Stockfish
+Original files: stockfish-17.1-lite-single-03e3232.js, stockfish-17.1-lite-single-03e3232.wasm
