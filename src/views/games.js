@@ -206,18 +206,17 @@ function results(root) {
   const starredN = (store.get().starred || []).length;
   const chip = (key, v, label, count, ic) => html`<button class="chip" data-gf="${key}:${v}" aria-pressed="${GF[key] === v}">${ic ? icon(ic, 14) : ''}${label}${count !== undefined ? html`<em>${count}</em>` : ''}</button>`;
   mount(out, html`
-    <section class="gx-stats">
-      <div class="gx-wdl"><div class="wdl-bar"><i class="W" style="flex:${W || 0.001}"></i><i class="D" style="flex:${D || 0.001}"></i><i class="L" style="flex:${L || 0.001}"></i></div>
-        <div class="wdl-t"><span class="W"><b>${W}</b> won</span><span class="D"><b>${D}</b> drawn</span><span class="L"><b>${L}</b> lost</span></div></div>
-      <div class="kpi"><b>${Math.round(inBook.length / n * 100)}%</b><span>reached your repertoire</span></div>
-      <div class="kpi"><b>${(A.games.reduce((a, g) => a + g.inBook, 0) / n / 2).toFixed(1)}</b><span>moves in book on average</span></div>
-      <div class="kpi hot"><b>${left.length}</b><span>games where you left your prep</span></div>
-      <div class="kpi"><b>${sIn ?? '–'}%${sOut !== null ? html` <small>vs ${sOut}%</small>` : ''}</b><span>score in book${sOut !== null ? ' vs out of book' : ''}</span></div>
+    <section class="gx-stats2">
+      <div class="gx-wdl"><div class="wdl-t"><span class="W"><b>${W}</b> won</span><span class="D"><b>${D}</b> drawn</span><span class="L"><b>${L}</b> lost</span></div>
+        <div class="wdl-bar"><i class="W" style="flex:${W || 0.001}"></i><i class="D" style="flex:${D || 0.001}"></i><i class="L" style="flex:${L || 0.001}"></i></div></div>
+      <div class="gs"><b>${Math.round(inBook.length / n * 100)}%</b><span>reached your prep</span></div>
+      <div class="gs"><b class="${left.length ? 'hot' : ''}">${left.length}</b><span>left it early</span></div>
+      <div class="gs"><b>${sIn ?? '–'}%</b><span>score in book${sOut !== null ? `, ${sOut}% out` : ''}</span></div>
     </section>
     <div class="gx-tools">
       <div class="chips" role="group" aria-label="Time control">${chip('tc', 'all', 'All', all.length)}${['bullet', 'blitz', 'rapid', 'daily'].filter(t => A.tcs.includes(t)).map(t => chip('tc', t, TC[t][1], cnt(g => g.tc === t), TC[t][0]))}</div>
       <span class="gx-sep"></span>
-      <div class="chips" role="group" aria-label="Result">${chip('res', 'all', 'Any')}${chip('res', 'W', 'Won', cnt(g => g.res === 'W'))}${chip('res', 'L', 'Lost', cnt(g => g.res === 'L'))}${chip('res', 'D', 'Drawn', cnt(g => g.res === 'D'))}</div>
+      <div class="chips" role="group" aria-label="Result">${chip('res', 'all', 'Any')}${chip('res', 'W', 'Won')}${chip('res', 'L', 'Lost')}${chip('res', 'D', 'Drawn')}</div>
       <span class="gx-sep"></span>
       ${dropdown({ id: 'gfcolor', label: 'Colour', value: GF.color, options: [['both', 'Both'], ['w', 'White'], ['b', 'Black']] })}
       ${dropdown({ id: 'gfscope', label: 'Courses', value: GF.scope, options: [['all', 'All'], ['mine', `My repertoire (${starredN})`]] })}
@@ -255,10 +254,10 @@ function results(root) {
       const e = d.expected[0];
       board = staticBoard(e.node.fen, g.color, 'thumb', lock ? [] : [arrowFor(d.uci, 'r'), arrowFor(e.edge.uci, 'g')]);
       foot = lock ? html`<span class="gc-foot">${icon('lock', 13)} Pro shows this mistake</span>`
-        : html`<span class="gc-foot"><span class="mv bad">${moveLabel(d.played, d.ply)}</span> ${icon('right', 12)} <span class="mv good">${moveLabel(e.edge.san, d.ply)}</span></span>`;
+        : html`<span class="gc-foot gc-dev"><span><i class="dot-r"></i>You played <b>${moveLabel(d.played, d.ply)}</b></span><span><i class="dot-g"></i>Course plays <b>${moveLabel(e.edge.san, d.ply)}</b></span></span>`;
     } else {
       board = staticBoard(fenAfter(g.moves, g.inBook), g.color, 'thumb', []);
-      foot = html`<span class="gc-foot muted">${g.status === 'them' ? `Opponent left the book, move ${Math.floor(g.at / 2) + 1}` : g.status === 'end' || g.status === 'alt' ? 'Stayed in your preparation' : g.inBook ? `In book for ${Math.ceil(g.inBook / 2)} moves` : 'Not covered by your courses'}</span>`;
+      foot = html`<span class="gc-foot muted">${g.status === 'them' ? `Opponent left the book, move ${Math.floor(g.at / 2) + 1}` : g.status === 'other' ? 'An opening your courses do not cover yet' : g.status === 'end' || g.status === 'alt' ? 'Stayed in your preparation' : g.inBook ? `In book for ${Math.ceil(g.inBook / 2)} moves` : 'Not covered by your courses'}</span>`;
     }
     return html`<button class="gcard2 ${d ? 'has-mistake' : ''} ${lock ? 'locked' : ''}" data-g="${i}">
       <div class="gc-board">${board}<span class="res ${g.res}">${RES[g.res] || g.res}</span>${d && !lock ? html`<span class="gc-try">${icon('play', 15)} Try from here</span>` : ''}</div>

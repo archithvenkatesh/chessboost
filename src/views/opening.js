@@ -12,6 +12,7 @@ import { planSession } from '../core/session.js';
 import { html, mount, on, $, $$, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { createBoard, arrowFor } from '../ui/board.js';
+import { createEvalBar } from '../ui/evalbar.js';
 import { openingBadge } from '../ui/badge.js';
 
 const STATUS = { new: 'New', learning: 'Learning', strong: 'Strong', due: 'Due' };
@@ -38,7 +39,7 @@ export function openingView(root, id) {
   mount(root, html`<div class="page cpage">
     <div class="cgrid">
       <section class="cboard">
-        <div class="boardwrap cbw"><div id="xb"></div></div>
+        <div class="boardrow"><div id="xevb"></div><div class="boardwrap cbw"><div id="xb"></div></div></div>
         <div class="cline">
           <h2 class="cline-name" id="lname"></h2>
           <div class="cline-nav"><button class="iconbtn" data-line="-1" aria-label="Previous line">${icon('left', 18)}</button><button class="iconbtn" data-line="1" aria-label="Next line">${icon('right', 18)}</button></div>
@@ -75,7 +76,8 @@ export function openingView(root, id) {
     </div>
   </div>`);
 
-  const board = createBoard($('#xb', root), { orient: o.side });
+  const evb = createEvalBar($('#xevb', root), o.side);
+  const board = createBoard($('#xb', root), { orient: o.side, onSet: fen => evb.set(fen), sound: false });
   const line = () => b.lines[S.li];
   const shown = () => canAccess(o.lines[S.li]) ? line().plies.length : Math.min(line().plies.length, o.intro || 4);
 

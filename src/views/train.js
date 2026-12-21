@@ -3,6 +3,7 @@ import * as store from '../core/store.js';
 import { dueInDays } from '../core/srs.js';
 import { ctx, dueLines, startedOpenings, progress, lineStatus, canAccess, startSession, trapLabel, paywall, startMix, introFen } from '../app.js';
 import { ring, DAILY_GOAL } from '../ui/topbar.js';
+import { ACHIEVEMENTS, unlocked } from '../core/achievements.js';
 import { planSession } from '../core/session.js';
 import { staticBoard, arrowFor } from '../ui/board.js';
 import { shuffle } from '../core/session.js';
@@ -81,6 +82,9 @@ export function trainView(root) {
         ${staticBoard(l.trap.at + 1 < bl.plies.length ? bl.plies[l.trap.at + 1].fen : bl.finalFen, b.opening.side, 'thumb', [arrowFor(bl.plies[l.trap.at].uci, 'r')])}
         <div><span class="trap-tag ${l.trap.type}">${l.trap.type === 'avoid' ? 'Avoid it' : 'Set it'}</span><b>${l.name}</b><span class="trap-res">${b.opening.name} · ${trapLabel(bl)}</span></div>
         <span class="trap-go">${canAccess(l) ? html`${icon('play', 14)} Play` : html`${icon('lock', 14)} Pro`}</span></button>`)}</div></section>
+
+    <section class="section"><div class="shead"><h2 class="h2">Achievements</h2><span class="muted small">${unlocked(s, streakN).length} of ${ACHIEVEMENTS.length} unlocked</span></div>
+      <div class="badges">${(() => { const on = new Set(unlocked(s, streakN)); return ACHIEVEMENTS.map(a => html`<div class="badge ${on.has(a.id) ? 'on' : ''}"><span class="md">${icon(a.icon, 24)}</span><b>${a.name}</b><small>${a.desc}</small></div>`); })()}</div></section>
 
     <section class="card tr-week"><div class="shead"><h2 class="h3">Coming up</h2><span class="muted small">Lines come back 1, 3, 7, 16 and 35 days after clean runs</span></div>
       <div class="tr-bars">${days.map((n, d) => html`<div class="tr-bar"><i style="height:${Math.max(4, n / mx * 100)}%" class="${n ? '' : 'z'}"></i><b>${n}</b><span>${d === 0 ? 'Today' : new Date(Date.now() + d * 864e5).toLocaleDateString(undefined, { weekday: 'short' })}</span></div>`)}</div></section>

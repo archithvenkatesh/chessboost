@@ -142,8 +142,9 @@ export function createBoard(el, opts = {}) {
       if (lastUci && opts.sound !== false) play(chess.b.filter(Boolean).length < before ? 'capture' : 'move');
       last = lastUci ? [parseSquare(lastUci.slice(0, 2)), parseSquare(lastUci.slice(2, 4))] : null;
       drawPieces(); decorate();
+      opts.onSet && opts.onSet(fen);
     },
-    orient(o) { if (o && o !== orient) { orient = o; drawSquares(); pieces.forEach(p => p.el.remove()); pieces = []; drawPieces(true); decorate(); drawArrows(); } return orient; },
+    orient(o) { if (o && o !== orient) { orient = o; opts.onOrient && opts.onOrient(o); drawSquares(); pieces.forEach(p => p.el.remove()); pieces = []; drawPieces(true); decorate(); drawArrows(); } return orient; },
     interactive(c) { interactive = c; el.classList.toggle('live', !!c); },
     arrows(a) { arrows = a || []; drawArrows(); },
     mark(list) { marks = list || []; decorate(); },

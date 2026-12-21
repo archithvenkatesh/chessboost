@@ -11,6 +11,7 @@ import { START, Chess } from '../core/engine.js';
 import { LEVELS } from '../core/search.js';
 import { fetchAvatar } from '../ui/topbar.js';
 import { openAuth } from './auth.js';
+import { openBuilder, LEVELS as PLAYER_LEVELS } from './onboard.js';
 
 const BOARDS = [['green', 'Green'], ['walnut', 'Walnut'], ['steel', 'Steel'], ['slate', 'Slate']];
 const SPEEDS = [['fast', 'Fast'], ['normal', 'Normal'], ['slow', 'Slow']];
@@ -32,6 +33,7 @@ export function preferencesView(root) {
             ${sw('dests', 'Show legal moves', s.dests !== false, 'Dots on the squares the selected piece can reach')}
             ${sw('lastmove', 'Highlight the last move', s.lastmove !== false, 'Both squares of the last move are tinted')}
             ${sw('coords', 'Show coordinates', s.coords, 'Files and ranks along the edge of the board')}
+            ${sw('evalbar', 'Engine bar', s.evalbar !== false, 'The evaluation bar beside the board, with a score after wrong moves')}
             ${sw('sounds', 'Sounds', s.sounds !== false, 'A soft click for moves, a chime for correct moves')}
           </div>
         </section>
@@ -41,6 +43,9 @@ export function preferencesView(root) {
             <div class="seg" role="group" aria-label="Opponent speed">${SPEEDS.map(([k, l]) => html`<button data-speed="${k}" aria-pressed="${s.speed === k}">${l}</button>`)}</div></div>
           <div class="pf-row"><span><b>Computer level</b><small>Used by "Play on vs computer" at the end of a line</small></span>
             <div class="seg" role="group" aria-label="Computer level">${LEVELS.map(l => html`<button data-bot="${l.id}" aria-pressed="${(st.bot || 2) === l.id}" title="${l.rating}">${l.name}</button>`)}</div></div>
+          <div class="pf-row"><span><b>Your level</b><small>Used to recommend openings</small></span>
+            <div class="seg" role="group" aria-label="Your level">${PLAYER_LEVELS.map(l => html`<button data-plevel="${l.id}" aria-pressed="${p.level === l.id}">${l.name}</button>`)}</div></div>
+          <div class="pf-row"><span><b>Repertoire builder</b><small>Pick your openings for White, against 1.e4 and against 1.d4</small></span><button class="btn sm" data-act="builder">${icon('layers', 14)} Open</button></div>
           <div class="pf-row"><span><b>Theme</b><small>Dark is easier on the eyes for long sessions</small></span>
             <div class="seg" role="group" aria-label="Theme">${[['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => html`<button data-theme-set="${k}" aria-pressed="${(s.theme || 'dark') === k}">${l}</button>`)}</div></div>
         </section>
@@ -97,12 +102,14 @@ export function preferencesView(root) {
   on(root, 'click', '[data-pieces]', (e, el) => { store.update(x => { x.settings.pieces = el.dataset.pieces; }); redraw(); });
   on(root, 'click', '[data-theme-set]', (e, el) => { store.update(x => { x.settings.theme = el.dataset.themeSet; }); document.documentElement.dataset.theme = el.dataset.themeSet; redraw(); });
   on(root, 'click', '[data-speed]', (e, el) => { store.update(x => { x.settings.speed = el.dataset.speed; }); redraw(); });
+  on(root, 'click', '[data-plevel]', (e, el) => { store.update(x => { x.profile.level = el.dataset.plevel; }); redraw(); });
   on(root, 'click', '[data-bot]', (e, el) => { store.update(x => { x.bot = +el.dataset.bot; }); redraw(); });
   root.querySelectorAll('[data-set]').forEach(inp => inp.addEventListener('change', e => { store.update(x => { x.settings[inp.dataset.set] = e.target.checked; }); redraw(); }));
   on(root, 'click', '[data-act]', async (e, el) => {
     const a = el.dataset.act, box = $('#pjson', root);
     if (a === 'signup' || a === 'login') { openAuth(a); const u0 = store.subscribe(() => { u0(); redraw(); }); }
     if (a === 'logout') { store.update(x => { x.account = null; }); redraw(); }
+    if (a === 'builder') openBuilder(0);
     if (a === 'pvreset') { bd.set(SAMPLE, 'f1c4'); bd.interactive('w'); }
     if (a === 'disconnect') { store.update(x => { x.profile.chesscom = ''; x.profile.avatar = ''; }); redraw(); }
     if (a === 'copy') { box.value = JSON.stringify(store.get()); try { await navigator.clipboard.writeText(box.value); msg('Copied.'); } catch { box.select(); msg('Select the text above and copy it.'); } }

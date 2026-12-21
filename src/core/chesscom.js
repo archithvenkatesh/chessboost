@@ -32,3 +32,15 @@ export async function fetchRecentGames(username, { max = 50, onProgress, signal 
   }
   return pgns.slice(0, max).join('\n\n');
 }
+
+/** Games finished since `since` (ms), from the latest monthly archive. Used for new-game alerts. */
+export async function fetchNewGames(username, since) {
+  const u = encodeURIComponent(username.trim().toLowerCase());
+  const res = await fetch(`${API}/${u}/games/archives`);
+  if (!res.ok) return [];
+  const { archives = [] } = await res.json();
+  const last = archives.at(-1); if (!last) return [];
+  const r = await fetch(last); if (!r.ok) return [];
+  const { games = [] } = await r.json();
+  return games.filter(g => g.rules === 'chess' && g.end_time * 1000 > since);
+}

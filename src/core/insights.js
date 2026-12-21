@@ -56,20 +56,30 @@ export function analyseGames(games, user, books) {
     const color = (h.White || '').toLowerCase() === user ? 'w' : (h.Black || '').toLowerCase() === user ? 'b' : null;
     if (!color) continue;
     const book = books[color], c = new Chess(), sans = [];
-    let status = 'none', at = -1, inBook = 0, openingId = null;
+    let status = 'none', at = -1, inBook = 0, openingId = null, own = 0, cands = null;
     for (let i = 0; i < g.moves.length && i < 80; i++) {
       const k = c.key(), entries = book.get(k) || [];
       const mv = c.move(g.moves[i]);
       if (!mv) { status = 'error'; break; }
-      const hit = entries.find(e => e.edge.san === mv.san);
-      if (hit) { inBook++; openingId = hit.opening.id; sans.push(mv.san); continue; }
+      const hits = entries.filter(e => e.edge.san === mv.san);
+      if (hits.length) {
+        // Follow the course(s) the game is in: keep only the courses that contain every move so far.
+        const ids = new Set(hits.map(e => e.opening.id)), keep = cands ? [...cands].filter(x => ids.has(x)) : [...ids];
+        cands = new Set(keep.length ? keep : ids);
+        inBook++; openingId = [...cands][0]; sans.push(mv.san);
+        if ((i % 2 === 0 ? 'w' : 'b') === color) own++;
+        continue;
+      }
       at = i;
       if (!entries.length) { status = inBook ? 'end' : 'none'; break; }
       const byUser = (i % 2 === 0 ? 'w' : 'b') === color;
       if (byUser && entries.some(e => e.node.alts?.has(mv.san))) { status = 'alt'; break; }
+      // Until you have played two moves of a course, a different move just means a different opening.
+      if (byUser && own < 2) { status = 'other'; break; }
       if (byUser) {
         status = 'you';
-        const expected = [...new Map(entries.filter(e => e.edge.by === color).map(e => [e.edge.san, e])).values()];
+        const inCourse = entries.filter(e => e.edge.by === color && (!cands || cands.has(e.opening.id)));
+        const expected = [...new Map((inCourse.length ? inCourse : entries.filter(e => e.edge.by === color)).map(e => [e.edge.san, e])).values()];
         const dk = k + '|' + mv.san;
         if (!devs.has(dk)) devs.set(dk, { key: k, color, played: mv.san, uci: uci(mv), ply: i, sans: sans.slice(), expected, games: [], results: { W: 0, D: 0, L: 0 } });
         const d = devs.get(dk); d.games.push(h); const r = resultFor(h.Result, color); if (r in d.results) d.results[r]++;

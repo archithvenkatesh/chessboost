@@ -19,6 +19,30 @@ import { gamesView } from './views/games.js';
 import { proView, paywallSheet, bindPeriod } from './views/pro.js';
 import { preferencesView } from './views/preferences.js';
 import { openAuth } from './views/auth.js';
+import { ACHIEVEMENTS, unlocked } from './core/achievements.js';
+import { toast } from './ui/toast.js';
+import { fetchNewGames } from './core/chesscom.js';
+
+// Achievements: a toast for each newly unlocked one.
+function checkBadges() {
+  const s = store.get(), now = unlocked(s, store.streak()), had = new Set(s.badges || []);
+  const fresh = now.filter(id => !had.has(id));
+  if (!fresh.length) return;
+  store.update(x => { x.badges = [...had, ...fresh]; });
+  if (!s.badges) return; // first run: record without a burst of toasts
+  for (const id of fresh) { const a = ACHIEVEMENTS.find(x => x.id === id); toast({ ic: a.icon, title: `Achievement: ${a.name}`, text: a.desc, tone: 'gold', action: 'See all', href: '#train' }); }
+}
+// New-game alerts: games finished on Chess.com since the last visit.
+async function checkNewGames() {
+  const s = store.get(), u = s.profile.chesscom;
+  if (!u) return;
+  const since = s.gamesSeen || Date.now() - 864e5;
+  try {
+    const games = await fetchNewGames(u, since);
+    store.update(x => { x.gamesSeen = Date.now(); });
+    if (games.length) toast({ ic: 'chart', title: `${games.length} new game${games.length > 1 ? 's' : ''} on Chess.com`, text: 'See where you left your preparation.', action: 'Open My games', href: '#games', ms: 12000 });
+  } catch { /* offline or blocked: try again next visit */ }
+}
 
 let main = $('#main');
 let cleanup = null;
@@ -119,6 +143,8 @@ async function boot() {
   }
   shell();
   store.subscribe(chrome);
+  store.subscribe(checkBadges); checkBadges();
+  setTimeout(checkNewGames, 2500);
   addEventListener('hashchange', route);
   route();
   document.body.classList.add('ready');

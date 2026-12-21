@@ -15,8 +15,10 @@ import { dropdown, bindDropdown } from '../ui/controls.js';
 import { canAccess, trapLabel, lineStatus } from '../app.js';
 import { whatNext } from '../ui/whatnext.js';
 import { maybeAskToSignUp } from './auth.js';
+import { maybeOfferBuilder } from './onboard.js';
 import { parseSquare } from '../core/engine.js';
 import { botMove, LEVELS } from '../core/search.js';
+import { createEvalBar, evaluate, fmt } from '../ui/evalbar.js';
 
 const SPEED = { fast: 250, normal: 520, slow: 900 };
 
@@ -32,10 +34,10 @@ export function sessionView(root) {
   const S = { i: 0, round: null, token: 0, busy: false, hints: 0, firstTry: 0, studentMoves: 0, missed: [], clean: 0, reached: [] };
 
   mount(root, html`<div class="sess">
-    <div class="sess-board"><div class="boardwrap"><div id="board"></div></div></div>
+    <div class="sess-board"><div class="boardrow"><div id="evb"></div><div class="boardwrap"><div id="board"></div></div></div></div>
     <aside class="sess-panel">
-      <div class="sp-top"><a class="back" href="${plan.back || '#home'}">${icon('left', 16)} ${plan.course ? 'Course' : 'End session'}</a>${plan.course ? html`<div class="seg sm-seg" role="group" aria-label="Mode"><button data-mode="learn" aria-pressed="${plan.course.mode === 'learn'}">Learn</button><button data-mode="drill" aria-pressed="${plan.course.mode !== 'learn'}">Train</button></div>` : html`<span class="pill" id="mode"></span>`}</div>
-      ${plan.course ? html`<div class="picker sp-picker"><button class="iconbtn" data-line="-1" aria-label="Previous line">${icon('left', 18)}</button><div id="lsel" class="lsel"></div><button class="iconbtn" data-line="1" aria-label="Next line">${icon('right', 18)}</button></div><p class="muted small" id="where"></p><h1 class="h3" id="title" hidden></h1>`
+      <div class="sp-top"><a class="back" href="${plan.back || '#home'}">${icon('left', 16)} ${plan.course ? 'Course' : 'End session'}</a>${plan.course ? '' : html`<span class="pill" id="mode"></span>`}</div>
+      ${plan.course ? html`<div class="picker sp-picker"><button class="iconbtn" data-line="-1" aria-label="Previous line">${icon('left', 18)}</button><div id="lsel" class="lsel"></div><button class="iconbtn" data-line="1" aria-label="Next line">${icon('right', 18)}</button></div><p class="muted small" id="where"></p><h1 class="h3" id="title" hidden></h1>${modeTiles(plan)}`
         : html`<div><p class="muted small" id="where"></p><h1 class="h3" id="title"></h1></div><div class="dots" id="dots" aria-hidden="true"></div>`}
       <div class="turn" id="turn" aria-live="polite"></div>
       <div class="coach" id="coach" aria-live="polite"></div>
@@ -44,7 +46,8 @@ export function sessionView(root) {
 
     </aside></div>`);
 
-  const board = createBoard($('#board', root), { orient: plan.rounds[0].built.opening.side, onMove });
+  const evb = createEvalBar($('#evb', root), plan.rounds[0].built.opening.side);
+  const board = createBoard($('#board', root), { orient: plan.rounds[0].built.opening.side, onMove, onSet: fen => evb.set(fen), onOrient: o => evb.orient(o) });
   const coach = (kind, who, msg, extra = '') => { const el = $('#coach', root); el.className = 'coach' + (kind ? ' ' + kind : ''); mount(el, html`<div class="who">${who}</div><div class="msg">${msg}</div>${extra}`); return el; };
   const noteFor = h => h.note || describeMove(h.fenBefore, h.san, null);
 
@@ -155,6 +158,13 @@ export function sessionView(root) {
       coach('bad', `${moveLabel(res.san, plyNo)} is not the repertoire move`, 'Think about what the position needs and try again. Press Hint if you are stuck.');
     }
     if (reveal) board.arrows([arrowFor(res.edge.uci, 'g')]);
+    // Show what the engine thinks of the wrong move next to the right one.
+    const cEl = $('#coach', root), myTok = S.token;
+    Promise.all([evaluate(t.fen()), evaluate(S.round.c.fen())]).then(([a, b]) => {
+      if (!a || !b || myTok !== S.token || !cEl.isConnected) return;
+      const side = S.round.side === 'w' ? 1 : -1, loss = (b.cp - a.cp) * side;
+      cEl.insertAdjacentHTML('beforeend', `<div class="evtag"><span class="evn ${loss > 80 ? 'bad' : ''}">${fmt(a.cp)}</span> after ${escapeText(res.san)} · <span class="evn">${fmt(b.cp)}</span> with the course move</div>`);
+    });
   }
 
   async function showPunish() {
@@ -184,7 +194,7 @@ export function sessionView(root) {
       }
     });
     if (spec.spar) lines.forEach(l => uncovered.get(o.id)?.delete(l));
-    if (!spec.fromGame) maybeAskToSignUp();
+    if (!spec.fromGame && !maybeOfferBuilder()) maybeAskToSignUp();
     S.reached[S.i] = { clean, lines, opening: o };
     if (clean) S.clean++;
     board.interactive(null); board.arrows([]);
@@ -259,6 +269,8 @@ export function sessionView(root) {
     if (a === 'nextline') courseGo(1);
     if (a === 'mix') { const cb = ctx.catalog.byId.get(plan.course?.id || S.round.built.opening.id), oo = cb.opening; const idx = oo.lines.map((l, i) => i).filter(i => canAccess(oo.lines[i]) && lineStatus(oo.id, oo.lines[i]) !== 'new'); startMix(cb, idx); }
     if (a === 'mode-drill') courseSwitch(plan.course.line, 'drill');
+    if (a === 'playnow') { S.busy = false; startPlayOn(); }
+    if (a === 'sparcourse') { const cb = ctx.catalog.byId.get(plan.course.id), oo = cb.opening, idx = oo.lines.map((l, i) => i).filter(i => canAccess(oo.lines[i]) && lineStatus(oo.id, oo.lines[i]) !== 'new'); startSession({ title: oo.name, back: plan.back, mode: 'spar', lines: idx, rounds: planSession({ built: cb, lineIdx: idx, mode: 'spar', rounds: Math.min(5, Math.max(3, idx.length)) }) }); }
   });
   const key = e => {
     if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -339,6 +351,18 @@ export function sessionView(root) {
   }
   startRound();
   return () => { S.token++; removeEventListener('keydown', key); };
+}
+
+/** Learn / Train as two big tiles, Spar and Play vs computer as two small ones: the four ways to use a line. */
+function modeTiles(plan) {
+  const cb = ctx.catalog.byId.get(plan.course.id), o = cb.opening, m = plan.course.mode;
+  const learned = o.lines.filter(l => canAccess(l) && lineStatus(o.id, l) !== 'new').length, total = o.lines.length;
+  return html`<div class="modes">
+    <button class="mode-t learn ${m === 'learn' ? 'on' : ''}" data-mode="learn">${icon('book', 22)}<span><b>Learn</b><small>Follow the arrows</small></span><em>${learned}/${total}</em></button>
+    <button class="mode-t drill ${m !== 'learn' ? 'on' : ''}" data-mode="drill">${icon('target', 22)}<span><b>Train</b><small>Play it from memory</small></span>${learned ? '' : html`<em>${icon('lock', 12)}</em>`}</button>
+    <button class="mode-s" data-act="sparcourse" ${learned > 1 ? '' : 'disabled'} title="${learned > 1 ? 'Your opponent picks the line' : 'Learn two lines to spar'}">${icon('bolt', 17)} Spar</button>
+    <button class="mode-s" data-act="playnow" title="Play this position against the computer">${icon('flag', 17)} Play vs computer</button>
+  </div>`;
 }
 
 function escapeText(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }

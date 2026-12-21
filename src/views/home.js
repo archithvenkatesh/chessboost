@@ -9,13 +9,15 @@ import { icon } from '../ui/icons.js';
 import { staticBoard } from '../ui/board.js';
 import { planSession } from '../core/session.js';
 import { openingBadge } from '../ui/badge.js';
+import { openBuilder, LEVELS } from './onboard.js';
 
 const FILTERS = [
-  ['all', 'All'], ['w', 'White'], ['b', 'Black'], ['vs-e4', 'Against 1.e4'], ['vs-d4', 'Against 1.d4'], ['traps', 'Traps'], ['mine', 'My repertoire'],
+  ['all', 'All'], ['level', 'For my level'], ['w', 'White'], ['b', 'Black'], ['vs-e4', 'Against 1.e4'], ['vs-d4', 'Against 1.d4'], ['traps', 'Traps'], ['mine', 'My repertoire'],
 ];
 const match = (b, f, q, starred) => {
   const o = b.opening;
-  if (f === 'w' || f === 'b') { if (o.side !== f) return false; }
+  if (f === 'level') { const L = LEVELS.find(l => l.id === store.get().profile.level); if (L && !L.fits.includes(o.level)) return false; }
+  else if (f === 'w' || f === 'b') { if (o.side !== f) return false; }
   else if (f === 'traps') { if (!o.lines.some(l => l.trap)) return false; }
   else if (f === 'mine') { if (!starred.has(o.id)) return false; }
   else if (f !== 'all' && o.group !== f) return false;
@@ -41,6 +43,7 @@ export function homeView(root) {
       <div class="row hero2-cta">
         ${due.length ? html`<button class="btn primary lg" data-act="review">${icon('clock', 16)} Review ${plural(due.length, 'line')}</button>`
           : started.length ? '' : html`<button class="btn primary lg" data-act="try">${icon('play', 16)} Try a free lesson</button>`}
+        <button class="btn lg" data-act="build">${icon('layers', 16)} ${s.starred?.length ? 'Edit my repertoire' : 'Build my repertoire'}</button>
         <a class="btn lg cc-btn" href="#games">${chesscomMark()} ${s.profile.chesscom ? 'My Chess.com games' : 'Analyse my Chess.com games'}</a>
       </div>
     </header>
@@ -56,7 +59,7 @@ export function homeView(root) {
     })}</section>` : ''}
 
     <div class="catbar">
-      <div class="chips" role="group" aria-label="Filter openings">${FILTERS.map(([k, l]) => k === 'mine' && !starred.size ? '' : html`<button class="chip" data-f="${k}" aria-pressed="${v.filter === k}">${l}</button>`)}</div>
+      <div class="chips" role="group" aria-label="Filter openings">${FILTERS.map(([k, l]) => (k === 'mine' && !starred.size) || (k === 'level' && !s.profile.level) ? '' : html`<button class="chip" data-f="${k}" aria-pressed="${v.filter === k}">${l}</button>`)}</div>
       <label class="search sm">${icon('search', 17)}<input id="oq" type="search" placeholder="Search openings" value="${v.q || ''}" aria-label="Search openings"></label>
     </div>
     <div class="ogrid cat" id="cat"></div>
@@ -75,6 +78,7 @@ export function homeView(root) {
     const b = ctx.catalog.byId.get(el.dataset.id), li = +el.dataset.li;
     startSession({ title: b.opening.name, back: `#opening-${b.opening.id}`, mode: 'learn', lines: [li], course: { id: b.opening.id, line: li, mode: 'learn' }, rounds: planSession({ built: b, lineIdx: [li], mode: 'learn' }) });
   });
+  on(root, 'click', '[data-act="build"]', () => openBuilder(0));
   on(root, 'click', '[data-act="try"]', () => {
     const b = ctx.catalog.byId.get('italian');
     startSession({ title: b.opening.name, back: `#opening-${b.opening.id}`, mode: 'learn', lines: [0], course: { id: 'italian', line: 0, mode: 'learn' }, rounds: planSession({ built: b, lineIdx: [0], mode: 'learn' }) });

@@ -56,6 +56,10 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 - Colour is never the only signal: mistakes also say "Mistake" in text, correct moves say "Correct".
 - Respect `prefers-reduced-motion` (tokens.css turns transitions off).
 
+## Palette
+
+Chess.com-style: warm charcoal surfaces (`--bg #302e2b`, `--panel #262421`) and their green (`--accent #81b64c`, edge `#45753c`, white text on green buttons). Buttons are chunky with a darker bottom edge. Light theme overrides live in `tokens.css`.
+
 ## Board
 
 - Highlights follow Chess.com: soft yellow on the last move (`--hl-last`) and the selected piece (`--hl-sel`), light grey dots for legal moves and a grey ring on capturable pieces (`--hl-dot`). Never use the accent green or anything dark for these: on a light square it reads as a hole in the board.
@@ -73,6 +77,10 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 - On phones the catalog is two cards per row and the hero buttons stack.
 - My games, first visit: one big username box (a Chess.com profile link works too), a PGN drop zone (files can also be dropped anywhere on the page), sample games, and a picture of three game boards. With a username saved, the page loads the games straight away and shows skeleton boards while it fetches.
 - My games, catalog: the player's header, a won/drawn/lost bar and key numbers, filter chips (time control with counts, result, colour, compare with), then every game as a board with a result badge, the opponent and rating, time control, date and opening. Games where the player left the book show the two arrows and a "Try from here" button on the board.
+- Trainer: Learn and Train are two big tiles at the top of the panel (green and blue when active), with Spar and Play vs computer below. An engine bar sits left of the board (built-in engine in a worker, `src/ui/evalbar.js`); after a wrong move the coach shows the engine score of that move against the course move.
+- Repertoire builder (`src/views/onboard.js`): level (pawn, knight, queen tiles), then White, against 1.e4 and against 1.d4, best for the level first. It opens after the first finished line; the sign-up sheet comes after the second.
+- Achievements (`src/core/achievements.js`) are worked out from progress and shown on Train; new ones and new Chess.com games show as toasts (`src/ui/toast.js`).
+- My games: a mistake only counts once the player has played two moves of a course; before that the game is "an opening your courses do not cover yet". Mistakes are judged against the course the game was following.
 - The sidebar ends with the Pro card and an account row (avatar, name, plan) that opens Preferences.
 - Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`.
 - "Connect with Chess.com" uses a plain pawn mark, not Chess.com's logo. Their logo is their trademark: only use it with their brand assets and permission, and put the file in `assets/`.
