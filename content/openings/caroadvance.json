@@ -1,344 +1,667 @@
 {
- "id": "caroadvance",
- "name": "Caro-Kann Advance",
- "side": "w",
- "eco": "B12",
- "group": "e4",
- "family": "1.e4 c6",
- "level": "Intermediate",
- "styles": [
-  "Space",
-  "Positional"
- ],
- "popularity": 29,
- "intro": 5,
- "summary": "Push e5 against the Caro-Kann and play the calm, modern Short system.",
- "plan": "Gain space with e5, develop with Nf3, Be2 and O-O, and only then open the position with c4 or c3. White keeps a space advantage and attacks the bishop on f5 when it helps.",
- "ideas": [
-  "3.e5 gains space and takes f6 from Black’s knight.",
-  "The Short system (Nf3, Be2, O-O) is simple and safe: development first.",
-  "After ...c5, take on c5 or answer with Be3 and quick castling."
- ],
- "lines": [
-  {
-   "id": "short-nd7",
-   "name": "Short system: 5...Nd7",
-   "chapter": "Main lines",
-   "free": true,
-   "idea": "The calm main line: develop, castle, and use the space.",
-   "moves": [
+  "id": "caroadvance",
+  "name": "Caro-Kann Advance",
+  "side": "w",
+  "eco": "B12",
+  "group": "e4",
+  "family": "1.e4 c6",
+  "level": "Intermediate",
+  "styles": [
+    "Space",
+    "Positional"
+  ],
+  "popularity": 29,
+  "intro": 5,
+  "summary": "Push e5 against the Caro-Kann and play the calm, modern Short system.",
+  "plan": "Gain space with e5, develop with Nf3, Be2 and O-O, and only then open the position with c4 or c3. White keeps a space advantage and attacks the bishop on f5 when it helps.",
+  "ideas": [
+    "3.e5 gains space and takes f6 from Black’s knight.",
+    "The Short system (Nf3, Be2, O-O) is simple and safe: development first.",
+    "After ...c5, take on c5 or answer with Be3 and quick castling."
+  ],
+  "lines": [
     {
-     "san": "e4",
-     "note": "The king's pawn."
+      "id": "short-nd7",
+      "name": "Short system: 5...Nd7",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "The calm main line: develop, castle, and use the space.",
+      "moves": [
+        {
+          "san": "e4",
+          "note": "The king's pawn."
+        },
+        {
+          "san": "c6",
+          "note": "The Caro-Kann: Black prepares ...d5 with pawn support."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre."
+        },
+        {
+          "san": "d5",
+          "note": "Black challenges e4."
+        },
+        {
+          "san": "e5",
+          "note": "The Advance Variation: gains space and takes f6 from Black's knight."
+        },
+        {
+          "san": "Bf5",
+          "note": "Black develops the bishop outside the pawn chain before playing ...e6."
+        },
+        {
+          "san": "Nf3",
+          "note": "The Short system: quiet development. The knight protects d4 and e5."
+        },
+        {
+          "san": "e6",
+          "note": "Opens the f8-bishop and supports d5."
+        },
+        {
+          "san": "Be2",
+          "note": "Develops and prepares castling. Simple and solid."
+        },
+        {
+          "san": "Nd7",
+          "note": "Black prepares ...Ne7 and ...c5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles before anything else."
+        },
+        {
+          "san": "Ne7",
+          "note": "The knight heads for g6 or c6, from where it can hit e5 or d4."
+        },
+        {
+          "san": "Nbd2",
+          "note": "Develops and heads for b3, where it controls c5 and d4."
+        },
+        {
+          "san": "h6",
+          "note": "Black makes a retreat square on h7 for the bishop."
+        },
+        {
+          "san": "Nb3",
+          "note": "Controls c5, so Black's ...c5 break becomes harder."
+        }
+      ],
+      "plan": "Play Nb3 and c3 or c4, keep the e5 pawn, and gain space on the kingside with g4 when the moment is right. Black's position is solid but short of space."
     },
     {
-     "san": "c6",
-     "note": "The Caro-Kann: Black prepares ...d5 with pawn support."
+      "id": "short-c5",
+      "name": "Short system: 5...c5",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black strikes at d4 at once; White develops the bishop to e3.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "c5",
+          "note": "Black hits d4 in French style, with the bishop already outside the chain."
+        },
+        {
+          "san": "Be3",
+          "note": "Protects d4 and develops. If Black takes on d4, White recaptures with the knight."
+        },
+        {
+          "san": "cxd4",
+          "note": "Black trades."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Recaptures with a central knight, which hits the bishop on f5."
+        },
+        {
+          "san": "Ne7",
+          "note": "Develops and prepares ...Nbc6."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles. White is ahead in development."
+        }
+      ],
+      "plan": "Castle and play c4 or Nbd2. White has the extra space and the better bishop; Black's d5 pawn can come under fire."
     },
     {
-     "san": "d4",
-     "note": "Takes the centre."
+      "id": "short-nd7-c5",
+      "name": "Short system: 5...Nd7 6.O-O c5",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black plays ...c5 after ...Nd7; White supports d4 with c3 and Na3.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "Nd7"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "c5",
+          "note": "Black hits d4."
+        },
+        {
+          "san": "c3",
+          "note": "Supports d4 with a pawn."
+        },
+        {
+          "san": "Ne7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Na3",
+          "note": "The knight goes to c2, where it protects d4."
+        },
+        {
+          "san": "cxd4",
+          "note": "Black trades."
+        },
+        {
+          "san": "cxd4",
+          "note": "Recaptures."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black attacks d4 twice."
+        },
+        {
+          "san": "Nc2",
+          "note": "Protects d4."
+        }
+      ],
+      "plan": "Play Nc2, Be3 and Qd2. The knight on c2 holds d4 and White keeps the space."
     },
     {
-     "san": "d5",
-     "note": "Black challenges e4."
+      "id": "short-c5-nd7",
+      "name": "Short system: 5...c5 6.Be3 Nd7",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black develops before taking on d4; White castles and plays c4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Nd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Ne7",
+          "note": "Black develops."
+        },
+        {
+          "san": "c4",
+          "note": "Opens the position while White is better developed."
+        },
+        {
+          "san": "dxc4",
+          "note": "Black takes."
+        },
+        {
+          "san": "Na3",
+          "note": "The knight goes to c4 to recapture."
+        }
+      ],
+      "plan": "Open the centre with c4 and Na3, and recapture on c4 with the knight. White is ahead in development."
     },
     {
-     "san": "e5",
-     "note": "The Advance Variation: gains space and takes f6 from Black's knight."
+      "id": "short-ne7",
+      "name": "Short system: 5...Ne7",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black develops the kingside knight first.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "Ne7",
+          "note": "The knight heads for c6 or g6."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles first."
+        },
+        {
+          "san": "c5",
+          "note": "Black hits d4."
+        },
+        {
+          "san": "c3",
+          "note": "Supports d4 with a pawn."
+        },
+        {
+          "san": "Nec6",
+          "note": "The knight adds pressure on d4 and e5."
+        },
+        {
+          "san": "Be3",
+          "note": "Protects d4 again and develops."
+        }
+      ],
+      "plan": "Play Be3, Nbd2 and dxc5 or c4 when it helps. White keeps the space; Black's pieces are a little cramped."
     },
     {
-     "san": "Bf5",
-     "note": "Black develops the bishop outside the pawn chain before playing ...e6."
+      "id": "qb6",
+      "name": "4...Qb6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black brings the queen out to attack b2.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Qb6",
+          "note": "The queen eyes b2 and d4."
+        },
+        {
+          "san": "Be2",
+          "note": "Develops. The b2 pawn is protected tactically: ...Qxb2 lets White develop with Nbd2 and Rb1 with tempo."
+        },
+        {
+          "san": "e6",
+          "note": "Black supports d5 and opens the bishop."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Nd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Nbd2",
+          "note": "Develops and heads for b3."
+        }
+      ],
+      "plan": "Castle and play Nbd2, Nb3 and c3. The black queen has spent time on b6 and can be chased with Nc4 or a4-a5."
     },
     {
-     "san": "Nf3",
-     "note": "The Short system: quiet development. The knight protects d4 and e5."
+      "id": "c5",
+      "name": "3...c5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black plays ...c5 in one go instead of ...c6-c5; White takes and plays Bb5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5",
+          "note": "Black hits d4 at once, spending two moves on the c-pawn."
+        },
+        {
+          "san": "dxc5",
+          "note": "Takes. Black has to spend time getting the pawn back."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and prepares ...e6 and ...Bxc5."
+        },
+        {
+          "san": "Bb5",
+          "note": "Pins the knight and keeps pressure on e5's attackers."
+        },
+        {
+          "san": "e6",
+          "note": "Black opens the bishop to take on c5."
+        },
+        {
+          "san": "Be3",
+          "note": "Protects c5 and develops."
+        },
+        {
+          "san": "Ne7",
+          "note": "Black develops and prepares ...Bd7 or ...Nf5."
+        },
+        {
+          "san": "c3",
+          "note": "Supports b4 and d4 and gives the c5 pawn a defender for later b4."
+        },
+        {
+          "san": "Bd7",
+          "note": "Black develops and unpins the knight."
+        },
+        {
+          "san": "Bxc6",
+          "note": "Trades, so Black's knight cannot hit e5."
+        },
+        {
+          "san": "Nxc6",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and protects e5."
+        }
+      ],
+      "plan": "Hold the extra c5 pawn with Be3 or let it go for quick development. White is ahead in development and the e5 pawn cramps Black."
     },
     {
-     "san": "e6",
-     "note": "Opens the f8-bishop and supports d5."
+      "id": "short-bg6",
+      "name": "Short system: 6...Bg6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black puts the bishop on g6 and the knight on h6; White plays Nbd2 and Nb3.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "Nd7"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bg6",
+          "note": "The bishop steps back so that h3 or Nh4 cannot hit it with tempo."
+        },
+        {
+          "san": "Nbd2",
+          "note": "Develops and heads for b3."
+        },
+        {
+          "san": "Nh6",
+          "note": "The knight heads for f5."
+        },
+        {
+          "san": "Nb3",
+          "note": "Controls c5."
+        }
+      ],
+      "plan": "Play c3 or c4 and Nb3. The knight heading for f5 can be met with g4 when the time comes."
     },
     {
-     "san": "Be2",
-     "note": "Develops and prepares castling. Simple and solid."
+      "id": "short-c5-qb6",
+      "name": "Short system: 5...c5 6.Be3 Qb6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black attacks b2; White develops and castles.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Qb6",
+          "note": "The queen eyes b2."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops. b2 is defended tactically: ...Qxb2 lets the knight jump to b5."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        }
+      ],
+      "plan": "Play O-O and Na4 or dxc5 to gain time on the queen. Taking on b2 costs Black time."
     },
     {
-     "san": "Nd7",
-     "note": "Black prepares ...Ne7 and ...c5."
-    },
-    {
-     "san": "O-O",
-     "note": "Castles before anything else."
-    },
-    {
-     "san": "Ne7",
-     "note": "The knight heads for g6 or c6, from where it can hit e5 or d4."
-    },
-    {
-     "san": "Nbd2",
-     "note": "Develops and heads for b3, where it controls c5 and d4."
-    },
-    {
-     "san": "h6",
-     "note": "Black makes a retreat square on h7 for the bishop."
-    },
-    {
-     "san": "Nb3",
-     "note": "Controls c5, so Black's ...c5 break becomes harder."
+      "id": "c5-4",
+      "name": "4.Nf3 c5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black plays ...c5 after ...Bf5; White takes and pins with Bb5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c5",
+          "note": "Black hits d4 at once."
+        },
+        {
+          "san": "dxc5",
+          "note": "Takes."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Bb5",
+          "note": "Pins the knight."
+        },
+        {
+          "san": "e6",
+          "note": "Black opens the bishop to take on c5."
+        },
+        {
+          "san": "Be3",
+          "note": "Protects c5."
+        },
+        {
+          "san": "Ne7",
+          "note": "Black develops."
+        },
+        {
+          "san": "c3",
+          "note": "Supports b4 and d4."
+        }
+      ],
+      "plan": "Hold the c5 pawn with Be3 and b4, or give it back for a lead in development."
     }
-   ],
-   "plan": "Play Nb3 and c3 or c4, keep the e5 pawn, and gain space on the kingside with g4 when the moment is right. Black's position is solid but short of space."
-  },
-  {
-   "id": "short-c5",
-   "name": "Short system: 5...c5",
-   "chapter": "Main lines",
-   "free": true,
-   "idea": "Black strikes at d4 at once; White develops the bishop to e3.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "c6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "d5"
-    },
-    {
-     "san": "e5"
-    },
-    {
-     "san": "Bf5"
-    },
-    {
-     "san": "Nf3"
-    },
-    {
-     "san": "e6"
-    },
-    {
-     "san": "Be2"
-    },
-    {
-     "san": "c5",
-     "note": "Black hits d4 in French style, with the bishop already outside the chain."
-    },
-    {
-     "san": "Be3",
-     "note": "Protects d4 and develops. If Black takes on d4, White recaptures with the knight."
-    },
-    {
-     "san": "cxd4",
-     "note": "Black trades."
-    },
-    {
-     "san": "Nxd4",
-     "note": "Recaptures with a central knight, which hits the bishop on f5."
-    },
-    {
-     "san": "Ne7",
-     "note": "Develops and prepares ...Nbc6."
-    },
-    {
-     "san": "O-O",
-     "note": "Castles. White is ahead in development."
-    }
-   ],
-   "plan": "Castle and play c4 or Nbd2. White has the extra space and the better bishop; Black's d5 pawn can come under fire."
-  },
-  {
-   "id": "short-ne7",
-   "name": "Short system: 5...Ne7",
-   "chapter": "Sidelines",
-   "free": false,
-   "idea": "Black develops the kingside knight first.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "c6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "d5"
-    },
-    {
-     "san": "e5"
-    },
-    {
-     "san": "Bf5"
-    },
-    {
-     "san": "Nf3"
-    },
-    {
-     "san": "e6"
-    },
-    {
-     "san": "Be2"
-    },
-    {
-     "san": "Ne7",
-     "note": "The knight heads for c6 or g6."
-    },
-    {
-     "san": "O-O",
-     "note": "Castles first."
-    },
-    {
-     "san": "c5",
-     "note": "Black hits d4."
-    },
-    {
-     "san": "c3",
-     "note": "Supports d4 with a pawn."
-    },
-    {
-     "san": "Nec6",
-     "note": "The knight adds pressure on d4 and e5."
-    },
-    {
-     "san": "Be3",
-     "note": "Protects d4 again and develops."
-    }
-   ],
-   "plan": "Play Be3, Nbd2 and dxc5 or c4 when it helps. White keeps the space; Black's pieces are a little cramped."
-  },
-  {
-   "id": "qb6",
-   "name": "4...Qb6",
-   "chapter": "Sidelines",
-   "free": false,
-   "idea": "Black brings the queen out to attack b2.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "c6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "d5"
-    },
-    {
-     "san": "e5"
-    },
-    {
-     "san": "Bf5"
-    },
-    {
-     "san": "Nf3"
-    },
-    {
-     "san": "Qb6",
-     "note": "The queen eyes b2 and d4."
-    },
-    {
-     "san": "Be2",
-     "note": "Develops. The b2 pawn is protected tactically: ...Qxb2 lets White develop with Nbd2 and Rb1 with tempo."
-    },
-    {
-     "san": "e6",
-     "note": "Black supports d5 and opens the bishop."
-    },
-    {
-     "san": "O-O",
-     "note": "Castles."
-    },
-    {
-     "san": "Nd7",
-     "note": "Black develops."
-    },
-    {
-     "san": "Nbd2",
-     "note": "Develops and heads for b3."
-    }
-   ],
-   "plan": "Castle and play Nbd2, Nb3 and c3. The black queen has spent time on b6 and can be chased with Nc4 or a4-a5."
-  },
-  {
-   "id": "c5",
-   "name": "3...c5",
-   "chapter": "Sidelines",
-   "free": false,
-   "idea": "Black plays ...c5 in one go instead of ...c6-c5; White takes and plays Bb5.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "c6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "d5"
-    },
-    {
-     "san": "e5"
-    },
-    {
-     "san": "c5",
-     "note": "Black hits d4 at once, spending two moves on the c-pawn."
-    },
-    {
-     "san": "dxc5",
-     "note": "Takes. Black has to spend time getting the pawn back."
-    },
-    {
-     "san": "Nc6",
-     "note": "Develops and prepares ...e6 and ...Bxc5."
-    },
-    {
-     "san": "Bb5",
-     "note": "Pins the knight and keeps pressure on e5's attackers."
-    },
-    {
-     "san": "e6",
-     "note": "Black opens the bishop to take on c5."
-    },
-    {
-     "san": "Be3",
-     "note": "Protects c5 and develops."
-    },
-    {
-     "san": "Ne7",
-     "note": "Black develops and prepares ...Bd7 or ...Nf5."
-    },
-    {
-     "san": "c3",
-     "note": "Supports b4 and d4 and gives the c5 pawn a defender for later b4."
-    },
-    {
-     "san": "Bd7",
-     "note": "Black develops and unpins the knight."
-    },
-    {
-     "san": "Bxc6",
-     "note": "Trades, so Black's knight cannot hit e5."
-    },
-    {
-     "san": "Nxc6",
-     "note": "Black recaptures."
-    },
-    {
-     "san": "Nf3",
-     "note": "Develops and protects e5."
-    }
-   ],
-   "plan": "Hold the extra c5 pawn with Be3 or let it go for quick development. White is ahead in development and the e5 pawn cramps Black."
-  }
- ]
+  ]
 }

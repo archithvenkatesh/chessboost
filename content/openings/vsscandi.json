@@ -241,6 +241,63 @@
       "plan": "Castle, play Re1 and Bf4 at the right moment, and look at Nb5 or Ne4 to hit the queen again."
     },
     {
+      "id": "qa5-c6-bf5",
+      "name": "3...Qa5 with ...c6 and ...Bf5",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black's most solid setup; White develops with Bc4, Bd2 and Qe2.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qa5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Bf5",
+          "note": "Black develops the bishop outside the pawn chain."
+        },
+        {
+          "san": "Bd2",
+          "note": "Unpins the knight, so Nd5 tricks against the queen become possible."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "Qe2"
+        }
+      ],
+      "plan": "Castle long and push d5 or play Nd5 at the right moment. Black's queen is exposed on a5 once the knight on c3 is unpinned."
+    },
+    {
       "id": "qa5-bg4",
       "name": "3...Qa5 with 5...Bg4",
       "chapter": "Sidelines",
@@ -505,6 +562,301 @@
         }
       ],
       "plan": "Play d4 and Nf3 with tempo on the queen, then castle. The queen will keep losing time."
+    },
+    {
+      "id": "qd6-c6",
+      "name": "3...Qd6 with ...c6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black supports the queen with ...c6; White fianchettoes and castles.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qd6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "c6",
+          "note": "Black protects b5 and d5."
+        },
+        {
+          "san": "g3",
+          "note": "Prepares Bg2 and Bf4."
+        },
+        {
+          "san": "Bg4",
+          "note": "Black develops and pins."
+        },
+        {
+          "san": "Bg2",
+          "note": "Develops."
+        },
+        {
+          "san": "e6",
+          "note": "Black opens the bishop."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "h3",
+          "note": "Asks the bishop to decide."
+        }
+      ],
+      "plan": "Castle, play h3 and Bf4 with tempo on the queen. White has the extra space and quicker development."
+    },
+    {
+      "id": "qd6-g6",
+      "name": "3...Qd6 with ...g6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black fianchettoes; White uses the same g3 and Bg2 setup.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Qd6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "g6",
+          "note": "Black prepares ...Bg7."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops."
+        },
+        {
+          "san": "Bg7",
+          "note": "Black develops."
+        },
+        {
+          "san": "g3",
+          "note": "Prepares Bg2 and Bf4."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Bg2",
+          "note": "Develops."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        }
+      ],
+      "plan": "Castle, then Bf4 with tempo on the queen and Re1. White keeps the extra space."
+    },
+    {
+      "id": "nf6-bg4",
+      "name": "2...Nf6 3.d4 Bg4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The Portuguese Gambit idea: Black develops before taking on d5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Bg4",
+          "note": "Black develops before taking on d5."
+        },
+        {
+          "san": "Be2",
+          "note": "Develops and offers to trade bishops."
+        },
+        {
+          "san": "Bxe2",
+          "note": "Black trades."
+        },
+        {
+          "san": "Qxe2",
+          "note": "Recaptures."
+        },
+        {
+          "san": "Qxd5",
+          "note": "Black wins the pawn back."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops."
+        },
+        {
+          "san": "e6",
+          "note": "Black opens the bishop."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        }
+      ],
+      "plan": "Castle and play c4 and Nc3. White keeps the extra space; the trade on e2 leaves Black behind in development."
+    },
+    {
+      "id": "nf6-nxd5-bg4",
+      "name": "2...Nf6 3.d4 Nxd5 4.Nf3 Bg4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black pins the knight; White castles and gains space with c4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bg4",
+          "note": "Black develops and pins."
+        },
+        {
+          "san": "Be2",
+          "note": "Breaks the pin and prepares castling."
+        },
+        {
+          "san": "e6",
+          "note": "Black opens the bishop."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops."
+        },
+        {
+          "san": "c4",
+          "note": "Gains space with tempo on the knight."
+        },
+        {
+          "san": "Nb6",
+          "note": "The knight retreats."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops."
+        }
+      ],
+      "plan": "Play Nc3, Be3 and Rc1 or d5. The pawns on c4 and d4 give White more space."
+    },
+    {
+      "id": "gambit-c6",
+      "name": "2...c6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The Scandinavian Gambit: Black gives a pawn for quick development.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "c6",
+          "note": "Black offers a pawn."
+        },
+        {
+          "san": "dxc6",
+          "note": "Takes."
+        },
+        {
+          "san": "Nxc6",
+          "note": "Black develops with tempo."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops."
+        },
+        {
+          "san": "e5",
+          "note": "Black takes the centre."
+        },
+        {
+          "san": "d3",
+          "note": "Protects e4 and opens the bishop."
+        }
+      ],
+      "plan": "Develop with Be2, O-O and Nc3. Keeping the extra pawn is fine; play solidly."
     }
   ]
 }
