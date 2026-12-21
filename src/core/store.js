@@ -9,8 +9,10 @@ const DEFAULTS = () => ({
   version: 1,
   pro: false,
   srs: {},                 // { "italian/giuoco-pianissimo-main-line": Card }
-  settings: { board: 'green', pieces: 'cburnett', coords: true, dests: true, lastmove: true, speed: 'normal', sound: false, theme: 'dark' },
+  settings: { board: 'green', pieces: 'cburnett', coords: true, dests: true, lastmove: true, speed: 'normal', sounds: true, theme: 'dark' },
   profile: { chesscom: '', avatar: '' },
+  account: null,           // { name, email, since } once signed up (prototype: kept in this browser only)
+  nudge: 0,                // times the sign-up sheet was shown
   activity: {},            // { "2026-12-19": movesPlayed }
   recent: [],              // opening ids, most recent first
   starred: [],             // opening ids in "My repertoire"

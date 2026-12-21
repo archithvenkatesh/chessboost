@@ -14,6 +14,7 @@ import { createBoard, arrowFor } from '../ui/board.js';
 import { dropdown, bindDropdown } from '../ui/controls.js';
 import { canAccess, trapLabel, lineStatus } from '../app.js';
 import { whatNext } from '../ui/whatnext.js';
+import { maybeAskToSignUp } from './auth.js';
 import { parseSquare } from '../core/engine.js';
 import { botMove, LEVELS } from '../core/search.js';
 
@@ -183,6 +184,7 @@ export function sessionView(root) {
       }
     });
     if (spec.spar) lines.forEach(l => uncovered.get(o.id)?.delete(l));
+    if (!spec.fromGame) maybeAskToSignUp();
     S.reached[S.i] = { clean, lines, opening: o };
     if (clean) S.clean++;
     board.interactive(null); board.arrows([]);

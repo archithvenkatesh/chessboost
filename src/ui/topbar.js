@@ -9,7 +9,7 @@ import { brand } from './logo.js';
 
 export const DAILY_GOAL = 20; // moves played per day
 
-function ring(n, goal) {
+export function ring(n, goal) {
   const p = Math.min(1, n / goal), r = 15, c = 2 * Math.PI * r;
   return html`<svg class="goal-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="${r}" class="track"/><circle cx="18" cy="18" r="${r}" class="fill" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}"/></svg>`;
 }

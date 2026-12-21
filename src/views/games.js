@@ -14,6 +14,8 @@ import { gameMistakeRounds } from './train.js';
 import { html, mount, on, $, $$, plural, sleep } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { staticBoard, createBoard, arrowFor, ringOn } from '../ui/board.js';
+import { dropdown, bindDropdown } from '../ui/controls.js';
+import { introFen } from '../app.js';
 import { fetchAvatar } from '../ui/topbar.js';
 import { chesscomMark } from './home.js';
 
@@ -171,6 +173,21 @@ function playFrom(d) {
 function fenAfter(moves, n) { const c = new Chess(); for (let i = 0; i < n && i < moves.length; i++) if (!c.move(moves[i])) break; return c.fen(); }
 const dateOf = g => (g.headers.Date || g.headers.UTCDate || '').replace(/\./g, '-').replace(/-\?\?/g, '');
 
+/** Your openings: one card per course that your games reached, with results and how often you left the book. */
+function openings(A) {
+  const by = new Map();
+  for (const g of A.games) if (g.openingId) { const o = by.get(g.openingId) || { id: g.openingId, games: [], left: 0, W: 0, D: 0, L: 0 }; o.games.push(g); if (g.status === 'you') o.left++; if (g.res in o) o[g.res]++; by.set(g.openingId, o); }
+  const list = [...by.values()].sort((a, b) => b.games.length - a.games.length).slice(0, 6);
+  if (!list.length) return '';
+  return html`<section class="gx-ops"><div class="shead"><h2 class="h3">Your openings</h2><span class="muted small">From the games above</span></div>
+    <div class="gx-opgrid">${list.map(o => { const b = ctx.catalog.byId.get(o.id); if (!b) return ''; const n = o.games.length, sc = Math.round((o.W + o.D / 2) / n * 100);
+      return html`<button class="opcard" data-op="${o.id}">${staticBoard(introFen(b), b.opening.side, 'thumb')}
+        <span class="opc-t"><b>${b.opening.name}</b><small>${plural(n, 'game')} · ${sc}% score</small>
+        <span class="wdl-bar sm"><i class="W" style="flex:${o.W || 0.001}"></i><i class="D" style="flex:${o.D || 0.001}"></i><i class="L" style="flex:${o.L || 0.001}"></i></span>
+        <small class="${o.left ? 'hot' : ''}">${o.left ? `Left your prep in ${o.left} of ${n}` : 'Stayed in your prep every time'}</small>
+        ${o.left ? html`<span class="btn sm primary" data-op-drill>${icon('target', 13)} Fix these</span>` : ''}</span></button>`; })}</div></section>`;
+}
+
 function results(root) {
   const A = ctx.analysis, out = $('#results', root);
   if (!A || !A.src) return; // analysis from an older version of the page
@@ -199,10 +216,13 @@ function results(root) {
     </section>
     <div class="gx-tools">
       <div class="chips" role="group" aria-label="Time control">${chip('tc', 'all', 'All', all.length)}${['bullet', 'blitz', 'rapid', 'daily'].filter(t => A.tcs.includes(t)).map(t => chip('tc', t, TC[t][1], cnt(g => g.tc === t), TC[t][0]))}</div>
-      <div class="chips" role="group" aria-label="Result">${chip('res', 'all', 'Any result')}${chip('res', 'W', 'Won', cnt(g => g.res === 'W'))}${chip('res', 'L', 'Lost', cnt(g => g.res === 'L'))}${chip('res', 'D', 'Drawn', cnt(g => g.res === 'D'))}</div>
-      <div class="chips" role="group" aria-label="Colour">${chip('color', 'both', 'Both colours')}${chip('color', 'w', 'White')}${chip('color', 'b', 'Black')}</div>
-      <div class="chips" role="group" aria-label="Compare with">${chip('scope', 'all', 'All courses')}${chip('scope', 'mine', 'My repertoire', starredN)}</div>
+      <span class="gx-sep"></span>
+      <div class="chips" role="group" aria-label="Result">${chip('res', 'all', 'Any')}${chip('res', 'W', 'Won', cnt(g => g.res === 'W'))}${chip('res', 'L', 'Lost', cnt(g => g.res === 'L'))}${chip('res', 'D', 'Drawn', cnt(g => g.res === 'D'))}</div>
+      <span class="gx-sep"></span>
+      ${dropdown({ id: 'gfcolor', label: 'Colour', value: GF.color, options: [['both', 'Both'], ['w', 'White'], ['b', 'Black']] })}
+      ${dropdown({ id: 'gfscope', label: 'Courses', value: GF.scope, options: [['all', 'All'], ['mine', `My repertoire (${starredN})`]] })}
     </div>
+    ${openings(A)}
     <div class="g-bar">
       <div class="seg" role="group" aria-label="Show"><button data-filter="all" aria-pressed="${filter === 'all'}">All games <em>${A.games.length}</em></button><button data-filter="mistakes" aria-pressed="${filter === 'mistakes'}">Left my prep <em>${mistakes.length}</em></button></div>
       ${rounds.length ? html`<button class="btn primary" data-act="drillall">${icon('target', 16)} Play all ${plural(rounds.length, 'mistake')}</button>` : ''}
@@ -210,6 +230,16 @@ function results(root) {
     <div id="gview"></div>
     <div class="ggrid2" id="ggrid"></div>`);
 
+  bindDropdown(out, 'gfcolor', v => { GF.color = v; analyse(A.src); results(root); });
+  bindDropdown(out, 'gfscope', v => {
+    if (v === 'mine' && !(store.get().starred || []).length) { mount($('#gview', out), html`<p class="notice">${icon('star', 16)} Star openings on their course pages to build "My repertoire" first.</p>`); return; }
+    GF.scope = v; analyse(A.src); results(root);
+  });
+  on(out, 'click', '[data-op]', (e, el) => {
+    const id = el.dataset.op, list = mistakes.filter(x => x.g.openingId === id);
+    if (e.target.closest('[data-op-drill]') && list.length) { const r = gameMistakeRounds({ deviations: [...new Set(list.map(x => A.deviations[x.di]))] }); if (r.length) return startSession({ title: 'Your game mistakes', back: '#games', rounds: r }); }
+    location.hash = '#opening-' + id;
+  });
   const grid = $('#ggrid', out);
   const draw = () => {
     $$('[data-filter]', out).forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
@@ -258,50 +288,91 @@ function results(root) {
   draw();
 }
 
-/** The game view: replays your move, takes it back, shows the right one, and offers "Try from here". */
+/**
+ * The game view: the whole game on a board you can step through, with the book moves marked, your
+ * deviation in red, and a "Your prep" panel: the course move, other good moves, and how the course
+ * continues from there (playable on the board). "Try from here" drills that position.
+ */
 function openGame(out, x, nextOf) {
   const A = ctx.analysis, { g, di } = x, box = $('#gview', out), d = di >= 0 ? A.deviations[di] : null;
   const e = d?.expected[0], m = d ? e.node.mistakes.get(d.played) : null;
-  const playedSans = g.moves.slice(0, d ? d.ply : g.inBook);
-  mount(box, html`<section class="gv card">
-    <div class="gv-board"><div id="gvb"></div></div>
+  const dev = d ? d.ply : -1, book = d ? d.ply : g.inBook;
+  // Positions after each move of the game.
+  const fens = [new Chess().fen()], ucis = [null], c = new Chess();
+  for (const san of g.moves) { const mv = c.move(san); if (!mv) break; fens.push(c.fen()); ucis.push(uciOf(mv)); }
+  const n = fens.length - 1;
+  // The course continuation from the deviation, from the first line that reaches it.
+  const key = f => f.split(' ').slice(0, 4).join(' ');
+  let cont = [], alts = [];
+  if (d) {
+    const b = ctx.catalog.byId.get(e.opening.id), li = [...e.edge.lines][0], plies = b.lines[li].plies;
+    const k = plies.findIndex(p => key(p.fen) === key(e.node.fen));
+    if (k >= 0) cont = plies.slice(k, k + 10);
+    alts = [...(e.node.alts?.keys?.() || e.node.alts || [])].filter(a => typeof a === 'string');
+  }
+  const S = { ply: d ? dev : Math.min(book, n), mode: 'game', ci: 0 };
+
+  mount(box, html`<section class="gv card gv2">
+    <div class="gv-board"><div id="gvb"></div>
+      <div class="gv-nav"><button class="iconbtn" data-gv="first" aria-label="Start">${icon('first', 18)}</button><button class="iconbtn" data-gv="prev" aria-label="Back">${icon('left', 18)}</button><button class="iconbtn" data-gv="next1" aria-label="Forward">${icon('right', 18)}</button><button class="iconbtn" data-gv="last" aria-label="End">${icon('last', 18)}</button>${d ? html`<button class="btn sm" data-gv="dev">${icon('flag', 14)} Where you left prep</button>` : ''}</div>
+    </div>
     <div class="gv-panel">
-      <div class="row between"><span class="gv-title"><span class="res ${g.res}">${g.res}</span> vs <b>${g.opponent}</b> <span class="muted small">${dateOf(g)}</span></span><button class="iconbtn" data-gv="close" aria-label="Close">${icon('x', 18)}</button></div>
-      <p class="muted small">${g.opening}</p>
-      <p class="gv-moves mono">${numbered(playedSans) || 'Starting position'}</p>
-      <div class="coach" id="gvc" aria-live="polite"></div>
+      <div class="row between"><span class="gv-title"><span class="res ${g.res}">${RES[g.res] || g.res}</span> vs <b>${g.opponent}</b> <span class="muted small">${dateOf(g)}</span></span><button class="iconbtn" data-gv="close" aria-label="Close">${icon('x', 18)}</button></div>
+      <p class="muted small">${g.opening}${TC[g.tc] ? ` · ${TC[g.tc][1]}` : ''}</p>
+      <div class="gv-moves mono" id="gvm"></div>
+      ${d ? html`<div class="prep">
+        <div class="prep-h">${icon('target', 16)} <b>Your prep</b></div>
+        <div class="prep-row bad"><span class="mv bad">${moveLabel(d.played, d.ply)}</span><span>${m ? m.why : `You played ${d.played}. Your course plays something else here.`}</span></div>
+        <div class="prep-row good"><span class="mv good">${moveLabel(e.edge.san, d.ply)}</span><span>${e.edge.note || 'The move your course plays here.'}</span></div>
+        ${alts.length ? html`<div class="prep-row"><span class="muted small">Also good</span><span>${alts.map(a => html`<span class="mv">${moveLabel(a, d.ply)}</span> `)}</span></div>` : ''}
+        ${cont.length > 1 ? html`<div class="prep-cont"><span class="muted small">The course continues</span><div class="mono" id="gvc2">${cont.map((p, i) => html`<button class="mv-b ${p.by === g.color ? 'me' : ''}" data-ci="${i + 1}">${i === 0 || (d.ply + i) % 2 === 0 ? `${Math.floor((d.ply + i) / 2) + 1}${(d.ply + i) % 2 ? '...' : '.'}` : ''}${p.san}</button>`)}</div>
+          <button class="btn sm" data-gv="playcourse">${icon('play', 14)} Play the course moves</button></div>` : ''}
+      </div>` : html`<div class="coach">${g.status === 'them' ? html`<div class="who">Your opponent left the book</div><div class="msg">On move ${Math.floor(g.at / 2) + 1} your opponent played ${g.moves[g.at]}, which your courses do not cover yet.</div>` : html`<div class="who">No mistake in this game</div><div class="msg">You stayed inside your preparation for ${Math.ceil(book / 2)} moves.</div>`}</div>`}
       <div class="row gv-acts">
-        ${d ? html`<button class="btn primary lg" data-gv="try">${icon('play', 17)} Try from here</button><button class="btn" data-gv="replay">${icon('refresh', 16)} Show again</button>` : html`<a class="btn" href="#opening-${g.openingId || ''}" ${g.openingId ? '' : 'hidden'}>Open course</a>`}
+        ${d ? html`<button class="btn primary lg" data-gv="try">${icon('play', 17)} Try from here</button>` : g.openingId ? html`<a class="btn" href="#opening-${g.openingId}">Open course</a>` : ''}
         <button class="btn" data-gv="next">Next game ${icon('right', 16)}</button>
       </div>
     </div></section>`);
   const bd = createBoard($('#gvb', box), { orient: g.color });
-  const coach = (kind, who, msg) => { const el = $('#gvc', box); el.className = 'coach' + (kind ? ' ' + kind : ''); mount(el, html`<div class="who">${who}</div><div class="msg">${msg}</div>`); };
-  let token = 0;
-  async function replay() {
-    const my = ++token;
-    if (!d) {
-      bd.set(fenAfter(g.moves, g.inBook), null); bd.arrows([]);
-      coach('', g.status === 'them' ? 'Your opponent left the book' : 'No mistake in this game', g.status === 'them' ? `On move ${Math.floor(g.at / 2) + 1} your opponent played ${g.moves[g.at]}, which your courses do not cover yet.` : 'You stayed inside your preparation as long as the course goes.');
-      return;
+  function show() {
+    if (S.mode === 'course') {
+      const p = cont[S.ci - 1];
+      const after = S.ci < cont.length ? cont[S.ci].fen : (() => { const t = new Chess(p.fen); t.move(p.san); return t.fen(); })();
+      bd.set(after, p.uci); bd.arrows(S.ci < cont.length ? [arrowFor(cont[S.ci].uci, cont[S.ci].by === g.color ? 'g' : 'b')] : []);
+    } else {
+      bd.set(fens[S.ply], ucis[S.ply]);
+      bd.arrows(d && S.ply === dev ? [arrowFor(d.uci, 'r'), arrowFor(e.edge.uci, 'g')] : d && S.ply === dev + 1 ? [ringOn(d.uci.slice(2, 4), 'r')] : []);
     }
-    bd.set(e.node.fen, null); bd.arrows([]);
-    coach('', 'Your game', `This position came up in ${plural(d.games.length, 'game')}. Watch the move you played.`);
-    await sleep(700); if (my !== token) return;
-    const c = new Chess(e.node.fen), mv = c.move(d.played);
-    bd.set(c.fen(), d.uci); bd.arrows([ringOn(mv.to, 'r'), arrowFor(d.uci, 'r')]); bd.flash('bad');
-    coach('bad', `${moveLabel(d.played, d.ply)} is the wrong move`, m ? m.why : `Your course does not play ${d.played} here.`);
-    await sleep(1600); if (my !== token) return;
-    bd.set(e.node.fen, null); bd.arrows([arrowFor(e.edge.uci, 'g')]);
-    coach('good', `The move is ${moveLabel(e.edge.san, d.ply)}`, e.edge.note || 'This is the move your course plays here. Press Try from here to play it and finish the line.');
+    let h = '';
+    g.moves.slice(0, n).forEach((san, k) => {
+      if (k % 2 === 0) h += `<span class="n">${k / 2 + 1}.</span>`;
+      const cls = k === dev ? 'dev' : k < book ? 'bk' : '';
+      h += `<button class="mv-b ${cls} ${S.mode === 'game' && k === S.ply - 1 ? 'cur' : ''}" data-ply="${k + 1}">${san}</button>`;
+    });
+    $('#gvm', box).innerHTML = h;
+    $('#gvm .cur', box)?.scrollIntoView({ block: 'nearest' });
+    box.querySelectorAll('[data-ci]').forEach(b => b.classList.toggle('cur', S.mode === 'course' && +b.dataset.ci === S.ci));
   }
+  let timer = null;
+  const stop = () => { clearInterval(timer); timer = null; };
   box.onclick = ev => {
-    const a = ev.target.closest('[data-gv]')?.dataset.gv;
-    if (a === 'close') { token++; mount(box, ''); $$('.gcard2.sel', out).forEach(c => c.classList.remove('sel')); }
-    if (a === 'replay') replay();
-    if (a === 'try') playFrom(d);
-    if (a === 'next') { const n = nextOf(); const el = $(`.gcard2[data-g="${n.i}"]`, out); el ? el.click() : openGame(out, n, nextOf); }
+    const t = ev.target.closest('[data-gv],[data-ply],[data-ci]'); if (!t) return;
+    if (t.dataset.ply) { stop(); S.mode = 'game'; S.ply = +t.dataset.ply; return show(); }
+    if (t.dataset.ci) { stop(); S.mode = 'course'; S.ci = +t.dataset.ci; return show(); }
+    const a = t.dataset.gv;
+    if (a !== 'playcourse') stop();
+    if (a === 'first') { S.mode = 'game'; S.ply = 0; }
+    if (a === 'prev') { if (S.mode === 'course') { S.ci--; if (S.ci < 1) { S.mode = 'game'; S.ply = dev; } } else S.ply = Math.max(0, S.ply - 1); }
+    if (a === 'next1') { if (S.mode === 'course') S.ci = Math.min(cont.length, S.ci + 1); else S.ply = Math.min(n, S.ply + 1); }
+    if (a === 'last') { S.mode = 'game'; S.ply = n; }
+    if (a === 'dev') { S.mode = 'game'; S.ply = dev; }
+    if (a === 'playcourse') { stop(); S.mode = 'course'; S.ci = 0; timer = setInterval(() => { S.ci++; show(); if (S.ci >= cont.length) stop(); }, 700); return; }
+    if (a === 'close') { mount(box, ''); $$('.gcard2.sel', out).forEach(c2 => c2.classList.remove('sel')); return; }
+    if (a === 'try') return playFrom(d);
+    if (a === 'next') { const nx = nextOf(); const el = $(`.gcard2[data-g="${nx.i}"]`, out); el ? el.click() : openGame(out, nx, nextOf); return; }
+    show();
   };
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  replay();
+  show();
 }
+const uciOf = mv => 'abcdefgh'[mv.from & 7] + ((mv.from >> 3) + 1) + 'abcdefgh'[mv.to & 7] + ((mv.to >> 3) + 1);

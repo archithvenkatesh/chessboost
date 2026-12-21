@@ -60,7 +60,7 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 
 - Highlights follow Chess.com: soft yellow on the last move (`--hl-last`) and the selected piece (`--hl-sel`), light grey dots for legal moves and a grey ring on capturable pieces (`--hl-dot`). Never use the accent green or anything dark for these: on a light square it reads as a hole in the board.
 - Clicking the selected piece again puts it down. Dragging shows a white frame on the square under the cursor.
-- Pieces: "Classic" is cburnett (the Wikipedia and Lichess set), "Modern" is Chessnut. Credits and licences are in `assets/pieces/README.md`; only add sets that allow commercial use, then run `node scripts/build-pieces.mjs`.
+- Pieces: "Classic" is cburnett (the Wikipedia and Lichess set, inlined), plus Shaded (Celtic), Paper (Papercut) and Ornate (Fantasy), loaded from `assets/pieces/` when chosen. Credits and licences are in `assets/pieces/README.md`; only add sets that allow commercial use, then run `node scripts/build-pieces.mjs`.
 - Boards: Green (default), Walnut, Steel, Slate. Preferences shows a live board to try them on.
 
 ## Screens (v0.6)

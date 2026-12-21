@@ -10,6 +10,7 @@ import { PIECE_SETS } from '../ui/pieces.js';
 import { START, Chess } from '../core/engine.js';
 import { LEVELS } from '../core/search.js';
 import { fetchAvatar } from '../ui/topbar.js';
+import { openAuth } from './auth.js';
 
 const BOARDS = [['green', 'Green'], ['walnut', 'Walnut'], ['steel', 'Steel'], ['slate', 'Slate']];
 const SPEEDS = [['fast', 'Fast'], ['normal', 'Normal'], ['slow', 'Slow']];
@@ -26,11 +27,12 @@ export function preferencesView(root) {
           <h2 class="h3">Board</h2>
           <div class="swatches">${BOARDS.map(([k, l]) => html`<button class="swatch" data-board-set="${k}" aria-pressed="${s.board === k}">${staticBoard(START, 'w', 'thumb sw', [], { board: k })}<span>${l}</span></button>`)}</div>
           <h2 class="h3">Pieces</h2>
-          <div class="pcsets">${Object.entries(PIECE_SETS).map(([k, l]) => html`<button class="pcset" data-pieces="${k}" aria-pressed="${(s.pieces || 'cburnett') === k}">${staticBoard(SAMPLE, 'w', 'thumb', [], { pieces: k })}<span><b>${l}</b><small>${k === 'cburnett' ? 'The standard set on Wikipedia and Lichess' : 'Clean, modern shapes'}</small></span></button>`)}</div>
+          <div class="pcsets">${Object.entries(PIECE_SETS).map(([k, l]) => html`<button class="pcset" data-pieces="${k}" aria-pressed="${(s.pieces || 'cburnett') === k}">${staticBoard(SAMPLE, 'w', 'thumb', [], { pieces: k })}<span><b>${l}</b><small>${({ cburnett: 'The standard set on Wikipedia and Lichess', celtic: 'Soft shading, like most big chess sites', papercut: 'Flat, modern and very clear', fantasy: 'Detailed, classic carving' })[k]}</small></span></button>`)}</div>
           <div class="toggles">
             ${sw('dests', 'Show legal moves', s.dests !== false, 'Dots on the squares the selected piece can reach')}
             ${sw('lastmove', 'Highlight the last move', s.lastmove !== false, 'Both squares of the last move are tinted')}
             ${sw('coords', 'Show coordinates', s.coords, 'Files and ranks along the edge of the board')}
+            ${sw('sounds', 'Sounds', s.sounds !== false, 'A soft click for moves, a chime for correct moves')}
           </div>
         </section>
         <section class="card prefs">
@@ -44,6 +46,11 @@ export function preferencesView(root) {
         </section>
         <section class="card prefs">
           <h2 class="h3">Account</h2>
+          <div class="acct">
+            <span class="acct-av">${icon('user', 18)}</span>
+            <div class="acct-t"><b>${st.account ? st.account.name : 'Guest'}</b><small>${st.account ? st.account.email : 'Create a free account to keep your progress'}</small></div>
+            ${st.account ? html`<button class="btn sm" data-act="logout">Log out</button>` : html`<button class="btn sm primary" data-act="signup">Sign up</button><button class="btn sm" data-act="login">Log in</button>`}
+          </div>
           <div class="acct">
             ${p.avatar ? html`<img class="acct-av" src="${p.avatar}" alt="" referrerpolicy="no-referrer">` : html`<span class="acct-av">${p.chesscom ? p.chesscom.slice(0, 1).toUpperCase() : icon('pawn', 20)}</span>`}
             <div class="acct-t"><b>${p.chesscom || 'Not connected'}</b><small>${p.chesscom ? 'Chess.com username, used for My games' : 'Add your Chess.com username to see your own games'}</small></div>
@@ -94,6 +101,8 @@ export function preferencesView(root) {
   root.querySelectorAll('[data-set]').forEach(inp => inp.addEventListener('change', e => { store.update(x => { x.settings[inp.dataset.set] = e.target.checked; }); redraw(); }));
   on(root, 'click', '[data-act]', async (e, el) => {
     const a = el.dataset.act, box = $('#pjson', root);
+    if (a === 'signup' || a === 'login') { openAuth(a); const u0 = store.subscribe(() => { u0(); redraw(); }); }
+    if (a === 'logout') { store.update(x => { x.account = null; }); redraw(); }
     if (a === 'pvreset') { bd.set(SAMPLE, 'f1c4'); bd.interactive('w'); }
     if (a === 'disconnect') { store.update(x => { x.profile.chesscom = ''; x.profile.avatar = ''; }); redraw(); }
     if (a === 'copy') { box.value = JSON.stringify(store.get()); try { await navigator.clipboard.writeText(box.value); msg('Copied.'); } catch { box.select(); msg('Select the text above and copy it.'); } }

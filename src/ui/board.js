@@ -7,6 +7,7 @@ import { Chess, parseSquare } from '../core/engine.js';
 import { pieceSrc } from './pieces.js';
 import { get } from '../core/store.js';
 import { raw } from './dom.js';
+import { play } from './sound.js';
 
 let seq = 0;
 const COLORS = { g: 'var(--arrow-good)', r: 'var(--arrow-bad)', b: 'var(--arrow-hint)' };
@@ -136,7 +137,9 @@ export function createBoard(el, opts = {}) {
 
   return {
     set(fen, lastUci) {
+      const before = chess.b.filter(Boolean).length;
       chess = new Chess(fen); selected = -1;
+      if (lastUci && opts.sound !== false) play(chess.b.filter(Boolean).length < before ? 'capture' : 'move');
       last = lastUci ? [parseSquare(lastUci.slice(0, 2)), parseSquare(lastUci.slice(2, 4))] : null;
       drawPieces(); decorate();
     },
@@ -144,7 +147,7 @@ export function createBoard(el, opts = {}) {
     interactive(c) { interactive = c; el.classList.toggle('live', !!c); },
     arrows(a) { arrows = a || []; drawArrows(); },
     mark(list) { marks = list || []; decorate(); },
-    flash(kind) { flash.className = 'flash ' + kind; clearTimeout(flash._t); flash._t = setTimeout(() => { flash.className = 'flash'; }, 500); },
+    flash(kind) { play(kind); flash.className = 'flash ' + kind; clearTimeout(flash._t); flash._t = setTimeout(() => { flash.className = 'flash'; }, 500); },
     get fen() { return chess.fen(); },
   };
 }
