@@ -194,7 +194,8 @@ export function sessionView(root) {
       }
     });
     if (spec.spar) lines.forEach(l => uncovered.get(o.id)?.delete(l));
-    if (!spec.fromGame && !maybeOfferBuilder()) maybeAskToSignUp();
+    // Offers come after the last round only, never in the middle of a session.
+    if (!spec.fromGame && S.i === plan.rounds.length - 1 && !maybeOfferBuilder()) maybeAskToSignUp();
     S.reached[S.i] = { clean, lines, opening: o };
     if (clean) S.clean++;
     board.interactive(null); board.arrows([]);
@@ -229,7 +230,7 @@ export function sessionView(root) {
     S.token++;
     const acc = S.studentMoves ? Math.round(S.firstTry / S.studentMoves * 100) : 100;
     const linesDone = [...new Map(S.reached.flatMap(x => x.lines.map(l => [x.opening.id + l, x.opening.lines[l].name]))).values()];
-    const b0 = plan.rounds[0].built;
+    const spec = plan.rounds[0], b0 = spec.built;
     mount(root, html`<div class="page narrow"><div class="summary card">
       <span class="eyebrow">Session complete</span>
       <h1 class="h1">${acc}% first-try accuracy</h1>

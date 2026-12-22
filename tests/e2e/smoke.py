@@ -8,6 +8,7 @@ import os, sys
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('BASE', 'http://localhost:5173/')
+PRESS = "a => { const b = [...document.querySelectorAll(`[data-act=${a}]`)].find(x => x.offsetParent && !x.disabled); b?.click(); return !!b }"
 SCREENS = [
     ('#home', '.ogrid'), ('#library', '.lib-grid'), ('#lib-sicilian-defense', '.cpanel'), ('#opening-italian', '.cpanel'),
     ('#train', '.page'), ('#games', '.page'), ('#pro', '.page'), ('#preferences', '.prefs'), ('#credits', '.credit-list'),
@@ -38,6 +39,24 @@ def main():
                 page.click(f'.gx-tabs [data-tab={tab}]'); page.wait_for_selector(sel, timeout=8000)
             if page.locator('.gcard2').count() < 5: errors.append(f'{width}px: sample games did not load')
             page.click('[data-g="0"]'); page.wait_for_selector('.gv2 #gvb .sq', timeout=8000)
+            # A review with two rounds reaches its results screen (played with hints and the arrow on the board).
+            page.goto(BASE + 'index.html#home'); page.wait_for_selector('.ocard')
+            page.evaluate("""async () => {
+              const a = await import(new URL('src/app.js', location.href).href), b = a.ctx.catalog.byId.get('stafford');
+              a.startSession({ title: 'Review', back: '#train', rounds: [0, 0].map(i => ({ built: b, lines: [i], mode: 'drill' })) });
+            }""")
+            page.wait_for_selector('#board .sqs')
+            for _ in range(60):
+                if page.locator('.summary').count(): break
+                # Clicked in the page itself: these buttons switch off for a moment between moves.
+                if page.evaluate(PRESS, 'next'): page.wait_for_timeout(400); continue
+                page.evaluate(PRESS, 'hint')
+                m = page.evaluate("() => { const l = document.querySelector('.arrows g line'); return l && ['x1','y1','x2','y2'].map(k => +l.getAttribute(k)) }")
+                if m:
+                    box = page.locator('#board .sqs').bounding_box(); u = box['width'] / 8
+                    for x, y in ((m[0], m[1]), (m[2], m[3])): page.mouse.click(box['x'] + (int(x) + .5) * u, box['y'] + (int(y) + .5) * u)
+                page.wait_for_timeout(500)
+            if not page.locator('.summary').count(): errors.append(f'{width}px: a review did not reach its results')
             page.close()
         browser.close()
     if errors:
