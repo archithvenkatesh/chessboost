@@ -26,7 +26,8 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 - [ ] **Lichess import** beside Chess.com (`https://lichess.org/api/games/user/<name>` with `Accept: application/x-ndjson` or PGN).
 - [x] **My games as an opening coach** (v0.10): Stockfish finds costly opening moves in any opening, not only in courses; a ranked fix list with drills; fixed mistakes are recognised in later games; a browsable tree of the player's own moves; a verdict per colour and per opening. *Next:* a trend over time and a weekly summary.
 - [ ] **Remember the analysis.** Store a compact version of the last analysis (deviations only) so Home and Train can show it after a reload.
-- [ ] **More courses**, in this order: Grünfeld, Pirc/Modern, Accelerated Dragon, English Opening, Catalan (White), Jobava London, King's Gambit, Dutch (Black), anti-French and anti-Caro systems for White.
+- [x] **More courses**: Accelerated Dragon, Sveshnikov, Catalan, Jobava London, Queen's Gambit Accepted, Semi-Slav, Benko and Beating the London added; short lines in the existing courses extended into the middlegame.
+- [ ] **Next courses**, in this order: Classical Dragon, Modern Benoni, Trompowsky (White), Rossolimo (White), Queen's Indian.
 - [ ] **Opponent move choice by popularity.** Weight spar picks by how often club players choose each move, using `core/explorer.js` (the data now exists), so practice matches real games.
 - [ ] **Explorer by rating band.** Build the explorer for several bands (1200-1600, 1600-2000, 2000+) and pick the band from the player's level.
 - [ ] **Verified courses from database courses.** Promote the most built database courses to written courses in `content/`, with real explanations.

@@ -756,17 +756,19 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 .catbar .chips { margin: 0; }
 .search.sm { flex: 0 1 280px; min-height: 40px; }
 .search.sm input { min-height: 36px; font-size: 14px; }
-.ogrid.cat { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.ogrid.cat { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.cat .shelf + .shelf { margin-top: 36px; }
+.cat .shelf .shead { margin-bottom: 14px; }
 .ocard.calm { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; border-radius: 18px; }
 .ocard.calm .oc-boardw { position: relative; padding: 10px 10px 0; }
 .ocard.calm .thumb { border-radius: 10px; }
-.ocard.calm .oc-body { padding: 14px 16px 16px; gap: 6px; }
+.ocard.calm .oc-body { flex: 1; padding: 14px 16px 16px; gap: 6px; }
 .ocard.calm .oc-top { gap: 10px; }
 .ocard.calm .oc-top h3 { font-size: 18px; }
 .ocard.calm .oc-sum { font-size: 13px; }
-.ocard.calm .oc-foot { margin-top: 8px; gap: 8px; }
-.ocard.calm .oc-count { align-items: center; gap: 8px; }
-.ocard.calm .oc-count > span:nth-child(2) { margin-right: auto; }
+.ocard.calm .oc-foot { margin-top: auto; padding-top: 8px; gap: 8px; }
+.ocard.calm .oc-count { align-items: center; justify-content: flex-start; gap: 8px; }
+.ocard.calm .oc-count > span:last-child:not(.tag, .side-badge) { margin-left: auto; }
 .free-c { color: var(--accent); }
 .oc-star { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: rgba(10, 12, 15, .75); color: var(--pro); }
 .oc-star .ic { fill: currentColor; }
@@ -1341,7 +1343,7 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 .credit { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
 .credit span:first-child { flex: 1; display: flex; flex-direction: column; gap: 3px; } .credit small { color: var(--muted); line-height: 1.4; }
 .credit:hover { border-color: var(--line-2); }
-@media (max-width: 720px) { .lc-make { grid-template-columns: 1fr; } .lib-row { grid-template-columns: 48px 1fr auto; } .lib-row > small { display: none; } .xpromo { flex-wrap: wrap; } }
+@media (max-width: 720px) { .lc-make { grid-template-columns: 1fr; } .lib-row { grid-template-columns: 48px 1fr auto; } .lib-row > small { display: none; } .xpromo { flex-wrap: wrap; } .xpromo span:nth-child(2) { flex: 1 1 200px; } .xpromo .btn { flex: 1 1 100%; justify-content: center; } }
 
 /* ---------- v9.1: My games course picker ---------- */
 .gx-check { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px 0 14px; border-radius: 12px; background: var(--raise); border: 0; border-bottom: 3px solid var(--raise-edge); color: var(--text); font: inherit; cursor: pointer; text-align: left; }

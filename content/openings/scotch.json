@@ -10,7 +10,7 @@
     "Open",
     "Active"
   ],
-  "popularity": 12,
+  "popularity": 13,
   "intro": 5,
   "summary": "Open the centre on move three and play with clear, active pieces.",
   "plan": "Open the centre with d4 on move three, recapture with the knight, and use the open lines. Against ...Nf6 the Mieses line with Nxc6 and e5 gives White space and a lasting edge.",
@@ -110,9 +110,29 @@
         {
           "san": "b3",
           "note": "Protects c4 and breaks the pin. White plans g3, Bb2 or Bg2 and castles, keeping a space advantage."
+        },
+        {
+          "san": "g6",
+          "note": "Black prepares ...Bg7."
+        },
+        {
+          "san": "Bb2",
+          "note": "Protects e5 in advance.",
+          "alts": [
+            "f4",
+            "Ba3"
+          ]
+        },
+        {
+          "san": "Bg7",
+          "note": "Black attacks it."
+        },
+        {
+          "san": "g3",
+          "note": "Prepares Bg2 to press on the d5 knight."
         }
       ],
-      "plan": "Hold the c4 and e5 pawns, finish with Bb2, then g3 and the bishop to g2, and castle. Black's queenside pawns are weak in the long run."
+      "plan": "Finish with Bg2 and castle. The e5 pawn is well supported, and the knight can come to d2 and e4."
     },
     {
       "id": "mieses-8-nb6",
@@ -173,9 +193,21 @@
         {
           "san": "Nd2",
           "note": "Develops and protects c4. White plans b3, Bb2 and castling."
+        },
+        {
+          "san": "a5",
+          "note": "Black wants ...a4 to gain space."
+        },
+        {
+          "san": "Nf3",
+          "note": "Protects e5 and opens the d-file and the c1 bishop.",
+          "alts": [
+            "g3",
+            "Qe3"
+          ]
         }
       ],
-      "plan": "Play b3, Bb2 and g3, and keep the e5-pawn: it cramps Black's pieces."
+      "plan": "Develop the c1 bishop with b2–b3 and Bb2, then castle long. The knight on f3 guards e5."
     },
     {
       "id": "classical-4-bc5",
@@ -234,9 +266,29 @@
         {
           "san": "Na4",
           "note": "White aims to remove the bishop pair."
+        },
+        {
+          "san": "Bd6",
+          "note": "Black keeps the bishop."
+        },
+        {
+          "san": "Bd3",
+          "note": "Supports e4 and prepares to castle.",
+          "alts": [
+            "Qe3",
+            "f4"
+          ]
+        },
+        {
+          "san": "Ne7",
+          "note": "Black develops."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe before the pawns advance."
         }
       ],
-      "plan": "Take with Nxc5 to win the bishop pair. Then develop with Bd3 and castle, and keep Black's queen away from f2."
+      "plan": "Push f2–f4 and e4–e5 to gain time on Black's pieces. The a4 knight can return to c3. Watch the pressure on your king's diagonal."
     },
     {
       "id": "steinitz-4-qh4",
@@ -302,16 +354,39 @@
         {
           "san": "O-O",
           "note": "White has big development compensation and open lines against Black's king."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Bg5",
+          "note": "Pins the knight to the king.",
+          "alts": [
+            "Nd4"
+          ]
+        },
+        {
+          "san": "d6",
+          "note": "Black opens the bishop."
+        },
+        {
+          "san": "Re1",
+          "note": "Lines up against the queen on the open file.",
+          "alts": [
+            "Bxf6+",
+            "Nd4"
+          ]
         }
       ],
-      "plan": "White has given a pawn for a big lead in development. Play Re1 and Bf3, and attack the king on d8."
+      "plan": "Black's king is stuck on d8. Trade on f6 to break the pawns or attack the queen with Bd3. Every open file helps you."
     },
     {
       "id": "4-nxd4-5-qxd4",
       "name": "4...Nxd4 5.Qxd4",
       "chapter": "Sidelines",
       "free": true,
-      "idea": "Trading knights brings White’s queen to a strong central square. Develop fast and keep the space.",
+      "idea": "Trading knights brings White's queen to a strong central square. Develop fast and keep the space.",
       "moves": [
         {
           "san": "e4"
@@ -365,9 +440,45 @@
         {
           "san": "Nc3",
           "note": "Develops and protects e4. White has the freer game."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Bf4",
+          "note": "Develops and presses on d6.",
+          "alts": [
+            "Rd1",
+            "a4"
+          ]
+        },
+        {
+          "san": "Nd7",
+          "note": "Black prepares ...Bf6."
+        },
+        {
+          "san": "Qd2",
+          "note": "Steps away in good time.",
+          "alts": [
+            "Rfe1",
+            "Rad1"
+          ]
+        },
+        {
+          "san": "Bf6",
+          "note": "Black takes the long diagonal."
+        },
+        {
+          "san": "Rad1",
+          "note": "Adds pressure on d6 and supports Nd5.",
+          "alts": [
+            "Rfe1",
+            "Rae1"
+          ]
         }
       ],
-      "plan": "White has more space and the better centre. Play Bg5, or b3 with Bb2, then f4 and Rae1."
+      "plan": "You have more space and pressure on d6. Trade on c3 costs Black the good bishop. Aim for e4–e5 with a rook on e1."
     },
     {
       "id": "early-trade-4-nxd4",
@@ -375,7 +486,7 @@
       "chapter": "Sidelines",
       "free": true,
       "idea": "You lead in development and control the centre.",
-      "plan": "Black's knight has to go back to g8 or out to h5. Develop with Bf4 or Bc4, castle long, and use your big lead in development.",
+      "plan": "You are far ahead in development. Black has taken nothing for free: after ...Qxf2, attack with Bg3 or Ne4. The d6 square is the target.",
       "moves": [
         {
           "san": "e4"
@@ -417,6 +528,30 @@
         {
           "san": "e5",
           "note": "Kick the knight at once: it has no good square, and you gain more time."
+        },
+        {
+          "san": "Ng8",
+          "note": "The knight goes home, a sign that the opening has gone wrong for Black."
+        },
+        {
+          "san": "Bf4",
+          "note": "Supports e5 and controls d6."
+        },
+        {
+          "san": "c6",
+          "note": "Black guards d5 and b5."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Brings the rook to the d-file at once."
+        },
+        {
+          "san": "Qb6",
+          "note": "Black offers a queen trade."
+        },
+        {
+          "san": "Qd3",
+          "note": "Keeps the queens on, because you are ahead in development."
         }
       ],
       "source": "mainline"
@@ -826,9 +961,27 @@
         {
           "san": "Qxd4",
           "note": "The queen is centralised and cannot be chased easily."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Nc3"
         }
       ],
-      "plan": "White has a lead in development. Play Nc3, Bc4 or Be3 and O-O-O."
+      "plan": "You have more space and faster development. Play Bf4 or Bg5 and put the rooks on d1 and e1."
     },
     {
       "id": "scotch-4-qf6",

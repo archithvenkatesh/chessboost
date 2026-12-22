@@ -84,6 +84,8 @@ Add a mistake when a club player would **plausibly** play the move and it is **c
 
 ## Writing new lines fast
 
+To make a published line longer, use `@extend line-id` instead of `@line`: write only the moves after its current end, plus a new `@plan`. A trap line gets `@trap set 11 2` (the full format is in the header of `scripts/add-lines.mjs`).
+
 Write lines as plain text in a scratch file (for example `content/drafts/italian.txt`, not committed) and add them with `npm run add-lines -- <file>` (dry run) and then `--write`:
 
 ```

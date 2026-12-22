@@ -10,7 +10,7 @@
     "Classical",
     "Low theory"
   ],
-  "popularity": 30,
+  "popularity": 38,
   "intro": 4,
   "summary": "Take on d5, hit the queen with Nc3 and develop with tempo.",
   "plan": "Take on d5 and attack the queen with Nc3, then build the classic centre with d4 and Nf3. Develop fast, castle, and use the time Black spends with the queen.",
@@ -102,9 +102,29 @@
         {
           "san": "a3",
           "note": "Asks the bishop to decide, and makes room for Ka2 or Kb1 later."
+        },
+        {
+          "san": "Bxc3",
+          "note": "Black gives up the bishop."
+        },
+        {
+          "san": "Bxc3",
+          "note": "You have the two bishops."
+        },
+        {
+          "san": "Qc7",
+          "note": "Black covers e5."
+        },
+        {
+          "san": "Ne5",
+          "note": "Takes the outpost.",
+          "alts": [
+            "Bb3",
+            "Ba2"
+          ]
         }
       ],
-      "plan": "Play Kb1 and Ne5 or d5 when it works. The black queen on a5 will be harassed by Nd5 and b4 ideas, and White's lead in development grows."
+      "plan": "You have the bishop pair and a strong knight. Prepare g2–g4 or trade on d7 and use the d-file."
     },
     {
       "id": "qa5-c6-bg4",
@@ -171,9 +191,29 @@
         {
           "san": "Ne5",
           "note": "The knight jumps to a strong central square and attacks the bishop."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black challenges the knight."
+        },
+        {
+          "san": "Nxg6",
+          "note": "Wins the bishop pair and doubles the pawns."
+        },
+        {
+          "san": "hxg6",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "Bd2",
+          "note": "Breaks the pin and prepares long castling.",
+          "alts": [
+            "Qf3",
+            "Bb3"
+          ]
         }
       ],
-      "plan": "Play h4 to trap or chase the bishop, then Bd2 and Qe2. Black's light-squared bishop is short of squares."
+      "plan": "You have the bishop pair and more space. Castle long and play Qe2. The g4 pawn supports a kingside advance."
     },
     {
       "id": "qd6",
@@ -219,7 +259,7 @@
         },
         {
           "san": "g3",
-          "note": "Prepares Bg2, which aims down the long diagonal at Black’s queenside. Bf4 can come later with tempo on the queen."
+          "note": "Prepares Bg2, which aims down the long diagonal at Black's queenside. Bf4 can come later with tempo on the queen."
         },
         {
           "san": "Bg4",
@@ -236,9 +276,17 @@
         {
           "san": "O-O",
           "note": "Castles. Black's pieces have used time, White is ready for Bf4 and d5."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Black castles long."
+        },
+        {
+          "san": "h3",
+          "note": "Asks the bishop to decide."
         }
       ],
-      "plan": "Castle, play Re1 and Bf4 at the right moment, and look at Nb5 or Ne4 to hit the queen again."
+      "plan": "Push g3–g4 to chase the bishop, then Bf4 to attack the queen. Black's king on c8 is open to a b2–b4 attack."
     },
     {
       "id": "qa5-c6-bf5",
@@ -293,9 +341,21 @@
         },
         {
           "san": "Qe2"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "O-O-O"
+        },
+        {
+          "san": "Nbd7"
+        },
+        {
+          "san": "a3"
         }
       ],
-      "plan": "Castle long and push d5 or play Nd5 at the right moment. Black's queen is exposed on a5 once the knight on c3 is unpinned."
+      "plan": "This is the main line. After ...Bxc3 take back with the bishop and place a knight on e5."
     },
     {
       "id": "qa5-bg4",
@@ -559,9 +619,32 @@
         {
           "san": "O-O",
           "note": "Castles. White is well ahead in development."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Bf4",
+          "note": "Develops to an open diagonal and controls c7.",
+          "alts": [
+            "b4",
+            "d5"
+          ]
+        },
+        {
+          "san": "c6",
+          "note": "Black gives the queen room."
+        },
+        {
+          "san": "Ng3",
+          "note": "Controls e4 and f5 and clears the e-file."
         }
       ],
-      "plan": "Play d4 and Nf3 with tempo on the queen, then castle. The queen will keep losing time."
+      "plan": "You are ahead in development. Use the e-file with Re1 and push d4–d5 when it opens lines.",
+      "reviewed": {
+        "Bf4": "A deeper search puts the top moves close together; Bf4 is natural development and keeps the edge."
+      }
     },
     {
       "id": "qd6-c6",
@@ -748,9 +831,29 @@
         {
           "san": "O-O",
           "note": "Castles."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black attacks d4."
+        },
+        {
+          "san": "Rd1",
+          "note": "Protects it with the rook.",
+          "alts": [
+            "c3",
+            "Re1"
+          ]
+        },
+        {
+          "san": "O-O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "c4",
+          "note": "Chases the queen and prepares d5."
         }
       ],
-      "plan": "Castle and play c4 and Nc3. White keeps the extra space; the trade on e2 leaves Black behind in development."
+      "plan": "Play Nc3 and d4–d5 to open lines against the king on c8. Your centre pawns gain time."
     },
     {
       "id": "nf6-nxd5-bg4",
@@ -854,9 +957,29 @@
         {
           "san": "d3",
           "note": "Protects e4 and opens the bishop."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Be2",
+          "note": "Prepares to castle.",
+          "alts": [
+            "c3",
+            "Nc3"
+          ]
+        },
+        {
+          "san": "Bc5",
+          "note": "Black aims at f2."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe with the extra pawn."
         }
       ],
-      "plan": "Develop with Be2, O-O and Nc3. Keeping the extra pawn is fine; play solidly."
+      "plan": "You are a pawn up. Complete development with Nc3 and Be3 and trade pieces. Black needs activity, so keep things calm."
     }
   ]
 }

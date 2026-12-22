@@ -10,10 +10,10 @@
     "Positional",
     "System"
   ],
-  "popularity": 21,
+  "popularity": 28,
   "intro": 9,
   "summary": "c4, g3, Bg2, e4 and Nge2: a flank opening with a central grip that works against almost anything Black does.",
-  "plan": "You fianchetto the king’s bishop and clamp the centre with c4 and e4, making d5 a permanent outpost. Later, f2–f4 opens the kingside for an attack. Black has few active plans against this structure.",
+  "plan": "You fianchetto the king's bishop and clamp the centre with c4 and e4, making d5 a permanent outpost. Later, f2–f4 opens the kingside for an attack. Black has few active plans against this structure.",
   "ideas": [
     "c4 + e4 grabs the light squares; d5 becomes your outpost.",
     "The g2 bishop rakes the long diagonal.",
@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Qd2 and f4 prepare a kingside break, while b4–b5 works on the queenside.",
-      "plan": "Qd2 and f4 prepare a kingside break, while b4–b5 works on the queenside. Your d5 knight is the star of the show.",
+      "plan": "Trade dark-squared bishops with Bh6 and prepare f2–f4. The knight on d5 holds Black back.",
       "moves": [
         {
           "san": "c4",
@@ -95,6 +95,29 @@
         {
           "san": "Be3",
           "note": "Develop and prepare Qd2 and f4."
+        },
+        {
+          "san": "f5",
+          "note": "Black starts kingside play."
+        },
+        {
+          "san": "Qd2",
+          "note": "Connects the rooks and prepares Bh6.",
+          "alts": [
+            "b3",
+            "Rc1"
+          ]
+        },
+        {
+          "san": "Rf7",
+          "note": "Black prepares to double."
+        },
+        {
+          "san": "Rae1",
+          "note": "Supports e4 and gets ready for f4.",
+          "alts": [
+            "f4"
+          ]
         }
       ],
       "source": "mainline"
@@ -105,7 +128,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Choose between d3–d4 to open the centre or f4–f5 for a kingside attack.",
-      "plan": "Choose between d3–d4 to open the centre or f4–f5 for a kingside attack. Qd2 and Rab1 with b4 are good on the queenside.",
+      "plan": "Open the b-file for your rook with bxc5. If the d4 knight moves, push d3–d4. Your centre stays firm.",
       "moves": [
         {
           "san": "c4"
@@ -167,17 +190,37 @@
         {
           "san": "Be3",
           "note": "Develop and prepare d4."
+        },
+        {
+          "san": "Nd4",
+          "note": "Black takes the outpost."
+        },
+        {
+          "san": "Rb1",
+          "note": "Supports b4 and leaves the long diagonal.",
+          "alts": [
+            "a3",
+            "Bg5"
+          ]
+        },
+        {
+          "san": "Rb8",
+          "note": "Black prepares ...b5."
+        },
+        {
+          "san": "b4",
+          "note": "Attacks c5, the pawn that supports the d4 knight."
         }
       ],
       "source": "mainline"
     },
     {
       "id": "vs-king-s-indian-setups",
-      "name": "vs King’s Indian setups",
+      "name": "vs King's Indian setups",
       "chapter": "Main lines",
       "free": true,
       "idea": "Prepare f2–f4 with Be3 and Qd2 (or h3 + f4).",
-      "plan": "Prepare f2–f4 with Be3 and Qd2 (or h3 + f4). Black’s pieces are hemmed in by your light-square grip.",
+      "plan": "You control d5. Prepare b2–b4 with Rb1 or play f2–f4. If Black trades on d5, recapture with the c-pawn and use the c-file.",
       "moves": [
         {
           "san": "c4"
@@ -208,7 +251,7 @@
         },
         {
           "san": "e4",
-          "note": "The Botvinnik grip instead of transposing into a King’s Indian."
+          "note": "The Botvinnik grip instead of transposing into a King's Indian."
         },
         {
           "san": "d6"
@@ -230,6 +273,22 @@
         {
           "san": "d3",
           "note": "Solid centre; f4 and Be3 follow."
+        },
+        {
+          "san": "Be6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Nd5",
+          "note": "Occupies the strong square before Black can stop it."
+        },
+        {
+          "san": "Qd7",
+          "note": "Black connects the rooks."
+        },
+        {
+          "san": "Be3",
+          "note": "Develops and prepares Qd2."
         }
       ],
       "source": "mainline"
@@ -240,7 +299,7 @@
       "chapter": "Sidelines",
       "free": true,
       "idea": "This is a Sicilian Dragon with an extra tempo for you.",
-      "plan": "This is a Sicilian Dragon with an extra tempo for you. Expand with b4–b5, Bb2 and Rc1, and use the half-open c-file.",
+      "plan": "Play Bb2 and Rc1 and use the c-file. The pawn on b4 may go on to b5 to push the c6 knight away.",
       "moves": [
         {
           "san": "c4"
@@ -253,7 +312,7 @@
         },
         {
           "san": "Nf6",
-          "note": "Black develops the king’s knight instead."
+          "note": "Black develops the king's knight instead."
         },
         {
           "san": "g3",
@@ -301,6 +360,14 @@
         {
           "san": "a3",
           "note": "Prepare b4–b5 to kick the c6 knight and attack on the queenside."
+        },
+        {
+          "san": "Be6",
+          "note": "Black controls c4 and d5."
+        },
+        {
+          "san": "b4",
+          "note": "Gains queenside space and threatens b5."
         }
       ],
       "source": "mainline"
@@ -336,9 +403,43 @@
         {
           "san": "d4",
           "note": "A Carlsbad structure."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black guards d5."
+        },
+        {
+          "san": "Bg5",
+          "note": "Pins the knight.",
+          "alts": [
+            "Bf4",
+            "Nf3"
+          ]
+        },
+        {
+          "san": "Be7",
+          "note": "Black breaks the pin."
+        },
+        {
+          "san": "e3",
+          "note": "Opens the f1 bishop.",
+          "alts": [
+            "Nf3"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Bd3",
+          "note": "Aims at h7 and controls f5.",
+          "alts": [
+            "Nf3"
+          ]
         }
       ],
-      "plan": "White has the minority attack: Rb1, b4 and b5. Play Bg5, e3 and Bd3 first."
+      "plan": "This is the Queen's Gambit Exchange. Play Qc2 and Nge2 or Nf3, then a minority attack with b2–b4–b5."
     },
     {
       "id": "english-1-c6",
@@ -371,9 +472,39 @@
         {
           "san": "d4",
           "note": "An isolated-pawn position."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black guards d5."
+        },
+        {
+          "san": "Nc3",
+          "note": "Adds pressure.",
+          "alts": [
+            "Nf3"
+          ]
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Bg5",
+          "note": "Pins the knight that protects d5.",
+          "alts": [
+            "Nf3"
+          ]
+        },
+        {
+          "san": "e6",
+          "note": "Black supports d5."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and protects d4."
         }
       ],
-      "plan": "White has an isolated pawn but active pieces. Play Nc3 and Nf3, and push d5 when it works."
+      "plan": "This is the Panov Attack. Push c4–c5 for queenside space or develop with Bd3. Keep the pin on f6."
     },
     {
       "id": "english-1-nf6-2-e5",
@@ -397,9 +528,29 @@
         },
         {
           "san": "g3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "Bg2"
+        },
+        {
+          "san": "Nb6",
+          "note": "Black avoids tactics on the long diagonal."
+        },
+        {
+          "san": "Nf3"
         }
       ],
-      "plan": "The Reversed Dragon: Bg2, Nf3 and O-O, then a3 and b4."
+      "plan": "This is the reversed Dragon. Castle and play d2–d3, a2–a3 and b2–b4 for queenside space."
     },
     {
       "id": "flohr-mikenas",
@@ -452,9 +603,25 @@
         {
           "san": "d4",
           "note": "Build the centre."
+        },
+        {
+          "san": "e5",
+          "note": "Black strikes at d4."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and supports the centre."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black adds pressure."
+        },
+        {
+          "san": "Be2",
+          "note": "Prepares to castle."
         }
       ],
-      "plan": "White has the better centre. Play Nf3, Bd3 and O-O, and use the open b-file."
+      "plan": "Castle and use the lead in development. The pin with Bg5 and the push d4–d5 are the main ideas."
     },
     {
       "id": "english-1-nf6-2-d5",
@@ -507,9 +674,32 @@
         {
           "san": "Rb1",
           "note": "The rook hits b7."
+        },
+        {
+          "san": "Nd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and controls d4 and e5.",
+          "alts": [
+            "h4"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe.",
+          "alts": [
+            "c4",
+            "d3"
+          ]
         }
       ],
-      "plan": "White has the long diagonal. Play Rb1, Nf3 and O-O, and push d4 when it is ready."
+      "plan": "Your rook on b1 presses on b7. Push d2–d4 and c3–c4 to build a centre behind the g2 bishop."
     },
     {
       "id": "english-1-e5-2-bb4",
@@ -541,9 +731,37 @@
         {
           "san": "d4",
           "note": "Take the centre."
+        },
+        {
+          "san": "d6",
+          "note": "Black supports e5."
+        },
+        {
+          "san": "e4",
+          "note": "Takes the whole centre.",
+          "alts": [
+            "e3",
+            "Nf3"
+          ]
+        },
+        {
+          "san": "Nf6",
+          "note": "Black attacks e4."
+        },
+        {
+          "san": "Nxe7",
+          "note": "Wins the bishop pair."
+        },
+        {
+          "san": "Qxe7",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "f3",
+          "note": "Protects e4 and keeps the centre intact."
         }
       ],
-      "plan": "White has the centre. Play e4, Nf3 and Be2, and keep the d5-knight strong."
+      "plan": "You have a big centre and more space. Develop with Ne2 and castle. If Black takes on d4, recapture with the queen."
     },
     {
       "id": "english-1-g6",
@@ -582,9 +800,41 @@
         },
         {
           "san": "e4"
+        },
+        {
+          "san": "d6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Nge2",
+          "note": "Keeps the f-pawn free and guards d4.",
+          "alts": [
+            "d3",
+            "a3"
+          ]
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe.",
+          "alts": [
+            "d3",
+            "h3"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "d3",
+          "note": "Supports e4 and opens the c1 bishop."
         }
       ],
-      "plan": "The Botvinnik setup: e4 and Nge2, then d3 and O-O."
+      "plan": "This is the Botvinnik set-up. Prepare Be3, Rb1 and b2–b4. The d5 square is your outpost."
     }
   ]
 }

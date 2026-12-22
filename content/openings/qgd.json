@@ -1,6 +1,6 @@
 {
   "id": "qgd",
-  "name": "Queen’s Gambit Declined",
+  "name": "Queen's Gambit Declined",
   "side": "b",
   "eco": "D30–D69",
   "group": "vs-d4",
@@ -10,7 +10,7 @@
     "Solid",
     "Classical"
   ],
-  "popularity": 13,
+  "popularity": 14,
   "intro": 4,
   "summary": "The solid classical answer to 1.d4. Rock-solid centre, clear plans.",
   "plan": "Hold the d5-pawn with ...e6, develop with ...Nf6, ...Be7 and ...O-O, then free the position with ...b6 and ...c5, or with ...dxc4 and ...c5.",
@@ -223,7 +223,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Defend against the minority attack with ...a5 or ...Ne4, and look for ...Ne4 and ...f5 kingside play.",
-      "plan": "Defend against the minority attack with ...a5 or ...Ne4, and look for ...Ne4 and ...f5 kingside play. White’s e4 break is met by ...dxe4.",
+      "plan": "Defend against the minority attack with ...a5 or ...Ne4, and look for ...Ne4 and ...f5 kingside play. White's e4 break is met by ...dxe4.",
       "moves": [
         {
           "san": "d4"
@@ -300,7 +300,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Re8, ...e5 and ...d4 to activate your pieces.",
-      "plan": "Play ...Re8, ...e5 and ...d4 to activate your pieces. You have an isolated pawn but very active play.",
+      "plan": "Your e5 pawn gains time on the f4 bishop. Push ...d5–d4 to open the game while White's king is still in the centre.",
       "moves": [
         {
           "san": "d4"
@@ -360,6 +360,25 @@
         },
         {
           "san": "Qa5"
+        },
+        {
+          "san": "Rd1",
+          "note": "White presses on d5."
+        },
+        {
+          "san": "Be7",
+          "note": "Steps back so that White cannot gain time on the c5 bishop, and covers the kingside.",
+          "alts": [
+            "Rd8"
+          ]
+        },
+        {
+          "san": "Nd2",
+          "note": "White prepares Nb3 to attack the queen."
+        },
+        {
+          "san": "e5",
+          "note": "Hits the bishop and takes the centre before White castles."
         }
       ],
       "source": "mainline"
@@ -519,9 +538,31 @@
         {
           "san": "Bb7",
           "note": "Black has completed development and controls the long diagonal."
+        },
+        {
+          "san": "Bd2",
+          "note": "White prepares Ba5."
+        },
+        {
+          "san": "Be4",
+          "note": "Gains time on the queen before Ba5 arrives.",
+          "alts": [
+            "Bd6"
+          ]
+        },
+        {
+          "san": "Qc1",
+          "note": "White steps back."
+        },
+        {
+          "san": "Nc6",
+          "note": "Stops Ba5 and attacks d4.",
+          "alts": [
+            "h6"
+          ]
         }
       ],
-      "plan": "Black has queenside space. Play ...Nbd7 and ...c5 to free the game. White aims for a4 and Bg5."
+      "plan": "Prepare ...c5 to free your game. The knight on c6 attacks d4, and ...Nb4 is a useful jump. Rooks go to c8 and d8."
     },
     {
       "id": "against-the-london",
@@ -919,9 +960,30 @@
         },
         {
           "san": "h6"
+        },
+        {
+          "san": "Bh4",
+          "note": "White keeps the pin."
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "cxd5",
+          "note": "White fixes the centre."
+        },
+        {
+          "san": "Nxd5"
+        },
+        {
+          "san": "Bxe7",
+          "note": "White trades."
+        },
+        {
+          "san": "Qxe7"
         }
       ],
-      "plan": "This is the main line. Play ...b6 for the Tartakower or ...Ne4 for the Lasker."
+      "plan": "After White takes on d5, recapture with the pawn and play ...Be6 and ...c5. Trades have eased your position."
     },
     {
       "id": "exchange-8-qc2",

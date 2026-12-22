@@ -175,7 +175,7 @@
       "name": "Alapin: 2.c3",
       "chapter": "Main lines",
       "free": true,
-      "idea": "Hit e4 with ...Nf6 and fight White’s centre.",
+      "idea": "Hit e4 with ...Nf6 and fight White's centre.",
       "moves": [
         {
           "san": "e4"
@@ -239,9 +239,25 @@
         {
           "san": "Bd7",
           "note": "Black challenges the e5-knight and the b5-bishop together."
+        },
+        {
+          "san": "a4",
+          "note": "White supports the bishop."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Trades the strong knight."
+        },
+        {
+          "san": "dxe5",
+          "note": "White recaptures."
+        },
+        {
+          "san": "e6",
+          "note": "Opens the f8 bishop and fixes the e5 pawn as a target."
         }
       ],
-      "plan": "Black has fully equalised. Play ...e6, ...Be7 and ...O-O, and use the d5-square for the knight."
+      "plan": "Trade light-squared bishops with ...Bxb5 when it suits you and finish development with ...Be7 and ...O-O. The e5 pawn needs protection, so aim ...Qc7 at it."
     },
     {
       "id": "6-f3-transposition",
@@ -301,9 +317,37 @@
         {
           "san": "Be7",
           "note": "The same position as the English Attack, reached by a different move order."
+        },
+        {
+          "san": "Qd2",
+          "note": "White prepares to castle long."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O-O",
+          "note": "White is ready to attack."
+        },
+        {
+          "san": "Nbd7"
+        },
+        {
+          "san": "g4",
+          "note": "White starts the pawn storm."
+        },
+        {
+          "san": "b5"
+        },
+        {
+          "san": "g5",
+          "note": "White chases the knight."
+        },
+        {
+          "san": "b4"
         }
       ],
-      "plan": "This is the English Attack. After Qd2 and long castling, Black castles and attacks with ...b5 and ...b4."
+      "plan": "This is the English Attack. Push the queenside pawns with ...a5–a4 and move the f6 knight to e8 or h5. The race decides, so do not lose time."
     },
     {
       "id": "english-attack-13-nd5",
@@ -743,9 +787,25 @@
         {
           "san": "O-O",
           "note": "Black castles. The position is solid and Black has easy development."
+        },
+        {
+          "san": "a4",
+          "note": "White stops ...b5."
+        },
+        {
+          "san": "d5",
+          "note": "Black takes the centre in one move, with gain of time because the bishop on b3 is shut out."
+        },
+        {
+          "san": "Qe2",
+          "note": "White supports e4."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and controls d4 and e5."
         }
       ],
-      "plan": "Black can play ...a6 and ...b5 to chase the bishop, or ...Nc6 and ...d5 to open the centre."
+      "plan": "Take a share of the centre and castle is already done. Continue with ...b6 and ...Bb7, or ...dxe4. White's b3 bishop is blocked by your d5 pawn."
     },
     {
       "id": "chekhover-4-qxd4",
@@ -867,9 +927,33 @@
         {
           "san": "e5",
           "note": "Takes the centre. Black is a pawn up with free development."
+        },
+        {
+          "san": "axb4",
+          "note": "White opens the a-file."
+        },
+        {
+          "san": "Bxb4",
+          "note": "Takes the pawn and develops."
+        },
+        {
+          "san": "c3",
+          "note": "White gains time."
+        },
+        {
+          "san": "Bd6",
+          "note": "A safe square that also protects e5."
+        },
+        {
+          "san": "Na3",
+          "note": "White aims at b5 and c4."
+        },
+        {
+          "san": "Ne7",
+          "note": "Develops and keeps d5 protected, so the queen can stay in the centre."
         }
       ],
-      "plan": "Black is a pawn up with a good centre. Develop quickly with ...Nc6, ...Nf6 and ...Be7, and keep the extra pawn."
+      "plan": "You are a pawn up with a strong e5 pawn. Castle, play ...Nbc6 and keep the queen near the centre. Watch for Bc4 and Nb5 by White."
     },
     {
       "id": "grand-prix-5-bc4",
@@ -2074,9 +2158,30 @@
         },
         {
           "san": "Nc6"
+        },
+        {
+          "san": "Bc4",
+          "note": "White gains time on the knight."
+        },
+        {
+          "san": "Nb6"
+        },
+        {
+          "san": "Bb5",
+          "note": "White pins."
+        },
+        {
+          "san": "dxe5"
+        },
+        {
+          "san": "Nxe5",
+          "note": "White presses on c6."
+        },
+        {
+          "san": "Bd7"
         }
       ],
-      "plan": "The same as the main Alapin: Black is equal. Play ...Nb6 and ...dxe5, then ...Bf5 or ...Bg4 and ...e6."
+      "plan": "White's d-pawn is isolated. Finish with ...e6, ...Be7 and ...O-O, then place a rook on c8."
     },
     {
       "id": "alapin-6-bc4",
@@ -2179,9 +2284,30 @@
         },
         {
           "san": "a6"
+        },
+        {
+          "san": "Bg5",
+          "note": "White chooses the sharpest system."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "f4",
+          "note": "White prepares e5."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Qf3",
+          "note": "White prepares to castle long."
+        },
+        {
+          "san": "Qc7"
         }
       ],
-      "plan": "This is the Najdorf. Meet each sixth move the way the course does: ...e5 against Be3, Be2, f3 or g3, and ...e6 against Bg5 and Bc4."
+      "plan": "This is the main Najdorf again. Develop with ...Nbd7 and expand with ...b5. Watch for f4–f5 and e4–e5."
     },
     {
       "id": "najdorf-6-a4",
@@ -2511,9 +2637,27 @@
         },
         {
           "san": "d6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "Nb6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "dxe5"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Bd7"
         }
       ],
-      "plan": "This is the main Alapin: ...Nb6, ...dxe5 and ...Bd7."
+      "plan": "You have equal play against an isolated d-pawn. Trade on e5 or b5 and develop with ...e6 and ...Be7."
     }
   ]
 }

@@ -10,14 +10,14 @@
     "Positional",
     "Solid"
   ],
-  "popularity": 15,
+  "popularity": 18,
   "intro": 6,
   "summary": "Pin the c3-knight, fight for e4 and give White doubled pawns. A world-championship defence.",
   "plan": "Pin the c3-knight with ...Bb4 to control e4. Black is often happy to give the bishop for the knight if it leaves White with doubled c-pawns, then plays against them with ...c5, ...b6 and ...Ba6.",
   "ideas": [
     "...Bb4 fights for e4 by pinning its defender.",
-    "Trade on c3 when White’s doubled pawns become targets.",
-    "Against 3.Nf3, the Queen’s Indian with ...b6 keeps the same fight for e4."
+    "Trade on c3 when White's doubled pawns become targets.",
+    "Against 3.Nf3, the Queen's Indian with ...b6 keeps the same fight for e4."
   ],
   "lines": [
     {
@@ -90,9 +90,25 @@
         {
           "san": "Ba5",
           "note": "The Karpov Variation: the bishop keeps the pin."
+        },
+        {
+          "san": "Bd3",
+          "note": "White steps back to support e4."
+        },
+        {
+          "san": "cxd4",
+          "note": "Creates an isolated pawn on d4."
+        },
+        {
+          "san": "exd4",
+          "note": "White recaptures."
+        },
+        {
+          "san": "Bb6",
+          "note": "Attacks the pawn at once."
         }
       ],
-      "plan": "Black keeps the pin. Play ...a6 and ...b5, and take with ...cxd4 when it leaves White an isolated pawn."
+      "plan": "White has an isolated pawn. The bishop on b6 attacks it, so add ...Bg4 or ...Rd8. Trades favour you."
     },
     {
       "id": "classical-4-qc2",
@@ -239,9 +255,25 @@
         {
           "san": "Ne8",
           "note": "Capablanca's idea: the knight avoids pins and prepares ...f5."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Ba6",
+          "note": "Attacks c4, which no pawn can protect."
+        },
+        {
+          "san": "f4",
+          "note": "White starts an attack."
+        },
+        {
+          "san": "f5",
+          "note": "Stops f5 and blocks the kingside."
         }
       ],
-      "plan": "The knight goes to d6 to hit c4. Play ...Ba6 and ...Na5, and meet f4 with ...f5."
+      "plan": "The c4 pawn is a fixed target: attack it with ...Na5 and ...Rc8. The f5 pawn stops White's kingside attack."
     },
     {
       "id": "rubinstein-5-nf3",
@@ -287,13 +319,34 @@
         },
         {
           "san": "c5"
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "dxc4"
+        },
+        {
+          "san": "Bxc4",
+          "note": "White recaptures."
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "a3",
+          "note": "White asks the bishop."
+        },
+        {
+          "san": "Ba5"
         }
       ],
-      "plan": "This is the main line. Take on c4 when the d3-bishop has moved, play ...Nc6 and ...Ba5, and press d4."
+      "plan": "This is the main Rubinstein. Take on d4 at the right moment and develop with ...b6 and ...Bb7."
     },
     {
       "id": "queens-indian-3-nf3",
-      "name": "Queen’s Indian: 3.Nf3",
+      "name": "Queen's Indian: 3.Nf3",
       "chapter": "Against 3.Nf3",
       "free": true,
       "idea": "Fight for e4 with ...b6 and ...Ba6.",
@@ -379,7 +432,7 @@
     },
     {
       "id": "queens-indian-petrosian-4-a3",
-      "name": "Queen’s Indian: Petrosian 4.a3",
+      "name": "Queen's Indian: Petrosian 4.a3",
       "chapter": "Against 3.Nf3",
       "free": false,
       "idea": "Take on d5 with the knight and trade.",
@@ -708,9 +761,32 @@
         {
           "san": "Bc5",
           "note": "The bishop takes a strong diagonal."
+        },
+        {
+          "san": "Bg5",
+          "note": "White pins the knight."
+        },
+        {
+          "san": "h6",
+          "note": "Asks the bishop to decide.",
+          "alts": [
+            "O-O",
+            "Nbd7"
+          ]
+        },
+        {
+          "san": "Bh4",
+          "note": "White keeps the pin."
+        },
+        {
+          "san": "Bd4",
+          "note": "A powerful square. It hits c3 and stops White from castling short.",
+          "alts": [
+            "Nbd7"
+          ]
         }
       ],
-      "plan": "The c5-bishop eyes g1 and slows White's development. Castle with ...O-O, play ...a5, then bring the knight to c5 via ...Nbd7."
+      "plan": "The d4 bishop controls the board from the centre. Trade it for the c3 knight if needed, then block d6 with the queen. White cannot castle easily."
     },
     {
       "id": "leningrad-4-bg5",

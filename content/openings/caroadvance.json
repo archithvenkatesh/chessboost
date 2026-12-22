@@ -10,12 +10,12 @@
     "Space",
     "Positional"
   ],
-  "popularity": 29,
+  "popularity": 37,
   "intro": 5,
   "summary": "Push e5 against the Caro-Kann and play the calm, modern Short system.",
   "plan": "Gain space with e5, develop with Nf3, Be2 and O-O, and only then open the position with c4 or c3. White keeps a space advantage and attacks the bishop on f5 when it helps.",
   "ideas": [
-    "3.e5 gains space and takes f6 from Black’s knight.",
+    "3.e5 gains space and takes f6 from Black's knight.",
     "The Short system (Nf3, Be2, O-O) is simple and safe: development first.",
     "After ...c5, take on c5 or answer with Be3 and quick castling."
   ],
@@ -86,9 +86,25 @@
         {
           "san": "Nb3",
           "note": "Controls c5, so Black's ...c5 break becomes harder."
+        },
+        {
+          "san": "a5",
+          "note": "Black attacks the knight's support."
+        },
+        {
+          "san": "a4",
+          "note": "Fixes the pawn and stops ...a4."
+        },
+        {
+          "san": "Nc8",
+          "note": "Black re-routes to b6."
+        },
+        {
+          "san": "Be3",
+          "note": "Controls c5 and connects the pieces."
         }
       ],
-      "plan": "Play Nb3 and c3 or c4, keep the e5 pawn, and gain space on the kingside with g4 when the moment is right. Black's position is solid but short of space."
+      "plan": "The c5 square and the space are yours. Prepare c2–c4 with Rc1, and meet ...c5 by taking twice."
     },
     {
       "id": "short-c5",
@@ -147,9 +163,33 @@
         {
           "san": "O-O",
           "note": "Castles. White is ahead in development."
+        },
+        {
+          "san": "Nbc6",
+          "note": "Black challenges the d4 knight."
+        },
+        {
+          "san": "Bb5",
+          "note": "Pins and adds pressure."
+        },
+        {
+          "san": "a6",
+          "note": "Black asks the bishop."
+        },
+        {
+          "san": "Bxc6+",
+          "note": "Trades before losing time."
+        },
+        {
+          "san": "bxc6",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "c4",
+          "note": "Attacks d5 while Black's king is in the centre."
         }
       ],
-      "plan": "Castle and play c4 or Nbd2. White has the extra space and the better bishop; Black's d5 pawn can come under fire."
+      "plan": "Break with cxd5 and use the queenside majority. The f5 bishop can be taken when it helps. Develop with Nc3."
     },
     {
       "id": "short-nd7-c5",
@@ -222,9 +262,21 @@
         {
           "san": "Nc2",
           "note": "Protects d4."
+        },
+        {
+          "san": "Be7",
+          "note": "Black prepares to castle."
+        },
+        {
+          "san": "Be3",
+          "note": "Protects d4 and develops.",
+          "alts": [
+            "Nfe1",
+            "Bd3"
+          ]
         }
       ],
-      "plan": "Play Nc2, Be3 and Qd2. The knight on c2 holds d4 and White keeps the space."
+      "plan": "You have a solid centre. Trade pieces on d4 and press on the queenside with Rc1. The e3 bishop supports everything."
     },
     {
       "id": "short-c5-nd7",
@@ -289,9 +341,21 @@
         {
           "san": "Na3",
           "note": "The knight goes to c4 to recapture."
+        },
+        {
+          "san": "c3",
+          "note": "Black returns the pawn to break your structure."
+        },
+        {
+          "san": "bxc3",
+          "note": "Takes it and opens the b-file.",
+          "alts": [
+            "Nb5",
+            "Bg5"
+          ]
         }
       ],
-      "plan": "Open the centre with c4 and Na3, and recapture on c4 with the knight. White is ahead in development."
+      "plan": "You have open lines for the pawns you give. Use Rb1 and Nb5 to attack b7 and d6 before Black castles."
     },
     {
       "id": "short-ne7",
@@ -405,9 +469,17 @@
         {
           "san": "Nbd2",
           "note": "Develops and heads for b3."
+        },
+        {
+          "san": "Ne7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Nb3",
+          "note": "Controls c5, the square for Black's freeing move."
         }
       ],
-      "plan": "Castle and play Nbd2, Nb3 and c3. The black queen has spent time on b6 and can be chased with Nc4 or a4-a5."
+      "plan": "The b3 knight can go to c5. Gain space with a2–a4–a5 to chase the queen and develop with Be3."
     },
     {
       "id": "c5",
@@ -598,7 +670,10 @@
           "note": "Castles."
         }
       ],
-      "plan": "Play O-O and Na4 or dxc5 to gain time on the queen. Taking on b2 costs Black time."
+      "plan": "Play O-O and Na4 or dxc5 to gain time on the queen. Taking on b2 costs Black time.",
+      "reviewed": {
+        "O-O": "A deeper search rates castling and dxc5 as equal; castling offers the b2 pawn for quick development."
+      }
     },
     {
       "id": "c5-4",

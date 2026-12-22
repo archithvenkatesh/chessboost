@@ -12,6 +12,8 @@
  * - Moves the course already explains (shared with other lines) need no note: the first note wins.
  * - Each line is checked with the full builder. A line that breaks the course (two answers to one
  *   position, an illegal move, a duplicate) is reported and not added.
+ * `@trap set 11 2` marks a trap (see docs/CONTENT_GUIDE.md). `@extend line-id` in place of `@line`
+ * makes an existing line longer: write only the new moves, and a new @plan for the new final position.
  * Without --write it only reports.
  */
 import fs from 'node:fs';
@@ -50,6 +52,8 @@ for (const raw of fs.readFileSync(file, 'utf8').split('\n')) {
   }
   if (line.startsWith('@plan ')) { cur.line.plan = line.slice(6).trim(); continue; }
   if (line.startsWith('@free')) { cur.line.free = true; continue; }
+  if (line.startsWith('@trap ')) { const [type, at, gain] = line.slice(6).trim().split(/\s+/); cur.line.trap = { type, at: +at, ...(gain ? { gain: +gain } : {}) }; continue; }
+  if (line.startsWith('@extend ')) { cur = { course, extend: line.slice(8).trim(), line: { moves: [] }, text: '' }; blocks.push(cur); continue; }
   if (line.startsWith('@reviewed ')) { const [san, why] = line.slice(10).split('|').map(s => s.trim()); (cur.line.reviewed ||= {})[san] = why; continue; }
   cur.text += ' ' + line;
 }
@@ -60,6 +64,20 @@ let ok = 0, bad = 0;
 for (const b of blocks) {
   const o = load(b.course);
   try { b.line.moves = parseMoves(b.text); } catch (e) { console.log(`FAIL ${b.course}/${b.line.id}: ${e.message}`); bad++; continue; }
+  if (b.extend) {
+    const i = o.lines.findIndex(l => l.id === b.extend), old = o.lines[i];
+    if (!old) { console.log(`FAIL ${b.course}/${b.extend}: no such line`); bad++; continue; }
+    const next = { ...old, ...(b.line.plan ? { plan: b.line.plan } : {}), ...(b.line.reviewed ? { reviewed: { ...old.reviewed, ...b.line.reviewed } } : {}), moves: [...old.moves, ...b.line.moves] };
+    const built = buildOpening({ ...o, lines: o.lines.map((l, k) => (k === i ? next : l)) });
+    const before = buildOpening(o).errors, errs = built.errors.filter(e => !before.includes(e)), bl = built.lines[i];
+    if (!errs.length && bl.plies.at(-1).by !== o.side) errs.push("a line must end on the student's move");
+    if (errs.length) { console.log(`FAIL ${b.course}/${b.extend}: ${errs.join('; ')}`); bad++; continue; }
+    for (const w of built.warnings.filter(w => w.includes(`/${b.extend}:`) && w.includes('second note'))) { const k = +w.match(/at ply (\d+)/)[1] - 1; if (k >= old.moves.length) delete next.moves[k].note; }
+    const missing = bl.plies.slice(old.moves.length).filter(p => p.by === o.side && !p.edge.note).map(p => p.san);
+    o.lines[i] = next; ok++;
+    console.log(`ok   ${b.course}/${b.extend} (+${b.line.moves.length} plies)${missing.length ? `  no note yet: ${missing.join(' ')}` : ''}`);
+    continue;
+  }
   if (o.lines.some(l => l.id === b.line.id)) { console.log(`FAIL ${b.course}/${b.line.id}: id already used`); bad++; continue; }
   const seq = b.line.moves.map(m => m.san).join(' ');
   const dup = o.lines.find(x => { const t = x.moves.map(m => m.san).join(' '); return t === seq || t.startsWith(seq + ' '); });

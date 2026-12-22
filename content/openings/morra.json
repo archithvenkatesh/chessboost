@@ -10,14 +10,14 @@
     "Gambit",
     "Aggressive"
   ],
-  "popularity": 16,
+  "popularity": 19,
   "intro": 5,
   "summary": "Sacrifice a pawn against the Sicilian for fast, open attacking play.",
-  "plan": "Give a pawn for a big lead in development. Pieces go to c4, f3, c3, e2 and d1, with rooks on the c- and d-files. Watch for Black’s ...Ng4 and ...Nd4 tricks.",
+  "plan": "Give a pawn for a big lead in development. Pieces go to c4, f3, c3, e2 and d1, with rooks on the c- and d-files. Watch for Black's ...Ng4 and ...Nd4 tricks.",
   "ideas": [
     "Give a pawn for a big lead in development.",
     "Put pieces on c4, f3, c3 and e2, and rooks on the c- and d-files.",
-    "Watch for Black’s ...Ng4 and ...Nd4 tricks against h2."
+    "Watch for Black's ...Ng4 and ...Nd4 tricks against h2."
   ],
   "lines": [
     {
@@ -176,9 +176,49 @@
         {
           "san": "Bb5",
           "note": "Pins the c6-knight and keeps pressure on e5."
+        },
+        {
+          "san": "dxe5",
+          "note": "Black takes."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Adds pressure on c6."
+        },
+        {
+          "san": "Bd7",
+          "note": "Black breaks the pin."
+        },
+        {
+          "san": "Nxd7",
+          "note": "Wins the bishop pair.",
+          "alts": [
+            "a4",
+            "Bxc6"
+          ]
+        },
+        {
+          "san": "Qxd7",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and controls d5.",
+          "alts": [
+            "O-O",
+            "Qf3"
+          ]
+        },
+        {
+          "san": "e6",
+          "note": "Black opens the bishop."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe."
         }
       ],
-      "plan": "An Alapin-type position. Castle with O-O, then Nc3 and Re1, and keep the e5-pawn or trade it for active pieces."
+      "plan": "You have a free game with the d4 pawn as a base. Play Qg4 or Re1 and use the open lines before Black finishes development."
     },
     {
       "id": "declined-3-d3",
@@ -216,9 +256,41 @@
         {
           "san": "c4",
           "note": "A Maróczy-style bind: White controls d5."
+        },
+        {
+          "san": "e6",
+          "note": "Black prepares to develop."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and controls d5.",
+          "alts": [
+            "Ne2",
+            "Nf3"
+          ]
+        },
+        {
+          "san": "Bc5",
+          "note": "Black develops actively."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and controls d4.",
+          "alts": [
+            "a3",
+            "Qe2"
+          ]
+        },
+        {
+          "san": "d6",
+          "note": "Black guards e5."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe with more space."
         }
       ],
-      "plan": "White has a Maróczy-style bind. Play Nc3, Nf3 and O-O, and keep control of d5."
+      "plan": "You have a space advantage and free development. Put the queen on e2 and a rook on d1 to press on d6. The bishop can go to f4."
     },
     {
       "id": "siberian-6-a6",
@@ -288,9 +360,25 @@
         {
           "san": "Rfd1",
           "note": "The rook takes the d-file."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Rac1",
+          "note": "Puts the last rook on an open file."
+        },
+        {
+          "san": "h6",
+          "note": "Black asks the bishop."
+        },
+        {
+          "san": "Bf4",
+          "note": "Presses on d6 and keeps the bishop active."
         }
       ],
-      "plan": "White has the lead in development. Play Qe2 and Rfd1, and look for Nd5 or e5 to open lines."
+      "plan": "You have full pressure for the pawn. Both rooks stand on open files, and Nd5 is always a threat. Look at e4–e5 as well."
     },
     {
       "id": "morra-5-e6",
@@ -393,9 +481,29 @@
         {
           "san": "Nf3",
           "note": "This is the main line."
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Qe2"
+        },
+        {
+          "san": "Be7",
+          "note": "Black prepares to castle."
+        },
+        {
+          "san": "Rd1"
         }
       ],
-      "plan": "This is the main line. Castle, play Qe2 and Rd1, and look for Nd5 or e5."
+      "plan": "This is the main Morra set-up. Place the bishop on f4 or g5 and the other rook on c1. Push e4–e5 when Black's queen faces your rook."
     },
     {
       "id": "morra-3-d5",

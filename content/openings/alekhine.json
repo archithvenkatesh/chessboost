@@ -10,12 +10,12 @@
     "Hypermodern",
     "Provocative"
   ],
-  "popularity": 24,
+  "popularity": 32,
   "intro": 4,
-  "summary": "Provoke White’s pawns forward with 1...Nf6, then attack the overextended centre. Original, practical and underestimated.",
+  "summary": "Provoke White's pawns forward with 1...Nf6, then attack the overextended centre. Original, practical and underestimated.",
   "plan": "1...Nf6 attacks e4 immediately and invites e4–e5. White gains space with tempo, but every advanced pawn is also a target. You strike back with ...d6, ...Bg4, ...Nc6 and ...e6, hitting the centre from all sides.",
   "ideas": [
-    "Provoke White’s pawns forward, then attack them.",
+    "Provoke White's pawns forward, then attack them.",
     "..d6 challenges the e5 pawn immediately.",
     "..Bg4 pins the f3 knight, which defends d4 and e5.",
     "In the Four Pawns, ..dxe5, ..Nc6 and ..Bf5 hit the centre from all sides."
@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Pressure the centre with ...Nc6, ...dxe5 and ...Bf6 or ...d5 to fix it, then attack the c4 pawn with ...Na5 or ...Nc6–a5.",
-      "plan": "Pressure the centre with ...Nc6, ...dxe5 and ...Bf6 or ...d5 to fix it, then attack the c4 pawn with ...Na5 or ...Nc6–a5.",
+      "plan": "The c4 knight attacks e3 and b2. If White trades it, your d-pawn becomes a protected passed pawn. Break with ...b6.",
       "moves": [
         {
           "san": "e4",
@@ -92,6 +92,33 @@
         {
           "san": "O-O",
           "note": "Castle. Next: ...d5 or ...Nc6 and ...dxe5."
+        },
+        {
+          "san": "Be3",
+          "note": "White supports the centre."
+        },
+        {
+          "san": "d5",
+          "note": "Blocks the centre and attacks c4.",
+          "alts": [
+            "Re8"
+          ]
+        },
+        {
+          "san": "c5",
+          "note": "White pushes on."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Removes a defender of d4 first."
+        },
+        {
+          "san": "Bxf3",
+          "note": "White recaptures."
+        },
+        {
+          "san": "Nc4",
+          "note": "A strong square that hits e3 and b2."
         }
       ],
       "source": "mainline"
@@ -102,7 +129,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Pressure d4 with ...Nc6, ...e5 and ...Bg4.",
-      "plan": "Pressure d4 with ...Nc6, ...e5 and ...Bg4. White’s c4 pawn is also a target for ...Na5 or ...Nb6.",
+      "plan": "You are active in this endgame. Meet c4–c5 with ...N6d7. Develop with ...Nc6 and ...Be6 and use the d-file.",
       "moves": [
         {
           "san": "e4"
@@ -158,6 +185,30 @@
         {
           "san": "O-O",
           "note": "Castle. ...Nc6, ...e5 and ...Bf5 follow."
+        },
+        {
+          "san": "b3",
+          "note": "White protects c4."
+        },
+        {
+          "san": "e5",
+          "note": "Opens the g7 bishop's diagonal while White is undeveloped."
+        },
+        {
+          "san": "dxe5",
+          "note": "White takes."
+        },
+        {
+          "san": "dxe5",
+          "note": "Recaptures and opens the d-file."
+        },
+        {
+          "san": "Qxd8",
+          "note": "White trades queens."
+        },
+        {
+          "san": "Rxd8",
+          "note": "The rook takes the open file at once."
         }
       ],
       "source": "mainline"
@@ -168,7 +219,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Castle, then hit the centre with ...f6 or ...Bg4 and ...Nb4.",
-      "plan": "Castle, then hit the centre with ...f6 or ...Bg4 and ...Nb4. White’s big centre is also a big target.",
+      "plan": "Trade on e5 to open the f-file and attack d4. Your pieces are active, so keep pressing before White organises the centre.",
       "moves": [
         {
           "san": "e4"
@@ -229,6 +280,25 @@
         {
           "san": "Be7",
           "note": "Prepare ...O-O and ...f6 to attack the centre."
+        },
+        {
+          "san": "Be2",
+          "note": "White develops."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe.",
+          "alts": [
+            "f6"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "f6",
+          "note": "Attacks the head of the pawn chain."
         }
       ],
       "source": "mainline"
@@ -382,9 +452,29 @@
         {
           "san": "d6",
           "note": "Challenge e5."
+        },
+        {
+          "san": "exd6"
+        },
+        {
+          "san": "cxd6"
+        },
+        {
+          "san": "Nc3",
+          "note": "White develops."
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Be3",
+          "note": "White supports d4."
+        },
+        {
+          "san": "Bg7"
         }
       ],
-      "plan": "The same plans as the Exchange or Four Pawns: hit the centre with ...dxe5 or ...cxd6, ...Nc6 and ...Bf5."
+      "plan": "This is the Exchange Variation. Castle and break with ...e5 or ...Nc6. The g7 bishop targets d4."
     },
     {
       "id": "alekhine-3-bc4",
@@ -426,9 +516,28 @@
         {
           "san": "cxd6",
           "note": "Recapture toward the centre."
+        },
+        {
+          "san": "Nf3",
+          "note": "White develops."
+        },
+        {
+          "san": "Nc6",
+          "note": "Controls d4 and can attack the b3 bishop from a5.",
+          "alts": [
+            "Bf5"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "d5",
+          "note": "Shuts the b3 bishop out and takes the centre."
         }
       ],
-      "plan": "Black challenges the centre. Play ...Nc6 and ...Bf5, and meet Qf3 or Qh5 tricks calmly."
+      "plan": "You have equal space. Develop with ...Bf5 or ...Bg4 and ...e6. The b3 bishop looks at a solid pawn."
     },
     {
       "id": "alekhine-3-nc3",
@@ -470,9 +579,29 @@
         {
           "san": "Nc6",
           "note": "Develop."
+        },
+        {
+          "san": "Bb5",
+          "note": "White pins."
+        },
+        {
+          "san": "a6",
+          "note": "Asks the bishop to decide.",
+          "alts": [
+            "Qd7",
+            "g6"
+          ]
+        },
+        {
+          "san": "Bxc6+",
+          "note": "White trades."
+        },
+        {
+          "san": "bxc6",
+          "note": "Strengthens the centre and opens the b-file."
         }
       ],
-      "plan": "Black is solid. Play ...Nc6, ...g6 and ...Bg7, and press e5."
+      "plan": "You have the bishop to develop on g4 and pressure on e5. The b-file is open for your rook."
     }
   ]
 }

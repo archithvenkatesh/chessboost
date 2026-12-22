@@ -10,14 +10,14 @@
     "Aggressive",
     "Gambit"
   ],
-  "popularity": 11,
+  "popularity": 12,
   "intro": 3,
   "summary": "Nc3 and f4: an aggressive, low-theory weapon against 1...e5.",
   "plan": "Support the centre with Nc3, then hit e5 with f4. When Black hits back with ...d5, the e5-pawn and the half-open f-file give White a kingside initiative.",
   "ideas": [
     "Support the centre with Nc3 and keep the f-pawn free.",
-    "Strike with f4 to open the f-file towards Black’s king.",
-    "After ...d5, a pawn on e5 cramps Black’s kingside."
+    "Strike with f4 to open the f-file towards Black's king.",
+    "After ...d5, a pawn on e5 cramps Black's kingside."
   ],
   "lines": [
     {
@@ -25,7 +25,7 @@
       "name": "Vienna Gambit: 3...d5",
       "chapter": "Main lines",
       "free": true,
-      "idea": "Black’s best reply. Push to e5, develop quickly and use the f-file.",
+      "idea": "Black's best reply. Push to e5, develop quickly and use the f-file.",
       "moves": [
         {
           "san": "e4",
@@ -108,9 +108,36 @@
         {
           "san": "O-O",
           "note": "White is better developed and the rook on f1 faces Black's king."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops and hits d4."
+        },
+        {
+          "san": "Nxe4",
+          "note": "Removes the central knight."
+        },
+        {
+          "san": "dxe4",
+          "note": "Black attacks two pieces."
+        },
+        {
+          "san": "Bxe4",
+          "note": "Takes the pawn and points at h7."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Black regains it."
+        },
+        {
+          "san": "c3",
+          "note": "Drives the knight away and supports the centre.",
+          "alts": [
+            "Kh1"
+          ]
         }
       ],
-      "plan": "White has the half-open f-file and a lead in development. Take the strong knight with Bxe4 or bring the queen to h4 via Qe1, and attack down the f-file."
+      "plan": "Your centre pawns are strong and the king is safe. Trade queens or bishops when offered. The f-file and the e4 bishop give you active play."
     },
     {
       "id": "vienna-gambit-accepted-3-exf4",
@@ -148,9 +175,38 @@
         {
           "san": "Nf3",
           "note": "White prepares d4 and Bxf4 to regain the pawn with a big centre."
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "dxe5",
+          "note": "Black takes."
+        },
+        {
+          "san": "Qe2"
+        },
+        {
+          "san": "Be7",
+          "note": "Black blocks the file."
+        },
+        {
+          "san": "Qxe5",
+          "note": "Recovers the pawn."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops at last."
+        },
+        {
+          "san": "Bxf4",
+          "note": "Takes the second pawn and develops."
         }
       ],
-      "plan": "The e5-pawn cramps Black. Play d4 and Bc4, castle, and win back the f4-pawn with the c1-bishop. Black's undeveloped kingside is the target."
+      "plan": "You have regained the pawn with a lead in development. Castle long and use the d-file. Trades on e5 leave you with active pieces."
     },
     {
       "id": "against-2-nc6",
@@ -188,9 +244,29 @@
         {
           "san": "Nf3",
           "note": "Develops, and castling comes next."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe.",
+          "alts": [
+            "Bg5",
+            "Bd2"
+          ]
+        },
+        {
+          "san": "d6",
+          "note": "Black opens the c8 bishop."
+        },
+        {
+          "san": "Bg5",
+          "note": "Pins the f6 knight, and Nd5 will add pressure."
         }
       ],
-      "plan": "Castle with O-O, then Bg5 and Nd5 to use the d5-square. The pin on c3 is harmless while d3 holds e4."
+      "plan": "The pin on f6 is annoying. Play Nd5 next to increase it, or c2–c3 to push the b4 bishop back."
     },
     {
       "id": "against-2-bc5",
@@ -228,9 +304,29 @@
         {
           "san": "Nxd4",
           "note": "The knight is strong in the centre and White has more space."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Be2",
+          "note": "Prepares to castle.",
+          "alts": [
+            "Nb3",
+            "Bg5"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe with free development."
         }
       ],
-      "plan": "White has a space edge in the centre. Play Be3 and Qd2 with long castling, or Bc4 and short castling. Keep e4 defended against ...Nf6."
+      "plan": "You have more space. Play Be3 and f2–f4, or Bg5 to pin. Black's bishop on c5 will meet your knight on d4."
     },
     {
       "id": "vienna-3-d6",
@@ -275,9 +371,43 @@
         {
           "san": "d3",
           "note": "Solid."
+        },
+        {
+          "san": "exf4",
+          "note": "Black takes."
+        },
+        {
+          "san": "Bxf4",
+          "note": "Develops with the recapture.",
+          "alts": [
+            "O-O"
+          ]
+        },
+        {
+          "san": "a6",
+          "note": "Black asks the bishop."
+        },
+        {
+          "san": "Bxc6",
+          "note": "Trades before losing time.",
+          "alts": [
+            "Ba4"
+          ]
+        },
+        {
+          "san": "Bxc6",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe, and the rook stands on the open file.",
+          "alts": [
+            "Qe2",
+            "Qd2"
+          ]
         }
       ],
-      "plan": "White has more space. Play O-O and Qe1, or fxe5 to open the f-file."
+      "plan": "The f-file is open for your rook. Bring the queen to d2 or e1 and attack on the kingside."
     },
     {
       "id": "vienna-5-nc6",
@@ -386,9 +516,34 @@
         {
           "san": "Qe2",
           "note": "Pin the e5-pawn against Black's king: Nxe5 is coming, and the f4-pawn falls later."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Qxe5",
+          "note": "Recovers the pawn."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bxf4"
+        },
+        {
+          "san": "c6",
+          "note": "Black guards d5."
+        },
+        {
+          "san": "O-O-O",
+          "note": "King safe, and the rook lands on the open d-file.",
+          "alts": [
+            "Bc4",
+            "Bd3"
+          ]
         }
       ],
-      "plan": "White wins back material with Nxe5, then takes the f4-pawn with the c1-bishop. Black's king is stuck in the centre."
+      "plan": "Your pieces are more active. Trade queens on d8 or e7 and use the d-file. The c6 pawn holds d5, so aim for e6 and d6."
     },
     {
       "id": "vienna-2-nc6-4-bc5",
@@ -432,9 +587,36 @@
         {
           "san": "O-O",
           "note": "Castle."
+        },
+        {
+          "san": "Bg4",
+          "note": "Black pins the knight."
+        },
+        {
+          "san": "Na4",
+          "note": "Goes after the c5 bishop, the only piece that looks at f2.",
+          "alts": [
+            "h3"
+          ]
+        },
+        {
+          "san": "Bb6",
+          "note": "Black allows the trade."
+        },
+        {
+          "san": "Nxb6",
+          "note": "Wins the bishop pair."
+        },
+        {
+          "san": "axb6",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "h3",
+          "note": "Asks the other bishop to choose."
         }
       ],
-      "plan": "White plays Na4 to trade the c5-bishop, or Bg5 and Nd5."
+      "plan": "The bishop pair is yours. Put the question to the g4 bishop, then play c2–c3 and d3–d4."
     }
   ]
 }

@@ -10,14 +10,14 @@
     "Classical",
     "Positional"
   ],
-  "popularity": 5,
+  "popularity": 6,
   "intro": 5,
   "summary": "The Spanish: long-term pressure on e5 and one of the richest openings in chess.",
   "plan": "Pressure the knight that defends e5, castle quickly, and build the centre with c3 and d4. Behind it, the knight travels d2–f1–g3 and the bishop sits on c2 aiming at the kingside.",
   "ideas": [
     "Pressure the c6-knight, the main defender of e5.",
     "Build a c3–d4 centre behind a well-protected e4-pawn.",
-    "Bring the queen’s knight to g3 and the bishop to c2, aiming at Black’s king."
+    "Bring the queen's knight to g3 and the bishop to c2, aiming at Black's king."
   ],
   "lines": [
     {
@@ -258,7 +258,7 @@
         },
         {
           "san": "Nf1",
-          "note": "Continues the knight’s trip toward g3."
+          "note": "Continues the knight's trip toward g3."
         },
         {
           "san": "Bf8",
@@ -343,7 +343,7 @@
         },
         {
           "san": "Nbd2",
-          "note": "Defends e4 and starts the knight’s trip to f1."
+          "note": "Defends e4 and starts the knight's trip to f1."
         },
         {
           "san": "Bf8",
@@ -351,7 +351,7 @@
         },
         {
           "san": "a4",
-          "note": "Attacks b5. Opening the a-file is White’s main queenside plan here."
+          "note": "Attacks b5. Opening the a-file is White's main queenside plan here."
         }
       ],
       "plan": "Keep the pressure on b5 and the centre. Bc2 and d4–d5 are the main moves. If Black plays ...Nb4, the bishop goes back to b1 and d5 follows."
@@ -1332,7 +1332,7 @@
       "name": "Steinitz Deferred: 4...d6",
       "chapter": "Sidelines",
       "free": false,
-      "idea": "Play c3 first and avoid the Noah’s Ark Trap.",
+      "idea": "Play c3 first and avoid the Noah's Ark Trap.",
       "moves": [
         {
           "san": "e4"
@@ -1418,7 +1418,7 @@
     },
     {
       "id": "birds-defence-3-nd4",
-      "name": "Bird’s Defence: 3...Nd4",
+      "name": "Bird's Defence: 3...Nd4",
       "chapter": "Sidelines",
       "free": false,
       "idea": "Trade knights and use the extra central space.",
@@ -2436,9 +2436,37 @@
         {
           "san": "Bg5",
           "note": "Pin the f6-knight and add pressure on e5."
+        },
+        {
+          "san": "d6",
+          "note": "Black supports e5."
+        },
+        {
+          "san": "a4",
+          "note": "Threatens a5 to trap the bishop.",
+          "alts": [
+            "Bh4",
+            "Qc1"
+          ]
+        },
+        {
+          "san": "a6",
+          "note": "Black gives it a7."
+        },
+        {
+          "san": "Bxc6",
+          "note": "Removes the guard of a5."
+        },
+        {
+          "san": "bxc6",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "a5",
+          "note": "Drives the bishop back and gains space."
         }
       ],
-      "plan": "White has the centre. Keep the bishop pair with a4 and Ba2 if needed, and play Nbd2 and Re1. The pin on f6 with Bg5 is annoying for Black."
+      "plan": "The b6 bishop has no squares left except a7. Keep the pin on f6 and build with Nbd2 and Re1. The centre is yours."
     },
     {
       "id": "berlin-4-d6",
@@ -2482,9 +2510,27 @@
         {
           "san": "Nc3",
           "note": "Develop. This is the Old Steinitz with ...Nf6 and O-O played."
+        },
+        {
+          "san": "Be7"
+        },
+        {
+          "san": "Re1"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "Nxd4"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Bf1"
         }
       ],
-      "plan": "The same as the Old Steinitz: White has more space. Keep the bishops, play Bf1, f4 or Bg5, and use the d4-knight."
+      "plan": "You have more space. Play h2–h3 and Bf4 and keep the pieces on. Black's position is cramped."
     },
     {
       "id": "berlin-endgame-9-bd7",

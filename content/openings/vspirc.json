@@ -1,713 +1,818 @@
 {
- "id": "vspirc",
- "name": "150 Attack vs Pirc and Modern",
- "side": "w",
- "eco": "B07",
- "group": "e4",
- "family": "1.e4 d6, 1.e4 g6",
- "level": "Intermediate",
- "styles": [
-  "Attacking"
- ],
- "popularity": 31,
- "intro": 7,
- "summary": "Be3, Qd2 and f3 against the Pirc and Modern, then attack on the kingside.",
- "plan": "Set up with Be3, Qd2 and f3 to protect e4, then trade Black’s best bishop with Bh6 and attack with h4 and g4. Castling long is common, so both sides race.",
- "ideas": [
-  "Be3 and Qd2 prepare Bh6, which trades the bishop on g7 that guards Black’s king.",
-  "f3 makes e4 solid, so White can attack without worrying about the centre.",
-  "If Black castles short, h4 and h5 open lines at once."
- ],
- "lines": [
-  {
-   "id": "pirc-c6",
-   "name": "Pirc: 4...c6",
-   "chapter": "Main lines",
-   "free": true,
-   "idea": "Black plays ...c6 and ...b5; White builds the 150 Attack with f3, Bh6 and h4.",
-   "moves": [
+  "id": "vspirc",
+  "name": "150 Attack vs Pirc and Modern",
+  "side": "w",
+  "eco": "B07",
+  "group": "e4",
+  "family": "1.e4 d6, 1.e4 g6",
+  "level": "Intermediate",
+  "styles": [
+    "Attacking"
+  ],
+  "popularity": 39,
+  "intro": 7,
+  "summary": "Be3, Qd2 and f3 against the Pirc and Modern, then attack on the kingside.",
+  "plan": "Set up with Be3, Qd2 and f3 to protect e4, then trade Black's best bishop with Bh6 and attack with h4 and g4. Castling long is common, so both sides race.",
+  "ideas": [
+    "Be3 and Qd2 prepare Bh6, which trades the bishop on g7 that guards Black's king.",
+    "f3 makes e4 solid, so White can attack without worrying about the centre.",
+    "If Black castles short, h4 and h5 open lines at once."
+  ],
+  "lines": [
     {
-     "san": "e4",
-     "note": "The king's pawn."
+      "id": "pirc-c6",
+      "name": "Pirc: 4...c6",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black plays ...c6 and ...b5; White builds the 150 Attack with f3, Bh6 and h4.",
+      "moves": [
+        {
+          "san": "e4",
+          "note": "The king's pawn."
+        },
+        {
+          "san": "d6",
+          "note": "The Pirc: Black lets White build a centre and plans to attack it later."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre."
+        },
+        {
+          "san": "Nf6",
+          "note": "Attacks e4."
+        },
+        {
+          "san": "Nc3",
+          "note": "Protects e4 and develops."
+        },
+        {
+          "san": "g6",
+          "note": "Black prepares ...Bg7."
+        },
+        {
+          "san": "Be3",
+          "note": "The 150 Attack: the bishop prepares Qd2 and Bh6 to trade Black's key bishop."
+        },
+        {
+          "san": "Bg7",
+          "note": "Black completes the fianchetto."
+        },
+        {
+          "san": "Qd2",
+          "note": "Lines up the queen and bishop for Bh6."
+        },
+        {
+          "san": "c6",
+          "note": "Black prepares ...b5 for queenside counterplay."
+        },
+        {
+          "san": "f3",
+          "note": "Protects e4 for good, so White can attack without worrying about the centre. It also stops ...Ng4 hitting the e3-bishop."
+        },
+        {
+          "san": "b5",
+          "note": "Black gains queenside space."
+        },
+        {
+          "san": "Nge2",
+          "note": "Develops the knight where it does not block the f-pawn. It can go to c1 or g3."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Bh6",
+          "note": "Trades the bishop that guards Black's king."
+        },
+        {
+          "san": "Bxh6",
+          "note": "Black trades."
+        },
+        {
+          "san": "Qxh6",
+          "note": "The queen stops Black from castling."
+        },
+        {
+          "san": "e5",
+          "note": "Black strikes in the centre."
+        },
+        {
+          "san": "O-O-O",
+          "note": "King safe, and the rook supports d4."
+        }
+      ],
+      "plan": "Black's king cannot castle short while the queen is on h6. Push h2–h4–h5 to open the file. Watch for ...b4."
     },
     {
-     "san": "d6",
-     "note": "The Pirc: Black lets White build a centre and plans to attack it later."
+      "id": "modern",
+      "name": "Modern: 1...g6",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "The Modern Defence often transposes; White uses the same setup.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "g6",
+          "note": "The Modern: Black fianchettoes first and keeps ...Nf6 for later."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre."
+        },
+        {
+          "san": "Bg7",
+          "note": "The bishop aims at d4."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and protects e4."
+        },
+        {
+          "san": "d6",
+          "note": "Black supports ...e5 and ...c5."
+        },
+        {
+          "san": "Be3",
+          "note": "Prepares Qd2 and Bh6, as against the Pirc."
+        },
+        {
+          "san": "a6",
+          "note": "Black prepares ...b5."
+        },
+        {
+          "san": "Qd2",
+          "note": "Lines up for Bh6."
+        },
+        {
+          "san": "b5",
+          "note": "Black gains queenside space."
+        },
+        {
+          "san": "f3",
+          "note": "Makes e4 solid."
+        },
+        {
+          "san": "Nd7",
+          "note": "Black develops and keeps ...Ngf6 for later."
+        },
+        {
+          "san": "h4",
+          "note": "Starts the kingside attack at once."
+        },
+        {
+          "san": "Ngf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Nh3",
+          "note": "Develops and leaves the f3 pawn to guard e4.",
+          "alts": [
+            "O-O-O",
+            "g4"
+          ]
+        },
+        {
+          "san": "Bb7",
+          "note": "Black presses on e4."
+        },
+        {
+          "san": "O-O-O",
+          "note": "King safe, and the rook supports d5."
+        }
+      ],
+      "plan": "Attack with Bh6 and h4–h5. The knight on h3 can go to g5. Black's king has no safe side."
     },
     {
-     "san": "d4",
-     "note": "Takes the centre."
+      "id": "pirc-castles",
+      "name": "Pirc: 4...Bg7 and ...O-O",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black castles early, so White attacks at once with Bh6 and h4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Qd2"
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles straight into the attack."
+        },
+        {
+          "san": "Bh6",
+          "note": "Trades the defender of Black's king."
+        },
+        {
+          "san": "c5",
+          "note": "Black strikes the centre at once."
+        },
+        {
+          "san": "Bxg7",
+          "note": "Removes the bishop."
+        },
+        {
+          "san": "Kxg7",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "d5",
+          "note": "Gains space instead of opening the position. The pawn cramps Black's pieces, and Black's king has already lost its best defender."
+        },
+        {
+          "san": "a6",
+          "note": "Black prepares ...b5."
+        },
+        {
+          "san": "f4",
+          "note": "Supports e5.",
+          "alts": [
+            "h4"
+          ]
+        },
+        {
+          "san": "b5",
+          "note": "Black expands."
+        },
+        {
+          "san": "e5",
+          "note": "Attacks the f6 knight and gains space at once."
+        }
+      ],
+      "plan": "Your pawns push Black's pieces back. Develop with Nf3 and Be2 and castle. Watch for ...b4, which hits the c3 knight."
     },
     {
-     "san": "Nf6",
-     "note": "Attacks e4."
+      "id": "pirc-c6-early",
+      "name": "Pirc: 4...c6",
+      "chapter": "Main lines",
+      "free": true,
+      "idea": "Black plays ...c6 before ...Bg7; White uses the same plan.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "c6",
+          "note": "Black prepares ...b5 and keeps ...Bg7 for later."
+        },
+        {
+          "san": "Qd2",
+          "note": "Prepares Bh6 and long castling."
+        },
+        {
+          "san": "b5",
+          "note": "Black gains queenside space."
+        },
+        {
+          "san": "f3",
+          "note": "Protects e4."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "g4",
+          "note": "Gains kingside space."
+        },
+        {
+          "san": "h6",
+          "note": "Black stops g5 for now."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Castles long."
+        },
+        {
+          "san": "Nb6",
+          "note": "Black eyes c4."
+        },
+        {
+          "san": "h4",
+          "note": "Prepares g5 to open lines."
+        }
+      ],
+      "plan": "Open the kingside with g4–g5. Your king is safe on c1, and the knight goes to h3. Watch for ...Nc4."
     },
     {
-     "san": "Nc3",
-     "note": "Protects e4 and develops."
+      "id": "philidor",
+      "name": "3...e5: Philidor",
+      "chapter": "Main lines",
+      "free": false,
+      "idea": "Black plays ...e5 instead of ...g6; White develops classically.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "e5",
+          "note": "The Philidor setup."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and attacks e5."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Protects e5."
+        },
+        {
+          "san": "Bc4",
+          "note": "Aims at f7."
+        },
+        {
+          "san": "Be7",
+          "note": "Black develops."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Re1",
+          "note": "Protects e4."
+        },
+        {
+          "san": "c6",
+          "note": "Black prepares ...b5."
+        },
+        {
+          "san": "a4",
+          "note": "Stops ...b5."
+        }
+      ],
+      "plan": "Castle, play Re1, a4 and Bf1 or h3. White has more space and Black's position is solid but passive."
     },
     {
-     "san": "g6",
-     "note": "Black prepares ...Bg7."
+      "id": "pirc-e5",
+      "name": "Pirc: 4...Bg7 5.Qd2 e5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black strikes in the centre at once; White trades and keeps the structure.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Qd2"
+        },
+        {
+          "san": "e5",
+          "note": "Black hits the centre before castling."
+        },
+        {
+          "san": "dxe5",
+          "note": "Trades and opens the d-file."
+        },
+        {
+          "san": "dxe5",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "Qxd8+",
+          "note": "Trades queens with check, so Black cannot castle."
+        },
+        {
+          "san": "Kxd8",
+          "note": "Black's king is stuck in the centre."
+        },
+        {
+          "san": "O-O-O+",
+          "note": "Castles with check and takes the open d-file."
+        }
+      ],
+      "plan": "Castle long and play f3 and g4. The open d-file helps White's rooks, and Black's king is still in the centre."
     },
     {
-     "san": "Be3",
-     "note": "The 150 Attack: the bishop prepares Qd2 and Bh6 to trade Black's key bishop."
+      "id": "pirc-ng4",
+      "name": "Pirc: 4...Ng4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black attacks the bishop; White plays Bg5 and h3.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Ng4",
+          "note": "The knight attacks the bishop."
+        },
+        {
+          "san": "Bg5",
+          "note": "The bishop moves with tempo on e7."
+        },
+        {
+          "san": "h6",
+          "note": "Black asks the bishop."
+        },
+        {
+          "san": "Bh4",
+          "note": "Keeps the pin on e7."
+        },
+        {
+          "san": "g5",
+          "note": "Black chases the bishop."
+        },
+        {
+          "san": "Bg3",
+          "note": "Retreats."
+        },
+        {
+          "san": "Bg7",
+          "note": "Black develops."
+        },
+        {
+          "san": "h3",
+          "note": "Kicks the knight."
+        },
+        {
+          "san": "Nf6",
+          "note": "The knight goes back."
+        },
+        {
+          "san": "Qd2",
+          "note": "Prepares long castling."
+        }
+      ],
+      "plan": "Play Qd2, Be2 and O-O-O. Black's ...g5 leaves the kingside loose."
     },
     {
-     "san": "Bg7",
-     "note": "Black completes the fianchetto."
+      "id": "pirc-nbd7",
+      "name": "Pirc: 6...Nbd7",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black delays ...b5; White trades bishops with Bh6.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Qd2"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "f3"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Bh6",
+          "note": "Trades Black's best bishop."
+        },
+        {
+          "san": "Bxh6",
+          "note": "Black trades."
+        },
+        {
+          "san": "Qxh6",
+          "note": "Recaptures, and the queen sits on h6 next to Black's king."
+        },
+        {
+          "san": "e5",
+          "note": "Black strikes the centre."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Castles long."
+        }
+      ],
+      "plan": "Castle long and push g4 and h4. With the g7-bishop gone, Black's king is weak."
     },
     {
-     "san": "Qd2",
-     "note": "Lines up the queen and bishop for Bh6."
+      "id": "pirc-c6-castles",
+      "name": "Pirc: 6...O-O",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black castles after ...c6; White trades bishops and castles long.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Qd2"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "f3"
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Bh6",
+          "note": "Trades the bishop that guards Black's king."
+        },
+        {
+          "san": "e5",
+          "note": "Black strikes the centre."
+        },
+        {
+          "san": "Bxg7",
+          "note": "Takes."
+        },
+        {
+          "san": "Kxg7",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Castles long."
+        }
+      ],
+      "plan": "Push h4 and h5. The h-file is the road to Black's king."
     },
     {
-     "san": "c6",
-     "note": "Black prepares ...b5 for queenside counterplay."
+      "id": "czech",
+      "name": "3...c6: Czech Pirc",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black plays ...c6 and ...e5; White sets up with Be3, Qd2 and O-O-O.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "c6",
+          "note": "The Czech Pirc: ...e5 or ...Qa5 next."
+        },
+        {
+          "san": "Be3",
+          "note": "Develops and prepares Qd2."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Qd2",
+          "note": "Prepares long castling."
+        },
+        {
+          "san": "e5",
+          "note": "Black takes the centre."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Castles long. The rook supports d4."
+        },
+        {
+          "san": "Be7",
+          "note": "Black develops."
+        },
+        {
+          "san": "f3",
+          "note": "Supports e4 and g4.",
+          "alts": [
+            "f4"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles into the attack."
+        },
+        {
+          "san": "g4",
+          "note": "Starts the pawn storm.",
+          "alts": [
+            "Kb1",
+            "dxe5"
+          ]
+        }
+      ],
+      "plan": "Push g4–g5 to drive the knight away and follow with h2–h4. Keep the centre closed while you attack."
     },
     {
-     "san": "f3",
-     "note": "Protects e4 for good, so White can attack without worrying about the centre. It also stops ...Ng4 hitting the e3-bishop."
-    },
-    {
-     "san": "b5",
-     "note": "Black gains queenside space."
-    },
-    {
-     "san": "Nge2",
-     "note": "Develops the knight where it does not block the f-pawn. It can go to c1 or g3."
-    },
-    {
-     "san": "Nbd7",
-     "note": "Black develops."
-    },
-    {
-     "san": "Bh6",
-     "note": "Trades the bishop that guards Black's king."
+      "id": "modern-c6",
+      "name": "Modern: 4...c6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black plays ...c6 and ...b5; White uses Be3, Qd2 and f3.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "c6",
+          "note": "Black prepares ...b5."
+        },
+        {
+          "san": "Qd2",
+          "note": "Prepares Bh6."
+        },
+        {
+          "san": "b5",
+          "note": "Black gains space."
+        },
+        {
+          "san": "f3",
+          "note": "Protects e4."
+        },
+        {
+          "san": "Nd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "h4",
+          "note": "Starts the kingside attack."
+        },
+        {
+          "san": "Ngf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "g4",
+          "note": "Gains space and prepares g5.",
+          "alts": [
+            "Nh3"
+          ]
+        },
+        {
+          "san": "h5",
+          "note": "Black stops the attack."
+        },
+        {
+          "san": "g5",
+          "note": "Fixes the kingside and sends the knight away."
+        }
+      ],
+      "plan": "The h7 knight is shut out. Play f3–f4 or Nge2 and castle long. The centre is yours."
     }
-   ],
-   "plan": "Trade bishops with Bh6, then push h4 and h5 to open the h-file. Castle long if Black keeps the king short."
-  },
-  {
-   "id": "modern",
-   "name": "Modern: 1...g6",
-   "chapter": "Main lines",
-   "free": true,
-   "idea": "The Modern Defence often transposes; White uses the same setup.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "g6",
-     "note": "The Modern: Black fianchettoes first and keeps ...Nf6 for later."
-    },
-    {
-     "san": "d4",
-     "note": "Takes the centre."
-    },
-    {
-     "san": "Bg7",
-     "note": "The bishop aims at d4."
-    },
-    {
-     "san": "Nc3",
-     "note": "Develops and protects e4."
-    },
-    {
-     "san": "d6",
-     "note": "Black supports ...e5 and ...c5."
-    },
-    {
-     "san": "Be3",
-     "note": "Prepares Qd2 and Bh6, as against the Pirc."
-    },
-    {
-     "san": "a6",
-     "note": "Black prepares ...b5."
-    },
-    {
-     "san": "Qd2",
-     "note": "Lines up for Bh6."
-    },
-    {
-     "san": "b5",
-     "note": "Black gains queenside space."
-    },
-    {
-     "san": "f3",
-     "note": "Makes e4 solid."
-    },
-    {
-     "san": "Nd7",
-     "note": "Black develops and keeps ...Ngf6 for later."
-    },
-    {
-     "san": "h4",
-     "note": "Starts the kingside attack at once."
-    }
-   ],
-   "plan": "Finish with Nge2 or Nf3, then Bh6 and h4. Black's king has few defenders once the g7-bishop is traded."
-  },
-  {
-   "id": "pirc-castles",
-   "name": "Pirc: 4...Bg7 and ...O-O",
-   "chapter": "Main lines",
-   "free": true,
-   "idea": "Black castles early, so White attacks at once with Bh6 and h4.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "d6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "Nf6"
-    },
-    {
-     "san": "Nc3"
-    },
-    {
-     "san": "g6"
-    },
-    {
-     "san": "Be3"
-    },
-    {
-     "san": "Bg7"
-    },
-    {
-     "san": "Qd2"
-    },
-    {
-     "san": "O-O",
-     "note": "Black castles straight into the attack."
-    },
-    {
-     "san": "Bh6",
-     "note": "Trades the defender of Black's king."
-    },
-    {
-     "san": "c5",
-     "note": "Black strikes the centre at once."
-    },
-    {
-     "san": "Bxg7",
-     "note": "Removes the bishop."
-    },
-    {
-     "san": "Kxg7",
-     "note": "Black recaptures."
-    },
-    {
-     "san": "d5",
-     "note": "Gains space instead of opening the position. The pawn cramps Black’s pieces, and Black’s king has already lost its best defender."
-    }
-   ],
-   "plan": "Play Nf3, Be2 and h4, or castle long. The d5 pawn gives White space, and Black’s king is weaker without the g7-bishop."
-  },
-  {
-   "id": "pirc-c6-early",
-   "name": "Pirc: 4...c6",
-   "chapter": "Main lines",
-   "free": true,
-   "idea": "Black plays ...c6 before ...Bg7; White uses the same plan.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "d6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "Nf6"
-    },
-    {
-     "san": "Nc3"
-    },
-    {
-     "san": "g6"
-    },
-    {
-     "san": "Be3"
-    },
-    {
-     "san": "c6",
-     "note": "Black prepares ...b5 and keeps ...Bg7 for later."
-    },
-    {
-     "san": "Qd2",
-     "note": "Prepares Bh6 and long castling."
-    },
-    {
-     "san": "b5",
-     "note": "Black gains queenside space."
-    },
-    {
-     "san": "f3",
-     "note": "Protects e4."
-    },
-    {
-     "san": "Nbd7",
-     "note": "Black develops."
-    },
-    {
-     "san": "g4",
-     "note": "Gains kingside space."
-    },
-    {
-     "san": "h6",
-     "note": "Black stops g5 for now."
-    },
-    {
-     "san": "O-O-O",
-     "note": "Castles long."
-    }
-   ],
-   "plan": "Castle long and push g4, h4 and h5. Bh6 trades the bishop when it comes to g7."
-  },
-  {
-   "id": "philidor",
-   "name": "3...e5: Philidor",
-   "chapter": "Main lines",
-   "free": false,
-   "idea": "Black plays ...e5 instead of ...g6; White develops classically.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "d6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "Nf6"
-    },
-    {
-     "san": "Nc3"
-    },
-    {
-     "san": "e5",
-     "note": "The Philidor setup."
-    },
-    {
-     "san": "Nf3",
-     "note": "Develops and attacks e5."
-    },
-    {
-     "san": "Nbd7",
-     "note": "Protects e5."
-    },
-    {
-     "san": "Bc4",
-     "note": "Aims at f7."
-    },
-    {
-     "san": "Be7",
-     "note": "Black develops."
-    },
-    {
-     "san": "O-O",
-     "note": "Castles."
-    },
-    {
-     "san": "O-O",
-     "note": "Black castles."
-    },
-    {
-     "san": "Re1",
-     "note": "Protects e4."
-    },
-    {
-     "san": "c6",
-     "note": "Black prepares ...b5."
-    },
-    {
-     "san": "a4",
-     "note": "Stops ...b5."
-    }
-   ],
-   "plan": "Castle, play Re1, a4 and Bf1 or h3. White has more space and Black's position is solid but passive."
-  },
-  {
-   "id": "pirc-e5",
-   "name": "Pirc: 4...Bg7 5.Qd2 e5",
-   "chapter": "Sidelines",
-   "free": false,
-   "idea": "Black strikes in the centre at once; White trades and keeps the structure.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "d6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "Nf6"
-    },
-    {
-     "san": "Nc3"
-    },
-    {
-     "san": "g6"
-    },
-    {
-     "san": "Be3"
-    },
-    {
-     "san": "Bg7"
-    },
-    {
-     "san": "Qd2"
-    },
-    {
-     "san": "e5",
-     "note": "Black hits the centre before castling."
-    },
-    {
-     "san": "dxe5",
-     "note": "Trades and opens the d-file."
-    },
-    {
-     "san": "dxe5",
-     "note": "Black recaptures."
-    },
-    {
-     "san": "Qxd8+",
-     "note": "Trades queens with check, so Black cannot castle."
-    },
-    {
-     "san": "Kxd8",
-     "note": "Black's king is stuck in the centre."
-    },
-    {
-     "san": "O-O-O+",
-     "note": "Castles with check and takes the open d-file."
-    }
-   ],
-   "plan": "Castle long and play f3 and g4. The open d-file helps White's rooks, and Black's king is still in the centre."
-  },
-  {
-   "id": "pirc-ng4",
-   "name": "Pirc: 4...Ng4",
-   "chapter": "Sidelines",
-   "free": false,
-   "idea": "Black attacks the bishop; White plays Bg5 and h3.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "d6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "Nf6"
-    },
-    {
-     "san": "Nc3"
-    },
-    {
-     "san": "g6"
-    },
-    {
-     "san": "Be3"
-    },
-    {
-     "san": "Ng4",
-     "note": "The knight attacks the bishop."
-    },
-    {
-     "san": "Bg5",
-     "note": "The bishop moves with tempo on e7."
-    },
-    {
-     "san": "h6",
-     "note": "Black asks the bishop."
-    },
-    {
-     "san": "Bh4",
-     "note": "Keeps the pin on e7."
-    },
-    {
-     "san": "g5",
-     "note": "Black chases the bishop."
-    },
-    {
-     "san": "Bg3",
-     "note": "Retreats."
-    },
-    {
-     "san": "Bg7",
-     "note": "Black develops."
-    },
-    {
-     "san": "h3",
-     "note": "Kicks the knight."
-    },
-    {
-     "san": "Nf6",
-     "note": "The knight goes back."
-    },
-    {
-     "san": "Qd2",
-     "note": "Prepares long castling."
-    }
-   ],
-   "plan": "Play Qd2, Be2 and O-O-O. Black's ...g5 leaves the kingside loose."
-  },
-  {
-   "id": "pirc-nbd7",
-   "name": "Pirc: 6...Nbd7",
-   "chapter": "Sidelines",
-   "free": false,
-   "idea": "Black delays ...b5; White trades bishops with Bh6.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "d6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "Nf6"
-    },
-    {
-     "san": "Nc3"
-    },
-    {
-     "san": "g6"
-    },
-    {
-     "san": "Be3"
-    },
-    {
-     "san": "Bg7"
-    },
-    {
-     "san": "Qd2"
-    },
-    {
-     "san": "c6"
-    },
-    {
-     "san": "f3"
-    },
-    {
-     "san": "Nbd7",
-     "note": "Black develops."
-    },
-    {
-     "san": "Bh6",
-     "note": "Trades Black's best bishop."
-    },
-    {
-     "san": "Bxh6",
-     "note": "Black trades."
-    },
-    {
-     "san": "Qxh6",
-     "note": "Recaptures, and the queen sits on h6 next to Black's king."
-    },
-    {
-     "san": "e5",
-     "note": "Black strikes the centre."
-    },
-    {
-     "san": "O-O-O",
-     "note": "Castles long."
-    }
-   ],
-   "plan": "Castle long and push g4 and h4. With the g7-bishop gone, Black's king is weak."
-  },
-  {
-   "id": "pirc-c6-castles",
-   "name": "Pirc: 6...O-O",
-   "chapter": "Sidelines",
-   "free": false,
-   "idea": "Black castles after ...c6; White trades bishops and castles long.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "d6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "Nf6"
-    },
-    {
-     "san": "Nc3"
-    },
-    {
-     "san": "g6"
-    },
-    {
-     "san": "Be3"
-    },
-    {
-     "san": "Bg7"
-    },
-    {
-     "san": "Qd2"
-    },
-    {
-     "san": "c6"
-    },
-    {
-     "san": "f3"
-    },
-    {
-     "san": "O-O",
-     "note": "Black castles."
-    },
-    {
-     "san": "Bh6",
-     "note": "Trades the bishop that guards Black's king."
-    },
-    {
-     "san": "e5",
-     "note": "Black strikes the centre."
-    },
-    {
-     "san": "Bxg7",
-     "note": "Takes."
-    },
-    {
-     "san": "Kxg7",
-     "note": "Black recaptures."
-    },
-    {
-     "san": "O-O-O",
-     "note": "Castles long."
-    }
-   ],
-   "plan": "Push h4 and h5. The h-file is the road to Black's king."
-  },
-  {
-   "id": "czech",
-   "name": "3...c6: Czech Pirc",
-   "chapter": "Sidelines",
-   "free": false,
-   "idea": "Black plays ...c6 and ...e5; White sets up with Be3, Qd2 and O-O-O.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "d6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "Nf6"
-    },
-    {
-     "san": "Nc3"
-    },
-    {
-     "san": "c6",
-     "note": "The Czech Pirc: ...e5 or ...Qa5 next."
-    },
-    {
-     "san": "Be3",
-     "note": "Develops and prepares Qd2."
-    },
-    {
-     "san": "Nbd7",
-     "note": "Black develops."
-    },
-    {
-     "san": "Qd2",
-     "note": "Prepares long castling."
-    },
-    {
-     "san": "e5",
-     "note": "Black takes the centre."
-    },
-    {
-     "san": "O-O-O",
-     "note": "Castles long. The rook supports d4."
-    }
-   ],
-   "plan": "Castle long and play f3 and g4. White has more space."
-  },
-  {
-   "id": "modern-c6",
-   "name": "Modern: 4...c6",
-   "chapter": "Sidelines",
-   "free": false,
-   "idea": "Black plays ...c6 and ...b5; White uses Be3, Qd2 and f3.",
-   "moves": [
-    {
-     "san": "e4"
-    },
-    {
-     "san": "g6"
-    },
-    {
-     "san": "d4"
-    },
-    {
-     "san": "Bg7"
-    },
-    {
-     "san": "Nc3"
-    },
-    {
-     "san": "d6"
-    },
-    {
-     "san": "Be3"
-    },
-    {
-     "san": "c6",
-     "note": "Black prepares ...b5."
-    },
-    {
-     "san": "Qd2",
-     "note": "Prepares Bh6."
-    },
-    {
-     "san": "b5",
-     "note": "Black gains space."
-    },
-    {
-     "san": "f3",
-     "note": "Protects e4."
-    },
-    {
-     "san": "Nd7",
-     "note": "Black develops."
-    },
-    {
-     "san": "h4",
-     "note": "Starts the kingside attack."
-    }
-   ],
-   "plan": "Push h4 and h5, and trade bishops with Bh6."
-  }
- ]
+  ]
 }

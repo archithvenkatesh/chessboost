@@ -10,7 +10,7 @@
     "Tricky",
     "Practical"
   ],
-  "popularity": 18,
+  "popularity": 23,
   "intro": 3,
   "summary": "Punish the Petrov, Philidor, Latvian, Damiano and Stafford with clear, safe lines.",
   "plan": "After 2.Nf3, Black sometimes avoids 2...Nc6. Most of these sidelines are slightly worse for Black, so the plan is to take the centre, develop and avoid the traps that make them dangerous.",
@@ -98,9 +98,33 @@
         {
           "san": "O-O-O",
           "note": "White castles queenside and plans a kingside pawn storm with h4 and g4."
+        },
+        {
+          "san": "Qd7",
+          "note": "Black prepares to castle long."
+        },
+        {
+          "san": "Kb1",
+          "note": "A useful safety move. It protects a2 and leaves the c-file.",
+          "alts": [
+            "b3",
+            "h3"
+          ]
+        },
+        {
+          "san": "h6",
+          "note": "Black stops Ng5."
+        },
+        {
+          "san": "h3",
+          "note": "Prepares g4 and takes g4 from Black.",
+          "alts": [
+            "Be2",
+            "b3"
+          ]
         }
       ],
-      "plan": "White castled long to attack. Push h4 and then g4–g5, and bring the rooks to the centre. Black's king castles into the storm or stays in the middle."
+      "plan": "You attack on the kingside with g2–g4 and h3–h4. The knight can go to d4. Black castles long to avoid the race."
     },
     {
       "id": "philidor-lion-setup",
@@ -161,9 +185,32 @@
         {
           "san": "a4",
           "note": "Stops ...b5, which would gain space and hit the bishop."
+        },
+        {
+          "san": "Re8",
+          "note": "Black prepares ...Bf8."
+        },
+        {
+          "san": "h3",
+          "note": "Takes g4 away from Black's pieces.",
+          "alts": [
+            "Ng5",
+            "a5"
+          ]
+        },
+        {
+          "san": "h6",
+          "note": "Black stops Ng5."
+        },
+        {
+          "san": "a5",
+          "note": "Gains space and stops ...b5 and ...Nb6.",
+          "alts": [
+            "Be3"
+          ]
         }
       ],
-      "plan": "a4 stops Black's queenside expansion. Now play h3, Ba2 and Be3, keeping the central tension. Black is solid but passive."
+      "plan": "You have more space on both wings. Develop with Be3 and Qd2, and keep the tension in the centre until Black has to release it."
     },
     {
       "id": "damiano-punishing-3-fxe5",
@@ -288,16 +335,28 @@
         {
           "san": "f3",
           "note": "Opens lines and challenges e4. White is clearly better."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black attacks d4."
+        },
+        {
+          "san": "fxe4",
+          "note": "Takes the pawn and keeps a full centre.",
+          "alts": [
+            "Bf4",
+            "d5"
+          ]
         }
       ],
-      "plan": "Open the position with fxe4, or take back with the queen after ...exf3, and develop with Bd3 and O-O."
+      "plan": "You are a pawn up with a strong centre. Develop with Be3 and Qe2 and push d4–d5 to hit the c6 knight."
     },
     {
       "id": "damiano-3-qe7",
       "name": "Damiano: 3...Qe7",
       "chapter": "Sidelines",
       "free": false,
-      "idea": "Black’s best defence. Retreat and develop.",
+      "idea": "Black's best defence. Retreat and develop.",
       "moves": [
         {
           "san": "e4"
@@ -328,9 +387,25 @@
         {
           "san": "Be2",
           "note": "White is ahead in development and Black's queen is exposed."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre and opens the c1 bishop."
+        },
+        {
+          "san": "d5",
+          "note": "Black blocks."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe, and Re1 is coming with an attack on the queen."
         }
       ],
-      "plan": "White is ahead in development. Castle with O-O, then Re1 and Nc3 with pressure on Black's queen."
+      "plan": "You are far ahead in development. Open the e-file with Re1 and add c2–c4. The black queen will lose more time."
     },
     {
       "id": "elephant-gambit-2-d5",
@@ -369,9 +444,29 @@
         {
           "san": "d3",
           "note": "Open the centre."
+        },
+        {
+          "san": "Qxd5",
+          "note": "Black regains the pawn for now."
+        },
+        {
+          "san": "Nfd2",
+          "note": "Attacks e4 a third time and avoids a pin.",
+          "alts": [
+            "Nc3",
+            "Nbd2"
+          ]
+        },
+        {
+          "san": "Be7",
+          "note": "Black develops."
+        },
+        {
+          "san": "dxe4",
+          "note": "Wins the pawn with tempo on the queen."
         }
       ],
-      "plan": "White is a pawn up. Play d3 and Nc3, and win the e4-pawn or open the centre."
+      "plan": "You are a pawn up. Attack the queen with Nc3, then castle. The f2–f4 push supports your centre later."
     },
     {
       "id": "philidor-3-exd4",
@@ -423,16 +518,44 @@
         {
           "san": "Qd2",
           "note": "Prepare long castling."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops."
+        },
+        {
+          "san": "O-O-O",
+          "note": "The rook comes to the d-file and the king is safe."
+        },
+        {
+          "san": "Re8",
+          "note": "Black watches e4."
+        },
+        {
+          "san": "f3",
+          "note": "Protects e4 and supports g4.",
+          "alts": [
+            "Kb1",
+            "h4"
+          ]
+        },
+        {
+          "san": "Nxd4",
+          "note": "Black trades."
+        },
+        {
+          "san": "Qxd4",
+          "note": "The queen stands well in the centre."
         }
       ],
-      "plan": "White has more space. Castle long and push g4–g5, or castle short and play f4."
+      "plan": "Attack with g2–g4–g5 and h2–h4. The queen on d4 is strong. Black's d6 pawn is weak, so keep the bishop on f4."
     },
     {
       "id": "petrov-punishing-3-nxe4",
       "name": "Petrov: punishing 3...Nxe4",
       "chapter": "Traps",
       "free": true,
-      "idea": "Qe2 exploits Black’s copycat move.",
+      "idea": "Qe2 exploits Black's copycat move.",
       "moves": [
         {
           "san": "e4"
@@ -492,7 +615,7 @@
       "name": "Philidor: punishing 3...Nd7",
       "chapter": "Traps",
       "free": false,
-      "idea": "After 4...Ngf6, a short combination on f7 wins a pawn and Black’s right to castle.",
+      "idea": "After 4...Ngf6, a short combination on f7 wins a pawn and Black's right to castle.",
       "moves": [
         {
           "san": "e4"
@@ -548,7 +671,7 @@
         },
         {
           "san": "Bb4+",
-          "note": "The point of Black’s defence: with the f8-bishop gone, the h8-rook guards d8 along the back rank."
+          "note": "The point of Black's defence: with the f8-bishop gone, the h8-rook guards d8 along the back rank."
         },
         {
           "san": "Qd2",
@@ -560,7 +683,7 @@
         },
         {
           "san": "Nxd2",
-          "note": "Recapture with the knight, which also guards e4. White is a clean pawn up and Black’s king can no longer castle."
+          "note": "Recapture with the knight, which also guards e4. White is a clean pawn up and Black's king can no longer castle."
         }
       ],
       "trap": {
@@ -575,7 +698,7 @@
       "name": "Damiano: 5...g6 loses the rook",
       "chapter": "Traps",
       "free": false,
-      "idea": "Taking the knight on e5 opens Black’s king. If Black blocks the check with ...g6, the h8-rook falls.",
+      "idea": "Taking the knight on e5 opens Black's king. If Black blocks the check with ...g6, the h8-rook falls.",
       "trap": {
         "type": "set",
         "at": 5,
@@ -698,9 +821,25 @@
               ]
             }
           ]
+        },
+        {
+          "san": "h5",
+          "note": "Black prepares ...Ng4."
+        },
+        {
+          "san": "c3",
+          "note": "Prepares d4 to block the dangerous bishop."
+        },
+        {
+          "san": "Ng4",
+          "note": "Black attacks f2."
+        },
+        {
+          "san": "d4",
+          "note": "Shuts the diagonal. The attack is over before it starts."
         }
       ],
-      "plan": "Castle with O-O and Black's tricks on f2 are over. Then develop with Nc3 and Be3 and enjoy the extra pawn."
+      "plan": "You are a clean pawn up. Keep the c5 bishop shut out, answer ...Bd6 with e4–e5 and castle only when the h-file is under control."
     }
   ]
 }

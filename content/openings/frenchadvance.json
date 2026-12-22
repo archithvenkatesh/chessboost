@@ -10,12 +10,12 @@
     "Space",
     "Positional"
   ],
-  "popularity": 28,
+  "popularity": 36,
   "intro": 5,
   "summary": "Push e5 against the French, grab space and fight for the d4 point.",
   "plan": "Push e5 to gain space and cramp Black. Support the d4 pawn with c3 and Nf3, then use a3 and b4 to gain space on the queenside or keep the centre and attack on the kingside.",
   "ideas": [
-    "3.e5 locks the centre and leaves Black’s light-squared bishop behind its pawns.",
+    "3.e5 locks the centre and leaves Black's light-squared bishop behind its pawns.",
     "Black attacks d4 with ...c5, ...Nc6 and ...Qb6; White holds it with c3, Nf3 and sometimes Be2 and Na3.",
     "a3 and b4 gain queenside space and stop ...Bb4 and ...Qb6 ideas."
   ],
@@ -86,9 +86,29 @@
         {
           "san": "Rb1",
           "note": "Prepares b4. If Black takes en passant, the b-file opens for the rook."
+        },
+        {
+          "san": "Bd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Be2",
+          "note": "Prepares to castle.",
+          "alts": [
+            "Qc2",
+            "h4"
+          ]
+        },
+        {
+          "san": "Ne7",
+          "note": "Black heads for f5."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe with a choice of plans."
         }
       ],
-      "plan": "Play Rb1 and b4 to open the b-file, or g3, Bh3 and O-O to use the long-term space on the kingside. The pawn on c4 is fixed and the black queenside can become a target."
+      "plan": "Break the queenside with b2–b3, or attack on the kingside with Ng5 and f2–f4. Black's a5 knight is offside."
     },
     {
       "id": "qb6-a3-bd7",
@@ -153,9 +173,33 @@
         {
           "san": "Bb2",
           "note": "Protects d4 and the b2-c1 diagonal. White plans Bd3 and O-O next."
+        },
+        {
+          "san": "Nh6",
+          "note": "Black heads for f5."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and watches b5 and d5."
+        },
+        {
+          "san": "Na5",
+          "note": "Black uses the pin on the b-pawn."
+        },
+        {
+          "san": "Na4",
+          "note": "Counterattacks the queen."
+        },
+        {
+          "san": "Bxa4",
+          "note": "Black takes."
+        },
+        {
+          "san": "Qxa4+",
+          "note": "Recaptures with check, so the a5 knight stays in trouble."
         }
       ],
-      "plan": "Finish with Bd3 and O-O. White keeps the d4 pawn protected and uses the space on the queenside; Black's rook on the c-file is the main counterplay."
+      "plan": "You regain material and keep more space. Trade queens or develop with Bd3 and castle. The b4 pawn holds the queenside."
     },
     {
       "id": "qb6-a3-nh6",
@@ -220,9 +264,33 @@
         {
           "san": "Bb2",
           "note": "Protects d4 a second time. Bd3 comes next to challenge the f5-knight."
+        },
+        {
+          "san": "Bd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "g4",
+          "note": "Chases the knight that attacks d4."
+        },
+        {
+          "san": "Nfe7",
+          "note": "It retreats."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and protects against ...Nd4 tricks."
+        },
+        {
+          "san": "Ng6",
+          "note": "Black looks at f4 and h4."
+        },
+        {
+          "san": "h4",
+          "note": "Threatens h5 to push it back again."
         }
       ],
-      "plan": "Develop with Bd3, O-O and Nc3. If the knight lands on f5, Bxf5 or g4 can chase it; keep d4 protected."
+      "plan": "Your pawns drive Black's pieces back. Continue with h4–h5 and Bd3. Keep d4 protected, since it holds everything together."
     },
     {
       "id": "bd7",
@@ -289,9 +357,29 @@
         {
           "san": "Nc2",
           "note": "Protects d4 a second time and completes the plan."
+        },
+        {
+          "san": "f6",
+          "note": "Black attacks the chain."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe before the centre opens.",
+          "alts": [
+            "Bf4",
+            "Bd3"
+          ]
+        },
+        {
+          "san": "fxe5",
+          "note": "Black takes."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Recaptures with an active knight and prepares Bh5+."
         }
       ],
-      "plan": "Play Na3 and Nc2 to give d4 an extra defender, then castle. Black often trades on d4 and plays ...Nf5."
+      "plan": "The check on h5 is coming. Trade on d7 or keep the strong e5 knight. The c2 knight protects d4 and can go to e3."
     },
     {
       "id": "qb6-a3-nge7",
@@ -552,9 +640,28 @@
         {
           "san": "O-O",
           "note": "Castles. White is ahead in development and has more space."
+        },
+        {
+          "san": "Ne7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Nbd2",
+          "note": "Heads for f1 and g3 and supports c4.",
+          "alts": [
+            "Qe2"
+          ]
+        },
+        {
+          "san": "c5",
+          "note": "Black attacks d4."
+        },
+        {
+          "san": "Re1",
+          "note": "Supports e5 and clears f1."
         }
       ],
-      "plan": "Castle and play c4 or Nbd2 later. Black has used time to trade one bishop; White stays ahead in development and space."
+      "plan": "Break with c3–c4 to open the centre. Black's a6 knight is badly placed, and you have the space for an attack."
     },
     {
       "id": "nh6-bd3",
@@ -745,9 +852,28 @@
         {
           "san": "Qa4+",
           "note": "The check forks the king and the knight on a6. Black has to answer the check, and then White takes the knight. This is why Black usually plays ...Qd7 first."
+        },
+        {
+          "san": "Qd7",
+          "note": "Black blocks and offers the knight."
+        },
+        {
+          "san": "Qxa6",
+          "note": "Takes it. The queen can always return to e2."
+        },
+        {
+          "san": "c5",
+          "note": "Black tries to shut the queen in."
+        },
+        {
+          "san": "Qe2",
+          "note": "Comes home safely with an extra piece.",
+          "alts": [
+            "dxc5"
+          ]
         }
       ],
-      "plan": "Take the knight on a6. White is a piece up; develop with O-O and Nbd2 and keep it simple."
+      "plan": "You have won a piece. Castle, trade pieces and keep the centre closed until your development is finished."
     }
   ]
 }

@@ -10,7 +10,7 @@
     "Attacking",
     "Theory"
   ],
-  "popularity": 34,
+  "popularity": 42,
   "intro": 3,
   "summary": "2.Nf3 and 3.d4 against the Sicilian: open the position and attack, the way the main theory goes.",
   "plan": "Play Nf3 and d4, recapture on d4 with the knight, and develop with Nc3. Against most systems White plays Be3, f3, Qd2 and castles long, then storms the kingside with g4 and h4.",
@@ -533,9 +533,21 @@
         {
           "san": "Bg5",
           "note": "Develops with tempo on the queen and keeps the g-file pressure."
+        },
+        {
+          "san": "Be7",
+          "note": "Black challenges the bishop."
+        },
+        {
+          "san": "Qd2",
+          "note": "Protects the bishop and prepares long castling.",
+          "alts": [
+            "Nxc6",
+            "Nb3"
+          ]
         }
       ],
-      "plan": "Play Rg1, Be3 and Qd2 or Qe2, then O-O-O. Open the g-file with g5 when it works."
+      "plan": "Castle long and put pressure on d6. The g-file belongs to your rook. Black's king has no safe home."
     },
     {
       "id": "sveshnikov",
@@ -1354,9 +1366,40 @@
         {
           "san": "Be2",
           "note": "Develops and prepares castling."
+        },
+        {
+          "san": "cxd4",
+          "note": "Black trades."
+        },
+        {
+          "san": "cxd4",
+          "note": "Recaptures and opens the c3 square for the knight.",
+          "alts": [
+            "O-O"
+          ]
+        },
+        {
+          "san": "e6",
+          "note": "Black prepares to develop."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops with tempo on the queen.",
+          "alts": [
+            "Ne5",
+            "Be3"
+          ]
+        },
+        {
+          "san": "Qd8",
+          "note": "The queen goes home."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe with a clear lead in development."
         }
       ],
-      "plan": "Play d4, Bd3 or Be2 and O-O. White gets a big centre; Black's ...a6 does little in this structure."
+      "plan": "You have an isolated pawn with active pieces. Play Bg5 and Ne5 and use the c- and e-files."
     }
   ]
 }

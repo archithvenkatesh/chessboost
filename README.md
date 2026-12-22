@@ -2,7 +2,7 @@
 
 Learn chess openings by playing them. Every move comes with the idea behind it, common mistakes are explained and refuted on the board, and your own Chess.com games show exactly where you leave your preparation.
 
-**Status:** v0.9. 26 verified courses with every move explained, every named opening (about 3,900) in the Explorer with statistics from the Lichess database, database courses for any opening, and Stockfish in the browser. Accounts are coded (Supabase) and wait for a project (`docs/ACCOUNTS.md`); billing is not connected yet, so Pro is a local switch (`docs/ROADMAP.md`).
+**Status:** v0.9. Verified courses for White and Black with every move explained and grouped by side on Home, every named opening (about 3,900) in the Explorer with statistics from the Lichess database, database courses for any opening, and Stockfish in the browser. Accounts are coded (Supabase) and wait for a project (`docs/ACCOUNTS.md`); billing is not connected yet, so Pro is a local switch (`docs/ROADMAP.md`).
 
 ## Features
 

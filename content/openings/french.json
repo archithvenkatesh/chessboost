@@ -10,7 +10,7 @@
     "Solid",
     "Counter-attacking"
   ],
-  "popularity": 7,
+  "popularity": 8,
   "intro": 4,
   "summary": "A solid counter-punching defence built on ...e6, ...d5 and pressure on d4.",
   "plan": "Answer e4 with ...e6 and ...d5. When White gains space with e5, attack the base of the chain on d4 with ...c5, ...Nc6, ...Qb6 and a knight on f5.",
@@ -77,9 +77,25 @@
         {
           "san": "Na5",
           "note": "The knight aims at b3, a hole created by White's a3."
+        },
+        {
+          "san": "Be2",
+          "note": "White develops."
+        },
+        {
+          "san": "Bd7",
+          "note": "Protects the a5 knight's squares and prepares long castling."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Ne7",
+          "note": "Heads for f5 or g6 and keeps f6 free for the pawn."
         }
       ],
-      "plan": "The ...c4 chain locks White's queenside and the knight eyes b3. Play ...Bd7, ...Ne7 and ...Nc6, then break with ...f6 to attack the e5-pawn."
+      "plan": "The bind on b3 cramps White. Castle long if the kingside closes, and bring a knight to f5 through e7. The break ...f7–f6 challenges e5."
     },
     {
       "id": "winawer-7-nf3",
@@ -154,7 +170,7 @@
         },
         {
           "san": "c4",
-          "note": "Locks the queenside. Black’s pieces are safe on the light squares and White’s bishops have fewer targets."
+          "note": "Locks the queenside. Black's pieces are safe on the light squares and White's bishops have fewer targets."
         }
       ],
       "plan": "The centre is locked. Play ...f6 to attack the e5-pawn, castle long with ...O-O-O, and use the f-file."
@@ -224,16 +240,44 @@
         {
           "san": "Qa5+",
           "note": "Check, gaining time."
+        },
+        {
+          "san": "Bd2",
+          "note": "White blocks the check."
+        },
+        {
+          "san": "Bb4",
+          "note": "Adds pressure. Trades help, since Black has less space."
+        },
+        {
+          "san": "Bc3",
+          "note": "White supports b2."
+        },
+        {
+          "san": "b5",
+          "note": "Attacks the a4 knight.",
+          "alts": [
+            "Bd7",
+            "Bxc3+"
+          ]
+        },
+        {
+          "san": "a3",
+          "note": "White hits the bishop."
+        },
+        {
+          "san": "Bxc3+",
+          "note": "Trades with check so that the knight stays attacked."
         }
       ],
-      "plan": "After Bd2 the queen can stay on a5. Black presses d4 with the f5-knight, ...Bd7 and ...Rc8, and White's a4-knight is offside."
+      "plan": "The knight on a4 is attacked by the b5 pawn. After White recaptures on c3, play ...Bd7 and ...O-O and use the c-file."
     },
     {
       "id": "winawer-poisoned-pawn",
       "name": "Winawer: Poisoned Pawn",
       "chapter": "Sidelines",
       "free": true,
-      "idea": "Give the kingside pawns and destroy White’s centre.",
+      "idea": "Give the kingside pawns and destroy White's centre.",
       "moves": [
         {
           "san": "e4"
@@ -463,16 +507,36 @@
         {
           "san": "c6",
           "note": "Both sides have a solid centre. Black can aim for ...Qc7 and ...Rae8."
+        },
+        {
+          "san": "Qc2",
+          "note": "White eyes h7."
+        },
+        {
+          "san": "Qc7",
+          "note": "Mirrors the idea and leaves the d-file. The queen eyes h2.",
+          "alts": [
+            "h6",
+            "Qb8"
+          ]
+        },
+        {
+          "san": "Rfe1",
+          "note": "White takes the open file."
+        },
+        {
+          "san": "Rfe8",
+          "note": "Contests it at once."
         }
       ],
-      "plan": "Equal and symmetrical. Play ...Qc7 and ...Rfe8, bring the knight to g6 via f8, and trade into a comfortable endgame."
+      "plan": "The position is symmetrical. Trade rooks on the e-file or put a knight on e4. The pawn on c6 keeps your centre firm."
     },
     {
       "id": "kings-indian-attack",
-      "name": "King’s Indian Attack",
+      "name": "King's Indian Attack",
       "chapter": "Sidelines",
       "free": false,
-      "idea": "A reversed King’s Indian. Attack on the queenside.",
+      "idea": "A reversed King's Indian. Attack on the queenside.",
       "moves": [
         {
           "san": "e4"
@@ -774,7 +838,7 @@
         },
         {
           "san": "Bf5",
-          "note": "Trade off White’s best bishop."
+          "note": "Trade off White's best bishop."
         },
         {
           "san": "Bxf5"
@@ -889,9 +953,25 @@
         {
           "san": "Bxc5",
           "note": "Recapture with an active bishop."
+        },
+        {
+          "san": "Bd3",
+          "note": "White aims at h7."
+        },
+        {
+          "san": "Nge7",
+          "note": "Develops and guards g6."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Ng6",
+          "note": "Attacks e5 with a second knight and covers h7."
         }
       ],
-      "plan": "The e5-pawn is weak without d4 behind it. Play ...Nge7 and ...Ng6, then ...f6 or ...Qc7 to win it."
+      "plan": "Your g6 knight attacks e5, so White has to defend it. Castle and open the centre with ...f7–f6."
     },
     {
       "id": "advance-8-b3",
@@ -1156,9 +1236,25 @@
         {
           "san": "Qd8",
           "note": "Retreat to d8. With the c5-pawn still on the board, ...Qd6 runs into dxc5 tricks, so the queen goes home."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "cxd4",
+          "note": "Takes the pawn. White needs time to win it back."
+        },
+        {
+          "san": "Nb3",
+          "note": "White attacks it."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and lets the pawn go, because king safety matters more."
         }
       ],
-      "plan": "Take on d4 with ...cxd4 next, then play ...Nf6, ...Be7 and ...O-O. The position is close to the main Tarrasch line."
+      "plan": "White will regain d4 with a small initiative. Develop with ...Be7 and ...O-O, and trade pieces to use your extra centre pawn."
     },
     {
       "id": "tarrasch-5-dxc5",
@@ -1402,9 +1498,28 @@
         {
           "san": "Nc6",
           "note": "Develop: the c5-pawn will fall."
+        },
+        {
+          "san": "Bb5",
+          "note": "White wants to remove a guard of e5."
+        },
+        {
+          "san": "Bxc5",
+          "note": "Takes the pawn back with development."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe before the centre opens.",
+          "alts": [
+            "a6"
+          ]
         }
       ],
-      "plan": "Black has a good French. Play ...Nc6, ...Qc7 and ...Bxc5 or ...Nxc5, and push ...d4 to gain space."
+      "plan": "Play ...a6 and ...b5 or break with ...f6. White's e5 pawn needs constant support, and your c5 bishop is active."
     }
   ]
 }

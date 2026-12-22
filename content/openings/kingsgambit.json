@@ -1,6 +1,6 @@
 {
   "id": "kingsgambit",
-  "name": "King’s Gambit",
+  "name": "King's Gambit",
   "side": "w",
   "eco": "C30–C39",
   "group": "e4",
@@ -10,14 +10,14 @@
     "Gambit",
     "Aggressive"
   ],
-  "popularity": 19,
+  "popularity": 25,
   "intro": 3,
-  "summary": "The romantic’s weapon: give a pawn on move two, rip open the f-file and hunt the king. Sound enough for club play and great fun.",
-  "plan": "2.f4 offers a pawn to deflect Black’s e5 pawn so you can build the ideal e4 + d4 centre and open the f-file. Accept it and you get the initiative; decline it and you still get a fighting position. Knowing the key ideas (Nf3 to stop ...Qh4+, h4 against ...g5, Bxf4 to regain the pawn) matters more than memorizing deep lines.",
+  "summary": "The romantic's weapon: give a pawn on move two, rip open the f-file and hunt the king. Sound enough for club play and great fun.",
+  "plan": "2.f4 offers a pawn to deflect Black's e5 pawn so you can build the ideal e4 + d4 centre and open the f-file. Accept it and you get the initiative; decline it and you still get a fighting position. Knowing the key ideas (Nf3 to stop ...Qh4+, h4 against ...g5, Bxf4 to regain the pawn) matters more than memorizing deep lines.",
   "ideas": [
     "Nf3 early stops the annoying ..Qh4+.",
-    "h4 undermines Black’s ..g5 pawn chain.",
-    "Regain the f4 pawn with Bxf4 when it’s safe.",
+    "h4 undermines Black's ..g5 pawn chain.",
+    "Regain the f4 pawn with Bxf4 when it's safe.",
     "The open f-file and Bc4 make f7 a permanent target."
   ],
   "lines": [
@@ -26,8 +26,8 @@
       "name": "Kieseritzky: 3...g5 4.h4",
       "chapter": "Main lines",
       "free": true,
-      "idea": "You’re a pawn down but Black’s kingside is full of holes.",
-      "plan": "You’re a pawn down but Black’s kingside is full of holes. Finish with Nd2 (to challenge the e4 knight) and long castling, then target the g4 and h-pawns.",
+      "idea": "You're a pawn down but Black's kingside is full of holes.",
+      "plan": "You have active development for the material. Trade queens on e7 when it helps and castle long. The f-file is open.",
       "moves": [
         {
           "san": "e4",
@@ -38,7 +38,7 @@
         },
         {
           "san": "f4",
-          "note": "The King’s Gambit Offer a pawn to deflect e5 and open the f-file."
+          "note": "The King's Gambit Offer a pawn to deflect e5 and open the f-file."
         },
         {
           "san": "exf4",
@@ -54,7 +54,7 @@
         },
         {
           "san": "h4",
-          "note": "Hit the g5 pawn immediately to break up Black’s kingside chain."
+          "note": "Hit the g5 pawn immediately to break up Black's kingside chain."
         },
         {
           "san": "g4",
@@ -70,7 +70,7 @@
         },
         {
           "san": "d4",
-          "note": "Build the centre and open your bishop’s path to f4."
+          "note": "Build the centre and open your bishop's path to f4."
         },
         {
           "san": "d6"
@@ -100,6 +100,25 @@
         {
           "san": "Qe2",
           "note": "Meet the queen on the e-file; Nd2 comes next."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Nd2",
+          "note": "Challenges the e4 knight."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black retreats."
+        },
+        {
+          "san": "Bg5",
+          "note": "Pins the knight.",
+          "alts": [
+            "h5"
+          ]
         }
       ],
       "source": "mainline",
@@ -113,7 +132,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play Bxf4 (after Nh3 or Ne2), Nc3 and Bc4 or Bd3.",
-      "plan": "Play Bxf4 (after Nh3 or Ne2), Nc3 and Bc4 or Bd3. You get a big centre and a lead in development for the pawn; Black’s kingside pawns are overextended.",
+      "plan": "Take the f4 pawn back with Nxf4 or Bxf4. Play Qd2 and castle long. Your centre is broad and Black's king is loose.",
       "moves": [
         {
           "san": "e4"
@@ -150,7 +169,23 @@
         },
         {
           "san": "Ng1",
-          "note": "A surprising retreat. The knight returns via e2 or h3, and you’ll regain f4 with a big centre."
+          "note": "A surprising retreat. The knight returns via e2 or h3, and you'll regain f4 with a big centre."
+        },
+        {
+          "san": "Qf6",
+          "note": "Black protects f4 and attacks d4."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and prepares Nd5."
+        },
+        {
+          "san": "Ne7",
+          "note": "Black guards d5."
+        },
+        {
+          "san": "Nge2",
+          "note": "Attacks f4 a second time and protects d4."
         }
       ],
       "source": "mainline",
@@ -164,7 +199,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Castle, then win the f4 pawn with Bxf4 or play c4 and Nc3.",
-      "plan": "Castle, then win the f4 pawn with Bxf4 or play c4 and Nc3. Your pieces come out fast, and Black’s f4 pawn often falls.",
+      "plan": "Bring the knight to e4 or c4 and attack the f4 pawn. The queen can go to b3 to break the pin. Your centre pawns are mobile.",
       "moves": [
         {
           "san": "e4"
@@ -195,7 +230,7 @@
         },
         {
           "san": "Bb5+",
-          "note": "Check first to disrupt Black’s development."
+          "note": "Check first to disrupt Black's development."
         },
         {
           "san": "c6"
@@ -209,7 +244,39 @@
         },
         {
           "san": "d4",
-          "note": "Take the centre. Material is level and Black’s f4 pawn is a long-term target."
+          "note": "Take the centre. Material is level and Black's f4 pawn is a long-term target."
+        },
+        {
+          "san": "Bd6",
+          "note": "Black protects f4."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe.",
+          "alts": [
+            "c4",
+            "Nbd2"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Nbd2",
+          "note": "Heads for e4 or c4.",
+          "alts": [
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "san": "Bg4",
+          "note": "Black pins."
+        },
+        {
+          "san": "c3",
+          "note": "Makes d4 solid so that the queen is free to move."
         }
       ],
       "source": "mainline",
@@ -279,8 +346,8 @@
       "name": "Falkbeer: 3...e4",
       "chapter": "Sidelines",
       "free": false,
-      "idea": "You’re a pawn up (the d5 pawn).",
-      "plan": "You’re a pawn up (the d5 pawn). Trade off the active pieces, castle long and keep the extra pawn.",
+      "idea": "You're a pawn up (the d5 pawn).",
+      "plan": "You're a pawn up (the d5 pawn). Trade off the active pieces, castle long and keep the extra pawn.",
       "moves": [
         {
           "san": "e4"
@@ -325,7 +392,7 @@
         },
         {
           "san": "Qe2",
-          "note": "Pin the e4 knight against Black’s king."
+          "note": "Pin the e4 knight against Black's king."
         },
         {
           "san": "Bf5"
@@ -339,7 +406,7 @@
         },
         {
           "san": "Be3",
-          "note": "Challenge Black’s strongest piece and unpin your king."
+          "note": "Challenge Black's strongest piece and unpin your king."
         }
       ],
       "source": "mainline",
@@ -390,9 +457,21 @@
         {
           "san": "Qe2",
           "note": "Support e5."
+        },
+        {
+          "san": "d5",
+          "note": "Black closes the centre."
+        },
+        {
+          "san": "c4",
+          "note": "Attacks d5 before Black has developed.",
+          "alts": [
+            "Nc3",
+            "Qf2"
+          ]
         }
       ],
-      "plan": "Play Qe2 and Bxf4, or Be2 and O-O. The h5-knight is offside.",
+      "plan": "Break up Black's centre with cxd5 and develop with Nc3 and Bxf4. The h5 knight is far from the action.",
       "reviewed": {
         "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
       }

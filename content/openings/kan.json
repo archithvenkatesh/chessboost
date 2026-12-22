@@ -10,10 +10,10 @@
     "Flexible",
     "Counterattacking"
   ],
-  "popularity": 23,
+  "popularity": 31,
   "intro": 8,
   "summary": "A low-theory, flexible Sicilian: ...e6 and ...a6 keep your pieces fluid, then the Hedgehog squeeze or quick queenside play.",
-  "plan": "In the Kan you delay committing your pieces. ...e6 and ...a6 control key squares (d5, b5) and let you decide later between ...Qc7, ...Nf6, ...Bc5 and the Hedgehog setup with ...b6 and ...Bb7. It’s a Sicilian you can learn quickly but play for life.",
+  "plan": "In the Kan you delay committing your pieces. ...e6 and ...a6 control key squares (d5, b5) and let you decide later between ...Qc7, ...Nf6, ...Bc5 and the Hedgehog setup with ...b6 and ...Bb7. It's a Sicilian you can learn quickly but play for life.",
   "ideas": [
     "..e6 + ..a6 control d5 and b5 and keep options open.",
     "..Qc7 eyes c3, e5 and h2.",
@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Nc6, ...Bd7 and ...b5 or ...e5.",
-      "plan": "Play ...Nc6, ...Bd7 and ...b5 or ...e5. The g7 bishop makes White’s d4 and e5 squares hard to use.",
+      "plan": "Play ...Nc6, ...Bd7 and ...b5 or ...e5. The g7 bishop makes White's d4 and e5 squares hard to use.",
       "moves": [
         {
           "san": "e4",
@@ -189,7 +189,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Nc6, ...b5 and ...Bb7.",
-      "plan": "Play ...Nc6, ...b5 and ...Bb7. Your king castles short when White’s attack is contained.",
+      "plan": "Play ...Bb7 and ...Nb4 to press on e4 and d3. The position is solid, and ...d5 is a possible break later.",
       "moves": [
         {
           "san": "e4"
@@ -250,6 +250,33 @@
         {
           "san": "d6",
           "note": "Control e5."
+        },
+        {
+          "san": "a4",
+          "note": "White stops ...b5."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and eyes b4, a square a4 has weakened."
+        },
+        {
+          "san": "Qf3",
+          "note": "White prepares an attack."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe.",
+          "alts": [
+            "Nb4"
+          ]
+        },
+        {
+          "san": "Be3",
+          "note": "White eyes b6."
+        },
+        {
+          "san": "b6",
+          "note": "Covers c5 and prepares ...Bb7."
         }
       ],
       "source": "mainline"
@@ -318,9 +345,33 @@
         {
           "san": "Bg7",
           "note": "The bishop takes the long diagonal."
+        },
+        {
+          "san": "Be3",
+          "note": "White develops."
+        },
+        {
+          "san": "b6",
+          "note": "Prepares ...Bb7 and guards c5.",
+          "alts": [
+            "Nbd7",
+            "O-O"
+          ]
+        },
+        {
+          "san": "Rc1",
+          "note": "White supports c4."
+        },
+        {
+          "san": "Bb7",
+          "note": "Attacks e4 and completes the Hedgehog.",
+          "alts": [
+            "O-O",
+            "Nbd7"
+          ]
         }
       ],
-      "plan": "Black plays ...Nc6 and ...O-O, then ...b6 and ...Bb7. The g7-bishop hits d4."
+      "plan": "This is a Hedgehog. Castle, play ...Nbd7 and ...Rac8 and wait for ...b5 or ...d5. Your bishops look at e4 and d4."
     },
     {
       "id": "alapin-2-c3",
@@ -328,7 +379,7 @@
       "chapter": "Anti-Sicilians",
       "free": true,
       "idea": "Castle, play ...cxd4 at the right moment to give White an isolated pawn, and develop with ...Bg4 or ...Be6.",
-      "plan": "Castle, play ...cxd4 at the right moment to give White an isolated pawn, and develop with ...Bg4 or ...Be6.",
+      "plan": "You have an isolated pawn but active pieces. Put a rook on e8, a bishop on g4, and use the e4 square.",
       "moves": [
         {
           "san": "e4"
@@ -377,6 +428,22 @@
         {
           "san": "Be7",
           "note": "Calm development; equal and comfortable."
+        },
+        {
+          "san": "dxc5",
+          "note": "White isolates the d-pawn."
+        },
+        {
+          "san": "Bxc5",
+          "note": "Recaptures and points at f2."
+        },
+        {
+          "san": "Nbd2",
+          "note": "White heads for b3."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe with active development."
         }
       ],
       "source": "mainline"
@@ -476,9 +543,37 @@
         {
           "san": "e6",
           "note": "Solid."
+        },
+        {
+          "san": "Be2",
+          "note": "White develops."
+        },
+        {
+          "san": "Nc6",
+          "note": "Presses on d4.",
+          "alts": [
+            "Be7",
+            "cxd4"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "cxd4",
+          "note": "Fixes an isolated pawn before White can play dxc5."
+        },
+        {
+          "san": "cxd4",
+          "note": "White recaptures."
+        },
+        {
+          "san": "Be7",
+          "note": "Prepares to castle."
         }
       ],
-      "plan": "Black is equal. Play ...Nc6, ...Be7 and ...O-O, and press d4."
+      "plan": "White has an isolated pawn on d4. Castle, block d5 and develop with ...b6 and ...Bb7."
     },
     {
       "id": "kan-3-nc3",
@@ -519,9 +614,23 @@
         },
         {
           "san": "Qc7"
+        },
+        {
+          "san": "Bd3",
+          "note": "White develops."
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Bc5"
         }
       ],
-      "plan": "This is the Kan with Nc3: ...Nf6, ...Bc5 or ...b5."
+      "plan": "This is the main Kan with Nc3. After Nb3 the bishop goes back to e7. Then play ...d6 and ...b5."
     },
     {
       "id": "kan-3-d3",

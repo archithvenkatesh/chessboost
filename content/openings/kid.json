@@ -1,6 +1,6 @@
 {
   "id": "kid",
-  "name": "King’s Indian Defence",
+  "name": "King's Indian Defence",
   "side": "b",
   "eco": "E60–E99",
   "group": "vs-d4",
@@ -10,10 +10,10 @@
     "Aggressive",
     "Counter-attacking"
   ],
-  "popularity": 10,
+  "popularity": 11,
   "intro": 8,
   "summary": "Let White build a centre, then attack it and the kingside.",
-  "plan": "Fianchetto, castle, and hit the centre with ...e5. When White closes the centre with d5, the ...f5–f4–g5 pawn storm is Black’s main plan.",
+  "plan": "Fianchetto, castle, and hit the centre with ...e5. When White closes the centre with d5, the ...f5–f4–g5 pawn storm is Black's main plan.",
   "ideas": [
     "Let White build a big centre, then strike it with ..e5.",
     "When White closes the centre with d5, storm the kingside with ..f5, ..f4 and ..g5.",
@@ -384,9 +384,29 @@
         {
           "san": "Nd7",
           "note": "Brings another piece towards f6 and e5. White's king is on the queenside, so Black also considers ...a6 and ...b5."
+        },
+        {
+          "san": "Bd3",
+          "note": "White protects e4."
+        },
+        {
+          "san": "Nc5",
+          "note": "Attacks the bishop and e4.",
+          "alts": [
+            "Qe7",
+            "fxe4"
+          ]
+        },
+        {
+          "san": "Bc2",
+          "note": "White keeps the bishop."
+        },
+        {
+          "san": "a6",
+          "note": "Prepares ...b5 against White's castled king."
         }
       ],
-      "plan": "Black's f5 break is under way. Play ...a6 and ...Ndf6, or ...f4 to gain kingside space, and keep the e5-pawn strong."
+      "plan": "Your c5 knight is well placed, so protect it with ...a5. Trade on e4 and use the f-file and f4 square."
     },
     {
       "id": "four-pawns-attack",
@@ -533,9 +553,25 @@
         {
           "san": "Qb6",
           "note": "Pressure on d4 and b2."
+        },
+        {
+          "san": "c5",
+          "note": "White opens the centre."
+        },
+        {
+          "san": "dxc5",
+          "note": "Takes and keeps the d-file open."
+        },
+        {
+          "san": "dxe5",
+          "note": "White takes."
+        },
+        {
+          "san": "Ne8",
+          "note": "Steps back so that both the d7 knight and the g7 bishop attack e5."
         }
       ],
-      "plan": "The queen presses d4 and b2. Take with ...exd4 and play ...Re8 to press e4, then ...Nc5 when the knight has a target."
+      "plan": "Attack e5 with ...Nxe5 or ...Qc7. The knight returns through c7 to e6. White's c4 and e4 pawns have left holes on d4 and d3."
     },
     {
       "id": "against-the-london",
@@ -744,7 +780,7 @@
       "chapter": "Sidelines",
       "free": false,
       "idea": "Play ...Nbd7, ...Qb6 or ...a6 and ...b5.",
-      "plan": "Play ...Nbd7, ...Qb6 or ...a6 and ...b5. Your pieces are active and White’s king isn’t safe yet.",
+      "plan": "Play ...Nbd7, ...Qb6 or ...a6 and ...b5. Your pieces are active and White's king isn't safe yet.",
       "moves": [
         {
           "san": "d4"

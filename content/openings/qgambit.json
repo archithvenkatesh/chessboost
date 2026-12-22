@@ -1,6 +1,6 @@
 {
   "id": "qgambit",
-  "name": "Queen’s Gambit",
+  "name": "Queen's Gambit",
   "side": "w",
   "eco": "D06–D69",
   "group": "d4",
@@ -10,7 +10,7 @@
     "Classical",
     "Positional"
   ],
-  "popularity": 6,
+  "popularity": 7,
   "intro": 3,
   "summary": "The classical 1.d4: fight for the centre with c4 and learn the minority attack.",
   "plan": "Challenge d5 with c4, develop with Nc3, Bg5, e3 and Nf3, and use the c-file. In the exchange structure, the b4–b5 minority attack creates a weakness on c6.",
@@ -394,9 +394,25 @@
         {
           "san": "O-O",
           "note": "Castle. White's centre holds and Black's queen is exposed."
+        },
+        {
+          "san": "exd4",
+          "note": "Black opens the centre."
+        },
+        {
+          "san": "Nb3",
+          "note": "Attacks the queen before recapturing."
+        },
+        {
+          "san": "Qc7",
+          "note": "The queen retreats."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Takes back with a knight that controls f5 and e6."
         }
       ],
-      "plan": "Black's queen is exposed on a5. Castle, play a3 or Nb3 to kick it, and keep the e3–d4 centre."
+      "plan": "You have more space and good central control. Use the c-file and e-file and press on the isolated d5 pawn once Black opens the centre."
     },
     {
       "id": "exchange-minority-attack",
@@ -497,7 +513,7 @@
     },
     {
       "id": "queens-gambit-accepted",
-      "name": "Queen’s Gambit Accepted",
+      "name": "Queen's Gambit Accepted",
       "chapter": "Sidelines",
       "free": true,
       "idea": "Win back the pawn with Bxc4 and use the free development.",
@@ -561,9 +577,43 @@
         {
           "san": "Rd1",
           "note": "Pressure along the d-file, aiming for d4–d5."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black blocks the d-file."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and prepares e4.",
+          "alts": [
+            "e4",
+            "a4"
+          ]
+        },
+        {
+          "san": "Bd6",
+          "note": "Black develops."
+        },
+        {
+          "san": "e4",
+          "note": "Takes space and threatens e5.",
+          "alts": [
+            "dxc5"
+          ]
+        },
+        {
+          "san": "cxd4",
+          "note": "Black opens the centre."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Recaptures and puts pressure on e6 and b5.",
+          "alts": [
+            "Rxd4"
+          ]
         }
       ],
-      "plan": "Play dxc5 or d4–d5 to open the centre while Black's king is in the middle, and bring the knight to c3 with Nc3. The rook on d1 backs it up."
+      "plan": "Watch the b7 and d6 bishops, which look at your king. Play f2–f3 or Bg5 and use the d-file. The knight on d4 eyes e6."
     },
     {
       "id": "qga-holding-the-pawn-with-b5",
@@ -681,9 +731,40 @@
         {
           "san": "Qe2",
           "note": "White plans e4, with a central advantage."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "e4",
+          "note": "Gains the centre with tempo on the bishop."
+        },
+        {
+          "san": "Bg6",
+          "note": "It steps back."
+        },
+        {
+          "san": "Bd3",
+          "note": "Protects e4 and gets ready to push it.",
+          "alts": [
+            "e5"
+          ]
+        },
+        {
+          "san": "Re8",
+          "note": "Black hints at ...e5."
+        },
+        {
+          "san": "Bf4",
+          "note": "Stops ...e5 and develops the last minor piece.",
+          "alts": [
+            "e5",
+            "Rd1"
+          ]
         }
       ],
-      "plan": "Play e3–e4 to gain space and kick the f5-bishop, with Rd1 and Bd3 to back it up."
+      "plan": "Keep the space. Prepare e4–e5 to chase the f6 knight, and use the open lines for your rooks on d1 and e1."
     },
     {
       "id": "albin-countergambit",
@@ -766,7 +847,7 @@
     },
     {
       "id": "qgd-capablancas-freeing-line",
-      "name": "QGD: Capablanca’s freeing line",
+      "name": "QGD: Capablanca's freeing line",
       "chapter": "Sidelines",
       "free": false,
       "idea": "Black frees the game with ...dxc4 and ...Nd5. Keep a small edge.",
@@ -957,9 +1038,44 @@
         {
           "san": "Rxb1",
           "note": "White is a pawn up in a calm endgame."
+        },
+        {
+          "san": "Ngf6",
+          "note": "Black attacks d5."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops. The d5 pawn has done its job.",
+          "alts": [
+            "f4",
+            "Bd2"
+          ]
+        },
+        {
+          "san": "Nxd5",
+          "note": "Black takes it back."
+        },
+        {
+          "san": "e4",
+          "note": "Builds a broad centre with tempo.",
+          "alts": [
+            "g3"
+          ]
+        },
+        {
+          "san": "N5b6",
+          "note": "The knight retreats."
+        },
+        {
+          "san": "Bd3",
+          "note": "Develops and supports e4.",
+          "alts": [
+            "Be3",
+            "Bd2"
+          ]
         }
       ],
-      "plan": "Keep the extra centre pawn with e4, develop with Nf3 and Bd3, and use the two bishops in the endgame."
+      "plan": "You are a pawn up with a full centre. Castle, put rooks on c1 and e1 and avoid tricks on the c-file. The endgame is yours."
     },
     {
       "id": "tarrasch-defence",
@@ -1225,9 +1341,29 @@
         {
           "san": "e3",
           "note": "Solid development. This is the main line by another move order."
+        },
+        {
+          "san": "h6",
+          "note": "Black asks the bishop."
+        },
+        {
+          "san": "Bh4"
+        },
+        {
+          "san": "b6"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nxd5",
+          "note": "Black trades pieces."
+        },
+        {
+          "san": "Bxe7"
         }
       ],
-      "plan": "The same plans as in the main QGD: e3, Bd3 or Be2, castle, and a minority attack or e4 later."
+      "plan": "You reach the Tartakower structure. After Black recaptures, trade on d5 and press on the hanging pawns with Rc1."
     },
     {
       "id": "slav-4-g6",
@@ -1280,9 +1416,45 @@
         {
           "san": "O-O",
           "note": "White castles. White has a small, safe edge."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black develops."
+        },
+        {
+          "san": "cxd5",
+          "note": "Fixes the centre and opens the c-file.",
+          "alts": [
+            "a4",
+            "h3"
+          ]
+        },
+        {
+          "san": "cxd5",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "h3",
+          "note": "Takes g4 away from Black's pieces.",
+          "alts": [
+            "Qb3",
+            "a4"
+          ]
+        },
+        {
+          "san": "a6",
+          "note": "Black prepares ...b5."
+        },
+        {
+          "san": "a4",
+          "note": "Stops it.",
+          "alts": [
+            "Qb3",
+            "Bd2"
+          ]
         }
       ],
-      "plan": "White has the more active pieces. Expand with b4 or prepare e4 with Qb3 and Rd1."
+      "plan": "The Exchange structure suits you, because Black's bishop on g7 bites on d4. Play Bd2, Qb3 and use the c-file."
     },
     {
       "id": "slav-5-bg4",
@@ -1333,9 +1505,32 @@
         {
           "san": "f3",
           "note": "Takes e4 and g4 from Black and prepares e4 for a big centre."
+        },
+        {
+          "san": "Nd5",
+          "note": "Black blocks the e-pawn for a moment."
+        },
+        {
+          "san": "Nxc4",
+          "note": "Takes the pawn back.",
+          "alts": [
+            "e4"
+          ]
+        },
+        {
+          "san": "Nb4",
+          "note": "Black eyes c2."
+        },
+        {
+          "san": "e4",
+          "note": "Takes the whole centre. The queen on d1 covers c2.",
+          "alts": [
+            "Be3",
+            "Qb3"
+          ]
         }
       ],
-      "plan": "White builds a big centre with f3 and e4 and regains the c4-pawn with the knight."
+      "plan": "The centre is yours. Develop with Be3 and castle. The bishop on h5 is far from the queenside, so play there with a4–a5."
     },
     {
       "id": "slav-3-dxc4",
@@ -1390,9 +1585,43 @@
         {
           "san": "b3",
           "note": "Strikes at the c4-pawn, the base of Black's pawn chain."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "bxc4",
+          "note": "Wins the pawn back.",
+          "alts": [
+            "Bd2"
+          ]
+        },
+        {
+          "san": "bxc4",
+          "note": "Black trades."
+        },
+        {
+          "san": "Bxc4",
+          "note": "Develops while recapturing.",
+          "alts": [
+            "Ne5"
+          ]
+        },
+        {
+          "san": "Bd6",
+          "note": "Black prepares to castle."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe with more centre pawns.",
+          "alts": [
+            "Ba3",
+            "Nbd2"
+          ]
         }
       ],
-      "plan": "White regains the pawn with b3 and Bxc4 or axb5, with a lead in development."
+      "plan": "You have a central majority and quick development. Put a knight on c3 or d2 and prepare e3–e4."
     },
     {
       "id": "qga-3-c5",
@@ -1650,9 +1879,41 @@
         },
         {
           "san": "Bd3"
+        },
+        {
+          "san": "e5",
+          "note": "Black frees the position."
+        },
+        {
+          "san": "cxd5",
+          "note": "Opens the c-file before Black can close it."
+        },
+        {
+          "san": "cxd5",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "dxe5",
+          "note": "Leaves Black with an isolated pawn."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Black takes."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Trades an active knight."
+        },
+        {
+          "san": "Bxe5",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe. The h2 pawn is protected."
         }
       ],
-      "plan": "The same as the Semi-Slav main line: castle, and after ...dxc4 and ...b5, play e4 or a4."
+      "plan": "Black has an isolated pawn on d5. Block it with a knight on d4 by way of e2, and develop with b2–b3 and Bb2."
     },
     {
       "id": "semi-slav-6-b6",
@@ -2098,9 +2359,45 @@
         },
         {
           "san": "e3"
+        },
+        {
+          "san": "Be7",
+          "note": "Black develops quietly."
+        },
+        {
+          "san": "Bd3",
+          "note": "Aims at h7 and supports e4.",
+          "alts": [
+            "Be2",
+            "Qc2"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe.",
+          "alts": [
+            "b3",
+            "Qc2"
+          ]
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black prepares ...c5 or ...e5."
+        },
+        {
+          "san": "b3",
+          "note": "Protects c4 and prepares Bb2.",
+          "alts": [
+            "Qc2",
+            "a4"
+          ]
         }
       ],
-      "plan": "This is the Semi-Slav. Play Qc2 and Bd3, castle, and break with e3–e4."
+      "plan": "Prepare e3–e4 with Qc2 or Re1. The bishop goes to b2 and the rooks to the centre files."
     },
     {
       "id": "marshall-defence-2-nf6",
@@ -2139,9 +2436,29 @@
         {
           "san": "Nc3",
           "note": "Develop. White has a big centre."
+        },
+        {
+          "san": "e6",
+          "note": "Black stops d5."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and supports d4.",
+          "alts": [
+            "Be3",
+            "Be2"
+          ]
+        },
+        {
+          "san": "Be7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Be2",
+          "note": "Prepares to castle behind a full centre."
         }
       ],
-      "plan": "White has the classic big centre. Develop with Nf3, Be2 and O-O, and push d5 if Black's pieces stay passive."
+      "plan": "Your centre gives you space. Castle, develop with Be3 and Qd2, and push d4–d5 when it is prepared."
     },
     {
       "id": "keres-3-bb4",
@@ -2186,9 +2503,40 @@
         {
           "san": "e3",
           "note": "Solid."
+        },
+        {
+          "san": "Bf5",
+          "note": "Black takes the good diagonal."
+        },
+        {
+          "san": "a3",
+          "note": "Asks the bishop to decide.",
+          "alts": [
+            "h3",
+            "Qb3"
+          ]
+        },
+        {
+          "san": "Bxc3+",
+          "note": "Black trades."
+        },
+        {
+          "san": "bxc3",
+          "note": "Supports the centre and prepares c4."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Ne2",
+          "note": "Heads for g3 and keeps the f-pawn free.",
+          "alts": [
+            "h4"
+          ]
         }
       ],
-      "plan": "The structure is a Carlsbad with your bishop on f4. Play Nge2 or Nf3, Bd3 and O-O, and the minority attack with a3 and b4."
+      "plan": "You have the bishop pair. Push f2–f3 and e3–e4 or play c3–c4 to open lines for the bishops."
     },
     {
       "id": "symmetrical-2-c5",
@@ -2234,9 +2582,33 @@
         {
           "san": "Nxd4",
           "note": "Recapture. White is ahead in development."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Nb3",
+          "note": "Gains time on the queen.",
+          "alts": [
+            "Qd3",
+            "a3"
+          ]
+        },
+        {
+          "san": "Qh5",
+          "note": "The queen looks for safety."
+        },
+        {
+          "san": "e4",
+          "note": "Takes the centre and offers a queen trade that suits your better development.",
+          "alts": [
+            "g3",
+            "Bd2"
+          ]
         }
       ],
-      "plan": "White leads in development. Play e4 or g3 with Bg2, and use the open centre while Black's queen is out early."
+      "plan": "Trade queens if Black offers: your lead in development and queenside pressure remain. Play f2–f3 and Be3 with an easy game."
     },
     {
       "id": "qga-6-nc6",

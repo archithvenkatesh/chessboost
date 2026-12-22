@@ -10,15 +10,15 @@
     "Solid",
     "Classical"
   ],
-  "popularity": 20,
+  "popularity": 26,
   "intro": 7,
   "summary": "Natural development, a lasting pin, and a few well-known tricks that win material. The easiest 1.e4 e5 system to learn.",
-  "plan": "After 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 you develop simply and look for Bg5 pins and the d4 break. It’s low-theory, but it has teeth, the Tarrasch trap still catches players today.",
+  "plan": "After 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 you develop simply and look for Bg5 pins and the d4 break. It's low-theory, but it has teeth, the Tarrasch trap still catches players today.",
   "ideas": [
     "Develop both knights before committing the bishops.",
     "Bb5 pressures c6, the defender of e5.",
-    "Bg5 pins Black’s f6 knight to the queen.",
-    "The d4 break opens the centre once you’re castled."
+    "Bg5 pins Black's f6 knight to the queen.",
+    "The d4 break opens the centre once you're castled."
   ],
   "lines": [
     {
@@ -61,7 +61,7 @@
         },
         {
           "san": "O-O",
-          "note": "Castle, the pin on c3 isn’t dangerous yet."
+          "note": "Castle, the pin on c3 isn't dangerous yet."
         },
         {
           "san": "O-O"
@@ -75,7 +75,7 @@
         },
         {
           "san": "Bg5",
-          "note": "The classic pin: Black’s f6 knight is stuck in front of the queen."
+          "note": "The classic pin: Black's f6 knight is stuck in front of the queen."
         },
         {
           "san": "Bxc3",
@@ -99,14 +99,14 @@
         },
         {
           "san": "d4",
-          "note": "Strike in the centre now that Black’s knight has left c6."
+          "note": "Strike in the centre now that Black's knight has left c6."
         },
         {
           "san": "Ne6"
         },
         {
           "san": "Bc1",
-          "note": "Retreat, but keep the bishop pair, it’ll be strong once the position opens."
+          "note": "Retreat, but keep the bishop pair, it'll be strong once the position opens."
         }
       ],
       "source": "mainline"
@@ -117,7 +117,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Your pieces are better coordinated.",
-      "plan": "Your pieces are better coordinated. Typical plans: Bg5 or Be3, Qd2 and Rad1, keeping the centre under control.",
+      "plan": "You have a steady position with more space. Prepare a4 to stop ...b5 and take on e5 when Black has to recapture with the pawn.",
       "moves": [
         {
           "san": "e4"
@@ -182,6 +182,26 @@
         {
           "san": "Re1",
           "note": "Calm, harmonious development; you have more space."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "b3",
+          "note": "Prepares to fianchetto the last bishop.",
+          "alts": [
+            "a4",
+            "Qd3"
+          ]
+        },
+        {
+          "san": "Re8",
+          "note": "Black supports e5."
+        },
+        {
+          "san": "Bb2",
+          "note": "Presses on e5 along the long diagonal."
         }
       ],
       "source": "mainline"
@@ -192,7 +212,7 @@
       "chapter": "Sidelines",
       "free": true,
       "idea": "You have more space and the half-open d-file.",
-      "plan": "You have more space and the half-open d-file. Avoid trades so Black stays cramped; Bf4, Qd2 and Rad1 build up nicely.",
+      "plan": "You have more space. Play Qd2 and Rad1, then prepare e4–e5 or Nd5. Black's position is solid but cramped.",
       "moves": [
         {
           "san": "e4"
@@ -252,6 +272,30 @@
         {
           "san": "Bf1",
           "note": "A typical Spanish retreat: the bishop guards your king and you keep the space advantage."
+        },
+        {
+          "san": "Re8",
+          "note": "Black presses on e4."
+        },
+        {
+          "san": "h3",
+          "note": "Takes g4 from Black's pieces.",
+          "alts": [
+            "Nb3",
+            "Bf4"
+          ]
+        },
+        {
+          "san": "Bf8",
+          "note": "Black uncovers the rook."
+        },
+        {
+          "san": "Bf4",
+          "note": "Develops and watches e5 and d6.",
+          "alts": [
+            "Nb3",
+            "a4"
+          ]
         }
       ],
       "source": "mainline"
@@ -312,9 +356,20 @@
         {
           "san": "f4",
           "note": "Win back the piece with interest."
+        },
+        {
+          "san": "Neg4",
+          "note": "Black saves the knight."
+        },
+        {
+          "san": "e5",
+          "note": "Attacks the bishop and the f6 knight at the same time.",
+          "alts": [
+            "h3"
+          ]
         }
       ],
-      "plan": "White has the centre. Play f4 and e5 to push Black back, or Bd3 and Re1."
+      "plan": "Your pawns chase Black's pieces. After the d6 bishop moves, attack the g4 knight with h2–h3 or Be2."
     },
     {
       "id": "four-knights-4-a6",
@@ -490,9 +545,39 @@
         {
           "san": "Bd3",
           "note": "Develop."
+        },
+        {
+          "san": "d6",
+          "note": "Black guards e5."
+        },
+        {
+          "san": "O-O",
+          "note": "King safe.",
+          "alts": [
+            "a4"
+          ]
+        },
+        {
+          "san": "Qh4",
+          "note": "Black attacks h2."
+        },
+        {
+          "san": "f4",
+          "note": "Blocks the attack and chases the bishop.",
+          "alts": [
+            "g3"
+          ]
+        },
+        {
+          "san": "Bd4+",
+          "note": "Black saves it with check."
+        },
+        {
+          "san": "Kh1",
+          "note": "The king is safe in the corner, and your centre is ready to roll."
         }
       ],
-      "plan": "White has the centre and the bishop pair. Castle and play f4."
+      "plan": "Your king is safe on h1 and the f-pawn gains time. Play Ne2 to attack d4 and prepare f4–f5."
     },
     {
       "id": "the-tarrasch-trap-7-o-o",
@@ -568,7 +653,7 @@
         },
         {
           "san": "Nxe5",
-          "note": "Win the e5 pawn, Black’s best try is to grab e4 back."
+          "note": "Win the e5 pawn, Black's best try is to grab e4 back."
         },
         {
           "san": "Bxe4"

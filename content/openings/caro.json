@@ -13,11 +13,11 @@
   "popularity": 3,
   "intro": 6,
   "summary": "Solid, reliable and full of ideas. Get the c8-bishop out before ...e6.",
-  "plan": "Support ...d5 with ...c6, develop the light-squared bishop to f5 or g4 before playing ...e6, then challenge White’s centre with ...c5 or ...e5.",
+  "plan": "Support ...d5 with ...c6, develop the light-squared bishop to f5 or g4 before playing ...e6, then challenge White's centre with ...c5 or ...e5.",
   "ideas": [
     "Support ..d5 with ..c6 and keep a sound pawn structure.",
     "Develop the c8-bishop before ..e6 locks it in.",
-    "Hit White’s centre with ..c5, or with ..e5 when it is safe."
+    "Hit White's centre with ..c5, or with ..e5 when it is safe."
   ],
   "lines": [
     {
@@ -106,9 +106,22 @@
         {
           "san": "Nge7",
           "note": "The knight heads for c8–b6 or f5, attacking d4 again."
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Ng6"
+        },
+        {
+          "san": "Be3",
+          "note": "White protects d4."
+        },
+        {
+          "san": "Be7"
         }
       ],
-      "plan": "Black's knights eye d4. Play ...Ng6 and ...Be7 and castle, then put the queen on b6 with ...Qb6 and a rook on c8."
+      "plan": "Castle and use the c-file with ...Rc8. The knights press on d4 and e5. The break ...f7–f6 opens White's centre later."
     },
     {
       "id": "classical-4-bf5",
@@ -235,9 +248,38 @@
         },
         {
           "san": "Bf5"
+        },
+        {
+          "san": "Ng3",
+          "note": "White attacks the bishop."
+        },
+        {
+          "san": "Bg6"
+        },
+        {
+          "san": "Nf3",
+          "note": "White develops."
+        },
+        {
+          "san": "Nd7"
+        },
+        {
+          "san": "h4",
+          "note": "White threatens to trap the bishop."
+        },
+        {
+          "san": "h6",
+          "note": "Gives the bishop a safe square on h7."
+        },
+        {
+          "san": "h5",
+          "note": "White gains more space."
+        },
+        {
+          "san": "Bh7"
         }
       ],
-      "plan": "This is the Classical position. Expect Ng3 next: retreat with ...Bg6 and develop with ...Nd7, ...e6 and ...Ngf6."
+      "plan": "This is the Classical main line. Continue with ...Ngf6, ...e6 and castle long or short. White has space, and your position has no weaknesses."
     },
     {
       "id": "advance-tal-variation-4-h4",
@@ -245,7 +287,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Nb6 to hit the c4 bishop, ...Nf5 to blockade, and castle long or keep the king in the centre.",
-      "plan": "Play ...Nb6 to hit the c4 bishop, ...Nf5 to blockade, and castle long or keep the king in the centre. White’s h4 and e5 pawns are long-term targets.",
+      "plan": "The pawn on d4 is weak and the d5 square is yours. Bring a knight to b6 or d5 and castle long. The b2 pawn is a target too.",
       "moves": [
         {
           "san": "e4"
@@ -293,7 +335,7 @@
         },
         {
           "san": "dxc4",
-          "note": "Take while White’s pieces are tangled."
+          "note": "Take while White's pieces are tangled."
         },
         {
           "san": "Ng3",
@@ -308,7 +350,19 @@
         },
         {
           "san": "Nd7",
-          "note": "Develop and prepare ...Nb6 or ...Nf5. Your structure is solid and h4 has weakened White’s kingside."
+          "note": "Develop and prepare ...Nb6 or ...Nf5. Your structure is solid and h4 has weakened White's kingside."
+        },
+        {
+          "san": "Bg5",
+          "note": "White pins down Black's kingside."
+        },
+        {
+          "san": "Qb6",
+          "note": "Attacks b2 and d4 and leaves the pin.",
+          "alts": [
+            "Nb6",
+            "f6"
+          ]
         }
       ],
       "source": "mainline"
@@ -351,8 +405,7 @@
           "san": "Bg6"
         },
         {
-          "san": "Nf3",
-          "note": "White develops instead of pushing h4."
+          "san": "Nf3"
         },
         {
           "san": "Nd7",
@@ -545,9 +598,40 @@
         {
           "san": "Nbc6",
           "note": "Both knights press e5 and d4."
+        },
+        {
+          "san": "Bb5",
+          "note": "White pins the knight."
+        },
+        {
+          "san": "a6",
+          "note": "Asks the bishop to decide.",
+          "alts": [
+            "Bg6"
+          ]
+        },
+        {
+          "san": "Bxc6+",
+          "note": "White takes."
+        },
+        {
+          "san": "bxc6",
+          "note": "Strengthens d5 and opens the b-file."
+        },
+        {
+          "san": "c4",
+          "note": "White attacks d5."
+        },
+        {
+          "san": "Qd7",
+          "note": "Supports c6 and clears the back rank for a rook.",
+          "alts": [
+            "c5",
+            "Rc8"
+          ]
         }
       ],
-      "plan": "Black presses e5 and d4. Play ...Ng6, ...Be7 and ...O-O, and ...Qb6 if the b2-pawn is loose."
+      "plan": "You have the bishop pair and a solid centre. Trade on c4 at a good moment and use d5. Develop with ...c5 or ...Be7."
     },
     {
       "id": "advance-7-be3",
@@ -613,9 +697,37 @@
         {
           "san": "Ne7",
           "note": "The knight heads for c6, hitting the d4-bishop."
+        },
+        {
+          "san": "Bb5+",
+          "note": "White checks before Black castles."
+        },
+        {
+          "san": "Nc6",
+          "note": "Blocks and develops."
+        },
+        {
+          "san": "c4",
+          "note": "White opens the centre."
+        },
+        {
+          "san": "Be7",
+          "note": "Prepares to castle and is not distracted by the pawn tension.",
+          "alts": [
+            "a6",
+            "dxc4"
+          ]
+        },
+        {
+          "san": "cxd5",
+          "note": "White takes."
+        },
+        {
+          "san": "Qxd5",
+          "note": "The queen takes a central square and offers a trade."
         }
       ],
-      "plan": "Black is solid. Play ...Nc6, ...Be7 and ...O-O, and keep White's e5-pawn under watch with ...f6 later."
+      "plan": "Trade queens if you can and use the d5 square. White's e5 pawn is weak in the endgame. Castle next."
     },
     {
       "id": "advance-9-nc3",
@@ -1108,7 +1220,7 @@
     },
     {
       "id": "kings-indian-attack-2-d3",
-      "name": "King’s Indian Attack: 2.d3",
+      "name": "King's Indian Attack: 2.d3",
       "chapter": "Sidelines",
       "free": false,
       "idea": "Grab the centre with ...d5 and ...e5.",
@@ -1212,10 +1324,37 @@
         },
         {
           "san": "c5",
-          "note": "The key break. Black hits d4 before White’s kingside play gets going."
+          "note": "The key break. Black hits d4 before White's kingside play gets going."
+        },
+        {
+          "san": "h4",
+          "note": "White threatens h5."
+        },
+        {
+          "san": "h5",
+          "note": "Stops the pawn and fixes g4 as a target.",
+          "alts": [
+            "cxd4"
+          ]
+        },
+        {
+          "san": "Nf4",
+          "note": "White attacks the g6 bishop and h5."
+        },
+        {
+          "san": "Bh7",
+          "note": "Keeps the bishop, which controls c2 and e4."
+        },
+        {
+          "san": "Nxh5",
+          "note": "White takes the pawn."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and hits d4. Play in the centre is the right answer to a flank adventure."
         }
       ],
-      "plan": "Black strikes at d4 before White's kingside pawns roll. Play ...Nc6, ...Qb6 and ...cxd4, and keep ...h5 ready against h4."
+      "plan": "White has won a pawn on h5 but has open lines around the king. Press on d4 with ...cxd4 and ...Qb6. Your h8 rook is active."
     },
     {
       "id": "two-knights-2-nc3-d5-3-nf3",
@@ -1277,7 +1416,7 @@
         },
         {
           "san": "Nxe4",
-          "note": "Trade knights to reduce White’s attacking force."
+          "note": "Trade knights to reduce White's attacking force."
         },
         {
           "san": "Qxe4"
@@ -1998,9 +2137,30 @@
         },
         {
           "san": "Bf5"
+        },
+        {
+          "san": "Ng3",
+          "note": "White attacks the bishop."
+        },
+        {
+          "san": "Bg6"
+        },
+        {
+          "san": "Nf3",
+          "note": "White develops."
+        },
+        {
+          "san": "Nd7"
+        },
+        {
+          "san": "h4"
+        },
+        {
+          "san": "h6",
+          "note": "Gives the bishop a safe square on h7."
         }
       ],
-      "plan": "This is the Classical: meet Ng3 with ...Bg6, then ...Nd7, ...e6 and ...Ngf6."
+      "plan": "This is the Classical Caro-Kann. Develop with ...Ngf6 and ...e6. The bishop on g6 has a safe hole on h7."
     }
   ]
 }

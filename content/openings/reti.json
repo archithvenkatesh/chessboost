@@ -10,14 +10,14 @@
     "Hypermodern",
     "Positional"
   ],
-  "popularity": 22,
+  "popularity": 29,
   "intro": 3,
   "summary": "Control the centre from a distance with Nf3, c4 and fianchettos. Flexible, low-theory and full of strategic squeezes.",
-  "plan": "The Réti hits Black’s centre from the flanks. After 1.Nf3 d5 2.c4 you pressure d5 sideways and keep your options open: fianchetto bishops, b3 and Bb2, and timely central breaks. You choose the structure instead of walking into Black’s preparation.",
+  "plan": "The Réti hits Black's centre from the flanks. After 1.Nf3 d5 2.c4 you pressure d5 sideways and keep your options open: fianchetto bishops, b3 and Bb2, and timely central breaks. You choose the structure instead of walking into Black's preparation.",
   "ideas": [
     "Nf3 + c4 pressures d5 without committing your central pawns.",
     "Fianchettoed bishops rake the long diagonals.",
-    "b3 + Bb2 aims at Black’s kingside.",
+    "b3 + Bb2 aims at Black's kingside.",
     "Central breaks (d4, e4) come later, on your terms."
   ],
   "lines": [
@@ -26,8 +26,8 @@
       "name": "Réti Gambit accepted: 2...dxc4",
       "chapter": "Main lines",
       "free": true,
-      "idea": "A Queen’s Gambit Accepted structure where you keep d2–d4 in reserve.",
-      "plan": "A Queen’s Gambit Accepted structure where you keep d2–d4 in reserve. Qe2, Nc3 and Rd1 build pressure in the centre.",
+      "idea": "A Queen's Gambit Accepted structure where you keep d2–d4 in reserve.",
+      "plan": "You have active pieces and good squares. Bring the knight from b1 to d2 and use the c- and d-files.",
       "moves": [
         {
           "san": "Nf3",
@@ -74,14 +74,30 @@
         },
         {
           "san": "Bb2",
-          "note": "The bishop aims at Black’s king."
+          "note": "The bishop aims at Black's king."
         },
         {
           "san": "a6"
         },
         {
           "san": "a4",
-          "note": "Stop ...b5 so Black can’t gain queenside space with tempo."
+          "note": "Stop ...b5 so Black can't gain queenside space with tempo."
+        },
+        {
+          "san": "Be7",
+          "note": "Black prepares to castle."
+        },
+        {
+          "san": "d4",
+          "note": "Takes space now that the pieces are ready."
+        },
+        {
+          "san": "cxd4",
+          "note": "Black trades."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Recaptures and opens the b2 bishop."
         }
       ],
       "source": "mainline"
@@ -91,8 +107,8 @@
       "name": "Advance: 2...d4",
       "chapter": "Main lines",
       "free": true,
-      "idea": "You gain time chasing Black’s queen.",
-      "plan": "You gain time chasing Black’s queen. Be2, O-O and the f4 break give you a pleasant, active position.",
+      "idea": "You gain time chasing Black's queen.",
+      "plan": "You gain time chasing Black's queen. Be2, O-O and the f4 break give you a pleasant, active position.",
       "moves": [
         {
           "san": "Nf3"
@@ -155,7 +171,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "A flexible Catalan-like position.",
-      "plan": "A flexible Catalan-like position. Nc3, Qe2 and Rd1, or cxd5 and d4 to create an isolated pawn for Black.",
+      "plan": "Trade on d5 and play d3–d4, or keep the tension with Qe2 and Rfd1. Your pieces are better placed for an opening of the centre.",
       "moves": [
         {
           "san": "Nf3"
@@ -207,7 +223,23 @@
         },
         {
           "san": "e3",
-          "note": "Solid centre; d4 or cxd5 come next depending on Black’s setup."
+          "note": "Solid centre; d4 or cxd5 come next depending on Black's setup."
+        },
+        {
+          "san": "b6",
+          "note": "Black prepares ...Bb7."
+        },
+        {
+          "san": "Nc3",
+          "note": "Adds pressure on d5."
+        },
+        {
+          "san": "Bb7",
+          "note": "Black supports it."
+        },
+        {
+          "san": "d3",
+          "note": "Keeps control of e4 and stays flexible."
         }
       ],
       "source": "mainline"
@@ -217,8 +249,8 @@
       "name": "2...c6: vs the Slav setup",
       "chapter": "Main lines",
       "free": true,
-      "idea": "Play d3, Nbd2 and Re1, then e2–e4 at the right moment to challenge Black’s centre.",
-      "plan": "Play d3, Nbd2 and Re1, then e2–e4 at the right moment to challenge Black’s centre.",
+      "idea": "Play d3, Nbd2 and Re1, then e2–e4 at the right moment to challenge Black's centre.",
+      "plan": "Expand with b3–b4 and prepare e2–e4. The b2 bishop supports both plans.",
       "moves": [
         {
           "san": "Nf3"
@@ -249,7 +281,7 @@
         },
         {
           "san": "Bg2",
-          "note": "The bishop eyes d5 and Black’s queenside."
+          "note": "The bishop eyes d5 and Black's queenside."
         },
         {
           "san": "e6"
@@ -264,17 +296,49 @@
         {
           "san": "Bb2",
           "note": "Both bishops are aimed at the centre; d3 and Nbd2 follow."
+        },
+        {
+          "san": "h6",
+          "note": "Black makes room for the bishop."
+        },
+        {
+          "san": "d3",
+          "note": "Limits the f5 bishop and controls e4.",
+          "alts": [
+            "Nc3",
+            "cxd5"
+          ]
+        },
+        {
+          "san": "Be7",
+          "note": "Black develops."
+        },
+        {
+          "san": "Nbd2",
+          "note": "Supports e4 and c4.",
+          "alts": [
+            "Qc2",
+            "a3"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "a3",
+          "note": "Prepares b4 to gain space."
         }
       ],
       "source": "mainline"
     },
     {
       "id": "1-nf6-vs-king-s-indian-setups",
-      "name": "1...Nf6: vs King’s Indian setups",
+      "name": "1...Nf6: vs King's Indian setups",
       "chapter": "Sidelines",
       "free": true,
       "idea": "Rb1, a3 and b4–b5 open the queenside, where your g2 bishop and c4 pawn support the attack.",
-      "plan": "Rb1, a3 and b4–b5 open the queenside, where your g2 bishop and c4 pawn support the attack.",
+      "plan": "Push b4–b5 to chase the c6 knight, then use the a-file. The g2 bishop supports the attack on b7.",
       "moves": [
         {
           "san": "Nf3"
@@ -320,6 +384,50 @@
         {
           "san": "d3",
           "note": "Solid; Rb1 and b4 start a queenside expansion."
+        },
+        {
+          "san": "Nc6",
+          "note": "Black develops."
+        },
+        {
+          "san": "Rb1",
+          "note": "Prepares b4.",
+          "alts": [
+            "b3",
+            "e3"
+          ]
+        },
+        {
+          "san": "a5",
+          "note": "Black slows it down."
+        },
+        {
+          "san": "a3",
+          "note": "Insists.",
+          "alts": [
+            "Bd2",
+            "b3"
+          ]
+        },
+        {
+          "san": "Re8",
+          "note": "Black plays in the centre."
+        },
+        {
+          "san": "b4",
+          "note": "The queenside advance arrives.",
+          "alts": [
+            "Bg5",
+            "Ng5"
+          ]
+        },
+        {
+          "san": "axb4",
+          "note": "Black trades."
+        },
+        {
+          "san": "axb4",
+          "note": "Opens the a-file, and b5 is next."
         }
       ],
       "source": "mainline"
@@ -368,9 +476,43 @@
         {
           "san": "O-O",
           "note": "Castle."
+        },
+        {
+          "san": "c5",
+          "note": "Black controls d4."
+        },
+        {
+          "san": "d4",
+          "note": "Opens the centre when your king is safe.",
+          "alts": [
+            "Nc3"
+          ]
+        },
+        {
+          "san": "cxd4",
+          "note": "Black trades."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Opens the long diagonal towards b7."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Nc3",
+          "note": "Attacks the d5 knight.",
+          "alts": [
+            "Nb3",
+            "Nb5"
+          ]
         }
       ],
-      "plan": "White has a lead in development. Play Nc3 and d4 for the centre, or b3 and Bb2."
+      "plan": "Your g2 bishop presses on b7. Trade knights on d5 or play Ndb5. Black's queenside is hard to develop.",
+      "reviewed": {
+        "g3": "4.e4 takes more space, but g3 is the Reti set-up this course teaches and is sound."
+      }
     },
     {
       "id": "reti-2-c5",
@@ -402,9 +544,25 @@
         {
           "san": "e4",
           "note": "Kick the knight before it can take on d5. If ...Nxe4, Qa4+ forks the king and the knight."
+        },
+        {
+          "san": "Nxe4",
+          "note": "Black takes the pawn and misses a check."
+        },
+        {
+          "san": "Qa4+",
+          "note": "Forks the king and the knight on e4."
+        },
+        {
+          "san": "Bd7",
+          "note": "Black blocks."
+        },
+        {
+          "san": "Qxe4",
+          "note": "Wins the knight."
         }
       ],
-      "plan": "White keeps the extra d5-pawn. Develop with Nc3 and Bb5+ or Bc4, and castle. If Black takes on e4, Qa4+ wins the knight back."
+      "plan": "You have won a knight for a pawn. Develop with Bc4 and castle, then trade pieces. The d5 pawn cramps Black."
     },
     {
       "id": "reti-6-b6",
@@ -520,9 +678,33 @@
         {
           "san": "O-O",
           "note": "Castle."
+        },
+        {
+          "san": "b6",
+          "note": "Black prepares ...Bb7."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and controls e4 and d5.",
+          "alts": [
+            "e4",
+            "Nh4"
+          ]
+        },
+        {
+          "san": "Bb7",
+          "note": "Black opposes your bishop."
+        },
+        {
+          "san": "d4",
+          "note": "Opens the d-file for a rook.",
+          "alts": [
+            "e4",
+            "Rd1"
+          ]
         }
       ],
-      "plan": "White is comfortable. Castle, play Nc3 and d4, and use the g2-bishop."
+      "plan": "Castling is done, so play Rd1 and use the d-file. The move Bf4 completes development."
     },
     {
       "id": "reti-1-c5",
@@ -562,9 +744,36 @@
         {
           "san": "O-O",
           "note": "Castle."
+        },
+        {
+          "san": "Nf6",
+          "note": "Black develops."
+        },
+        {
+          "san": "d4",
+          "note": "Takes space in the centre.",
+          "alts": [
+            "Nc3"
+          ]
+        },
+        {
+          "san": "cxd4",
+          "note": "Black trades."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Recaptures and opens the g2 bishop."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and controls d5."
         }
       ],
-      "plan": "Play Nc3, Bg2 and O-O, then d4 or a3 and b4."
+      "plan": "Develop with b2–b3 and Bb2 or play Nc2 to keep pieces on. You control d5 and have more space."
     },
     {
       "id": "reti-1-f5",
@@ -604,9 +813,31 @@
         {
           "san": "c4",
           "note": "Take space."
+        },
+        {
+          "san": "d6",
+          "note": "Black prepares ...e5."
+        },
+        {
+          "san": "d4",
+          "note": "Stops ...e5 and takes space.",
+          "alts": [
+            "b4"
+          ]
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Nc3",
+          "note": "Controls d5 and e4.",
+          "alts": [
+            "Re1"
+          ]
         }
       ],
-      "plan": "White's g2-bishop is strong. Play Nc3 and d4, and look for the e4 break."
+      "plan": "Push d4–d5 or prepare e2–e4 to open the centre against the weak e6 square."
     },
     {
       "id": "reti-1-nf6-2-e6",
@@ -637,9 +868,30 @@
         },
         {
           "san": "Bg2"
+        },
+        {
+          "san": "Be7",
+          "note": "Black develops."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "b3"
+        },
+        {
+          "san": "c5",
+          "note": "Black takes space."
+        },
+        {
+          "san": "Bb2"
         }
       ],
-      "plan": "The double fianchetto squeeze: b3 and Bb2, then Nc3 or e3."
+      "plan": "Play e2–e3, Nc3 and d2–d3 or d4. The two bishops press on the centre from a distance."
     }
   ]
 }

@@ -14,6 +14,9 @@ import { openBuilder, LEVELS } from './onboard.js';
 const FILTERS = [
   ['all', 'All'], ['level', 'For my level'], ['w', 'White'], ['b', 'Black'], ['vs-e4', 'Against 1.e4'], ['vs-d4', 'Against 1.d4'], ['traps', 'Traps'], ['mine', 'My repertoire'],
 ];
+/** The unfiltered catalog is split into shelves, so it stays easy to scan as courses are added. */
+const SHELVES = [['w', 'Play as White'], ['vs-e4', 'As Black against 1.e4'], ['vs-d4', 'As Black against 1.d4']];
+const SHELF_SIZE = 8;
 const match = (b, f, q, starred) => {
   const o = b.opening;
   if (f === 'level') { const L = LEVELS.find(l => l.id === store.get().profile.level); if (L && !L.fits.includes(o.level)) return false; }
@@ -22,7 +25,7 @@ const match = (b, f, q, starred) => {
   else if (f === 'mine') { if (!starred.has(o.id)) return false; }
   else if (f !== 'all' && o.group !== f) return false;
   if (!q) return true;
-  const hay = [o.name, o.family, o.eco, o.summary, ...o.lines.map(l => l.name)].join(' ').toLowerCase();
+  const hay = [o.name, o.family, o.eco, o.summary, ...o.lines.map(l => l.name)].join(' ').toLowerCase().replaceAll('’', "'");
   return q.split(/\s+/).every(w => hay.includes(w));
 };
 
@@ -68,15 +71,27 @@ export function homeView(root) {
   </div>`);
 
   const draw = () => {
-    const q = (v.q || '').trim().toLowerCase();
+    const q = (v.q || '').trim().toLowerCase().replaceAll('’', "'");
     const list = all.filter(b => (!b.opening.generated || v.filter === 'mine' || q) && match(b, v.filter, q, starred));
-    $$('[data-f]', root).forEach(x => x.setAttribute('aria-pressed', x.dataset.f === v.filter));
-    mount($('#cat', root), list.length ? html`${list.map(b => openingCard(b, starred.has(b.opening.id)))}` : html`<p class="muted empty">No course matches. <button class="linkbtn" data-act="clear">Show all</button></p>`);
+    $$('.catbar [data-f]', root).forEach(x => x.setAttribute('aria-pressed', x.dataset.f === v.filter));
+    const cards = l => l.map(b => openingCard(b, starred.has(b.opening.id)));
+    const shelved = v.filter === 'all' && !q;
+    $('#cat', root).classList.toggle('ogrid', !shelved);
+    mount($('#cat', root), shelved ? html`${SHELVES.map(([k, title]) => {
+      const l = list.filter(b => match(b, k, '', starred));
+      return html`<section class="shelf"><div class="shead"><h2 class="h2">${title}</h2>${l.length > SHELF_SIZE ? html`<button class="btn sm" data-f="${k}" data-jump>Show all ${icon('right', 14)}</button>` : ''}</div>
+        <div class="ogrid cat">${cards(l.slice(0, SHELF_SIZE))}</div></section>`;
+    })}` : list.length ? html`${cards(list)}` : html`<p class="muted empty">No course matches. <button class="linkbtn" data-act="clear">Show all</button></p>`);
     const hits = q.length >= 3 && ctx.names ? ctx.names.list.filter(e => e.name.toLowerCase().includes(q)).sort((a, b) => a.moves.length - b.moves.length).slice(0, 8) : [];
     mount($('#libhits', root), hits.length ? html`<section class="libhits"><div class="shead"><h2 class="h3">In the Explorer</h2><a class="linkbtn" href="#library">Search every opening</a></div>
       <div class="lh-row">${hits.map(e => html`<a class="lh" href="#lib-${e.slug}"><span class="tag">${e.eco}</span><b>${e.name}</b></a>`)}</div></section>` : '');
   };
-  on(root, 'click', '[data-f]', (e, el) => { v.filter = el.dataset.f; draw(); });
+  on(root, 'click', '[data-f]', (e, el) => {
+    const jump = 'jump' in el.dataset;
+    v.filter = el.dataset.f;
+    draw();
+    if (jump) $('.catbar', root).scrollIntoView({ block: 'center' });
+  });
   on(root, 'click', '[data-act="clear"]', () => { v.filter = 'all'; v.q = ''; $('#oq', root).value = ''; draw(); });
   $('#oq', root).addEventListener('input', e => { v.q = e.target.value; draw(); });
   on(root, 'click', '[data-act="learn"]', (e, el) => {
@@ -106,7 +121,7 @@ export function openingCard(b, starred = false) {
       <p class="oc-sum">${o.summary}</p>
       <div class="oc-foot">
         ${p.learned ? html`<div class="meter tight"><div class="bar"><i style="width:${p.learned / p.total * 100}%"></i></div></div>` : ''}
-        <div class="oc-count"><span class="side-badge ${o.side}">${o.side === 'w' ? 'White' : 'Black'}</span><span class="tag">${o.level}</span>${traps ? html`<span class="tag trapt">${icon('flag', 12)} Traps</span>` : ''}<span class="${p.learned ? '' : 'free-c'}">${p.learned ? `${p.learned} learned` : 'Free to start'}</span></div>
+        <div class="oc-count"><span class="side-badge ${o.side}">${o.side === 'w' ? 'White' : 'Black'}</span><span class="tag">${o.level}</span>${traps ? html`<span class="tag trapt">${icon('flag', 12)} Traps</span>` : ''}${p.learned ? html`<span>${p.learned} learned</span>` : ''}</div>
       </div>
     </div></a>`;
 }

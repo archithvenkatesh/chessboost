@@ -10,7 +10,7 @@
     "Solid",
     "Symmetrical"
   ],
-  "popularity": 25,
+  "popularity": 33,
   "intro": 4,
   "summary": "Meet 1.e4 e5 2.Nf3 with a counterattack instead of a defence. Rock-solid at every level, and you skip the Ruy Lopez and Italian entirely.",
   "plan": "2...Nf6 counterattacks e4 instead of defending e5. After 3.Nxe5 d6 4.Nf3 Nxe4 you reach a symmetrical, healthy position where precise development equalizes. You also learn the answers to 3.d4, 3.Nc3 and the Four Knights.",
@@ -26,8 +26,8 @@
       "name": "Classical: 3.Nxe5 d6",
       "chapter": "Main lines",
       "free": true,
-      "idea": "Play ...dxc4 at the right moment, ...Re8 and ...Bf6, and aim at White’s hanging pawns.",
-      "plan": "Play ...dxc4 at the right moment, ...Re8 and ...Bf6, and aim at White’s hanging pawns.",
+      "idea": "Play ...dxc4 at the right moment, ...Re8 and ...Bf6, and aim at White's hanging pawns.",
+      "plan": "Play ...dxc4 at the right moment, ...Re8 and ...Bf6, and aim at White's hanging pawns.",
       "moves": [
         {
           "san": "e4",
@@ -124,7 +124,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "White attacks on the kingside; you counter with ...c5, ...b5 and ...Qa5.",
-      "plan": "White attacks on the kingside; you counter with ...c5, ...b5 and ...Qa5. The position is roughly equal.",
+      "plan": "You are solid in the centre. Attack on the queenside with ...b5 and ...a5, since White's king is there.",
       "moves": [
         {
           "san": "e4"
@@ -170,7 +170,7 @@
         },
         {
           "san": "O-O",
-          "note": "Castle short, your king is safe from White’s attack."
+          "note": "Castle short, your king is safe from White's attack."
         },
         {
           "san": "Qd2"
@@ -185,6 +185,30 @@
         {
           "san": "Nf6",
           "note": "Defend your king and prepare ...c5 or ...Re8."
+        },
+        {
+          "san": "Bd3",
+          "note": "White points at h7."
+        },
+        {
+          "san": "d5",
+          "note": "Blocks the centre and takes c4 and e4 from White.",
+          "alts": [
+            "Re8",
+            "c6"
+          ]
+        },
+        {
+          "san": "Rhe1",
+          "note": "White centralises."
+        },
+        {
+          "san": "c6",
+          "note": "Makes d5 firm so that the pieces are free to move.",
+          "alts": [
+            "Bg4",
+            "Re8"
+          ]
         }
       ],
       "source": "mainline"
@@ -195,7 +219,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Qc7 or ...Qh4 and ...Rae8.",
-      "plan": "Play ...Qc7 or ...Qh4 and ...Rae8. White’s c3/d4 pawns can become targets.",
+      "plan": "Play ...Qc7 or ...Qh4 and ...Rae8. White's c3/d4 pawns can become targets.",
       "moves": [
         {
           "san": "e4"
@@ -388,7 +412,7 @@
         },
         {
           "san": "Bb4",
-          "note": "Mirror White’s development."
+          "note": "Mirror White's development."
         },
         {
           "san": "O-O"
@@ -494,9 +518,29 @@
         {
           "san": "Be7",
           "note": "Develop."
+        },
+        {
+          "san": "Nc3",
+          "note": "White develops."
+        },
+        {
+          "san": "Bd7",
+          "note": "Prepares ...Nc6 and long castling.",
+          "alts": [
+            "h6",
+            "Nc6"
+          ]
+        },
+        {
+          "san": "O-O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and clears the way for the king."
         }
       ],
-      "plan": "The endgame is equal. Play ...Nc6, ...Bd7 and ...O-O-O."
+      "plan": "An equal queenless position. Castle long and use the e-file. The c6 knight eyes d4 and b4."
     },
     {
       "id": "petrov-5-c4",
@@ -651,9 +695,25 @@
         {
           "san": "f6",
           "note": "Cover e5 and g5."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Nc6",
+          "note": "Protects e5."
+        },
+        {
+          "san": "Nh4",
+          "note": "White threatens Qh5+."
+        },
+        {
+          "san": "g6",
+          "note": "Closes the diagonal to the king."
         }
       ],
-      "plan": "Black is a pawn up. Play ...g6, ...Qe7 and ...c6, and keep the white knight out of f5."
+      "plan": "You are a pawn up. Hold the kingside with ...Qe7 and ...d6 and castle long. Watch for f2–f4."
     },
     {
       "id": "petrov-3-d3",
@@ -702,9 +762,28 @@
         {
           "san": "O-O",
           "note": "Castle."
+        },
+        {
+          "san": "exd5",
+          "note": "White opens the centre."
+        },
+        {
+          "san": "Nxd5",
+          "note": "Recaptures and eyes f4."
+        },
+        {
+          "san": "Ne4",
+          "note": "White attacks the c5 bishop."
+        },
+        {
+          "san": "Be7",
+          "note": "Keeps the bishop and protects against checks on the dark squares.",
+          "alts": [
+            "Bb4"
+          ]
         }
       ],
-      "plan": "Black has an easy game. Castle, play ...Re8 and ...a5."
+      "plan": "Support e5 and develop with ...Bf5 or ...f5. White will play c2–c3 and Re1 against e5."
     },
     {
       "id": "petrov-8-re1",
