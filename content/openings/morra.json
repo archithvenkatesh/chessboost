@@ -366,19 +366,35 @@
           "note": "Black castles."
         },
         {
-          "san": "Rac1",
-          "note": "Puts the last rook on an open file."
+          "san": "e5",
+          "note": "The typical Morra break. The pawn on d6 stands opposite your rook, so Black cannot simply take on e5."
         },
         {
-          "san": "h6",
-          "note": "Black asks the bishop."
+          "san": "Ne8",
+          "note": "The knight steps back and keeps d6 protected."
         },
         {
-          "san": "Bf4",
-          "note": "Presses on d6 and keeps the bishop active."
+          "san": "Be3",
+          "note": "Keeps the bishop, because trades would help the side with the extra pawn. It also controls b6 and c5."
+        },
+        {
+          "san": "Qc7",
+          "note": "Black takes the queen off the d-file and presses on e5."
+        },
+        {
+          "san": "exd6",
+          "note": "Opens the d-file while your pieces are more active."
+        },
+        {
+          "san": "Bxd6",
+          "note": "Black recaptures."
+        },
+        {
+          "san": "Ne4",
+          "note": "Attacks the d6-bishop and heads for active squares. Black still has to develop the queenside."
         }
       ],
-      "plan": "You have full pressure for the pawn. Both rooks stand on open files, and Nd5 is always a threat. Look at e4–e5 as well."
+      "plan": "You have full pressure for the pawn. Bring the other rook to c1, opposite Black's queen. Trade on d6 or play Bd3 to aim at h7."
     },
     {
       "id": "morra-5-e6",
