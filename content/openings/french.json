@@ -93,9 +93,33 @@
         {
           "san": "Ne7",
           "note": "Heads for f5 or g6 and keeps f6 free for the pawn."
+        },
+        {
+          "san": "a4",
+          "note": "White stops Black from putting the bishop on a4."
+        },
+        {
+          "san": "Nf5",
+          "note": "The knight takes its best square and attacks d4."
+        },
+        {
+          "san": "Qc2",
+          "note": "The queen watches b3, which the black pieces want to use."
+        },
+        {
+          "san": "Be7",
+          "note": "A simple developing move that also covers g5 and h4."
+        },
+        {
+          "san": "Re1",
+          "note": "White supports the e5 pawn and gives the bishop a square on f1."
+        },
+        {
+          "san": "h5",
+          "note": "This stops g4, so the f5 knight cannot be chased away."
         }
       ],
-      "plan": "The bind on b3 cramps White. Castle long if the kingside closes, and bring a knight to f5 through e7. The break ...f7–f6 challenges e5."
+      "plan": "The pawns lock the centre, so play on both sides slowly. Put a rook on c8, keep the knight on f5 to press on d4, and castle long if the king needs a home."
     },
     {
       "id": "winawer-7-nf3",
@@ -171,9 +195,33 @@
         {
           "san": "c4",
           "note": "Locks the queenside. Black's pieces are safe on the light squares and White's bishops have fewer targets."
+        },
+        {
+          "san": "Re1",
+          "note": "The rook supports the e5 pawn."
+        },
+        {
+          "san": "O-O-O",
+          "note": "The king goes to the side where the centre is locked, and the rooks get connected."
+        },
+        {
+          "san": "Bf1",
+          "note": "The bishop steps back so the rook covers the e-file."
+        },
+        {
+          "san": "f6",
+          "note": "Black attacks the front of the pawn chain. This is the main break in this position."
+        },
+        {
+          "san": "exf6",
+          "note": "White trades instead of letting Black take on e5."
+        },
+        {
+          "san": "gxf6",
+          "note": "The g-file is now open for the black rooks, and the f6 pawn covers e5."
         }
       ],
-      "plan": "The centre is locked. Play ...f6 to attack the e5-pawn, castle long with ...O-O-O, and use the f-file."
+      "plan": "The g-file is open towards the white king. Bring the d8 rook over with ...Rdg8 and put the e7 knight on f5 or g6. The ...e5 push is another way to open the position."
     },
     {
       "id": "advance-6-be2",

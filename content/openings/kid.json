@@ -147,9 +147,33 @@
         {
           "san": "Ng6",
           "note": "Black's kingside attack races White's play on the c-file."
+        },
+        {
+          "san": "a4",
+          "note": "White supports a knight jump to b5."
+        },
+        {
+          "san": "Rf7",
+          "note": "A typical move here. The rook covers c7 and can later swing to g7, and f8 is free for the bishop."
+        },
+        {
+          "san": "cxd6",
+          "note": "White opens the c-file."
+        },
+        {
+          "san": "cxd6",
+          "note": "Black takes back and keeps the pawn chain together."
+        },
+        {
+          "san": "Nb5",
+          "note": "The knight looks at c7, d6 and a7."
+        },
+        {
+          "san": "g4",
+          "note": "Black goes ahead with the attack instead of only defending."
         }
       ],
-      "plan": "This is the race. Black attacks on the kingside with ...Rf7, ...Bf8 and ...h5, then ...g4, while White pushes on the queenside with cxd6 and Nb5."
+      "plan": "Everything points at the white king. Push on with ...g3 when it opens lines, and use ...Bf8 to guard d6. White is faster on the queenside, so do not slow down."
     },
     {
       "id": "classical-9-nd2",
@@ -234,9 +258,33 @@
         {
           "san": "Kh8",
           "note": "Step off the g8–a2 diagonal before the centre opens."
+        },
+        {
+          "san": "f3",
+          "note": "White gives e4 solid support."
+        },
+        {
+          "san": "axb4",
+          "note": "Black opens the a-file for the rook on a8."
+        },
+        {
+          "san": "axb4",
+          "note": "White takes back and will push c5 next."
+        },
+        {
+          "san": "Ng8",
+          "note": "The knight starts a new route. The king moved to h8 to free this square."
+        },
+        {
+          "san": "Qc2",
+          "note": "White protects e4 and c4."
+        },
+        {
+          "san": "Ngf6",
+          "note": "The knight lands on f6, where it presses on e4 and can go to h5."
         }
       ],
-      "plan": "The race: Black attacks with ...f5, ...Nf6 and ...f4, then ...g5. White pushes b4 and c5. Keep the d7-knight flexible."
+      "plan": "Black has all minor pieces near the kingside. Trade the poor bishop with ...Bh6, or put a knight on h5 and follow with ...f4. The open a-file gives the a8 rook a job."
     },
     {
       "id": "classical-9-b4",

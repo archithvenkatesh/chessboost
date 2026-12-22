@@ -110,9 +110,49 @@
         {
           "san": "g4",
           "note": "Starts the kingside attack: g5 will drive the knight from f6."
+        },
+        {
+          "san": "b5",
+          "note": "Black starts a pawn attack towards the white king."
+        },
+        {
+          "san": "g5",
+          "note": "White chases the f6 knight."
+        },
+        {
+          "san": "b4",
+          "note": "Black attacks the c3 knight in return."
+        },
+        {
+          "san": "Ne2",
+          "note": "The knight leaves the attack and can join the kingside."
+        },
+        {
+          "san": "Ne8",
+          "note": "The black knight steps back and protects d6."
+        },
+        {
+          "san": "f4",
+          "note": "White brings the next pawn forward."
+        },
+        {
+          "san": "a5",
+          "note": "Black pushes at the b3 knight."
+        },
+        {
+          "san": "f5",
+          "note": "White attacks the e6 bishop."
+        },
+        {
+          "san": "a4",
+          "note": "Black attacks the knight instead of saving the bishop."
+        },
+        {
+          "san": "Nbd4",
+          "note": "The knight jumps into the centre. If Black takes it, White gets d4 back and still attacks e6."
         }
       ],
-      "plan": "Push g4 and g5 to drive away the f6-knight, then use d5 and h4-h5. Black attacks on the queenside with ...b5-b4, so speed matters."
+      "plan": "White offers a knight to keep the attack rolling. After Black takes it, take back on d4 and then win the e6 bishop with fxe6. Watch your own king: Black's pawns are close as well."
     },
     {
       "id": "najdorf-english-e6",
@@ -193,9 +233,41 @@
         {
           "san": "h4",
           "note": "Supports g5 to open the kingside."
+        },
+        {
+          "san": "b4",
+          "note": "Black attacks the c3 knight."
+        },
+        {
+          "san": "Na4",
+          "note": "The knight goes to the edge but looks at b6 and c5."
+        },
+        {
+          "san": "Qa5",
+          "note": "The queen attacks the a4 knight."
+        },
+        {
+          "san": "b3",
+          "note": "White protects the knight."
+        },
+        {
+          "san": "Nc5",
+          "note": "Black attacks the knight again."
+        },
+        {
+          "san": "a3",
+          "note": "White attacks the b4 pawn instead of moving the knight."
+        },
+        {
+          "san": "Nxa4",
+          "note": "Black takes the knight."
+        },
+        {
+          "san": "axb4",
+          "note": "The pawn takes with an attack on the queen, so White wins the piece back."
         }
       ],
-      "plan": "Push g5 and h5 to open lines, and answer ...b4 with Na4 or Nce2. Keep the queen on d2 and the king on b1."
+      "plan": "The pawn on b4 attacks the queen, and White will take the knight next with bxa4. After that, put the king on b1 and use the d-file."
     },
     {
       "id": "dragon-yugoslav",

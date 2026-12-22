@@ -116,9 +116,33 @@
           "alts": [
             "dxc5"
           ]
+        },
+        {
+          "san": "Nd7",
+          "note": "Black challenges the strong knight on e5."
+        },
+        {
+          "san": "a3",
+          "note": "This keeps black pieces out of b4."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Black trades the knight."
+        },
+        {
+          "san": "Bxe5",
+          "note": "The bishop takes over the e5 square and looks at c7."
+        },
+        {
+          "san": "Bd7",
+          "note": "Black develops the last bishop."
+        },
+        {
+          "san": "Bd3",
+          "note": "The bishop aims at h7, and the queen can now reach h5."
         }
       ],
-      "plan": "Black's knight has gone from a6 to c7, so you have won time. Castle first, then use the e5 square for a knight. The move Bd3 and pressure on h7 come next."
+      "plan": "Black has few defenders near the king. Bring the queen over with Qh5 to threaten h7, and support the attack with f2–f4."
     },
     {
       "id": "main-3-c5",
@@ -224,9 +248,41 @@
           "alts": [
             "O-O"
           ]
+        },
+        {
+          "san": "Bxf4",
+          "note": "Black trades the dark-squared bishops."
+        },
+        {
+          "san": "Qxf4",
+          "note": "The queen takes back and stands actively on f4."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles into safety."
+        },
+        {
+          "san": "O-O",
+          "note": "White does the same. White's rooks can now use the e-file."
+        },
+        {
+          "san": "Qb8",
+          "note": "Black offers to trade queens."
+        },
+        {
+          "san": "Qh4",
+          "note": "White keeps the queens on and looks at the black king."
+        },
+        {
+          "san": "h6",
+          "note": "Black stops ideas on h7 and g5."
+        },
+        {
+          "san": "Rae1",
+          "note": "The rook takes the half-open e-file and presses towards e6."
         }
       ],
-      "plan": "Castle short and use the e-file and e5 square. The queen on f3 and the bishop on d3 point at the king. If Black takes on f4, recapture with the knight."
+      "plan": "The kingside is where White plays. Bring the knight in with Nf4, push f2–f4 if you want the e5 square, and keep the d3 bishop pointed at h7."
     },
     {
       "id": "main-3-c5-nc6",

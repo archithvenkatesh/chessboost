@@ -212,9 +212,41 @@
         {
           "san": "bxc3",
           "note": "Controls d4 and opens the b-file."
+        },
+        {
+          "san": "b6",
+          "note": "Black wants the bishop on b7, where it has a long diagonal."
+        },
+        {
+          "san": "Bd3",
+          "note": "The bishop points at h7, next to the black king."
+        },
+        {
+          "san": "Qc7",
+          "note": "The queen attacks both the e5 and c3 pawns."
+        },
+        {
+          "san": "Qe4",
+          "note": "White threatens mate on h7 and protects e5 with the same move."
+        },
+        {
+          "san": "g6",
+          "note": "Black blocks the diagonal, but the dark squares around the king become weak."
+        },
+        {
+          "san": "Bh6",
+          "note": "The bishop goes straight to a weak square and attacks the rook."
+        },
+        {
+          "san": "Rd8",
+          "note": "The rook leaves the attack and takes the open d-file."
+        },
+        {
+          "san": "Bc2",
+          "note": "The bishop leaves the d-file, so White's rook can come to d1."
         }
       ],
-      "plan": "You have a half-open b-file and attacking chances. Bring the queen to e4 and a rook to d1. The bishop on d3 will aim at h7."
+      "plan": "Black's kingside dark squares are weak. Bring the rook over with Rad1, use Qf4 to look at f6 and h6, and push h2–h4 to open the position near the king."
     },
     {
       "id": "d5-bg4",

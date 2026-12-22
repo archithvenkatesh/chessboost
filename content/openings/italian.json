@@ -152,9 +152,33 @@
         {
           "san": "Ng3",
           "note": "The knight eyes f5, an excellent square near Black's king. Typical plans now are Nh4–f5, or b4 and Be3 to gain space on the queenside."
+        },
+        {
+          "san": "d5",
+          "note": "Black takes space in the centre."
+        },
+        {
+          "san": "Qc2",
+          "note": "The queen protects e4 so the pawn does not have to move."
+        },
+        {
+          "san": "Qd7",
+          "note": "The queen gives d5 more support."
+        },
+        {
+          "san": "Be3",
+          "note": "White offers to trade the strong bishop on a7."
+        },
+        {
+          "san": "Bxe3",
+          "note": "Black accepts the trade."
+        },
+        {
+          "san": "Rxe3",
+          "note": "The rook takes back and is ready to double on the e-file."
         }
       ],
-      "plan": "The knight has reached g3 and eyes f5. Next comes d3–d4 to open the centre, or b2–b4 to gain queenside space, with Be3 and Qc2 to finish development."
+      "plan": "White's pieces are ready for the centre. Double on the e-file with Rae1 and put the knight on f5 with Nf5, where it looks at g7 and h6."
     },
     {
       "id": "fried-liver-punishing-5-nxd5",
@@ -228,12 +252,44 @@
         {
           "san": "d4",
           "note": "Opens the centre while the black king stands in it. The bishop on c1 and the e1 square for the rook come into play."
+        },
+        {
+          "san": "Qf6",
+          "note": "Black offers to trade queens, which would end the attack."
+        },
+        {
+          "san": "Qd1",
+          "note": "White says no. The attack needs the queen on the board."
+        },
+        {
+          "san": "Ke7",
+          "note": "The king steps out of the line of the c4 bishop."
+        },
+        {
+          "san": "Re1",
+          "note": "The rook lines up with the king and attacks the e5 pawn."
+        },
+        {
+          "san": "Qg6",
+          "note": "The queen looks at c2 together with the b4 knight."
+        },
+        {
+          "san": "Nxd5+",
+          "note": "White trades a knight that was holding Black's position together."
+        },
+        {
+          "san": "Nxd5",
+          "note": "The b4 knight takes back, so c2 is safe again."
+        },
+        {
+          "san": "Bd3",
+          "note": "The bishop attacks the queen, and e5 is about to fall."
         }
       ],
       "reviewed": {
         "Nxf7": "The Fried Liver sacrifice. A short search sees only the lost knight; the attack on the king in the centre is the point, and it is well established in theory."
       },
-      "plan": "Chase the b4 knight with a2–a3 and use the e-file with Re1. Black's king cannot castle, so keep the queens on. The pin on d5 will win material back."
+      "plan": "The queen on g6 is attacked and the rook wants to take on e5 with Rxe5+. White is a piece down, but the black king is in the open. The c2–c4 push chases the last good defender."
     },
     {
       "id": "giuoco-pianissimo-7-a5",

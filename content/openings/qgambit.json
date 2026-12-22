@@ -234,9 +234,49 @@
         {
           "san": "Qb3",
           "note": "Hits b7 and d5. Black has to spend time on defence."
+        },
+        {
+          "san": "Rd8",
+          "note": "The rook protects d5."
+        },
+        {
+          "san": "c4",
+          "note": "White attacks the d5 pawn and wants to open the c-file."
+        },
+        {
+          "san": "dxc4",
+          "note": "Black takes to open lines."
+        },
+        {
+          "san": "Bxc4",
+          "note": "The bishop takes back and looks at f7."
+        },
+        {
+          "san": "Nc6",
+          "note": "The knight is ready to jump to a5, where it would attack both queen and bishop."
+        },
+        {
+          "san": "Be2",
+          "note": "The bishop steps back first, so that jump loses its point."
+        },
+        {
+          "san": "b6",
+          "note": "Black prepares to develop the last bishop."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Bb7",
+          "note": "The bishop takes the long diagonal."
+        },
+        {
+          "san": "Rfc1",
+          "note": "The rook goes to the c-file, where the c7 pawn is a target."
         }
       ],
-      "plan": "White keeps a small edge with pressure on b7 and the c-file. Play c4 to hit d5, or Be2, O-O and Rfc1."
+      "plan": "Black's c7 pawn is stuck on the open c-file. Double the rooks there, use Qb5 or Qc3 to add pressure, and keep the d4 pawn solid."
     },
     {
       "id": "qgd-7-h6-capablanca",
@@ -319,9 +359,41 @@
         {
           "san": "O-O",
           "note": "Castle."
+        },
+        {
+          "san": "Nxc3",
+          "note": "Black trades another piece to get more room."
+        },
+        {
+          "san": "Rxc3",
+          "note": "The rook takes back and stays active on the third rank."
+        },
+        {
+          "san": "e5",
+          "note": "This is the freeing push Black has been preparing."
+        },
+        {
+          "san": "dxe5",
+          "note": "White opens the centre."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Black takes back with the knight."
+        },
+        {
+          "san": "Nxe5",
+          "note": "White trades the last knights."
+        },
+        {
+          "san": "Qxe5",
+          "note": "The black queen now stands in the centre with nothing behind her."
+        },
+        {
+          "san": "f4",
+          "note": "White gains time by attacking the queen and starts a kingside advance."
         }
       ],
-      "plan": "Black plans ...e5 or ...c5 to free the game. Play Qc2 and Rfd1, or e3–e4 to take the centre first."
+      "plan": "White's kingside pawns are ready to move. After the queen leaves, push f4–f5 to attack around f7 and open the f1 rook. The c3 rook can swing across to the kingside."
     },
     {
       "id": "qgd-cambridge-springs",

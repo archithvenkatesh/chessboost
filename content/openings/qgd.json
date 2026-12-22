@@ -145,7 +145,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...c5 to free your game, or ...Re8, ...c6 and ...Nd7.",
-      "plan": "Play ...c5 to free your game, or ...Re8, ...c6 and ...Nd7. The bishop pair and solid structure make you comfortable.",
+      "plan": "Black's c5 and d5 pawns control the centre. Put the rooks on b8 and d8 with ...Rab8 and ...Rfd8, and keep the bishop on f6 pointed at d4.",
       "moves": [
         {
           "san": "d4",
@@ -213,6 +213,46 @@
         {
           "san": "exd5",
           "note": "A solid structure; ...c5 is your main break."
+        },
+        {
+          "san": "b4",
+          "note": "White tries to stop the push to c5."
+        },
+        {
+          "san": "c5",
+          "note": "Black plays it anyway. Free pieces matter more here than a tidy pawn line."
+        },
+        {
+          "san": "bxc5",
+          "note": "White opens the b-file."
+        },
+        {
+          "san": "bxc5",
+          "note": "Black takes back and gets two central pawns side by side."
+        },
+        {
+          "san": "Rb1",
+          "note": "The rook attacks the b7 bishop."
+        },
+        {
+          "san": "Bc6",
+          "note": "The bishop steps away and still protects d5."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Nd7",
+          "note": "The last knight comes out and protects c5."
+        },
+        {
+          "san": "Bb5",
+          "note": "White wants to trade the bishop that protects d5."
+        },
+        {
+          "san": "Qc7",
+          "note": "The queen protects c6 and connects the rooks."
         }
       ],
       "source": "mainline"
@@ -223,7 +263,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Defend against the minority attack with ...a5 or ...Ne4, and look for ...Ne4 and ...f5 kingside play.",
-      "plan": "Defend against the minority attack with ...a5 or ...Ne4, and look for ...Ne4 and ...f5 kingside play. White's e4 break is met by ...dxe4.",
+      "plan": "White wants to push e4. Meet it by attacking the centre with ...c5, or gain queenside space with ...b5. The rook on c8 supports both.",
       "moves": [
         {
           "san": "d4"
@@ -290,6 +330,30 @@
         {
           "san": "Nf8",
           "note": "The knight heads for g6 or e6, defending the kingside."
+        },
+        {
+          "san": "f3",
+          "note": "White prepares to push the e-pawn."
+        },
+        {
+          "san": "Be6",
+          "note": "The bishop gives d5 extra support, so the e4 push is less dangerous."
+        },
+        {
+          "san": "Rad1",
+          "note": "The rook supports the centre."
+        },
+        {
+          "san": "Rc8",
+          "note": "The rook gets behind the c-pawn and prepares ...c5."
+        },
+        {
+          "san": "Kh1",
+          "note": "The king leaves the diagonal of a possible check on g1."
+        },
+        {
+          "san": "a6",
+          "note": "A useful waiting move. It covers b5 and prepares to push the b-pawn."
         }
       ],
       "source": "mainline"

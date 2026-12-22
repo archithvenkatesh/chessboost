@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...Nc6, ...Bd7 and ...b5 or ...e5.",
-      "plan": "Play ...Nc6, ...Bd7 and ...b5 or ...e5. The g7 bishop makes White's d4 and e5 squares hard to use.",
+      "plan": "Black's pieces sit on three ranks and wait for the right moment to break. Bring the last rook with ...Rac8 and aim for the ...b5 or ...d5 push. Until then, keep d6 protected.",
       "moves": [
         {
           "san": "e4",
@@ -101,6 +101,38 @@
         {
           "san": "O-O",
           "note": "Castle. Your setup is flexible and solid."
+        },
+        {
+          "san": "Bg5",
+          "note": "White puts pressure on the f6 knight."
+        },
+        {
+          "san": "b6",
+          "note": "The bishop will go to b7 and look at e4."
+        },
+        {
+          "san": "Rad1",
+          "note": "The rook lines up with the d6 pawn."
+        },
+        {
+          "san": "Bb7",
+          "note": "The bishop attacks e4, which ties White's pieces down."
+        },
+        {
+          "san": "h3",
+          "note": "A quiet move that covers g4."
+        },
+        {
+          "san": "Nbd7",
+          "note": "The knight protects f6 and can go to c5 or e5."
+        },
+        {
+          "san": "Rfe1",
+          "note": "White protects e4 once more."
+        },
+        {
+          "san": "Rfe8",
+          "note": "The rook supports the centre, so Black is ready if the e-file opens."
         }
       ],
       "source": "mainline"
@@ -111,7 +143,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "The Hedgehog: be patient, complete development, then break with ...b5 or ...d5 at the right moment.",
-      "plan": "Black is a pawn up. Finish development with ...d6, ...Be7 and ...Nd7, and keep the bishop on e4 or trade it for a knight.",
+      "plan": "Black is a pawn up and behind in development. Play ...Be7, castle, and only then think about the extra pawn. Trades help you here.",
       "moves": [
         {
           "san": "e4"
@@ -179,6 +211,30 @@
         {
           "san": "Bxe4",
           "note": "Recapture. The bishop is safe on e4 and Black has won a pawn."
+        },
+        {
+          "san": "Bf3",
+          "note": "White wants to trade the bishop that won the pawn."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Black agrees. Fewer pieces make the extra pawn matter more."
+        },
+        {
+          "san": "Qxf3",
+          "note": "The queen takes back and looks down the diagonal at a8."
+        },
+        {
+          "san": "Nc6",
+          "note": "The knight blocks the diagonal and attacks d4."
+        },
+        {
+          "san": "Bf4",
+          "note": "The bishop attacks the queen."
+        },
+        {
+          "san": "Qb7",
+          "note": "The queen steps aside and still protects the c6 knight."
         }
       ],
       "source": "mainline"

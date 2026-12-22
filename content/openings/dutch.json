@@ -106,9 +106,33 @@
         {
           "san": "O-O",
           "note": "Black castles. Next comes ...Nbd7 to challenge the knight on e5."
+        },
+        {
+          "san": "Nd3",
+          "note": "The knight watches e5 and f4 from here."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Black develops and takes control of e5."
+        },
+        {
+          "san": "Rc1",
+          "note": "The rook prepares for the c-file to open."
+        },
+        {
+          "san": "Ne4",
+          "note": "The knight takes the square the d5 and f5 pawns were built to support."
+        },
+        {
+          "san": "e3",
+          "note": "White strengthens d4."
+        },
+        {
+          "san": "a5",
+          "note": "Black gains space and makes it harder for White to play b4."
         }
       ],
-      "plan": "Play ...Bb7 or ...Bd7, then ...Nbd7 and ...Ne4. The knight on e4 is the pride of the Stonewall; attack with ...g5 or ...Rf6 when White's pieces leave the kingside."
+      "plan": "The knight on e4 holds the position together. Bring a rook to c8 and prepare the ...c5 push. If White plays f3, move the knight back and look at e3."
     },
     {
       "id": "stonewall-bf4",

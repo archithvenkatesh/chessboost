@@ -182,9 +182,33 @@
         {
           "san": "O-O-O",
           "note": "King safe, and the rook supports d5."
+        },
+        {
+          "san": "c5",
+          "note": "Black attacks the centre and opens the queenside."
+        },
+        {
+          "san": "g4",
+          "note": "White gains space and prepares to chase the f6 knight."
+        },
+        {
+          "san": "b4",
+          "note": "Black attacks the c3 knight."
+        },
+        {
+          "san": "Ne2",
+          "note": "The knight moves towards the kingside."
+        },
+        {
+          "san": "Qa5",
+          "note": "The queen attacks the a2 pawn."
+        },
+        {
+          "san": "Kb1",
+          "note": "The king protects a2 and steps off the c-file."
         }
       ],
-      "plan": "Attack with Bh6 and h4–h5. The knight on h3 can go to g5. Black's king has no safe side."
+      "plan": "White is faster on the kingside. Open the h-file with h4–h5 and bring the e2 knight over with Ng3. The king on b1 is safe for now."
     },
     {
       "id": "pirc-castles",

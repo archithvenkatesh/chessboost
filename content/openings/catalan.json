@@ -262,9 +262,41 @@
         {
           "san": "Qe2",
           "note": "A safe square that leaves e5 for the knight and d1 for a rook."
+        },
+        {
+          "san": "c5",
+          "note": "Black frees the position by attacking d4."
+        },
+        {
+          "san": "Rfd1",
+          "note": "The rook stands opposite the black queen on the d-file."
+        },
+        {
+          "san": "cxd4",
+          "note": "Black trades the central pawns."
+        },
+        {
+          "san": "Nxd4",
+          "note": "The knight takes back and opens the g2 bishop towards b7."
+        },
+        {
+          "san": "Bxg2",
+          "note": "Black trades the bishops on the long diagonal."
+        },
+        {
+          "san": "Kxg2",
+          "note": "The king is safe here because the pawns around it are sound."
+        },
+        {
+          "san": "Qc8",
+          "note": "The queen leaves the d-file, where the rook was facing it."
+        },
+        {
+          "san": "Rac1",
+          "note": "The last rook comes into play and supports the c4 pawn."
         }
       ],
-      "plan": "You have more space and the freer pieces. Put the rooks on d1 and e1. The knight can jump to e5, where it supports pressure on c6. Watch for ...c5, the move Black needs."
+      "plan": "White has three queenside pawns against two, and more active pieces. Use Nb5 and Bd6 to take key squares, and support the c4 pawn with b2–b3."
     },
     {
       "id": "closed-bb4-be7",

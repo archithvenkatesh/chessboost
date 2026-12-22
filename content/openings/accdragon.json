@@ -137,9 +137,33 @@
         {
           "san": "b5",
           "note": "Prepares ...b4 or ...Nxa2 ideas and takes c4 away from White. The active pieces are worth more than the pawn."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles and still has an extra pawn on d5."
+        },
+        {
+          "san": "Rc8",
+          "note": "The rook takes the half-open c-file. It lines up on c2, which the knight and the bishop already attack."
+        },
+        {
+          "san": "Nd4",
+          "note": "The knight hits both the f5 bishop and the b5 pawn."
+        },
+        {
+          "san": "Bxd4",
+          "note": "Black gives up this bishop to remove the knight that was causing trouble."
+        },
+        {
+          "san": "Bxd4",
+          "note": "White takes back and has the two bishops."
+        },
+        {
+          "san": "Nxc2",
+          "note": "The knight wins the pawn back and attacks the d4 bishop at the same time."
         }
       ],
-      "plan": "Win the d5 pawn back with ...b5–b4, which chases the c3 knight away from its defence. Your bishops on g7 and f5 both point at White's queenside. Watch for White's a2–a3, which kicks the b4 knight."
+      "plan": "Black has won the pawn back and the knight is hitting the bishop on d4. If White takes on c2 with the rook, Black gets a rook and a pawn for two pieces. Look for ...b4 to push the c3 knight away."
     },
     {
       "id": "classical-bc4-castle",
@@ -222,9 +246,41 @@
         {
           "san": "d5",
           "note": "Builds a full pawn centre and gives the e4 knight firm support."
+        },
+        {
+          "san": "Bb6",
+          "note": "The bishop attacks the queen."
+        },
+        {
+          "san": "Qd7",
+          "note": "The queen steps away but stays behind the d5 pawn, which holds the e4 knight in place."
+        },
+        {
+          "san": "Qe2",
+          "note": "White protects the b5 knight and looks at e4."
+        },
+        {
+          "san": "Ne5",
+          "note": "The knight takes a strong central square and lets the queen look at b5."
+        },
+        {
+          "san": "Rad1",
+          "note": "The rook adds pressure to d5."
+        },
+        {
+          "san": "e6",
+          "note": "This makes d5 solid, so the e4 knight cannot easily be chased away."
+        },
+        {
+          "san": "Bd4",
+          "note": "The bishop comes back to challenge the e5 knight."
+        },
+        {
+          "san": "Qc6",
+          "note": "The queen protects the centre and keeps an eye on the b5 knight."
         }
       ],
-      "plan": "Keep the strong knight on e4 and support it with ...f7–f5 if needed. After Bb6 your queen goes to d7, and the bishop pair and centre make up for the loose queenside. Finish with ...Be6 or ...Bd7."
+      "plan": "The knights on e4 and e5 are the best pieces on the board. Finish with ...Bd7 to attack the b5 knight again, and trade pieces only when it helps you keep the centre."
     },
     {
       "id": "classical-bc4-a4",

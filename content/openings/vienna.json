@@ -135,9 +135,33 @@
           "alts": [
             "Kh1"
           ]
+        },
+        {
+          "san": "Nxf3+",
+          "note": "Black trades the active knight."
+        },
+        {
+          "san": "Bxf3",
+          "note": "The bishop takes back and stays on the long diagonal."
+        },
+        {
+          "san": "c6",
+          "note": "Black blocks the bishop's view of b7."
+        },
+        {
+          "san": "Be3",
+          "note": "White develops the last minor piece."
+        },
+        {
+          "san": "Be6",
+          "note": "Black does the same."
+        },
+        {
+          "san": "Qc2",
+          "note": "The queen looks at h7 and connects the rooks."
         }
       ],
-      "plan": "Your centre pawns are strong and the king is safe. Trade queens or bishops when offered. The f-file and the e4 bishop give you active play."
+      "plan": "White's bishops and queen point at the black king. Put a bishop on e4 with Be4 to attack h7, and bring the last rook to the centre with Rad1."
     },
     {
       "id": "vienna-gambit-accepted-3-exf4",

@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "White has central pressure and activity for the pawn.",
-      "plan": "White has central pressure and activity for the pawn. Play ...Bg4, ...Nc6 and ...Rd8 to hit d4; your a-pawn wins endgames.",
+      "plan": "Black is a pawn up, while White has the active pieces. Develop with ...Nc6, trade where you can, and remember the a-pawn: it has nothing in its way.",
       "moves": [
         {
           "san": "d4",
@@ -108,6 +108,30 @@
         {
           "san": "Qxa2",
           "note": "Grab the a-pawn: your passed a-pawn is a long-term trump."
+        },
+        {
+          "san": "O-O",
+          "note": "White lets the a2 pawn go to finish development first."
+        },
+        {
+          "san": "Bg4",
+          "note": "The bishop attacks the f3 knight, which protects d4."
+        },
+        {
+          "san": "Rxb7",
+          "note": "White takes a pawn back and puts the rook on the seventh rank."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Black removes the knight that protected d4."
+        },
+        {
+          "san": "Bxf3",
+          "note": "White takes back and keeps both bishops."
+        },
+        {
+          "san": "Bxd4",
+          "note": "The d4 pawn falls. The bishop now stands on a powerful diagonal."
         }
       ],
       "source": "mainline"
@@ -118,7 +142,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Trade White's light-squared bishop with ...Bc4, put a rook on c8 and pressure d4.",
-      "plan": "Trade White's light-squared bishop with ...Bc4, put a rook on c8 and pressure d4. White's d4–d5 push is the main danger.",
+      "plan": "Black has a rook for a bishop and must survive the pressure first. Bring the other rook out with ...Rc8 and try to trade queens with ...Qb6. Each trade makes the extra material count more.",
       "moves": [
         {
           "san": "d4"
@@ -205,6 +229,38 @@
         {
           "san": "Be6",
           "note": "Develop and fight for the light squares. ...Bc4 or ...Rc8 follow."
+        },
+        {
+          "san": "d5",
+          "note": "White gives up the a1 rook to attack along the long diagonal."
+        },
+        {
+          "san": "Bxa1",
+          "note": "Black takes the rook. The bishop had a clear line to a1."
+        },
+        {
+          "san": "Qxa1",
+          "note": "The white queen now rules the dark squares."
+        },
+        {
+          "san": "f6",
+          "note": "This blocks the diagonal towards the king."
+        },
+        {
+          "san": "Qd4",
+          "note": "The queen takes the centre and attacks a7."
+        },
+        {
+          "san": "Bf7",
+          "note": "The bishop leaves the attack and protects the king."
+        },
+        {
+          "san": "Bh6",
+          "note": "The bishop attacks the f8 rook."
+        },
+        {
+          "san": "Re8",
+          "note": "The rook steps aside. Black keeps the extra material."
         }
       ],
       "source": "mainline"

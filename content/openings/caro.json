@@ -212,9 +212,41 @@
         {
           "san": "Be7",
           "note": "Black is solid. Next come ...O-O and ...c5, or ...Qc7 and a queenside castle."
+        },
+        {
+          "san": "Ne4",
+          "note": "White offers to trade knights."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles. The pawns on h6 and g7 hold the kingside together."
+        },
+        {
+          "san": "Nxf6+",
+          "note": "White trades to remove a defender."
+        },
+        {
+          "san": "Nxf6",
+          "note": "The d7 knight takes back, so the king still has a knight nearby."
+        },
+        {
+          "san": "Kb1",
+          "note": "A quiet safety move that protects a2."
+        },
+        {
+          "san": "c5",
+          "note": "Black attacks d4 straight away. With kings on opposite sides, speed in the centre matters."
+        },
+        {
+          "san": "g4",
+          "note": "White offers a pawn to open the g-file."
+        },
+        {
+          "san": "Nxg4",
+          "note": "Black takes it. If White gets nothing clear on the g-file, the extra pawn counts."
         }
       ],
-      "plan": "Castle short with ...O-O, then play ...Qc7 and ...c5 to challenge the centre."
+      "plan": "Black is a pawn up and White has the open g-file. Bring the knight back to f6 with ...Nf6 to guard the king, and open the centre with ...cxd4 so White has less time to attack."
     },
     {
       "id": "classical-via-3-nd2",

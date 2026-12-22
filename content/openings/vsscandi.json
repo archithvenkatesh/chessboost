@@ -122,9 +122,33 @@
             "Bb3",
             "Ba2"
           ]
+        },
+        {
+          "san": "b5",
+          "note": "Black attacks the c4 bishop."
+        },
+        {
+          "san": "Bb3",
+          "note": "The bishop steps back and still looks at e6."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Black trades the strong knight."
+        },
+        {
+          "san": "dxe5",
+          "note": "White takes back and opens the d-file for the rook."
+        },
+        {
+          "san": "Nd5",
+          "note": "The knight attacks the c3 bishop."
+        },
+        {
+          "san": "Bd2",
+          "note": "White keeps both bishops, which are a long-term advantage here."
         }
       ],
-      "plan": "You have the bishop pair and a strong knight. Prepare g2–g4 or trade on d7 and use the d-file."
+      "plan": "White has the bishop pair and more space. Chase the f5 bishop with g2–g4, and use the h1 rook on the e-file or behind the h-pawn."
     },
     {
       "id": "qa5-c6-bg4",
@@ -211,9 +235,33 @@
             "Qf3",
             "Bb3"
           ]
+        },
+        {
+          "san": "Qb6",
+          "note": "The queen attacks d4 and b2."
+        },
+        {
+          "san": "Qe2",
+          "note": "White lets the d4 pawn go to castle quickly."
+        },
+        {
+          "san": "Qxd4",
+          "note": "Black takes the pawn and falls behind in development."
+        },
+        {
+          "san": "O-O-O",
+          "note": "The rook comes to the d-file straight away."
+        },
+        {
+          "san": "Qe5",
+          "note": "Black offers to trade queens."
+        },
+        {
+          "san": "Be3",
+          "note": "White keeps the queens on and opens the d-file for the rook."
         }
       ],
-      "plan": "You have the bishop pair and more space. Castle long and play Qe2. The g4 pawn supports a kingside advance."
+      "plan": "White is a pawn down but far ahead in development. Chase the queen with f2–f4 and use the d-file while the black king is still in the centre."
     },
     {
       "id": "qd6",

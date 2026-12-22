@@ -106,9 +106,41 @@
         {
           "san": "O-O",
           "note": "King safe with a choice of plans."
+        },
+        {
+          "san": "h6",
+          "note": "Black prepares to push the g-pawn."
+        },
+        {
+          "san": "h4",
+          "note": "White makes the ...g5 push harder to play."
+        },
+        {
+          "san": "O-O-O",
+          "note": "The black king goes to the queenside."
+        },
+        {
+          "san": "g3",
+          "note": "This supports the h4 pawn and gives the pieces a safe square on f4."
+        },
+        {
+          "san": "f5",
+          "note": "Black closes the kingside to slow White down."
+        },
+        {
+          "san": "Qc2",
+          "note": "The queen gets ready to support a queenside break."
+        },
+        {
+          "san": "Qc7",
+          "note": "The queen steps back to guard the king."
+        },
+        {
+          "san": "a4",
+          "note": "White gains space near the black king and takes the b5 square."
         }
       ],
-      "plan": "Break the queenside with b2–b3, or attack on the kingside with Ng5 and f2–f4. Black's a5 knight is offside."
+      "plan": "The break to remember is b2–b3. It opens lines on the side where the black king lives. Keep the kingside closed while you prepare it."
     },
     {
       "id": "qb6-a3-bd7",
@@ -197,9 +229,25 @@
         {
           "san": "Qxa4+",
           "note": "Recaptures with check, so the a5 knight stays in trouble."
+        },
+        {
+          "san": "Nc6",
+          "note": "The only good way to answer the check. The knight also attacks d4."
+        },
+        {
+          "san": "Bd3",
+          "note": "The bishop covers f5 and looks towards h7."
+        },
+        {
+          "san": "Be7",
+          "note": "Black gets ready to castle."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles and finishes the hard part of development."
         }
       ],
-      "plan": "You regain material and keep more space. Trade queens or develop with Bd3 and castle. The b4 pawn holds the queenside."
+      "plan": "White has the bishop pair and more space. Bring the rooks to the c-file and d-file, keep d4 protected, and look for a kingside push once Black castles."
     },
     {
       "id": "qb6-a3-nh6",

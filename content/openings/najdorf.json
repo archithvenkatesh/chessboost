@@ -345,9 +345,46 @@
         },
         {
           "san": "b4"
+        },
+        {
+          "san": "Ne2",
+          "note": "The knight leaves the attack and heads for the kingside."
+        },
+        {
+          "san": "Ne8"
+        },
+        {
+          "san": "f4",
+          "note": "White pushes towards the e6 bishop."
+        },
+        {
+          "san": "a5"
+        },
+        {
+          "san": "f5",
+          "note": "White attacks the bishop."
+        },
+        {
+          "san": "a4"
+        },
+        {
+          "san": "Nbd4",
+          "note": "White gives a piece to keep the attack going."
+        },
+        {
+          "san": "exd4",
+          "note": "Black takes it."
+        },
+        {
+          "san": "Nxd4",
+          "note": "White takes a pawn and now threatens to win the bishop on e6."
+        },
+        {
+          "san": "b3",
+          "note": "The key move. Black opens lines at the white king before White can take on e6."
         }
       ],
-      "plan": "This is the English Attack. Push the queenside pawns with ...a5–a4 and move the f6 knight to e8 or h5. The race decides, so do not lose time."
+      "plan": "Both attacks have arrived at once. Open the white king with ...bxa2 or ...bxc2 as soon as it gains time. White will win the piece back on e6, so think about activity, not material."
     },
     {
       "id": "english-attack-13-nd5",

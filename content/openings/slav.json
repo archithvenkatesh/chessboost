@@ -127,9 +127,33 @@
         {
           "san": "Nd5",
           "note": "A strong central post that no pawn can attack."
+        },
+        {
+          "san": "Nxd5",
+          "note": "White trades off the strong knight on d5."
+        },
+        {
+          "san": "cxd5",
+          "note": "Black takes back and opens the c-file for the rooks."
+        },
+        {
+          "san": "Qe3",
+          "note": "The queen steps out of the pin from the h5 bishop."
+        },
+        {
+          "san": "h6",
+          "note": "This stops the white knight from going to g5."
+        },
+        {
+          "san": "Ne1",
+          "note": "The knight moves so the f-pawn can advance."
+        },
+        {
+          "san": "Bg6",
+          "note": "Black offers to trade the light-squared bishops, which slows White's attack."
         }
       ],
-      "plan": "Attack the d4 pawn with ...c5 and use the b4 square. The h5 bishop pins the f3 knight."
+      "plan": "Trade the light-squared bishops with ...Bxd3, because White's is the better one. Then bring a rook to c8, where the c-file is open."
     },
     {
       "id": "exchange-slav",

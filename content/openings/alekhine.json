@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Pressure the centre with ...Nc6, ...dxe5 and ...Bf6 or ...d5 to fix it, then attack the c4 pawn with ...Na5 or ...Nc6–a5.",
-      "plan": "The c4 knight attacks e3 and b2. If White trades it, your d-pawn becomes a protected passed pawn. Break with ...b6.",
+      "plan": "White has more space, so attack the pawn chain. Take on c5 with ...bxc5 when it suits you, and bring the b8 knight out to d7 or c6 to press on e5.",
       "moves": [
         {
           "san": "e4",
@@ -119,6 +119,22 @@
         {
           "san": "Nc4",
           "note": "A strong square that hits e3 and b2."
+        },
+        {
+          "san": "Bf4",
+          "note": "The bishop leaves the attack from the knight and protects e5."
+        },
+        {
+          "san": "b6",
+          "note": "Black challenges the front of the pawn chain at once."
+        },
+        {
+          "san": "b3",
+          "note": "White chases the knight away."
+        },
+        {
+          "san": "Na5",
+          "note": "The knight is safe here and stays near c4 and c6."
         }
       ],
       "source": "mainline"
@@ -129,7 +145,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Pressure d4 with ...Nc6, ...e5 and ...Bg4.",
-      "plan": "You are active in this endgame. Meet c4–c5 with ...N6d7. Develop with ...Nc6 and ...Be6 and use the d-file.",
+      "plan": "Take the bishop with ...Nxc4 to gain the bishop pair. Then challenge the c5 pawn with ...b6 and bring the d7 knight to f6. With the queens off, the king is safe on g8.",
       "moves": [
         {
           "san": "e4"
@@ -209,6 +225,38 @@
         {
           "san": "Rxd8",
           "note": "The rook takes the open file at once."
+        },
+        {
+          "san": "c5",
+          "note": "White gains space and attacks the b6 knight."
+        },
+        {
+          "san": "N6d7",
+          "note": "The knight attacks the c5 pawn and protects e5."
+        },
+        {
+          "san": "Nf3",
+          "note": "White develops and attacks e5."
+        },
+        {
+          "san": "Nc6",
+          "note": "The other knight protects e5 and looks at d4."
+        },
+        {
+          "san": "Bc4",
+          "note": "The bishop aims at f7."
+        },
+        {
+          "san": "h6",
+          "note": "This keeps the white knight out of g5, where it would join the attack on f7."
+        },
+        {
+          "san": "Ne4",
+          "note": "The knight heads for the d6 square."
+        },
+        {
+          "san": "Na5",
+          "note": "Black attacks the bishop on c4. Trading it off removes White's best attacking piece."
         }
       ],
       "source": "mainline"

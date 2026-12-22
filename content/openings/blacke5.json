@@ -126,9 +126,41 @@
         {
           "san": "Be6",
           "note": "Offers to trade White's best bishop."
+        },
+        {
+          "san": "Ng3",
+          "note": "The knight heads for f5, the usual square in this opening."
+        },
+        {
+          "san": "Bxb3",
+          "note": "Black trades the light-squared bishops, so White's attack on f7 disappears."
+        },
+        {
+          "san": "Qxb3",
+          "note": "The queen takes back and attacks b7."
+        },
+        {
+          "san": "Rb8",
+          "note": "The rook simply protects b7."
+        },
+        {
+          "san": "Nf5",
+          "note": "The knight lands on its best square."
+        },
+        {
+          "san": "Qd7",
+          "note": "The queen attacks the knight and supports a push to d5."
+        },
+        {
+          "san": "Qc2",
+          "note": "The queen leaves b3 and gets behind the centre pawns."
+        },
+        {
+          "san": "d5",
+          "note": "Black strikes in the centre. The f6 knight and the queen both support the pawn."
         }
       ],
-      "plan": "Trade on b3 or play ...d6–d5 when it is ready. The a7 bishop and the rook on e8 support the centre."
+      "plan": "Black has reached the ...d5 break in good order. Bring the b8 rook to the centre with ...Rbd8 and challenge the strong knight on f5 with ...Ne7."
     },
     {
       "id": "italian-5-d4-central-break",
@@ -224,9 +256,33 @@
         {
           "san": "Na5",
           "note": "Hits the queen and the c4 bishop, which breaks the pressure on d5."
+        },
+        {
+          "san": "Qc2",
+          "note": "The queen leaves the attack from the a5 knight."
+        },
+        {
+          "san": "Nxc4",
+          "note": "Black takes the bishop, which was White's most active piece."
+        },
+        {
+          "san": "Nxc4",
+          "note": "White takes back with the knight."
+        },
+        {
+          "san": "Be6",
+          "note": "The bishop supports the d5 knight, which blocks White's lone d-pawn."
+        },
+        {
+          "san": "Rfe1",
+          "note": "The rook takes the open e-file."
+        },
+        {
+          "san": "h6",
+          "note": "A small useful move. It keeps white pieces out of g5 and gives the king a square."
         }
       ],
-      "plan": "The blockade on d5 is firm. Trade the c4 bishop for a knight and play ...c6. White's d4 pawn is isolated."
+      "plan": "White's d4 pawn has no neighbours to protect it, so it is a long-term target. Keep a knight on d5 in front of it, then bring a rook to e8 or c8."
     },
     {
       "id": "italian-m-ller-attack",

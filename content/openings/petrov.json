@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play ...dxc4 at the right moment, ...Re8 and ...Bf6, and aim at White's hanging pawns.",
-      "plan": "Play ...dxc4 at the right moment, ...Re8 and ...Bf6, and aim at White's hanging pawns.",
+      "plan": "Black's rooks are on good files. Aim at the c4 square with ...Na5 and use ...Bf6 to press on d4. White's centre pawns can advance, so keep them under watch.",
       "moves": [
         {
           "san": "e4",
@@ -114,6 +114,30 @@
         {
           "san": "Nc6",
           "note": "Return to the centre. Equal and solid."
+        },
+        {
+          "san": "cxd5",
+          "note": "White opens the centre."
+        },
+        {
+          "san": "Qxd5",
+          "note": "The queen takes back and stands actively in the middle."
+        },
+        {
+          "san": "Re1",
+          "note": "The rook takes the open e-file."
+        },
+        {
+          "san": "Rfe8",
+          "note": "Black meets it with a rook on the same file and protects the e7 bishop."
+        },
+        {
+          "san": "Bf4",
+          "note": "The bishop attacks the c7 pawn."
+        },
+        {
+          "san": "Rac8",
+          "note": "The rook protects c7 and gets ready for the c-file."
         }
       ],
       "source": "mainline"
@@ -124,7 +148,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "White attacks on the kingside; you counter with ...c5, ...b5 and ...Qa5.",
-      "plan": "You are solid in the centre. Attack on the queenside with ...b5 and ...a5, since White's king is there.",
+      "plan": "Black's pawns are close to the white king. Keep going with ...b4, bring the queen to a5 with ...Qa5 and develop the last bishop to e6.",
       "moves": [
         {
           "san": "e4"
@@ -209,6 +233,30 @@
             "Bg4",
             "Re8"
           ]
+        },
+        {
+          "san": "Bd4",
+          "note": "The bishop takes the long diagonal."
+        },
+        {
+          "san": "c5",
+          "note": "Black attacks the bishop and gains space."
+        },
+        {
+          "san": "Be5",
+          "note": "The bishop finds a strong square."
+        },
+        {
+          "san": "c4",
+          "note": "Now the other bishop is attacked."
+        },
+        {
+          "san": "Bf1",
+          "note": "It has to go all the way home."
+        },
+        {
+          "san": "b5",
+          "note": "The pawns roll towards the king. White has lost time with the bishops."
         }
       ],
       "source": "mainline"

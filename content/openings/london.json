@@ -136,9 +136,25 @@
           "alts": [
             "O-O"
           ]
+        },
+        {
+          "san": "Be7",
+          "note": "Black pulls the bishop back to guard g5 and h4."
+        },
+        {
+          "san": "g4",
+          "note": "White gains space and attacks the f5 knight."
+        },
+        {
+          "san": "Nd6",
+          "note": "The knight finds a safe square and looks at e4."
+        },
+        {
+          "san": "h4",
+          "note": "The second pawn joins in and prepares g5."
         }
       ],
-      "plan": "Black's knight on f5 is good, so trade it with g2–g4 when it is safe. Castle and keep the e5 knight supported. The kingside is your side of the board."
+      "plan": "White's pawns lead the attack. Chase the f6 knight with g4–g5, castle long with O-O-O and use both rooks on the kingside. The e5 knight should stay where it is."
     },
     {
       "id": "against-3-e6-bd6",

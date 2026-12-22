@@ -509,9 +509,25 @@
             "Be6",
             "Rb8"
           ]
+        },
+        {
+          "san": "Be2",
+          "note": "White gets ready to castle."
+        },
+        {
+          "san": "Be6",
+          "note": "The bishop challenges the strong knight on d5."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Bg5",
+          "note": "The bishop finds an active diagonal and clears the way for the f-pawn."
         }
       ],
-      "plan": "Hold the queenside with ...a5 and bring the bishop to e6 or b7. The dark-squared bishop goes to g5 to trade off or control e3. The break ...f7–f5 comes later."
+      "plan": "Black wants to open the kingside. Prepare the push with ...g6 and then play ...f5. The bishop on g5 covers the dark squares White would like to use."
     },
     {
       "id": "modern-7-nd5",
@@ -624,9 +640,25 @@
             "b6",
             "Bg5"
           ]
+        },
+        {
+          "san": "a3",
+          "note": "White prepares to push the b-pawn."
+        },
+        {
+          "san": "b6",
+          "note": "Black covers c5, the square White wants to push to."
+        },
+        {
+          "san": "b4",
+          "note": "White gains space on the queenside."
+        },
+        {
+          "san": "a5",
+          "note": "Black attacks b4 before White is ready to push c5."
         }
       ],
-      "plan": "Attack on the kingside: ...f5–f4, ...Nd7–f6 and ...g7–g5 follow naturally. White will push c4–c5, so be quick. The bishop can go to g5 or h4 to trade off a defender."
+      "plan": "White wants to push c5. Slow it down by trading with ...axb4, then develop with ...Bb7. The dark-squared bishop can become active with ...Bg5."
     },
     {
       "id": "rossolimo-e6",

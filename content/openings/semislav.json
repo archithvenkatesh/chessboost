@@ -158,9 +158,41 @@
         {
           "san": "Nc5",
           "note": "Protects e6 and heads for d3."
+        },
+        {
+          "san": "Be3",
+          "note": "White develops and attacks the c5 knight."
+        },
+        {
+          "san": "h6",
+          "note": "Black asks the g5 knight to decide."
+        },
+        {
+          "san": "Nxe6",
+          "note": "White gives up the knight to open the king."
+        },
+        {
+          "san": "Nxe6",
+          "note": "Black takes it."
+        },
+        {
+          "san": "e5",
+          "note": "The pawn attacks the f6 knight and opens the c2 bishop."
+        },
+        {
+          "san": "Qxe5",
+          "note": "The queen takes the pawn and stays in the centre."
+        },
+        {
+          "san": "Bg6+",
+          "note": "White checks to stop Black from castling."
+        },
+        {
+          "san": "Ke7",
+          "note": "The king steps up. It looks odd, but the pieces around it hold the position."
         }
       ],
-      "plan": "Your knight reaches c5 and d3, and the queenside pawns are dangerous. Castle long if the e-file opens. Watch for Qe2 and e4–e5, White's attacking plan."
+      "plan": "Black has an extra piece and White has open lines at the king. Bring a rook over with ...Rd8 and be ready to give some material back to reach a safe ending."
     },
     {
       "id": "meran-8-be2",
@@ -272,9 +304,25 @@
           "alts": [
             "c5"
           ]
+        },
+        {
+          "san": "Rb1",
+          "note": "The rook lines up with b5 and the bishop behind it."
+        },
+        {
+          "san": "Qc7",
+          "note": "The queen protects the b7 bishop."
+        },
+        {
+          "san": "Qd3",
+          "note": "The queen attacks b5 and looks at h7."
+        },
+        {
+          "san": "c5",
+          "note": "Black plays the freeing push. It attacks d4 and opens the b7 bishop."
         }
       ],
-      "plan": "The b7 bishop will wake up after ...c5, so play it soon. Rooks go to c8 and d8. White has the more open position, so finish development before anything else."
+      "plan": "Black has broken with ...c5 and the b7 bishop is free. Trade on d4 with ...cxd4 when it suits you and bring a rook to d8."
     },
     {
       "id": "meran-8-bb3",

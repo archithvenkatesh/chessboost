@@ -141,9 +141,25 @@
           "alts": [
             "Nf6"
           ]
+        },
+        {
+          "san": "Bb1",
+          "note": "The bishop avoids the b4 knight and keeps looking at h7."
+        },
+        {
+          "san": "b6",
+          "note": "Black makes room for the last bishop."
+        },
+        {
+          "san": "Ne5",
+          "note": "The knight takes the centre and prepares a kingside attack."
+        },
+        {
+          "san": "Bb7",
+          "note": "The bishop supports d5 and points at g2."
         }
       ],
-      "plan": "Knights on d5 and b4 hold White's attack back. Finish with ...b6 and ...Bb7, then put a rook on c8. White will attack on the kingside, so meet Ne5 with a calm trade."
+      "plan": "The d4 pawn stands alone, and Black has two knights around the d5 square. Bring a rook to c8 and keep the f8 rook near the king while White looks for an attack."
     },
     {
       "id": "classical-7-qe2",
@@ -243,9 +259,33 @@
         {
           "san": "Bd6",
           "note": "Develops with an attack on h2."
+        },
+        {
+          "san": "h3",
+          "note": "White keeps black pieces out of g4 and moves the h-pawn away from the queen and bishop aimed at h2."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles and finishes development."
+        },
+        {
+          "san": "f3",
+          "note": "White gives the e4 pawn solid support."
+        },
+        {
+          "san": "Rd8",
+          "note": "The rook takes the open d-file."
+        },
+        {
+          "san": "Be3",
+          "note": "White develops the last bishop."
+        },
+        {
+          "san": "Nf8",
+          "note": "The knight heads for g6, closer to the f4 square."
         }
       ],
-      "plan": "Your bishops aim at e4 and h2. Castle, put a rook on c8 and use the c-file. Watch for e4–e5, which gains space against the f6 knight."
+      "plan": "Black's pieces all point at the white king. Bring the knight closer with ...Ng6, and use ...Nh5 to reach the f4 square."
     },
     {
       "id": "classical-7-bb3",

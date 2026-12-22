@@ -130,9 +130,49 @@
         {
           "san": "g3",
           "note": "Prepares Bg2 to press on the d5 knight."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles and prepares to attack e5 with a rook."
+        },
+        {
+          "san": "Bg2",
+          "note": "The bishop attacks the d5 knight."
+        },
+        {
+          "san": "Rae8",
+          "note": "All of Black's pressure is now on the e5 pawn."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles and lets the pawn go, because the pieces come off next."
+        },
+        {
+          "san": "Bxe5",
+          "note": "Black takes the pawn."
+        },
+        {
+          "san": "Qxe5",
+          "note": "White takes the bishop."
+        },
+        {
+          "san": "Qxe5",
+          "note": "Black takes the queen."
+        },
+        {
+          "san": "Bxe5",
+          "note": "White takes the queen back."
+        },
+        {
+          "san": "Rxe5",
+          "note": "The rook takes the bishop."
+        },
+        {
+          "san": "cxd5",
+          "note": "White wins the knight at the end of the trades. The f1 rook is attacked, but White gets enough for it."
         }
       ],
-      "plan": "Finish with Bg2 and castle. The e5 pawn is well supported, and the knight can come to d2 and e4."
+      "plan": "White has two minor pieces for a rook and pawns once Black takes on f1. Develop with Nc3 and bring the king to the centre. In this ending the two pieces work well together."
     },
     {
       "id": "mieses-8-nb6",

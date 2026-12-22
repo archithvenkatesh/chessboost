@@ -236,9 +236,41 @@
             "Qb6",
             "Ra6"
           ]
+        },
+        {
+          "san": "a4",
+          "note": "White stops the queen from coming down the a-file."
+        },
+        {
+          "san": "Nb6",
+          "note": "The knight attacks a4 a second time."
+        },
+        {
+          "san": "Qc2",
+          "note": "The queen protects a4 and e4."
+        },
+        {
+          "san": "Rfb8",
+          "note": "Both rooks now stand on the open queenside files. This is the set-up Black gives a pawn for."
+        },
+        {
+          "san": "Bg5",
+          "note": "White finishes development and puts pressure on f6."
+        },
+        {
+          "san": "Qb4",
+          "note": "The queen presses on b2, a4 and e4 at once."
+        },
+        {
+          "san": "Rhe1",
+          "note": "The rook protects e4."
+        },
+        {
+          "san": "Nc4",
+          "note": "The knight attacks b2 and opens the b-file for the rook and queen behind it."
         }
       ],
-      "plan": "Double on the queenside with ...Rfb8 and aim at a2 and b2. The c4 square is ideal for a knight. Watch for e4–e5, White's only active plan."
+      "plan": "The b2 and a4 pawns are the targets. Keep the pieces on the a-file and b-file, open the g7 bishop with ...Nd7, and do not fear a queen trade: Black's pressure lasts into the endgame."
     },
     {
       "id": "accepted-fianchetto",

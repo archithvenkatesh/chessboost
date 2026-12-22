@@ -119,9 +119,33 @@
             "h6",
             "Nh5"
           ]
+        },
+        {
+          "san": "Nh4",
+          "note": "The knight attacks the f5 bishop."
+        },
+        {
+          "san": "Be4",
+          "note": "The bishop steps into the centre. If White takes it, the e7 bishop attacks the knight left on h4."
+        },
+        {
+          "san": "Nhf3",
+          "note": "The knight goes back to safety."
+        },
+        {
+          "san": "Bg6",
+          "note": "The bishop is safe here and keeps its diagonal."
+        },
+        {
+          "san": "O-O",
+          "note": "White castles."
+        },
+        {
+          "san": "Rac8",
+          "note": "The rook supports the c4 pawn and the coming queenside push."
         }
       ],
-      "plan": "You have more space on the queenside: prepare ...b7–b5–b4. The f5 bishop controls b1 and c2. Watch for e3–e4, White's only real break."
+      "plan": "Black's space is on the queenside. Move the queen back with ...Qd8, then push the b-pawn up the board to open lines for the c8 rook."
     },
     {
       "id": "main-c3-qb6-qc1",
@@ -191,9 +215,41 @@
             "Qb6",
             "a6"
           ]
+        },
+        {
+          "san": "Nh4",
+          "note": "The knight attacks the f5 bishop."
+        },
+        {
+          "san": "Be4",
+          "note": "The bishop goes to the centre and invites White to weaken the kingside."
+        },
+        {
+          "san": "f3",
+          "note": "White chases it with a pawn."
+        },
+        {
+          "san": "Bg6",
+          "note": "The bishop drops back. White's kingside pawns are now looser."
+        },
+        {
+          "san": "Nxg6",
+          "note": "White takes the bishop."
+        },
+        {
+          "san": "hxg6",
+          "note": "Taking towards the centre opens the h-file for the rook."
+        },
+        {
+          "san": "e4",
+          "note": "White opens the centre."
+        },
+        {
+          "san": "e5",
+          "note": "Black answers with a pawn that attacks the f4 bishop and gains space."
         }
       ],
-      "plan": "Take the centre with ...e5 and develop the f8 bishop. White's queen on c1 blocks the rook, so you are ahead in useful moves. Watch for b2–b4."
+      "plan": "Black has the centre and an open h-file. Develop with ...Ngf6, and take on e4 with ...dxe4 if it wins time against White's pieces."
     },
     {
       "id": "main-nbd2",

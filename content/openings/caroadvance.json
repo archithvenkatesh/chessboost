@@ -102,9 +102,41 @@
         {
           "san": "Be3",
           "note": "Controls c5 and connects the pieces."
+        },
+        {
+          "san": "Bg6",
+          "note": "The bishop steps back to keep out of the way."
+        },
+        {
+          "san": "Ne1",
+          "note": "The knight clears the path for the f-pawn."
+        },
+        {
+          "san": "Ncb6",
+          "note": "The knight aims at c4 and a4."
+        },
+        {
+          "san": "f4",
+          "note": "White gains space and prepares f5."
+        },
+        {
+          "san": "Nc4",
+          "note": "The knight attacks the e3 bishop and the b2 pawn."
+        },
+        {
+          "san": "Bc1",
+          "note": "The bishop avoids the trade and protects b2. It can come back out later."
+        },
+        {
+          "san": "Bf5",
+          "note": "Black puts a piece in front of the f-pawn to stop its advance."
+        },
+        {
+          "san": "Bd3",
+          "note": "White offers to trade the piece that blocks the f-pawn."
         }
       ],
-      "plan": "The c5 square and the space are yours. Prepare c2–c4 with Rc1, and meet ...c5 by taking twice."
+      "plan": "White has more space on the kingside. Trade the bishops on f5, then push with g2–g4 and f4–f5. The rook on f1 is already behind the pawns."
     },
     {
       "id": "short-c5",
@@ -187,9 +219,41 @@
         {
           "san": "c4",
           "note": "Attacks d5 while Black's king is in the centre."
+        },
+        {
+          "san": "dxc4",
+          "note": "Black takes the pawn, but it is hard to keep."
+        },
+        {
+          "san": "Qa4",
+          "note": "The queen attacks c4 and c6 together."
+        },
+        {
+          "san": "Qd7",
+          "note": "Black protects the c6 pawn."
+        },
+        {
+          "san": "Qxc4",
+          "note": "White wins the pawn back with an active queen."
+        },
+        {
+          "san": "c5",
+          "note": "Black gives up this pawn to free the bishop on f8."
+        },
+        {
+          "san": "Qxc5",
+          "note": "White takes it. The e7 knight still blocks the f8 bishop for a moment."
+        },
+        {
+          "san": "Nd5",
+          "note": "The knight jumps to the centre and the f8 bishop now attacks the queen."
+        },
+        {
+          "san": "Qc4",
+          "note": "The queen steps back, protects d4 and keeps the extra pawn."
         }
       ],
-      "plan": "Break with cxd5 and use the queenside majority. The f5 bishop can be taken when it helps. Develop with Nc3."
+      "plan": "White has an extra pawn and safe pieces. Develop with Nc3 to challenge the d5 knight, bring a rook to d1, and aim to trade into an ending."
     },
     {
       "id": "short-nd7-c5",

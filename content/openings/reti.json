@@ -27,7 +27,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "A Queen's Gambit Accepted structure where you keep d2–d4 in reserve.",
-      "plan": "You have active pieces and good squares. Bring the knight from b1 to d2 and use the c- and d-files.",
+      "plan": "White's pieces have open lines. Use Bf3 to look at b7, and challenge the a5 knight with Nc4. The rook on c1 already holds the open file.",
       "moves": [
         {
           "san": "Nf3",
@@ -98,6 +98,30 @@
         {
           "san": "Nxd4",
           "note": "Recaptures and opens the b2 bishop."
+        },
+        {
+          "san": "Na5",
+          "note": "The knight attacks the c4 bishop and the b3 pawn."
+        },
+        {
+          "san": "Be2",
+          "note": "The bishop steps back and stays flexible."
+        },
+        {
+          "san": "Bd7",
+          "note": "Black develops towards c6."
+        },
+        {
+          "san": "Nd2",
+          "note": "The knight protects b3 and can go to c4."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "Rc1",
+          "note": "The rook takes the open c-file first."
         }
       ],
       "source": "mainline"

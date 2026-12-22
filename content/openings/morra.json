@@ -114,9 +114,33 @@
         {
           "san": "Be3",
           "note": "White has active pieces and the d5-square as compensation for the pawn."
+        },
+        {
+          "san": "Be6",
+          "note": "Black offers a trade to reduce the pressure."
+        },
+        {
+          "san": "Bxe6",
+          "note": "White accepts, which leaves Black with doubled e-pawns."
+        },
+        {
+          "san": "fxe6",
+          "note": "The f-file opens, but the e6 pawn is now weak."
+        },
+        {
+          "san": "b4",
+          "note": "White gains space. If Black takes with the knight, Qc4 attacks the knight and e6 together."
+        },
+        {
+          "san": "a6",
+          "note": "Black slows down the push to b5."
+        },
+        {
+          "san": "a4",
+          "note": "White prepares it again."
         }
       ],
-      "plan": "Play Rac1 and a3, then Bb3 or Nd5 when the moment comes. Black is solid but cramped, and the d5-square is yours."
+      "plan": "White's space on the queenside is worth the pawn. Push with b4–b5 to chase the c6 knight, then bring the a1 rook to b1 or c1."
     },
     {
       "id": "declined-3-nf6",

@@ -106,9 +106,41 @@
         {
           "san": "Bb6",
           "note": "Attacks the pawn at once."
+        },
+        {
+          "san": "Be3",
+          "note": "White protects the d4 pawn."
+        },
+        {
+          "san": "Bd7",
+          "note": "The bishop develops and heads for c6."
+        },
+        {
+          "san": "Qe2",
+          "note": "White connects the rooks."
+        },
+        {
+          "san": "Ne7",
+          "note": "The knight goes towards d5, the square in front of the lone pawn."
+        },
+        {
+          "san": "Ne5",
+          "note": "The knight takes the centre and attacks the bishop."
+        },
+        {
+          "san": "Bc6",
+          "note": "The bishop takes the long diagonal and watches d5 and e4."
+        },
+        {
+          "san": "Rad1",
+          "note": "The rook supports d4."
+        },
+        {
+          "san": "Ned5",
+          "note": "The knight blocks the pawn. It cannot be chased away by another pawn."
         }
       ],
-      "plan": "White has an isolated pawn. The bishop on b6 attacks it, so add ...Bg4 or ...Rd8. Trades favour you."
+      "plan": "White's d4 pawn stands alone, so keep a piece on d5 in front of it. Bring a rook to c8 and trade a pair of knights with ...Nxc3. Every trade makes the d4 pawn weaker."
     },
     {
       "id": "classical-4-qc2",
@@ -184,9 +216,41 @@
         {
           "san": "Nbd7",
           "note": "Black is solid and well developed."
+        },
+        {
+          "san": "cxd5",
+          "note": "White opens the centre."
+        },
+        {
+          "san": "Nxd5",
+          "note": "Black allows the bishop to take the queen, because the knight attacks White's queen as well."
+        },
+        {
+          "san": "Bxd8",
+          "note": "White takes the queen."
+        },
+        {
+          "san": "Nxc3",
+          "note": "Black takes the queen back."
+        },
+        {
+          "san": "Bh4",
+          "note": "The bishop saves itself."
+        },
+        {
+          "san": "Nd5",
+          "note": "The knight was attacked by the b2 pawn. From d5 it hits e3."
+        },
+        {
+          "san": "Bf2",
+          "note": "The bishop protects e3."
+        },
+        {
+          "san": "c5",
+          "note": "Black attacks the centre before White finishes development."
         }
       ],
-      "plan": "Black plays ...c5 and ...Rc8 to open lines, or ...dxc4 to free the b7-bishop. White's bishop pair is balanced by Black's development."
+      "plan": "The queens are gone and Black is comfortable. Take on d4 with ...cxd4 when it opens the c-file, and bring a rook to c8. The b7 bishop gets stronger as the position opens."
     },
     {
       "id": "samisch-4-a3",

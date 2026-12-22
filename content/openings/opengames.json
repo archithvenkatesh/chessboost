@@ -122,9 +122,33 @@
             "Be2",
             "b3"
           ]
+        },
+        {
+          "san": "O-O-O",
+          "note": "Black castles on the same side as White, so the game stays calm."
+        },
+        {
+          "san": "Nd4",
+          "note": "The knight offers a trade and looks at the e6 bishop."
+        },
+        {
+          "san": "a6",
+          "note": "Black takes the b5 square away."
+        },
+        {
+          "san": "Nxe6",
+          "note": "White takes the bishop and keeps both of his own."
+        },
+        {
+          "san": "fxe6",
+          "note": "Black gets an open f-file and a pawn that covers d5."
+        },
+        {
+          "san": "g4",
+          "note": "White gains space and prepares to put the bishop on g2."
         }
       ],
-      "plan": "You attack on the kingside with g2–g4 and h3–h4. The knight can go to d4. Black castles long to avoid the race."
+      "plan": "White has the bishop pair and kingside pawns that are ready to advance. Develop with Bg2 and push f2–f4 to gain more space."
     },
     {
       "id": "philidor-lion-setup",
@@ -208,9 +232,33 @@
           "alts": [
             "Be3"
           ]
+        },
+        {
+          "san": "Bf8",
+          "note": "The bishop steps back and lets the rook protect e5."
+        },
+        {
+          "san": "dxe5",
+          "note": "White settles the centre so the pieces have clear plans."
+        },
+        {
+          "san": "dxe5",
+          "note": "Black takes back and keeps a pawn on e5."
+        },
+        {
+          "san": "Be3",
+          "note": "The bishop covers c5, a square the black pieces would like."
+        },
+        {
+          "san": "Qc7",
+          "note": "The queen protects e5."
+        },
+        {
+          "san": "Nh4",
+          "note": "The knight goes for f5. This works now that the black queen no longer looks at h4."
         }
       ],
-      "plan": "You have more space on both wings. Develop with Be3 and Qd2, and keep the tension in the centre until Black has to release it."
+      "plan": "The knight is heading for f5. Support it with Qf3 and then jump in with Nf5. Black's pieces are short of room, so there is no hurry."
     },
     {
       "id": "damiano-punishing-3-fxe5",
