@@ -50,7 +50,8 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 ## Where things go
 
 - A new page: `src/views/<name>.js` exporting `<name>View(root, ...args)`, registered in `ROUTES` in `src/main.js`. Return a cleanup function if you add global listeners or timers.
-- Shared view helpers: `src/app.js`. Views must not import from each other, except the small shared exports already in use (`openingCard`, `gameMistakeRounds`, `paywallSheet`).
+- Shared view helpers: `src/app.js`. Views must not import from each other, except the small shared exports already in use (`openingCard`, `paywallSheet`).
+- My games: `src/core/insights.js` compares games with the courses, `src/core/scan.js` scores the openings with an engine that is passed in, and `src/core/report.js` turns both into the fix list, the move tree and the verdict. All three are pure. The page is `src/views/games.js`; mistake cards and drills are in `src/ui/fixes.js` (Train uses them too) and the "Your moves" tab is `src/ui/gametree.js`.
 - Training behaviour: `src/core/session.js` (logic) and `src/views/session.js` (rendering).
 - New opening: `content/openings/<id>.json` and its id in `content/index.json`. Follow `docs/CONTENT_GUIDE.md`.
 - Traps: a line with a `trap` field (see `docs/CONTENT_GUIDE.md`). The validator proves each trap with `src/core/verify.js`.

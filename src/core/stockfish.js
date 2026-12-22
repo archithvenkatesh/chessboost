@@ -31,7 +31,7 @@ export function available() {
 }
 const post = s => worker.postMessage(s);
 
-/** @returns {Promise<{cp:number, bestUci:string, depth:number, engine:'stockfish'}|null>} */
+/** @returns {Promise<{cp:number, bestUci:string, depth:number, pv:string[], engine:'stockfish'}|null>} */
 export function analyse(fen, { depth = 16, movetime = 1500 } = {}) {
   return new Promise(res => { queue.push({ fen, depth, movetime, res }); pump(); });
 }
@@ -41,16 +41,16 @@ async function pump() {
   const job = queue.shift();
   if (!(await available())) { busy = false; job.res(null); return pump(); }
   const turn = job.fen.split(' ')[1];
-  let score = null, d = 0;
+  let score = null, d = 0, pv = [];
   listener = l => {
     if (l.startsWith('info') && / score /.test(l) && !/ (lower|upper)bound/.test(l) && !/ multipv [2-9]/.test(l)) {
       const m = / score (cp|mate) (-?\d+)/.exec(l), dd = / depth (\d+)/.exec(l);
-      if (m) { const v = +m[2]; score = m[1] === 'cp' ? v : Math.sign(v || 1) * (100000 - (2 * Math.abs(v) - 1)); d = dd ? +dd[1] : d; }
+      if (m) { const v = +m[2]; score = m[1] === 'cp' ? v : Math.sign(v || 1) * (100000 - (2 * Math.abs(v) - 1)); d = dd ? +dd[1] : d; const line = / pv (.+)$/.exec(l); if (line) pv = line[1].trim().split(' '); }
       if (m && m[1] === 'mate' && +m[2] === 0) score = -100000;
     } else if (l.startsWith('bestmove')) {
       listener = null; busy = false;
       const best = l.split(' ')[1];
-      job.res(score == null ? null : { cp: turn === 'w' ? score : -score, bestUci: best === '(none)' ? '' : best, depth: d, engine: 'stockfish' });
+      job.res(score == null ? null : { cp: turn === 'w' ? score : -score, bestUci: best === '(none)' ? '' : best, depth: d, pv, engine: 'stockfish' });
       pump();
     }
   };

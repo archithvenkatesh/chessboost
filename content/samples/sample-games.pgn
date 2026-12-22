@@ -1,156 +1,348 @@
 ; Made-up games for the demo player "sample_player". Used by the games view and tests.
 [Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.17"]
+[White "castle_carl"]
+[Black "sample_player"]
+[Result "0-1"]
+[WhiteElo "1307"]
+[BlackElo "1240"]
 [TimeControl "600"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 c5 6. c3 Qb6 7. O-O Nc6 8. Na3 cxd4 9. Nb5 d3 10. Nfd4 a6 11. Bg4 Bxg4 12. Qxg4 axb5 13. Rd1 Nge7 14. Be3 Nxd4 15. Bxd4 Qd8 16. Rxd3 Qc7 17. Re1 Nf5 18. Qe2 Ne7 19. Rg3 h5 20. Qxb5+ Qc6 21. Qe2 h4 22. Rg4 Qa6 23. Qd2 h3 24. b3 Qb5 25. Rf4 Nf5 26. g4 Nxd4 27. Rxd4 Be7 28. Rf4 Ra6 29. a4 Qc6 30. Kf1 Ra8 31. Qd4 g5 32. Rf5 exf5 33. Re2 Qb5 34. gxf5 Qc6 35. e6 f6 0-1
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.16"]
+[White "sample_player"]
+[Black "rook_lift77"]
+[Result "1-0"]
+[WhiteElo "1240"]
+[BlackElo "1180"]
+[TimeControl "600"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Bb3 a5 8. Ba4 h6 9. d4 exd4 10. Bxc6 Ba7 11. Ba4 Bg4 12. cxd4 Nxe4 13. Bb5 d5 14. Nc3 c6 15. Bd3 Bxd4 16. Be3 Nxc3 17. bxc3 Bxc3 18. Rb1 Rb8 19. Rc1 d4 20. Bd2 Bxd2 21. Qxd2 Qf6 22. Be4 Rfe8 23. Qd3 Be6 24. Rc2 a4 25. Rb1 Red8 26. h3 Bd5 27. Nd2 Qe6 28. a3 b6 29. Bf3 Bxf3 30. Qxf3 Rd5 31. h4 d3 32. Rc4 Rbd8 33. Qf4 Re5 34. Rxc6 Qxc6 35. Qxe5 Rd5 1-0
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.15"]
+[White "sample_player"]
+[Black "slowcooker"]
+[Result "0-1"]
+[WhiteElo "1240"]
+[BlackElo "1220"]
+[TimeControl "600"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 5. Nc3 Bg7 6. Be3 Nf6 7. f3 O-O 8. Qd2 d5 9. exd5 Nxd4 10. Qxd4 Nxd5 11. Qd3 Bf5 12. Nxd5 Bxd3 13. Nxe7+ Qxe7 14. Kf2 Bxc2 15. Rc1 Rae8 16. Re1 Qb4 17. h3 Bxb2 18. Bb5 Re6 19. a4 Bc1 20. Rxc1 Qa3 21. Bd4 Qa2 22. Bc5 Bxa4+ 23. Kf1 Qb2 24. Be3 Qxb5+ 25. Kf2 Qb4 26. g4 b6 27. Rhe1 Rfe8 28. Kg1 h6 29. Kg2 Bb5 30. Bf2 Qd2 31. Kg3 Qd5 32. Rxe6 Rxe6 33. Bd4 Qd6+ 34. Kg2 Re2+ 35. Bf2 Qd4 0-1
+
+[Event "Live Chess"]
 [Site "Chess.com"]
 [Date "2026.12.14"]
 [White "sample_player"]
 [Black "knightowl88"]
+[Result "0-1"]
 [WhiteElo "1180"]
 [BlackElo "1120"]
-[Result "0-1"]
-[ECOUrl "https://www.chess.com/openings/Italian-Game-Giuoco-Pianissimo"]
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. Ng5 O-O 6. Nxf7 Rxf7 7. Bxf7+ Kxf7 8. d3 d5 9. O-O dxe4 10. dxe4 Qxd1 0-1
+[TimeControl "600"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. Ng5 O-O 6. Nxf7 Rxf7 7. Bxf7+ Kxf7 8. d3 d5 9. O-O dxe4 10. dxe4 Qxd1 11. Rxd1 Be6 12. b4 Be7 13. Nd2 Nd7 14. Bb2 Ke8 15. Nf1 Nb6 16. a4 Nc4 17. b5 N6a5 18. Rab1 Bc5 19. Rd5 Bxd5 20. b6 Bxe4 21. Ba3 Bxf2+ 22. Kxf2 axb6 23. Nd2 Nxd2 24. Re1 Nab3 25. a5 Rxa5 26. Bc1 Bxg2 27. Bxd2 Bc6 28. Bf4 Ra2+ 29. Kf1 Nd2+ 30. Bxd2 Kf7 31. Bg5 Rxh2 32. Rxe5 h6 33. Re7+ Kg8 34. Be3 Rh4 35. Rxc7 Rg4 0-1
 
 [Event "Live Chess"]
-[TimeControl "180+2"]
-[Site "Chess.com"]
-[Date "2026.12.12"]
-[White "sample_player"]
-[Black "pawnstar_k"]
-[WhiteElo "1217"]
-[BlackElo "1203"]
-[Result "0-1"]
-[ECOUrl "https://www.chess.com/openings/Italian-Game-Giuoco-Pianissimo"]
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. Ng5 O-O 6. d3 h6 7. Nf3 d5 8. exd5 Nxd5 9. O-O Bg4 0-1
-
-[Event "Live Chess"]
-[TimeControl "300"]
-[Site "Chess.com"]
-[Date "2026.12.11"]
-[White "sample_player"]
-[Black "MateInMay"]
-[WhiteElo "1194"]
-[BlackElo "1126"]
-[Result "1-0"]
-[ECOUrl "https://www.chess.com/openings/Italian-Game-Giuoco-Pianissimo"]
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. Bb3 Ba7 9. h3 h6 10. Nbd2 Re8 1-0
-
-[Event "Live Chess"]
-[TimeControl "60"]
-[Site "Chess.com"]
-[Date "2026.12.10"]
-[White "sample_player"]
-[Black "elo_climber"]
-[WhiteElo "1231"]
-[BlackElo "1209"]
-[Result "1-0"]
-[ECOUrl "https://www.chess.com/openings/Italian-Game-Two-Knights-Defense"]
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7 Kxf7 7. Qf3+ Ke6 8. Nc3 Ncb4 9. a3 Nxc2+ 10. Kd1 Nxa1 11. Nxd5 1-0
-
-[Event "Live Chess"]
-[TimeControl "1/86400"]
-[Site "Chess.com"]
-[Date "2026.12.09"]
-[White "sample_player"]
-[Black "sicilian_sam"]
-[WhiteElo "1208"]
-[BlackElo "1132"]
-[Result "1/2-1/2"]
-[ECOUrl "https://www.chess.com/openings/Sicilian-Defense-Open"]
-1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be7 1/2-1/2
-
-[Event "Live Chess"]
-[TimeControl "600+5"]
-[Site "Chess.com"]
-[Date "2026.12.08"]
-[White "sample_player"]
-[Black "quietmove"]
-[WhiteElo "1185"]
-[BlackElo "1215"]
-[Result "1-0"]
-[ECOUrl "https://www.chess.com/openings/Italian-Game"]
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 a6 6. O-O Ba7 7. Re1 d6 8. h3 O-O 1-0
-
-[Event "Live Chess"]
-[TimeControl "180"]
 [Site "Chess.com"]
 [Date "2026.12.13"]
 [White "rookie_rex"]
 [Black "sample_player"]
+[Result "1/2-1/2"]
 [WhiteElo "1138"]
 [BlackElo "1222"]
-[Result "1-0"]
-[ECOUrl "https://www.chess.com/openings/Caro-Kann-Defense-Advance-Variation"]
-1. e4 c6 2. d4 d5 3. e5 e6 4. Nf3 c5 5. c3 Nc6 6. Be2 Qb6 7. O-O Bd7 1-0
+[TimeControl "180"]
+
+1. e4 c6 2. d4 d5 3. e5 e6 4. Nf3 c5 5. c3 Nc6 6. Be2 Qb6 7. O-O Bd7 8. Na3 cxd4 9. Nc2 dxc3 10. bxc3 Bc5 11. Ncd4 h6 12. Qc2 Bxd4 13. cxd4 Nxd4 14. Nxd4 Qxd4 15. Rb1 Rc8 16. Qd3 Qxd3 17. Bxd3 Rc7 18. Ba3 b6 19. Rfe1 h5 20. Rbc1 Rxc1 21. Rxc1 f6 22. f4 fxe5 23. fxe5 Kd8 24. Bd6 Ne7 25. h4 Nc6 26. a4 Be8 27. Bb5 Ne7 28. Ba6 Bxa4 29. Rc7 Re8 30. Rxa7 d4 31. Bc7+ Kd7 32. Bd3 Nc8 33. Rxa4 Kxc7 34. Be2 Rd8 35. Rc4+ Kb8 1/2-1/2
 
 [Event "Live Chess"]
-[TimeControl "900+10"]
+[Site "Chess.com"]
+[Date "2026.12.12"]
+[White "sample_player"]
+[Black "pawnstar_k"]
+[Result "1-0"]
+[WhiteElo "1217"]
+[BlackElo "1203"]
+[TimeControl "180+2"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. Ng5 O-O 6. d3 h6 7. Nf3 d5 8. exd5 Nxd5 9. O-O Bg4 10. b4 Bxf3 11. Qxf3 Ndxb4 12. Na3 Kh8 13. cxb4 Nd4 14. Qd1 Be7 15. Bb2 a5 16. b5 c6 17. Rb1 Bb4 18. Kh1 cxb5 19. Nxb5 f6 20. Bxd4 Rc8 21. Bb2 Rxc4 22. dxc4 Qxd1 23. Rfxd1 Bc5 24. Ba1 Bxf2 25. c5 Bxc5 26. Nc7 e4 27. Nb5 Ba7 28. Nc3 Re8 29. g3 Rf8 30. Rf1 Rd8 31. Rfc1 Kh7 32. Nxe4 Be3 33. Rd1 Rg8 34. Nd6 Rd8 35. Ne4 Rc8 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.11"]
+[White "sample_player"]
+[Black "MateInMay"]
+[Result "1-0"]
+[WhiteElo "1194"]
+[BlackElo "1126"]
+[TimeControl "300"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. Bb3 Ba7 9. h3 h6 10. Nbd2 Re8 11. a4 Be6 12. Nf1 d5 13. exd5 Bxd5 14. Be3 Qd6 15. Bxd5 Nxd5 16. Bxa7 Rxa7 17. N3d2 Raa8 18. Qg4 Rab8 19. Nc4 Qe6 20. Rad1 Nf4 21. Kh2 Qxg4 22. hxg4 Red8 23. Re3 g6 24. Rd2 f6 25. a5 Ra8 26. Kg1 Kg7 27. Rd1 Rd5 28. Ree1 Nxa5 29. Nfe3 Rb5 30. d4 e4 31. Nd2 f5 32. gxf5 Nd3 33. Rf1 Nb3 34. Nxe4 Nxb2 35. Rb1 Na5 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.10"]
+[White "sample_player"]
+[Black "elo_climber"]
+[Result "1-0"]
+[WhiteElo "1231"]
+[BlackElo "1209"]
+[TimeControl "60"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7 Kxf7 7. Qf3+ Ke6 8. Nc3 Nb4 9. a3 Nxc2+ 10. Kd1 Nxa1 11. Nxd5 Kd6 12. d4 c6 13. Bf4 Kd7 14. Qg4+ Ke8 15. Qh5+ Kd7 16. Qxe5 Qa5 17. Nf6+ gxf6 18. Qxa5 b6 19. Qf5+ Ke8 20. Re1+ Kd8 21. Qxf6+ Be7 22. Qxe7# 1-0
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.10"]
+[White "dana_dt"]
+[Black "sample_player"]
+[Result "1-0"]
+[WhiteElo "1297"]
+[BlackElo "1240"]
+[TimeControl "180+2"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. Bd3 Nc6 5. c3 Nf6 6. Bf4 Bg4 7. Qb3 Qd7 8. Nd2 Nh5 9. Be5 e6 10. h3 Bf5 11. Qc2 Bg6 12. Ngf3 Qd8 13. Bh2 Bd6 14. O-O Bxd3 15. Qxd3 Qc7 16. Bxd6 Qxd6 17. Rfe1 O-O 18. Ne5 Rac8 19. Nxc6 Rxc6 20. Rac1 Rb6 21. Qc2 Ra6 22. a3 Qc7 23. Nb3 Rd6 24. Qd1 Rb6 25. Nc5 Nf6 26. Re2 Rc6 27. Re1 Rc8 28. Rc2 b6 29. Na6 Qb7 30. Qe2 Qd7 31. Nb4 Rc4 32. Nd3 Ne8 33. Ne5 Qa4 34. Nxc4 Rxc4 35. h4 Nd6 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.09"]
+[White "sample_player"]
+[Black "sicilian_sam"]
+[Result "1-0"]
+[WhiteElo "1208"]
+[BlackElo "1132"]
+[TimeControl "1/86400"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be7 8. Bg5 Be6 9. O-O Qc7 10. Re1 b5 11. a4 Bxb3 12. Bxf6 b4 13. cxb3 Qc5 14. Bxe7 Qc6 15. Nd5 Qxd5 16. Qxd5 Nc6 17. Rab1 Rc8 18. Bxd6 Rf8 19. Bxa6 Na5 20. Bb5+ Kd8 21. Bb8+ Ke7 22. Qxe5+ Kd8 23. Red1# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.08"]
+[White "sample_player"]
+[Black "quietmove"]
+[Result "1-0"]
+[WhiteElo "1185"]
+[BlackElo "1215"]
+[TimeControl "600+5"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 a6 6. O-O Ba7 7. Re1 d6 8. h3 O-O 9. d4 Kh8 10. a4 h6 11. Bb3 Nh5 12. Nxe5 dxe5 13. Qxh5 Na5 14. Bxh6 gxh6 15. Qxh6+ Kg8 16. Re3 Qd7 17. Rg3+ Qg4 18. hxg4 b5 19. Qg5+ Kh7 20. Rh3# 1-0
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.08"]
+[White "tactics_tim"]
+[Black "sample_player"]
+[Result "0-1"]
+[WhiteElo "1239"]
+[BlackElo "1240"]
+[TimeControl "600"]
+
+1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 5. Bd3 O-O 6. Nbd2 a6 7. c3 c5 8. Ne5 Qe8 9. g4 cxd4 10. exd4 Nfd7 11. Qc2 Kh8 12. Ndf3 Nxe5 13. Bxe5 Nc6 14. O-O-O f6 15. Bf4 e5 16. Bxh7 Nb4 17. cxb4 f5 18. Nxe5 Bd7 19. Rde1 Rc8 20. Kb1 Rxc2 21. Bg6 Rxb2+ 22. Kxb2 Qd8 23. Re3 fxg4 24. h3 g3 25. fxg3 Be6 26. Rc1 Qb6 27. a3 Qxd4+ 28. Kb1 Rxf4 29. Rce1 Rf2 30. Bc2 Bf5 31. Rd3 Bxd3 32. Rc1 Bxc2+ 33. Ka2 Ba4+ 34. Rc2 Rxc2+ 35. Kb1 Qd1# 0-1
+
+[Event "Live Chess"]
 [Site "Chess.com"]
 [Date "2026.12.07"]
 [White "blitzbaron"]
 [Black "sample_player"]
+[Result "1-0"]
 [WhiteElo "1221"]
 [BlackElo "1199"]
-[Result "0-1"]
-[ECOUrl "https://www.chess.com/openings/Caro-Kann-Defense-Advance-Variation"]
-1. e4 c6 2. d4 d5 3. e5 e6 4. Nf3 c5 5. Be2 Nc6 6. O-O cxd4 7. Nxd4 Nge7 0-1
+[TimeControl "900+10"]
+
+1. e4 c6 2. d4 d5 3. e5 e6 4. Nf3 c5 5. Be2 Nc6 6. O-O cxd4 7. Nxd4 Nge7 8. Nc3 Nxe5 9. a3 a6 10. Qe1 N5g6 11. f4 Qc7 12. Bd3 Qb6 13. Be3 Qc7 14. Rd1 Ng8 15. f5 Bd7 16. Nxd5 exd5 17. Bf4+ Kd8 18. Bxc7+ Kxc7 19. fxg6 Re8 20. Qa5+ Kc8 21. gxf7 Re3 22. fxg8=B Rxg8 23. Qxd5 Bd6 24. Qxg8+ Be8 25. Qb3 Rxd3 26. Qc4+ Kd8 27. Rxd3 h5 28. Ne6+ Kd7 29. Nf8+ Ke7 30. Qh4+ g5 31. Qxg5# 1-0
 
 [Event "Live Chess"]
-[TimeControl "300+3"]
 [Site "Chess.com"]
 [Date "2026.12.06"]
 [White "tal_fan_77"]
 [Black "sample_player"]
+[Result "0-1"]
 [WhiteElo "1144"]
 [BlackElo "1236"]
-[Result "1/2-1/2"]
-[ECOUrl "https://www.chess.com/openings/Caro-Kann-Defense-Classical-Variation"]
-1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 7. Nf3 Nd7 8. h5 Bh7 9. Bd3 Bxd3 10. Qxd3 e6 11. Bd2 Ngf6 12. O-O-O Be7 1/2-1/2
+[TimeControl "300+3"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 7. Nf3 Nd7 8. h5 Bh7 9. Bd3 Bxd3 10. Qxd3 e6 11. Bd2 Ngf6 12. O-O-O Be7 13. Qe2 Qb8 14. Kb1 Qc7 15. Bc1 a6 16. c4 a5 17. Rhf1 a4 18. Rh1 O-O 19. Ne5 Rfd8 20. Ng6 Bf8 21. Nf4 e5 22. dxe5 Re8 23. a3 Nc5 24. Nf5 Qxe5 25. Qc2 Nb3 26. Ng3 b5 27. Qf5 bxc4 28. Rhf1 Qb8 29. f3 Nxc1 30. Rxc1 Bxa3 31. Rf2 Be7 32. Ng6 Bd8 33. Rfc2 a3 34. Ne2 Ba5 35. Nd4 axb2 0-1
 
 [Event "Live Chess"]
-[TimeControl "60+1"]
+[Site "Sample data"]
+[Date "2026.12.06"]
+[White "sample_player"]
+[Black "quiet_isle"]
+[Result "1/2-1/2"]
+[WhiteElo "1240"]
+[BlackElo "1285"]
+[TimeControl "180+2"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 O-O 8. Qd2 Nc6 9. O-O-O Bd7 10. Kb1 Qc7 11. g4 b5 12. Bxb5 Rfb8 13. Bxc6 e5 14. Bxa8 exd4 15. Qxd4 Nxg4 16. e5 Nxe3 17. Qxe3 Bxe5 18. Rd3 Rxa8 19. f4 Bf6 20. Re1 Rc8 21. Red1 Bg4 22. Rf1 Bg7 23. Re1 h5 24. Qe4 Qc5 25. Kc1 Bf5 26. Rd5 Bxe4 27. Rxc5 dxc5 28. Rxe4 Rb8 29. Ra4 Bd4 30. Nd5 Kg7 31. c3 Bg1 32. h3 Rb7 33. Ra6 c4 34. Rc6 Rb5 35. Ne7 Be3+ 1/2-1/2
+
+[Event "Live Chess"]
 [Site "Chess.com"]
 [Date "2026.12.05"]
 [White "openfile_ollie"]
 [Black "sample_player"]
+[Result "0-1"]
 [WhiteElo "1227"]
 [BlackElo "1213"]
-[Result "0-1"]
-[ECOUrl "https://www.chess.com/openings/Caro-Kann-Defense-Advance-Variation"]
-1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 c5 6. O-O Nc6 7. c3 Qb6 8. Na3 cxd4 9. cxd4 Bxa3 0-1
+[TimeControl "60+1"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 c5 6. O-O Nc6 7. c3 Qb6 8. Na3 cxd4 9. cxd4 Bxa3 10. Nh4 Bxb2 11. Nxf5 Bxa1 12. Nxg7+ Kd7 13. Bg4 Bxd4 14. Nxe6 fxe6 15. Qf3 Nxe5 16. Qd1 Nxg4 17. Qxg4 Rf8 18. Rd1 Bxf2+ 19. Kf1 Qa6+ 20. Qc4 Qxc4+ 21. Rd3 Qxd3# 0-1
 
 [Event "Live Chess"]
-[TimeControl "1/259200"]
+[Site "Sample data"]
+[Date "2026.12.05"]
+[White "sample_player"]
+[Black "tempo_tom"]
+[Result "0-1"]
+[WhiteElo "1240"]
+[BlackElo "1279"]
+[TimeControl "180+2"]
+
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6 5. Nc3 Qc7 6. Be2 a6 7. a3 Nxd4 8. Qxd4 h5 9. Be3 b5 10. Rd1 Rb8 11. O-O Nf6 12. h3 d6 13. Rd2 Bb7 14. Qa7 Qc8 15. Re1 Bc6 16. Bf3 Nd7 17. Nd5 Qb7 18. Nc7+ Kd8 19. Nxa6 Qxa7 20. Bxa7 Rb7 21. Bd4 Kc8 22. Rc1 Nf6 23. Re1 Be7 24. e5 dxe5 25. Bxc6 exd4 26. Re5 Rb6 27. Nb4 Bxb4 28. Rxd4 Rxc6 29. Rxb5 Bd6 30. Ra5 Bb8 31. Raa4 e5 32. Rdb4 Rxc2 33. Kf1 Rd8 34. Rc4+ Rxc4 35. Rxc4+ Kd7 0-1
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.05"]
+[White "mossy_oak"]
+[Black "sample_player"]
+[Result "0-1"]
+[WhiteElo "1258"]
+[BlackElo "1240"]
+[TimeControl "600"]
+
+1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 5. Bd3 O-O 6. O-O Nh5 7. Re1 Nxf4 8. Bxh7+ Kxh7 9. Nc3 Ng6 10. Ne2 Rh8 11. Qd3 Na6 12. Nf4 Bf6 13. Ne5 Nb4 14. Nfxg6 Nxd3 15. cxd3 fxg6 16. Nf7 Bd7 17. Rad1 g5 18. Rc1 c6 19. Nxd8 Raxd8 20. Kh1 Kg8 21. f3 Be8 22. Rc3 Rb8 23. Rc2 Rd8 24. b4 Be7 25. Rf1 Rh6 26. Rc5 Bg6 27. f4 Bxd3 28. Rf3 Be4 29. Rf2 Rf6 30. Rb2 g4 31. Ra5 Ra8 32. b5 c5 33. Rb3 Rff8 34. dxc5 Bg6 35. b6 a6 0-1
+
+[Event "Live Chess"]
 [Site "Chess.com"]
 [Date "2026.12.04"]
 [White "d4_dave"]
 [Black "sample_player"]
+[Result "0-1"]
 [WhiteElo "1150"]
 [BlackElo "1190"]
-[Result "1-0"]
-[ECOUrl "https://www.chess.com/openings/Queens-Gambit-Declined"]
-1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 8. cxd5 Nxd5 9. Bxe7 Qxe7 1-0
+[TimeControl "1/259200"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 b6 8. cxd5 Nxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Be2 Be6 12. Bd3 Nd7 13. Be2 Nb8 14. Qb3 a5 15. h4 a4 16. Qd1 a3 17. bxa3 Qxa3 18. O-O Ra7 19. Qb1 c5 20. Ne5 c4 21. Qxb6 Nd7 22. Nxd7 Bxd7 23. Bf3 Ra6 24. Qc7 Bc6 25. h5 Qa5 26. Qxa5 Rxa5 27. Rfb1 Rc8 28. a4 Rca8 29. Kf1 Rxa4 30. Ke2 Rxa1 31. Rd1 R8a2+ 32. Ke1 c3 33. Kf1 c2 34. Kg1 cxd1=Q+ 35. Bxd1 Rxd1+ 0-1
 
 [Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.04"]
+[White "sample_player"]
+[Black "bishop_bay"]
+[Result "1-0"]
+[WhiteElo "1240"]
+[BlackElo "1187"]
 [TimeControl "600"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 cxd4 7. cxd4 Bd7 8. Bc2 Rc8 9. O-O f5 10. a3 Be7 11. h3 a6 12. Nc3 Bd8 13. Na4 Qa7 14. Re1 Rb8 15. Bxf5 b5 16. Ng5 Bxg5 17. Qh5+ g6 18. Bxg6+ Kd8 19. Bxg5+ Kc7 20. Nc5 Nxd4 21. Rec1 Rf8 22. Be3 hxg6 23. Qxh8 Ne2+ 24. Kf1 Rxf2+ 25. Bxf2 Kc6 26. Nxe6+ Qc5 27. Rxc5+ Kb7 28. Rc7+ Ka8 29. Qxg8+ Be8 30. Ra7+ Kb8 31. Qxe8# 1-0
+
+[Event "Live Chess"]
 [Site "Chess.com"]
 [Date "2026.12.03"]
 [White "londonlover"]
 [Black "sample_player"]
+[Result "0-1"]
 [WhiteElo "1233"]
 [BlackElo "1227"]
-[Result "1-0"]
-[ECOUrl "https://www.chess.com/openings/Caro-Kann-Defense-Advance-Variation"]
-1. e4 c6 2. d4 d5 3. e5 e6 4. c3 c5 5. Nf3 Nc6 6. Bd3 Qb6 1-0
+[TimeControl "600"]
+
+1. e4 c6 2. d4 d5 3. e5 e6 4. c3 c5 5. Nf3 Nc6 6. Bd3 Qb6 7. Na3 c4 8. Bc2 h6 9. Nb1 Bd7 10. b3 Qa5 11. a3 cxb3 12. Bxb3 g5 13. O-O Nge7 14. Ne1 Ng6 15. Bc2 Bg7 16. a4 Rc8 17. Nd3 Qb6 18. Na3 a6 19. Bd2 Qc7 20. f4 gxf4 21. Qh5 Kd8 22. Rab1 Nce7 23. Nxf4 Be8 24. Nh3 Qc6 25. Qe2 Bf8 26. c4 b6 27. c5 Nf5 28. Bxf5 exf5 29. Qxa6 Rb8 30. Nb5 Bxc5 31. Qa7 Ra8 32. Qxa8+ Qxa8 33. Rfc1 Bxb5 34. dxc5 Bc6 35. cxb6 Kd7 0-1
 
 [Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.03"]
+[White "sample_player"]
+[Black "lena_plays"]
+[Result "1/2-1/2"]
+[WhiteElo "1240"]
+[BlackElo "1293"]
+[TimeControl "600"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 cxd4 7. cxd4 Bd7 8. Bc2 Rc8 9. O-O Rb8 10. h3 Ra8 11. a3 h6 12. Kh1 a6 13. Re1 Qc7 14. Bd2 Na5 15. b3 Qb6 16. Bc3 Ne7 17. Re3 Rc8 18. Nbd2 Ng8 19. b4 Nc6 20. Rb1 Nb8 21. Ng1 Bb5 22. a4 Bc6 23. Ne2 Qd8 24. Nf4 Bd7 25. Nh5 Nc6 26. b5 Na5 27. Qe1 axb5 28. Ne4 Nc4 29. Nd6+ Bxd6 30. Nxg7+ Kf8 31. exd6 Nxe3 32. Qxe3 Qg5 33. Ne8 Qxe3 34. Bb4 Qxf2 35. Bd3 Bxe8 1/2-1/2
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.03"]
+[White "flagfall"]
+[Black "sample_player"]
+[Result "1/2-1/2"]
+[WhiteElo "1302"]
+[BlackElo "1240"]
 [TimeControl "180+2"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 c6 8. Bd3 dxc4 9. Bxf6 Bxf6 10. Bxc4 c5 11. O-O Nd7 12. Qd3 Rb8 13. Rfe1 a6 14. Bb3 Qe7 15. d5 Ne5 16. Qe2 Ng6 17. Qc2 Bxc3 18. Qxc3 b5 19. dxe6 Bxe6 20. Bd1 b4 21. Qc1 Rbc8 22. Be2 Qb7 23. b3 Bd5 24. Qc2 Be4 25. Qd1 a5 26. Bd3 Rcd8 27. Bxe4 Qxe4 28. Qc1 Rd5 29. Qb1 f5 30. Rd1 Rxd1+ 31. Qxd1 f4 32. Qc1 Ne5 33. Nxe5 Qxe5 34. exf4 Qd6 35. Qc4+ Kh7 1/2-1/2
+
+[Event "Live Chess"]
 [Site "Chess.com"]
 [Date "2026.12.02"]
 [White "sample_player"]
 [Black "frenchtoast"]
+[Result "1-0"]
 [WhiteElo "1204"]
 [BlackElo "1156"]
+[TimeControl "180+2"]
+
+1. e4 e6 2. d4 d5 3. Nd2 c5 4. exd5 exd5 5. Ngf3 Nc6 6. Bb5 Bd6 7. c4 a6 8. dxc5 Bxc5 9. Ba4 Qe7+ 10. Qe2 Qxe2+ 11. Kxe2 Ne7 12. Bb3 Na5 13. Rd1 Be6 14. Ba4+ Nec6 15. Bxc6+ bxc6 16. Ng5 Bf5 17. Nb3 Nxb3 18. axb3 d4 19. Ra5 d3+ 20. Kf3 h6 21. Rxc5 hxg5 22. Rxf5 g4+ 23. Kxg4 d2 24. Rxd2 Rxh2 25. Re2+ Kf8 26. Bf4 Rh7 27. Kf3 g6 28. Rg5 Kg7 29. Rge5 Rb8 30. R5e3 Rd8 31. Bc7 Rc8 32. Bf4 Rh5 33. Re1 Kf6 34. b4 g5 35. Be5+ Kg6 1-0
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.02"]
+[White "sample_player"]
+[Black "greyknight"]
 [Result "1-0"]
-[ECOUrl "https://www.chess.com/openings/French-Defense"]
-1. e4 e6 2. d4 d5 3. Nd2 c5 4. exd5 exd5 5. Ngf3 Nc6 6. Bb5 Bd6 1-0
+[WhiteElo "1240"]
+[BlackElo "1276"]
+[TimeControl "180+2"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 c6 6. Bd3 Bg4 7. Bd2 a6 8. Ne2 Qc7 9. Ng5 h6 10. Ne4 Nxe4 11. f3 Nxd2 12. fxg4 c5 13. Qxd2 cxd4 14. O-O Nc6 15. c3 Rd8 16. Kh1 e5 17. Ng3 Rd7 18. Nh5 Kd8 19. Qc2 f6 20. Rac1 Bd6 21. Be4 Kc8 22. Bf5 dxc3 23. a4 Nb4 24. Qe4 Na2 25. Bxd7+ Kxd7 26. Qf5+ Ke8 27. Rc2 Kf8 28. Nxf6 gxf6 29. Qxf6+ Kg8 30. Qg6+ Qg7 31. Qxd6 Kh7 32. g5 Nb4 33. Qxb4 Rg8 34. Rxc3 Qg6 35. h4 Kh8 1-0
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.12.01"]
+[White "endgame_eve"]
+[Black "sample_player"]
+[Result "1-0"]
+[WhiteElo "1239"]
+[BlackElo "1240"]
+[TimeControl "600"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Bg5 Be7 6. e3 O-O 7. Qc2 c6 8. Bd3 h6 9. Bxf6 Bxf6 10. Nf3 Nd7 11. a3 a6 12. O-O Qc7 13. Nxd5 Qb8 14. Bh7+ Kh8 15. Nf4 Nb6 16. h3 Qd6 17. Be4 Nd7 18. Rfe1 Bd8 19. Bd3 Re8 20. g3 g5 21. Ne2 c5 22. Nc3 Kg7 23. Bf5 Nf6 24. Rad1 Bb6 25. Re2 Bxf5 26. Qxf5 Qc6 27. dxc5 Ba7 28. Red2 Bxc5 29. g4 Re6 30. h4 Rxe3 31. fxe3 Qc7 32. Kh1 gxh4 33. g5 Nd7 34. gxh6+ Kh8 35. Rxd7 Qb6 1-0
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.11.30"]
+[White "sample_player"]
+[Black "northpawn"]
+[Result "1-0"]
+[WhiteElo "1240"]
+[BlackElo "1260"]
+[TimeControl "600"]
+
+1. e4 e5 2. Nf3 d6 3. Bc4 Be7 4. d4 exd4 5. Nxd4 Nf6 6. Nc3 c5 7. Ndb5 Be6 8. Nd5 O-O 9. Nbc7 Bg4 10. f3 Be6 11. Nxa8 Na6 12. Nxe7+ Qxe7 13. Bb5 d5 14. e5 Nd7 15. Bxa6 Rd8 16. Nc7 b5 17. Kf1 Nxe5 18. Bxb5 Qf6 19. Qe2 Nd7 20. h4 Nb8 21. Qf2 d4 22. a4 h6 23. Bxh6 Bb3 24. Bg5 Bc4+ 25. Bxc4 Qxg5 26. hxg5 Na6 27. Nxa6 Rc8 28. Qh4 d3 29. Qh8# 1-0
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.11.29"]
+[White "pinned_pete"]
+[Black "sample_player"]
+[Result "0-1"]
+[WhiteElo "1231"]
+[BlackElo "1240"]
+[TimeControl "600"]
+
+1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. exd5 exd5 7. Qe3+ Qe7 8. Kd1 g6 9. Qxe7+ Bxe7 10. a3 a5 11. Na4 Nf6 12. Nb6 Ra7 13. d4 Nbd7 14. Nc8 Ne4 15. Ke2 Ra6 16. Ke1 Ra8 17. f3 Bh4+ 18. Kd1 Nf2+ 19. Kd2 Rxc8 20. Rg1 O-O 21. g3 Bg5+ 22. Ke2 Ne4 23. fxe4 Bxc1 24. Rxc1 c5 25. Kd3 dxe4+ 26. Kxe4 Nf6+ 27. Ke3 Rce8+ 28. Kd2 Rd8 29. Rd1 Rxd4+ 30. Kc1 Rc8 31. Re1 Re8 32. Rxe8+ Nxe8 33. Bg2 Nd6 34. Re1 b6 35. Bc6 Kg7 0-1
+
+[Event "Live Chess"]
+[Site "Sample data"]
+[Date "2026.11.28"]
+[White "sundaychess"]
+[Black "sample_player"]
+[Result "1-0"]
+[WhiteElo "1309"]
+[BlackElo "1240"]
+[TimeControl "600"]
+
+1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 5. Bd3 O-O 6. c3 a5 7. h3 Nbd7 8. Qe2 c6 9. O-O Ne4 10. c4 Kh8 11. Bh2 Bd6 12. Re1 Bc7 13. Qc2 Ng5 14. Nxg5 Bxh2+ 15. Kxh2 Qxg5 16. Nc3 Rd8 17. Rad1 Qh4 18. Kg1 b6 19. a3 Nf6 20. e4 Nh5 21. Bf1 Ba6 22. cxd5 cxd5 23. exd5 Bb7 24. g3 Qe7 25. Bg2 Rab8 26. Re5 Nf6 27. dxe6 Bxg2 28. d5 Bf3 29. Rd3 Nd7 30. Ree3 Nf6 31. Rxf3 b5 32. Qb3 fxe6 33. dxe6 b4 34. axb4 Rxd3 35. Rxd3 axb4 1-0

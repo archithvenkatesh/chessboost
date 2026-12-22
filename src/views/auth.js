@@ -79,5 +79,5 @@ export function maybeAskToSignUp() {
   const lines = Object.keys(s.srs).length;
   if (lines < 2 || s.nudge >= 3 || lines < 2 + s.nudge * 3) return;
   store.update(x => { x.nudge = (x.nudge || 0) + 1; });
-  setTimeout(() => openAuth('signup', `You have learned ${lines} lines. Create a free account so they are not lost.`), 900);
+  setTimeout(() => openAuth('signup', `You have learned your first lines. Create a free account so they are not lost.`), 900);
 }

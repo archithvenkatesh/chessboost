@@ -9,17 +9,7 @@ import { staticBoard, arrowFor } from '../ui/board.js';
 import { shuffle } from '../core/session.js';
 import { html, mount, on, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
-
-export function gameMistakeRounds(analysis) {
-  const out = [];
-  for (const d of (analysis?.deviations || [])) {
-    const e = d.expected[0]; if (!e) continue;
-    const built = ctx.catalog.byId.get(e.opening.id);
-    if (![...e.edge.lines].some(i => canAccess(built.opening.lines[i]))) continue;
-    out.push({ built, lines: [...e.edge.lines].filter(i => canAccess(built.opening.lines[i])), mode: 'drill', startFen: e.node.fen, fromGame: { count: d.games.length, played: d.played } });
-  }
-  return out;
-}
+import { currentFixes, practise } from '../ui/fixes.js';
 
 export function trainView(root) {
   const due = dueLines(), started = startedOpenings(), s = store.get();
@@ -28,7 +18,7 @@ export function trainView(root) {
   const cards = Object.entries(s.srs).map(([k, c]) => ({ k, c })).filter(x => x.c);
   const days = Array.from({ length: 7 }, (_, d) => cards.filter(x => dueInDays(x.c) === d).length);
   const mx = Math.max(1, ...days);
-  const gameRounds = gameMistakeRounds(ctx.analysis);
+  const fixes = currentFixes().filter(f => f.state === 'open' && f.severity !== 'fine').slice(0, s.pro ? 10 : 6);
   const todayN = s.activity[store.today()] || 0, streakN = store.streak();
   const learnedAll = started.reduce((a, b) => a + learnedIdx(b).length, 0);
   // The one thing to do now: reviews first, then a mix of what you know, then a new line.
@@ -71,10 +61,10 @@ export function trainView(root) {
       <article class="tr-card spar"><div><span class="eyebrow">${icon('bolt', 15)} Spar</span><h2 class="h3">Spar your whole repertoire</h2><p class="muted">Five rounds. The opponent plays moves from every line you know, across all your openings for that colour.</p>
         <div class="row">${['w', 'b'].map(side => html`<button class="btn ${side === 'w' ? 'primary' : ''}" data-act="sparall" data-side="${side}" ${bySide(side).length ? '' : 'disabled'}>As ${side === 'w' ? 'White' : 'Black'}</button>`)}</div></div>
         <div class="tr-card-art">${staticBoard('r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', 'w', 'thumb', [arrowFor('f3g5', 'g'), arrowFor('d7d5', 'r')])}</div></article>
-      <article class="tr-card games"><div><span class="eyebrow">${icon('chart', 15)} From your games</span><h2 class="h3">${gameRounds.length ? `${plural(gameRounds.length, 'position')} to fix` : 'Fix your real mistakes'}</h2>
-        <p class="muted">${gameRounds.length ? 'Positions where you left the repertoire in your own games. Find the right move and finish the line.' : 'Connect Chess.com and every position you got wrong becomes a drill.'}</p>
-        ${gameRounds.length ? html`<button class="btn primary" data-act="games">${icon('target', 16)} Drill them</button>` : html`<a class="btn primary" href="#games">${icon('chart', 16)} Open My games</a>`}</div>
-        <div class="tr-card-art">${gameRounds.length ? staticBoard(gameRounds[0].startFen, gameRounds[0].built.opening.side, 'thumb', []) : staticBoard('rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4', 'b', 'thumb', [arrowFor('g8e7', 'r'), arrowFor('b8c6', 'g')])}</div></article>
+      <article class="tr-card games"><div><span class="eyebrow">${icon('chart', 15)} From your games</span><h2 class="h3">Fix your real mistakes</h2>
+        <p class="muted">${fixes.length ? 'The opening moves that cost you the most in your own games. Find the better move and play on.' : 'Connect Chess.com and the opening moves that cost you the most become a drill.'}</p>
+        ${fixes.length ? html`<button class="btn primary" data-act="games">${icon('target', 16)} Drill them</button>` : html`<a class="btn primary" href="#games">${icon('chart', 16)} Open My games</a>`}</div>
+        <div class="tr-card-art">${fixes.length ? staticBoard(fixes[0].fen, fixes[0].color, 'thumb', []) : staticBoard('rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4', 'b', 'thumb', [arrowFor('g8e7', 'r'), arrowFor('b8c6', 'g')])}</div></article>
     </section>
 
     <section class="section"><div class="shead"><h2 class="h2">Traps</h2><span class="muted small">Every trap is checked by the app: it really wins.</span></div>
@@ -105,7 +95,7 @@ export function trainView(root) {
     if (a === 'learn') location.hash = '#home';
     if (a === 'review') startSession({ title: 'Review', back: '#train', rounds: due.map(d => ({ built: d.built, lines: [d.index], mode: 'drill' })) });
     if (a === 'mixall') startSession({ title: 'Mixed training', back: '#train', rounds: shuffle(started.flatMap(b => learnedIdx(b).map(i => ({ built: b, lines: [i], mode: 'drill' })))).slice(0, 10) });
-    if (a === 'games') startSession({ title: 'Your game mistakes', back: '#games', rounds: gameRounds });
+    if (a === 'games') practise(fixes, '#train');
     if (a === 'mix') { const b = ctx.catalog.byId.get(el.dataset.id); startMix(b, learnedIdx(b)); }
     if (a === 'spar') {
       const b = ctx.catalog.byId.get(el.dataset.id), idx = learnedIdx(b);

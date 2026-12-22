@@ -20,6 +20,7 @@ const DEFAULTS = () => ({
   lastLine: {},            // { openingId: lineIndex } last line opened per course
   bot: 2,                  // "Play on" level (see core/search.js LEVELS)
   gamesCheck: null,        // course ids My games checks against; null = every course
+  practised: {},           // { positionId: time } game mistakes drilled to a clean finish (core/report.js)
   dbCourses: {},           // { "db-sicilian-defense-b": course JSON } database courses the user created
   updatedAt: 0,            // last local change (ms), for sync
 });
@@ -75,4 +76,16 @@ export function touchRecent(id) {
 /** Adds or removes an opening from "My repertoire". */
 export function toggleStar(id) {
   update(s => { const set = new Set(s.starred || []); set.has(id) ? set.delete(id) : set.add(id); s.starred = [...set]; });
+}
+
+/**
+ * Engine scores of positions from the player's games, so the opening report is instant next time. Kept apart
+ * from the state: it can be rebuilt, so it is not synced and only the newest few thousand are saved.
+ */
+const EVALS = 'chessboost:evals', MAX_EVALS = 5000;
+export function loadEvals() {
+  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(EVALS)) || {}).map(([k, [cp, best, deep]]) => [k, { cp, best, deep: !!deep }])); } catch { return new Map(); }
+}
+export function saveEvals(map) {
+  try { localStorage.setItem(EVALS, JSON.stringify(Object.fromEntries([...map].slice(-MAX_EVALS).map(([k, e]) => [k, [e.cp, e.best, e.deep ? 1 : 0]])))); } catch { /* storage full: rebuilt next time */ }
 }

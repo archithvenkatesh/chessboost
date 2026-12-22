@@ -80,7 +80,7 @@ export function sessionView(root) {
     $('#title', root).textContent = spec.fromGame ? 'Find the move you missed' : single ? single.name : 'Mixed lines';
     if (S.trap && !spec.fromGame) coach('warn', S.trap.type === 'avoid' ? 'Trap ahead' : 'Set the trap', S.trap.type === 'avoid' ? 'Your opponent is setting a trap. Play the safe moves and do not take the bait.' : 'Play the normal moves and wait. Your opponent will make one natural-looking mistake.');
     else coach('', spec.mode === 'learn' ? 'Follow the arrows' : spec.fromGame ? 'From your game' : 'Play from memory',
-      spec.fromGame ? `This position came up in ${plural(spec.fromGame.count, 'game')}. You played ${spec.fromGame.played}. What does the repertoire play?` : single ? single.idea : 'Your opponent picks from the lines you chose. Answer every move.');
+      spec.fromGame ? `This position is from your own games. You played ${spec.fromGame.played}. ${spec.fromGame.engine ? 'What is the better move?' : 'What does your course play?'}` : single ? single.idea : 'Your opponent picks from the lines you chose. Answer every move.');
     dots(); renderMoves();
     await step(my);
   }
@@ -155,7 +155,7 @@ export function sessionView(root) {
     } else if (reveal) {
       coach('bad', `The move is ${moveLabel(res.edge.san, plyNo)}`, res.edge.note || describeMove(S.round.c.fen(), res.edge.san));
     } else {
-      coach('bad', `${moveLabel(res.san, plyNo)} is not the repertoire move`, 'Think about what the position needs and try again. Press Hint if you are stuck.');
+      coach('bad', `${moveLabel(res.san, plyNo)} is not the move`, 'Think about what the position needs and try again. Press Hint if you are stuck.');
     }
     if (reveal) board.arrows([arrowFor(res.edge.uci, 'g')]);
     // Show what the engine thinks of the wrong move next to the right one.
@@ -163,7 +163,7 @@ export function sessionView(root) {
     Promise.all([evaluate(t.fen()), evaluate(S.round.c.fen())]).then(([a, b]) => {
       if (!a || !b || myTok !== S.token || !cEl.isConnected) return;
       const side = S.round.side === 'w' ? 1 : -1, loss = (b.cp - a.cp) * side;
-      cEl.insertAdjacentHTML('beforeend', `<div class="evtag"><span class="evn ${loss > 80 ? 'bad' : ''}">${fmt(a.cp)}</span> after ${escapeText(res.san)} · <span class="evn">${fmt(b.cp)}</span> with the course move</div>`);
+      cEl.insertAdjacentHTML('beforeend', `<div class="evtag"><span class="evn ${loss > 80 ? 'bad' : ''}">${fmt(a.cp)}</span> after ${escapeText(res.san)} · <span class="evn">${fmt(b.cp)}</span> with the better move</div>`);
     });
   }
 
@@ -202,7 +202,8 @@ export function sessionView(root) {
     const name = lines.length === 1 ? o.lines[lines[0]].name : 'these lines';
     const lastIdx = S.i === plan.rounds.length - 1;
     const h = r.history.at(-1);
-    if (plan.course || spec.fromGame) {
+    if (spec.fromGame?.id && clean) store.update(s => { s.practised = { ...(s.practised || {}), [spec.fromGame.id]: Date.now() }; });
+    if (plan.course || (spec.fromGame && plan.rounds.length === 1)) {
       const title = S.trap ? (S.trap.type === 'avoid' ? 'Trap avoided' : `Trap complete: ${trapLabel(r.built.lines[spec.lines[0]]).toLowerCase()}`) : clean ? 'Line complete' : 'Line complete, with slips';
       turn('done', title);
       const lineSrc = !spec.fromGame && spec.lines.length === 1 ? o.lines[spec.lines[0]] : null;
@@ -219,7 +220,7 @@ export function sessionView(root) {
       board.arrows(wn.arrows);
       return;
     }
-    coach('good', clean ? 'Line complete' : 'Line complete, with slips', `${spec.spar ? `That was ${name}.` : ''} ${clean ? 'No mistakes.' : `${plural(r.slips, 'slip')}: this line comes back for review soon.`}`,
+    coach('good', clean ? 'Line complete' : 'Line complete, with slips', `${spec.spar ? `That was ${name}.` : ''} ${clean ? 'No mistakes.' : spec.fromGame ? 'Play it again later to lock it in.' : `${plural(r.slips, 'slip')}: this line comes back for review soon.`}`,
       html`${h?.note && spec.mode === 'learn' ? html`<div class="reply">${h.note}</div>` : ''}${(() => { const one = lines.length === 1 ? o.lines[lines[0]] : null; const wn = whatNext(one?.plan, r.c.fen(), r.side); S.wnArrows = wn.arrows; board.arrows(wn.arrows); return wn.block; })()}<div class="row"><button class="btn sm primary" data-act="next">${lastIdx ? 'See results' : 'Next round'} ${icon('right', 14)}</button></div>`);
     dots();
   }
@@ -233,8 +234,8 @@ export function sessionView(root) {
       <span class="eyebrow">Session complete</span>
       <h1 class="h1">${acc}% first-try accuracy</h1>
       <div class="kpis"><div class="kpi"><b>${plan.rounds.length}</b><span>rounds</span></div><div class="kpi"><b>${S.clean}</b><span>clean rounds</span></div><div class="kpi"><b>${S.studentMoves}</b><span>moves played</span></div><div class="kpi"><b>${S.missed.length}</b><span>positions missed</span></div></div>
-      ${S.missed.length ? html`<h2 class="h3">Positions to remember</h2><ul class="missed">${S.missed.map(m => html`<li><div><span class="mv bad">${m.played}</span> → <span class="mv good">${m.expected}</span> <span class="muted small">${m.opening}</span></div>${m.why ? html`<p class="muted small">${m.why}</p>` : ''}</li>`)}</ul>` : html`<p class="lede">Perfect session. These lines move up in your review schedule.</p>`}
-      <p class="muted small">Lines covered: ${linesDone.join(', ')}</p>
+      ${S.missed.length ? html`<h2 class="h3">Positions to remember</h2><ul class="missed">${S.missed.map(m => html`<li><div><span class="mv bad">${m.played}</span> → <span class="mv good">${m.expected}</span> <span class="muted small">${m.opening}</span></div>${m.why ? html`<p class="muted small">${m.why}</p>` : ''}</li>`)}</ul>` : html`<p class="lede">${S.clean < plan.rounds.length ? 'Good work. The ones you needed help with are worth another go.' : spec.fromGame ? 'All clean. Play these moves the next time the position comes up.' : 'Perfect session. These lines move up in your review schedule.'}</p>`}
+      ${spec.fromGame ? "" : html`<p class="muted small">Lines covered: ${linesDone.join(', ')}</p>`}
       <div class="row"><button class="btn primary" data-act="again">${icon('refresh', 16)} Train again</button>${plan.lines && plan.lines.length > 1 && plan.mode !== 'spar' ? html`<button class="btn" data-act="spar">${icon('bolt', 16)} Spar these lines</button>` : ''}<a class="btn" href="${plan.back || '#home'}">Done</a></div>
     </div></div>`);
     on(root, 'click', '[data-act="again"]', () => startSession({ ...plan, rounds: plan.lines ? planSession({ built: b0, lineIdx: plan.lines, mode: plan.mode, rounds: plan.rounds.length }) : plan.rounds }));

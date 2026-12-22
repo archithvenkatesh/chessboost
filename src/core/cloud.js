@@ -112,6 +112,8 @@ export function merge(local, remote) {
   const join = k => [...new Set([...(newer[k] || []), ...(local[k] || []), ...(remote[k] || [])])];
   out.starred = join('starred'); out.badges = join('badges'); out.recent = [...new Set([...(newer.recent || []), ...(local.recent || []), ...(remote.recent || [])])].slice(0, 8);
   out.dbCourses = { ...(remote.dbCourses || {}), ...(local.dbCourses || {}) };
+  out.practised = { ...(remote.practised || {}) };
+  for (const [k, at] of Object.entries(local.practised || {})) out.practised[k] = Math.max(out.practised[k] || 0, at);
   out.lastLine = { ...(remote.lastLine || {}), ...(local.lastLine || {}) };
   out.pro = local.pro; out.account = local.account || remote.account;
   out.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);

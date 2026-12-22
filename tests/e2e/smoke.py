@@ -33,8 +33,11 @@ def main():
             page.click('[data-act="learnnext"]'); page.wait_for_selector('#board .sq, #board svg, #board', timeout=8000)
             # My games with the sample games.
             page.goto(BASE + 'index.html#games'); page.wait_for_selector('[data-act=sample]'); page.click('[data-act=sample]')
-            page.wait_for_selector('.gcard2', timeout=10000)
+            page.wait_for_selector('.vd', timeout=10000)
+            for tab, sel in (('fix', '.seg'), ('tree', '#gtb .sq'), ('games', '.gcard2')):
+                page.click(f'.gx-tabs [data-tab={tab}]'); page.wait_for_selector(sel, timeout=8000)
             if page.locator('.gcard2').count() < 5: errors.append(f'{width}px: sample games did not load')
+            page.click('[data-g="0"]'); page.wait_for_selector('.gv2 #gvb .sq', timeout=8000)
             page.close()
         browser.close()
     if errors:

@@ -1,26 +1,32 @@
 /**
- * My games: import from Chess.com (or PGN) and show every game as a small board.
- * The board is set where you left the repertoire: red arrow = what you played, green = the course move.
- * Opening a game replays your move with a red ring, takes it back, and offers "Try from here",
- * which drops you into a drill from that exact position that runs to the end of the line.
+ * My games: import from Chess.com (or PGN) and turn the games into an opening report.
+ *   Report      the verdict, the positions that cost most, every opening with its results, courses that fit
+ *   Mistakes    every costly opening move: your courses say so, or Stockfish does (core/report.js)
+ *   Your moves  your own opening tree on a board (ui/gametree.js)
+ *   Games       every game as a board, with the move that mattered
+ * Stockfish scores the openings in the background (core/scan.js); scores are saved in this browser.
  */
 import * as store from '../core/store.js';
 import { Chess, parsePGN } from '../core/engine.js';
 import { analyseGames } from '../core/insights.js';
+import { verdict, openingReport, outcome, band, gameLine, dateKey } from '../core/report.js';
+import { scanGames } from '../core/scan.js';
+import { available, analyse } from '../core/stockfish.js';
+import { lookup } from '../core/explorer.js';
 import { fetchRecentGames, ChessComError } from '../core/chesscom.js';
-import { numbered, moveLabel, buildBook } from '../core/repertoire.js';
-import { ctx, paywall, startSession, canAccess, allBuilt } from '../app.js';
-import { gameMistakeRounds } from './train.js';
-import { html, mount, on, $, $$, plural, sleep } from '../ui/dom.js';
+import { moveLabel, buildBook, uci } from '../core/repertoire.js';
+import { ctx, paywall, allBuilt, introFen, startedOpenings } from '../app.js';
+import { html, mount, on, $, $$ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { staticBoard, createBoard, arrowFor, ringOn } from '../ui/board.js';
+import { createEvalBar } from '../ui/evalbar.js';
+import { evals, currentFixes, fixCard, practise, whyBad, whyGood } from '../ui/fixes.js';
+import { treeTab } from '../ui/gametree.js';
 import { dropdown, bindDropdown } from '../ui/controls.js';
-import { introFen } from '../app.js';
 import { fetchAvatar } from '../ui/topbar.js';
 import { chesscomMark } from './home.js';
 
 const FREE_GAMES = 50, PRO_GAMES = 300, FREE_MISTAKES = 6;
-let filter = 'all';
 const GF = { tc: 'all', color: 'both', res: 'all' }; // game filters
 const TC = { bullet: ['bolt', 'Bullet'], blitz: ['flame', 'Blitz'], rapid: ['clock', 'Rapid'], daily: ['calendar', 'Daily'] };
 const RES = { W: 'Won', L: 'Lost', D: 'Draw', '-': 'Unfinished' };
@@ -49,7 +55,7 @@ export function gamesView(root) {
       const av = store.get().profile.avatar;
       mount($('#gtop', root), html`<header class="gx-bar">
         <div class="gx-me">${av ? html`<img src="${av}" alt="" referrerpolicy="no-referrer">` : html`<span>${(A?.src.user || u || '?').slice(0, 1).toUpperCase()}</span>`}
-          <div><h1 class="h2">${A?.sample ? 'Sample games' : (A?.src.user || u)}</h1><p class="muted small">${A ? `${plural(A.allCount, 'game')}${A.sample ? ' · made-up demo data' : ' from Chess.com'}` : 'Chess.com'}</p></div></div>
+          <div><h1 class="h2">${A?.sample ? 'Sample games' : (A?.src.user || u)}</h1><p class="muted small">${A ? A.sample ? 'Made-up demo data' : 'Your recent games' : 'Chess.com'}</p></div></div>
         <div class="row">
           <button class="btn sm" data-act="refresh" ${u && !A?.sample ? '' : 'hidden'}>${icon('refresh', 15)} Refresh</button>
           <button class="btn sm" data-act="pgnopen">${icon('upload', 15)} PGN</button>
@@ -65,30 +71,30 @@ export function gamesView(root) {
       <div class="gx-copy">
         <span class="eyebrow">${icon('chart', 15)} My games</span>
         <h1 class="h1">See your openings in your own games</h1>
-        <p class="lede">Every game becomes a board, set at the move where you left your preparation. Your move in red, the course move in green, and one click to play it again.</p>
+        <p class="lede">Stockfish goes through your openings, finds the moves that keep costing you, and turns each one into a position you can practise.</p>
         <form id="uform" class="gx-form">
           <label class="gx-field">${chesscomMark()}<input id="uname" type="text" autocomplete="off" spellcheck="false" placeholder="Chess.com username or link" aria-label="Chess.com username or profile link"></label>
           <button class="btn primary lg" type="submit">Show my games ${icon('right', 16)}</button>
         </form>
-        <p class="muted small">No password and no sign-in: Chess.com games are public. We read your last ${store.get().pro ? PRO_GAMES : FREE_GAMES} games.</p>
+        <p class="muted small">No password and no sign-in: Chess.com games are public. We read your most recent ones.</p>
         <button class="gx-drop" type="button" data-act="pick" id="dropzone">${icon('upload', 22)}<span><b>Drop a PGN file here</b><small>or click to choose one. Lichess and Chess.com exports both work.</small></span></button>
         <button class="linkbtn" data-act="sample">Or try it with sample games ${icon('right', 13)}</button>
       </div>
       <div class="gx-art" aria-hidden="true">${fan()}</div>
     </section>
     <section class="gx-feats">
-      <div>${icon('grid', 20)}<b>Every game is a board</b><p>All your recent games at a glance, won or lost, sorted newest first.</p></div>
-      <div>${icon('target', 20)}<b>See where you left the book</b><p>The exact move you went wrong, against the move your course plays.</p></div>
-      <div>${icon('play', 20)}<b>Try from here</b><p>Play that position again and finish the line, until it sticks.</p></div>
+      <div>${icon('target', 20)}<b>The mistakes you repeat</b><p>The opening moves that cost you the most, in any opening, with the reason and the better move.</p></div>
+      <div>${icon('compass', 20)}<b>Your own opening tree</b><p>Walk through everything you play on a board and see where your results drop.</p></div>
+      <div>${icon('check', 20)}<b>See them fixed</b><p>Practise a position, play on, and the report shows when you get it right in a real game.</p></div>
     </section>`);
     $('#uname', root)?.focus();
   }
 
   const run = (pgn, user, sample) => {
     const raw = parsePGN(pgn);
-    const A = analyse({ raw, user, sample });
+    const A = runAnalysis({ raw, user, sample });
     if (!A.allCount) return status(html`<div class="notice">${icon('alert', 16)} No games found for <b>${user || 'that player'}</b>. The username must match the White or Black name in the games.</div>`);
-    status(''); filter = 'all'; top(); results(root);
+    status(''); ui.tab = 'report'; ui.tree = { color: 'w', sans: [] }; top(); results(root);
   };
   async function load(u) {
     status(html`<div class="gx-load"><div class="loading-bar"><i></i></div><p class="muted small">Fetching ${u}'s games from Chess.com…</p></div>${skeleton()}`);
@@ -149,7 +155,7 @@ function fan() {
 const skeleton = () => html`<div class="ggrid2 skel">${Array.from({ length: 8 }, () => html`<div class="gcard2"><div class="sk-board"></div><div class="sk-l"></div><div class="sk-l s"></div></div>`)}</div>`;
 
 /** Runs the analysis with the current filters and stores it (with the raw games, so filters can re-run it). */
-function analyse(src) {
+function runAnalysis(src) {
   const ids = checkIds();
   const sel = ids ? allBuilt().filter(b => ids.has(b.opening.id)) : null;
   const books = sel ? { w: buildBook(sel, 'w'), b: buildBook(sel, 'b') } : ctx.catalog.books;
@@ -210,240 +216,256 @@ function checkLabel() {
   return names.length <= 2 ? names.join(' and ') : `${names.slice(0, 2).join(', ')} and ${names.length - 2} more`;
 }
 
-/** Lines of the course that reach a deviation and that this user may open. */
-const linesFor = d => { const e = d.expected[0], b = ctx.catalog.byId.get(e.opening.id); return { b, e, lines: [...e.edge.lines].filter(i => canAccess(b.opening.lines[i])) }; };
-function playFrom(d) {
-  const { b, e, lines } = linesFor(d);
-  if (!lines.length) return paywall({ built: b, line: b.opening.lines[[...e.edge.lines][0]], index: [...e.edge.lines][0], reason: 'The line that answers this position is part of Pro.' });
-  startSession({ title: 'From your game', back: '#games', rounds: [{ built: b, lines, mode: 'drill', startFen: e.node.fen, fromGame: { count: d.games.length, played: d.played } }] });
-}
 function fenAfter(moves, n) { const c = new Chess(); for (let i = 0; i < n && i < moves.length; i++) if (!c.move(moves[i])) break; return c.fen(); }
 const dateOf = g => (g.headers.Date || g.headers.UTCDate || '').replace(/\./g, '-').replace(/-\?\?/g, '');
-
-/** Your openings: one card per course that your games reached, with results and how often you left the book. */
-function openings(A) {
-  const by = new Map();
-  for (const g of A.games) if (g.openingId) { const o = by.get(g.openingId) || { id: g.openingId, games: [], left: 0, W: 0, D: 0, L: 0 }; o.games.push(g); if (g.status === 'you') o.left++; if (g.res in o) o[g.res]++; by.set(g.openingId, o); }
-  const list = [...by.values()].sort((a, b) => b.games.length - a.games.length).slice(0, 6);
-  if (!list.length) return '';
-  return html`<section class="gx-ops"><div class="shead"><h2 class="h3">Your openings</h2><span class="muted small">From the games above</span></div>
-    <div class="gx-opgrid">${list.map(o => { const b = ctx.catalog.byId.get(o.id); if (!b) return ''; const n = o.games.length, sc = Math.round((o.W + o.D / 2) / n * 100);
-      return html`<button class="opcard" data-op="${o.id}">${staticBoard(introFen(b), b.opening.side, 'thumb')}
-        <span class="opc-t"><b>${b.opening.name}</b><small>${plural(n, 'game')} · ${sc}% score</small>
-        <span class="wdl-bar sm"><i class="W" style="flex:${o.W || 0.001}"></i><i class="D" style="flex:${o.D || 0.001}"></i><i class="L" style="flex:${o.L || 0.001}"></i></span>
-        <small class="${o.left ? 'hot' : ''}">${o.left ? `Left your prep in ${o.left} of ${n}` : 'Stayed in your prep every time'}</small>
-        ${o.left ? html`<span class="btn sm primary" data-op-drill>${icon('target', 13)} Fix these</span>` : ''}</span></button>`; })}</div></section>`;
-}
-
-/** The broad name used to group games: "Sicilian Defense: Alapin Variation" rather than every sub-variation. */
-function groupName(nm) { const [fam, rest = ''] = nm.name.split(/:\s*/, 2); const v = rest.split(',')[0]; return v ? `${fam}: ${v}` : fam; }
-/** Openings you played that no course covers: grouped, with a button that builds a database course. */
-function uncovered(A) {
-  if (!ctx.names) return '';
-  const by = new Map();
-  for (const g of A.games) {
-    if ((g.openingId && g.status !== 'other') || !g.named || g.status === 'you') continue;
-    const k = groupName(g.named) + '|' + g.color;
-    const o = by.get(k) || { name: groupName(g.named), color: g.color, games: [], W: 0, D: 0, L: 0 };
-    o.games.push(g); if (g.res in o) o[g.res]++; by.set(k, o);
-  }
-  const list = [...by.values()].sort((a, b) => b.games.length - a.games.length).slice(0, 6);
-  if (!list.length) return '';
-  const sel = !!checkIds();
-  return html`<section class="gx-ops"><div class="shead"><h2 class="h3">${sel ? 'Outside the openings you picked' : 'Not in your courses yet'}</h2><span class="muted small">${sel ? 'Openings from your games that you are not checking. Add one to see where you left it.' : 'Openings from your games that no course covers yet.'}</span></div>
-    <div class="gx-opgrid">${list.map((o, i) => {
-      const g = o.games[0], e = ctx.names.bySlug.get(slugOf(o.name)) || ctx.names.bySlug.get(g.named.slug), n = o.games.length, sc = Math.round((o.W + o.D / 2) / n * 100);
-      return html`<div class="opcard unc" data-unc="${i}" data-slug="${e.slug}" data-side="${o.color}">${staticBoard(fenAfter(e.moves, e.moves.length), o.color, 'thumb')}
-        <span class="opc-t"><b>${o.name}</b><small>${plural(n, 'game')} as ${o.color === 'w' ? 'White' : 'Black'} · ${sc}% score</small>
-        <span class="wdl-bar sm"><i class="W" style="flex:${o.W || 0.001}"></i><i class="D" style="flex:${o.D || 0.001}"></i><i class="L" style="flex:${o.L || 0.001}"></i></span>
-        <span class="row">${(() => { const cb = o.games.map(x => coverOf(A, x)).find(Boolean); return cb ? html`<small class="unc-by">Covered by <b>${cb.opening.name}</b></small><button class="btn sm primary" data-add="${cb.opening.id}">${icon('plus', 13)} Add to checks</button>` : html`<span class="muted small">No course for it yet</span>`; })()}<a class="btn sm ghost" href="#lib-${e.slug}">Explore</a></span></span></div>`; })}</div></section>`;
-}
 const slugOf = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const bar = t => html`<span class="wdl-bar sm"><i class="W" style="flex:${t.W || 0.001}"></i><i class="D" style="flex:${t.D || 0.001}"></i><i class="L" style="flex:${t.L || 0.001}"></i></span>`;
+const BAND = { better: ['Better after the opening', 'ok'], level: ['Level after the opening', ''], worse: ['Worse after the opening', 'bad'], unknown: ['', ''] };
+const courseOf = A => g => g.openingId && g.status !== 'other' ? ctx.catalog.byId.get(g.openingId) : coverOf(A, g);
+
+/* ---------- the engine scan ---------- */
+
+const scan = { src: null, state: 'idle', at: 0, token: 0 };
+/** Scores the opening of the newest games with the explorer data and Stockfish, a few at a time. */
+async function startScan(A, live, step) {
+  scan.step = step; // the newest render gets the updates
+  const onStep = quiet => scan.step(quiet);
+  if (scan.src === A.src && (scan.state === 'done' || scan.state === 'running' && scan.live())) return;
+  const my = ++scan.token; Object.assign(scan, { src: A.src, state: 'running', at: 0, live }); step(true);
+  if (!(await available())) { if (my === scan.token) { scan.state = 'off'; onStep(); } return; }
+  const games = [...A.all].sort((a, b) => dateKey(b).localeCompare(dateKey(a))).slice(0, 100), E = evals();
+  let shown = 0;
+  const ok = await scanGames(games, {
+    evals: E,
+    engine: async (fen, deep) => { const r = await analyse(fen, deep ? { depth: 17, movetime: 1500 } : { depth: 12, movetime: 300 }); return r && { cp: r.cp, best: r.bestUci }; },
+    lookup: async fen => { const x = await lookup(fen); if (!x || x.cp === null || !x.best) return null; const c = new Chess(fen), m = c.move(x.best); return m ? { cp: x.cp, best: uci(m) } : null; },
+    stopped: () => my !== scan.token || !live(),
+    onProgress: p => { scan.at = p; if (p - shown >= 0.2 || p === 1) { shown = p; store.saveEvals(E); onStep(); } else onStep(true); },
+  });
+  if (my !== scan.token) return;
+  scan.state = ok ? 'done' : 'idle'; store.saveEvals(E);
+  if (live()) onStep();
+}
+
+/* ---------- the results page ---------- */
+
+const TABS = [['report', 'Report', 'chart'], ['fix', 'Mistakes', 'target'], ['tree', 'Your moves', 'compass'], ['games', 'Games', 'grid']];
+const ui = { tab: 'report', fix: 'open', more: { w: false, b: false }, tree: { color: 'w', sans: [] } };
 
 function results(root) {
   const A = ctx.analysis, out = $('#results', root);
   if (!A || !A.src) return; // analysis from an older version of the page
-  const pro = store.get().pro;
-  const devOf = g => g.status === 'you' ? A.deviations.findIndex(d => d.games.includes(g.headers)) : -1;
-  const items = A.games.map((g, i) => ({ g, i, di: devOf(g) }));
-  const mistakes = items.filter(x => x.di >= 0);
-  const rounds = gameMistakeRounds(A);
-  const all = A.all || A.games, cnt = f => all.filter(f).length;
-
-  const n = A.games.length || 1, inBook = A.games.filter(g => g.inBook > 0);
-  const score = gs => gs.length ? Math.round(gs.reduce((a, g) => a + (g.res === 'W' ? 1 : g.res === 'D' ? .5 : 0), 0) / gs.length * 100) : null;
-  const left = A.games.filter(g => g.status === 'you'), stayed = A.games.filter(g => g.inBook > 0 && g.status !== 'you');
-  const sIn = score(stayed), sOut = score(left);
-  const W = A.games.filter(g => g.res === 'W').length, D = A.games.filter(g => g.res === 'D').length, L = A.games.filter(g => g.res === 'L').length;
-  const chip = (key, v, label, count, ic) => html`<button class="chip" data-gf="${key}:${v}" aria-pressed="${GF[key] === v}">${ic ? icon(ic, 14) : ''}${label}${count !== undefined ? html`<em>${count}</em>` : ''}</button>`;
+  const chip = (key, v, label, ic) => html`<button class="chip" data-gf="${key}:${v}" aria-pressed="${GF[key] === v}">${ic ? icon(ic, 14) : ''}${label}</button>`;
   mount(out, html`
-    <section class="gx-stats2">
-      <div class="gx-wdl"><div class="wdl-t"><span class="W"><b>${W}</b> won</span><span class="D"><b>${D}</b> drawn</span><span class="L"><b>${L}</b> lost</span></div>
-        <div class="wdl-bar"><i class="W" style="flex:${W || 0.001}"></i><i class="D" style="flex:${D || 0.001}"></i><i class="L" style="flex:${L || 0.001}"></i></div></div>
-      <div class="gs"><b>${Math.round(inBook.length / n * 100)}%</b><span>reached your prep</span></div>
-      <div class="gs"><b class="${left.length ? 'hot' : ''}">${left.length}</b><span>left it early</span></div>
-      <div class="gs"><b>${sIn ?? '–'}%</b><span>score in book${sOut !== null ? `, ${sOut}% out` : ''}</span></div>
-    </section>
+    <nav class="gx-tabs" aria-label="My games">${TABS.map(([k, l, ic]) => html`<button data-tab="${k}" aria-pressed="${ui.tab === k}">${icon(ic, 17)}<span>${l}</span></button>`)}</nav>
     <div class="gx-tools">
-      <div class="chips" role="group" aria-label="Time control">${chip('tc', 'all', 'All', all.length)}${['bullet', 'blitz', 'rapid', 'daily'].filter(t => A.tcs.includes(t)).map(t => chip('tc', t, TC[t][1], cnt(g => g.tc === t), TC[t][0]))}</div>
+      <div class="chips" role="group" aria-label="Time control">${chip('tc', 'all', 'All')}${['bullet', 'blitz', 'rapid', 'daily'].filter(t => A.tcs.includes(t)).map(t => chip('tc', t, TC[t][1], TC[t][0]))}</div>
       <span class="gx-sep"></span>
-      <div class="chips" role="group" aria-label="Result">${chip('res', 'all', 'Any')}${chip('res', 'W', 'Won')}${chip('res', 'L', 'Lost')}${chip('res', 'D', 'Drawn')}</div>
-      <span class="gx-sep"></span>
+      ${dropdown({ id: 'gfres', label: 'Result', value: GF.res, options: [['all', 'Any'], ['W', 'Won'], ['L', 'Lost'], ['D', 'Drawn']] })}
       ${dropdown({ id: 'gfcolor', label: 'Colour', value: GF.color, options: [['both', 'Both'], ['w', 'White'], ['b', 'Black']] })}
-      <button class="gx-check" data-act="check">${icon('target', 15)}<span><small>Checking against</small><b>${checkLabel()}</b></span>${icon('down', 15)}</button>
+      <button class="gx-check" data-act="check">${icon('book', 15)}<span><small>Checking against</small><b>${checkLabel()}</b></span>${icon('down', 15)}</button>
     </div>
-    ${openings(A)}
-    ${uncovered(A)}
-    <div class="g-bar">
-      <div class="seg" role="group" aria-label="Show"><button data-filter="all" aria-pressed="${filter === 'all'}">All games <em>${A.games.length}</em></button><button data-filter="mistakes" aria-pressed="${filter === 'mistakes'}">Left my prep <em>${mistakes.length}</em></button></div>
-      ${rounds.length ? html`<button class="btn primary" data-act="drillall">${icon('target', 16)} Play all ${plural(rounds.length, 'mistake')}</button>` : ''}
-    </div>
+    <div id="gscan"></div>
     <div id="gview"></div>
-    <div class="ggrid2" id="ggrid"></div>`);
+    <div id="gtab"></div>`);
+  const tabEl = $('#gtab', out);
+  let fixes = [];
+  const again = () => { runAnalysis(A.src); results(root); };
+  const live = () => out.isConnected && ctx.analysis?.src === A.src;
 
-  bindDropdown(out, 'gfcolor', v => { GF.color = v; analyse(A.src); results(root); });
-  on(out, 'click', '[data-act="check"]', () => openCheck(() => { analyse(A.src); results(root); }));
-  on(out, 'click', '[data-add]', (e, el) => { const id = el.dataset.add; store.update(s => { s.gamesCheck = [...new Set([...(s.gamesCheck || []), id])]; }); analyse(A.src); results(root); });
-  on(out, 'click', '[data-op]', (e, el) => {
-    const id = el.dataset.op, list = mistakes.filter(x => x.g.openingId === id);
-    if (e.target.closest('[data-op-drill]') && list.length) { const r = gameMistakeRounds({ deviations: [...new Set(list.map(x => A.deviations[x.di]))] }); if (r.length) return startSession({ title: 'Your game mistakes', back: '#games', rounds: r }); }
-    location.hash = '#opening-' + id;
-  });
-  const grid = $('#ggrid', out);
-  const draw = () => {
-    $$('[data-filter]', out).forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
-    const list = filter === 'mistakes' ? mistakes : items;
-    mount(grid, list.length ? html`${list.map(({ g, i, di }) => card(g, i, di))}` : html`<div class="empty"><p class="muted">${filter === 'mistakes' ? 'No game left your preparation with these filters.' : 'No games match these filters.'}</p><button class="btn sm" data-act="clearf">Clear filters</button></div>`);
-  };
-  const locked = di => !pro && di >= FREE_MISTAKES;
-  function card(g, i, di) {
-    const d = di >= 0 ? A.deviations[di] : null, lock = d && locked(di);
+  function scanBar() {
+    const r = scan.src === A.src ? scan.state : 'idle';
+    mount($('#gscan', out), r === 'running' ? html`<div class="gx-scan"><span class="spin"></span><span><b>Stockfish is checking your openings</b><small>Results appear as it goes. You can keep using the page.</small></span><div class="loading-bar"><i style="width:${Math.round(scan.at * 100)}%"></i></div></div>`
+      : r === 'off' ? html`<p class="notice">${icon('alert', 16)} Stockfish could not start in this browser, so the report only compares your games with your courses.</p>` : '');
+  }
+  function draw() {
+    fixes = currentFixes();
+    $$('[data-tab]', out).forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === ui.tab));
+    scanBar(); tabEl.onclick = null;
+    if (!A.games.length) return mount(tabEl, html`<div class="empty"><p class="muted">No games match these filters.</p><button class="btn sm" data-act="clearf">Clear filters</button></div>`);
+    if (ui.tab === 'report') mount(tabEl, report());
+    if (ui.tab === 'fix') mount(tabEl, fixTab());
+    if (ui.tab === 'games') mount(tabEl, html`<div class="ggrid2">${A.games.map(gameCard)}</div>`);
+    if (ui.tab === 'tree') treeTab(tabEl, A.games, openFrom, ui.tree);
+  }
+  const lockedAt = (f, i) => !store.get().pro && i >= FREE_MISTAKES;
+  const openFixes = () => fixes.filter(f => f.state !== 'fixed' && f.severity !== 'fine');
+
+  /* Report: the verdict, what to fix first, every opening with its results, and courses that fit. */
+  function report() {
+    const v = verdict(A.games, evals()), top = openFixes().slice(0, 3), rep = openingReport(A.games, evals(), courseOf(A)), fixed = fixes.filter(f => f.state === 'fixed').slice(0, 4);
+    if (v.tone === 'unknown' && scan.src === A.src && scan.state === 'running') v.text = 'Stockfish is going through your games. The picture gets clearer as it goes.';
+    const side = s => s.score === null ? '' : html`<button class="vd-side" data-side="${s.color}"><span class="vd-top"><span class="side-dot ${s.color}"></span>As ${s.color === 'w' ? 'White' : 'Black'}</span>
+      <b class="${s.score < 45 ? 'hot' : ''}">${s.score}%</b><small>of the points</small>${bar(s)}
+      ${s.band !== 'unknown' ? html`<span class="bandp ${BAND[s.band][1]}">${BAND[s.band][0]}</span>` : ''}</button>`;
+    const learn = rep.filter(o => o.course && !startedOpenings().includes(o.course)).sort((a, b) => b.n * (110 - (b.score ?? 50)) - a.n * (110 - (a.score ?? 50))).filter((o, i, a) => a.findIndex(x => x.course === o.course) === i).slice(0, 3);
+    return html`
+      <section class="vd ${v.tone}"><div class="vd-t"><span class="eyebrow">${icon('chart', 15)} Your openings</span><h2 class="h1">${v.title}</h2><p class="lede">${v.text}</p>
+        ${top.length ? html`<button class="btn primary lg" data-act="practise">${icon('target', 17)} Practise my mistakes</button>` : html`<button class="btn lg" data-tab="tree">${icon('compass', 17)} Browse your moves</button>`}</div>
+        <div class="vd-sides">${side(v.w)}${side(v.b)}</div></section>
+      ${top.length ? html`<section class="section"><div class="shead"><h2 class="h2">Fix these first</h2><button class="linkbtn" data-tab="fix">See all ${icon('right', 13)}</button></div><div class="fx-grid">${top.map(f => fixCard(f, fixes.indexOf(f)))}</div></section>` : ''}
+      ${fixed.length ? html`<section class="section"><div class="shead"><h2 class="h2">Fixed in your later games</h2><span class="muted small">You got these wrong before and right since.</span></div><div class="fxd">${fixed.map(f => html`<button data-fix="${fixes.indexOf(f)}"><span data-fx="open">${staticBoard(f.fen, f.color, 'thumb', [arrowFor(f.best, 'g')])}<b>${icon('check', 14)} ${moveLabel(f.bestSan, f.ply)}</b></span></button>`)}</div></section>` : ''}
+      <section class="section"><div class="shead"><h2 class="h2">Opening by opening</h2><span class="muted small">Most played first. The bar shows won, drawn and lost.</span></div>
+        <div class="orep">${['w', 'b'].map(c => { const all = rep.filter(o => o.color === c), list = ui.more[c] ? all : all.slice(0, 5); return all.length ? html`<div class="or-col"><h3 class="h3"><span class="side-dot ${c}"></span> As ${c === 'w' ? 'White' : 'Black'}</h3>${list.map(o => orRow(o, rep.indexOf(o)))}${all.length > list.length ? html`<button class="btn sm ghost" data-more="${c}">Show the rest ${icon('down', 14)}</button>` : ''}</div>` : ''; })}</div></section>
+      ${learn.length ? html`<section class="section"><div class="shead"><h2 class="h2">Courses that fit your games</h2><span class="muted small">Openings you already reach, but have not studied here.</span></div>
+        <div class="gx-opgrid">${learn.map(o => html`<a class="opcard" href="#opening-${o.course.opening.id}">${staticBoard(introFen(o.course), o.color, 'thumb')}<span class="opc-t"><b>${o.course.opening.name}</b><small>${o.score !== null && o.score < 45 ? `You reach it as ${o.color === 'w' ? 'White' : 'Black'} and score ${o.score}%` : `You already play into it as ${o.color === 'w' ? 'White' : 'Black'}`}</small><span class="btn sm primary">${icon('play', 13)} Start the course</span></span></a>`)}</div></section>` : ''}`;
+  }
+  function orRow(o, k) {
+    const g = o.games[0], e = ctx.names && (ctx.names.bySlug.get(slugOf(o.name)) || (g.named && ctx.names.bySlug.get(g.named.slug))), [bl, bt] = BAND[o.band];
+    return html`<div class="or-row"><button class="or-b" data-or="${k}" aria-label="Your moves in the ${o.name}">${staticBoard(e ? fenAfter(e.moves, e.moves.length) : fenAfter(g.moves, 6), o.color, 'thumb')}</button>
+      <div class="or-t"><button class="or-n" data-or="${k}">${o.name}</button><div class="or-s">${bar(o)}<b class="${o.score !== null && o.score < 45 ? 'hot' : ''}">${o.score === null ? '–' : o.score + '%'}</b></div>
+        ${bl ? html`<small class="bandt ${bt}">${bl}</small>` : ''}</div>
+      ${o.course ? html`<a class="btn sm" href="#opening-${o.course.opening.id}">${icon('book', 14)} Course</a>` : e ? html`<a class="btn sm ghost" href="#lib-${e.slug}">Explore</a>` : ''}</div>`;
+  }
+
+  /* Mistakes: every position to fix, by state. */
+  function fixTab() {
+    const groups = { open: fixes.filter(f => f.state === 'open' && f.severity !== 'fine'), practised: fixes.filter(f => f.state === 'practised'), fixed: fixes.filter(f => f.state === 'fixed'), fine: fixes.filter(f => f.severity === 'fine' && f.state === 'open') };
+    const list = groups[ui.fix] || [];
+    const empty = { open: scan.state === 'running' ? 'Nothing found yet. Stockfish is still looking.' : 'No costly opening moves in these games.', practised: 'Positions you practise to a clean finish move here.', fixed: 'When you get a position right in a later game, it moves here.', fine: 'You followed your courses, or left them only by mistake.' };
+    return html`<div class="g-bar"><div class="seg" role="group" aria-label="Show">${[['open', 'To fix'], ['practised', 'Practised'], ['fixed', 'Fixed'], ['fine', 'Other choices']].map(([k, l]) => html`<button data-fstate="${k}" aria-pressed="${ui.fix === k}">${l}</button>`)}</div>
+        ${ui.fix === 'open' && list.length ? html`<button class="btn primary" data-act="practise">${icon('target', 16)} Practise them in a row</button>` : ''}</div>
+      ${ui.fix === 'fine' && list.length ? html`<p class="muted">Good moves that differ from your courses. Nothing to fix, but your course lines stop helping from there.</p>` : ''}
+      ${list.length ? html`<div class="fx-grid">${list.slice(0, 30).map((f, i) => fixCard(f, fixes.indexOf(f), { locked: lockedAt(f, i) }))}</div>` : html`<div class="empty"><p class="muted">${empty[ui.fix]}</p></div>`}`;
+  }
+
+  /* Games: every game as a board, set at the move that mattered. */
+  function gameCard(g, i) {
+    const f = fixes.find(x => x.games.includes(g) && x.severity !== 'fine'), k = f ? openFixes().indexOf(f) : -1, lock = f && k >= 0 && lockedAt(f, k);
     const opp = g.color === 'w' ? g.headers.BlackElo : g.headers.WhiteElo, tc = TC[g.tc];
-    let board, foot;
-    if (d) {
-      const e = d.expected[0];
-      board = staticBoard(e.node.fen, g.color, 'thumb', lock ? [] : [arrowFor(d.uci, 'r'), arrowFor(e.edge.uci, 'g')]);
-      foot = lock ? html`<span class="gc-foot">${icon('lock', 13)} Pro shows this mistake</span>`
-        : html`<span class="gc-foot gc-dev"><span><i class="dot-r"></i>You played <b>${moveLabel(d.played, d.ply)}</b></span><span><i class="dot-g"></i>Course plays <b>${moveLabel(e.edge.san, d.ply)}</b></span></span>`;
-    } else {
-      board = staticBoard(fenAfter(g.moves, g.inBook), g.color, 'thumb', []);
-      foot = html`<span class="gc-foot muted">${g.status === 'them' ? `Opponent left the book, move ${Math.floor(g.at / 2) + 1}` : g.status === 'end' || g.status === 'alt' ? 'Stayed in your preparation' : g.inBook && g.status !== 'other' ? `In book for ${Math.ceil(g.inBook / 2)} moves` : 'Not in your courses yet'}</span>`;
-    }
-    return html`<button class="gcard2 ${d ? 'has-mistake' : ''} ${lock ? 'locked' : ''}" data-g="${i}">
-      <div class="gc-board">${board}<span class="res ${g.res}">${RES[g.res] || g.res}</span>${d && !lock ? html`<span class="gc-try">${icon('play', 15)} Try from here</span>` : ''}</div>
+    const L = gameLine(g), board = f ? staticBoard(f.fen, g.color, 'thumb', lock ? [] : [arrowFor(f.uci, 'r'), arrowFor(f.best, 'g')]) : staticBoard(L[Math.min(L.length - 1, Math.max(g.inBook, 12))].fen, g.color, 'thumb');
+    const o = outcome(g, evals()), [bl, bt] = BAND[band(o)];
+    return html`<button class="gcard2" data-g="${i}">
+      <div class="gc-board">${board}<span class="res ${g.res}">${RES[g.res] || g.res}</span></div>
       <div class="gc-meta">
         <div class="gc-who"><span class="side-dot ${g.color}"></span><b>${g.opponent}</b>${opp ? html`<span class="muted">(${opp})</span>` : ''}</div>
         <div class="gc-sub">${tc ? html`<span>${icon(tc[0], 12)} ${tc[1]}</span>` : ''}${dateOf(g) ? html`<span>${dateOf(g)}</span>` : ''}</div>
-        <div class="gc-open" title="${g.named?.name || g.opening}">${g.named ? html`<span class="eco">${g.named.eco}</span> ${g.named.name}` : g.opening}</div>
-        ${foot}
+        <div class="gc-open" title="${g.named?.name || g.opening}">${g.named?.name || g.opening}</div>
+        ${lock ? html`<span class="gc-foot">${icon('lock', 13)} Pro shows this mistake</span>`
+          : f ? html`<span class="gc-foot gc-dev"><span><i class="dot-r"></i>You played <b>${moveLabel(f.played, f.ply)}</b></span><span><i class="dot-g"></i>Better is <b>${moveLabel(f.bestSan, f.ply)}</b></span></span>`
+          : html`<span class="gc-foot ${bt === 'ok' ? 'okc' : 'muted'}">${bl || (g.inBook && g.status !== 'other' ? 'Followed your course' : 'No opening mistake found')}</span>`}
       </div></button>`;
   }
+  const openFrom = g => { const i = A.games.indexOf(g); openGame(out, A, g, fixes, () => A.games[(i + 1) % A.games.length], openFrom); };
 
-  on(out, 'click', '[data-filter]', (e, el) => { filter = el.dataset.filter; draw(); });
-  on(out, 'click', '[data-act="clearf"]', () => { Object.assign(GF, { tc: 'all', color: 'both', res: 'all' }); filter = 'all'; analyse(A.src); results(root); });
-  on(out, 'click', '[data-gf]', (e, el) => {
-    const [k, v] = el.dataset.gf.split(':');
-    if (k === 'scope' && v === 'mine' && !(store.get().starred || []).length) { mount($('#gview', out), html`<p class="notice">${icon('star', 16)} Star openings on their course pages to build "My repertoire" first.</p>`); return; }
-    GF[k] = v; analyse(A.src); results(root);
-  });
-  on(out, 'click', '[data-act="drillall"]', () => startSession({ title: 'Your game mistakes', back: '#games', rounds }));
-  on(out, 'click', '[data-g]', (e, el) => {
-    const x = items[+el.dataset.g];
-    if (x.di >= 0 && locked(x.di)) return paywall('Free shows your 6 most repeated mistakes. Pro shows every mistake from up to 300 games and lets you play each one again.');
-    if (e.target.closest('.gc-try')) return playFrom(A.deviations[x.di]);
-    openGame(out, x, () => { const list = filter === 'mistakes' ? mistakes : items; const k = list.indexOf(x); return list[(k + 1) % list.length]; });
-    $$('.gcard2', out).forEach(c => c.classList.toggle('sel', c === el));
-  });
+  bindDropdown(out, 'gfcolor', v => { GF.color = v; again(); });
+  bindDropdown(out, 'gfres', v => { GF.res = v; again(); });
+  // One listener per render of the results: `out` keeps its handlers between renders, so set, not add.
+  out.onclick = e => {
+    const t = e.target.closest('[data-tab],[data-act],[data-gf],[data-fx],[data-g],[data-or],[data-more],[data-fstate],[data-side]'); if (!t || t.closest('#gview')) return;
+    const d = t.dataset;
+    if (d.tab) { ui.tab = d.tab; mount($('#gview', out), ''); draw(); return void out.scrollIntoView({ block: 'nearest' }); }
+    if (d.gf) { const [k, v] = d.gf.split(':'); GF[k] = v; return again(); }
+    if (d.fstate) { ui.fix = d.fstate; return draw(); }
+    if (d.more) { ui.more[d.more] = true; return draw(); }
+    if (d.side) { ui.tab = 'tree'; ui.tree = { color: d.side, sans: [] }; return draw(); }
+    if (d.g) return openFrom(A.games[+d.g]);
+    if (d.or) { // the opening in "Your moves", at the point where its name starts
+      const o = openingReport(A.games, evals(), courseOf(A))[+d.or], g = o.games[0];
+      ui.tab = 'tree'; ui.tree = { color: o.color, sans: gameLine(g).slice(0, Math.min(g.named?.ply || 4, g.moves.length)).map(p => p.san).filter(Boolean) }; draw(); return void tabEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (d.fx) {
+      const f = fixes[+t.closest('[data-fix]').dataset.fix];
+      if (t.closest('.locked')) return paywall('Free shows the positions that cost you the most. Pro shows every one, over a longer history of games.');
+      return d.fx === 'go' ? practise([f]) : openFrom(f.games[0]);
+    }
+    if (d.act === 'check') return openCheck(again);
+    if (d.act === 'clearf') { Object.assign(GF, { tc: 'all', color: 'both', res: 'all' }); return again(); }
+    if (d.act === 'practise') { const open = fixes.filter(f => f.state === 'open' && f.severity !== 'fine'), list = open.length ? open : openFixes(); t.disabled = true; return practise(store.get().pro ? list : list.slice(0, FREE_MISTAKES)); }
+  };
   draw();
+  startScan(A, live, quiet => {
+    if (!live()) return;
+    // Redraw the report as scores arrive, but never under the player's hands.
+    if (quiet || ui.tab === 'tree' || $('#gview', out).childElementCount) return scanBar();
+    draw();
+  });
+}
+
+/** The opening's evaluation as a small graph: above the middle the player is better. */
+function evalGraph(g, ply) {
+  const L = gameLine(g), E = evals(), sg = g.color === 'w' ? 1 : -1, pts = L.map((p, i) => i === 0 ? 0 : E.has(p.id) ? sg * Math.max(-500, Math.min(500, E.get(p.id).cp)) : null);
+  if (pts.filter(x => x !== null).length < 6) return '';
+  const X = i => i / (L.length - 1) * 300, Y = v => 32 - v / 500 * 28, seq = pts.map((v, i) => v === null ? null : [X(i), Y(v)]).filter(Boolean);
+  return html`<div class="evg"><div class="evg-h"><span>Better</span><span>Worse</span></div><svg viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="How the opening went for you"><path class="a" d="M${seq[0][0]} 32 ${seq.map(p => `L${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')} L${seq.at(-1)[0]} 32Z"/><line x1="0" x2="300" y1="32" y2="32"/><polyline points="${seq.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}"/>
+    ${L.map((p, i) => i && pts[i] !== null ? html`<rect data-ply="${i}" class="${i === ply ? 'cur' : ''}" x="${X(i) - 150 / (L.length - 1)}" y="0" width="${300 / (L.length - 1)}" height="64"/>` : '')}</svg></div>`;
 }
 
 /**
- * The game view: the whole game on a board you can step through, with the book moves marked, your
- * deviation in red, and a "Your prep" panel: the course move, other good moves, and how the course
- * continues from there (playable on the board). "Try from here" drills that position.
+ * The game view: the whole game on a board with the engine bar, the opening as a graph, and the move that
+ * mattered: what was played, what is better and why, and how the course goes on from there.
  */
-function openGame(out, x, nextOf) {
-  const A = ctx.analysis, { g, di } = x, box = $('#gview', out), d = di >= 0 ? A.deviations[di] : null;
-  const e = d?.expected[0], m = d ? e.node.mistakes.get(d.played) : null;
-  const dev = d ? d.ply : -1, book = d ? d.ply : g.inBook;
-  // Positions after each move of the game.
+function openGame(out, A, g, fixes, nextOf, open) {
+  const box = $('#gview', out), f = fixes.find(x => x.games.includes(g) && x.severity !== 'fine') || fixes.find(x => x.games.includes(g));
+  const open6 = fixes.filter(x => x.state !== 'fixed' && x.severity !== 'fine');
+  if (f && !store.get().pro && open6.indexOf(f) >= FREE_MISTAKES) return paywall('Free shows the positions that cost you the most. Pro shows every one, over a longer history of games.');
+  const dev = f ? f.ply : -1, book = f?.kind === 'course' ? f.ply : g.inBook, e = f?.kind === 'course' ? f.d.expected[0] : null;
   const fens = [new Chess().fen()], ucis = [null], c = new Chess();
-  for (const san of g.moves) { const mv = c.move(san); if (!mv) break; fens.push(c.fen()); ucis.push(uciOf(mv)); }
-  const n = fens.length - 1;
-  // The course continuation from the deviation, from the first line that reaches it.
-  const key = f => f.split(' ').slice(0, 4).join(' ');
-  let cont = [], alts = [];
-  if (d) {
-    const b = ctx.catalog.byId.get(e.opening.id), li = [...e.edge.lines][0], plies = b.lines[li].plies;
-    const k = plies.findIndex(p => key(p.fen) === key(e.node.fen));
-    if (k >= 0) cont = plies.slice(k, k + 10);
-    alts = [...(e.node.alts?.keys?.() || e.node.alts || [])].filter(a => typeof a === 'string');
-  }
-  const S = { ply: d ? dev : Math.min(book, n), mode: 'game', ci: 0 };
+  for (const san of g.moves) { const mv = c.move(san); if (!mv) break; fens.push(c.fen()); ucis.push(uci(mv)); }
+  const n = fens.length - 1, key = x => x.split(' ').slice(0, 4).join(' ');
+  // The course continuation from the position, from the first line that reaches it.
+  let cont = [];
+  if (e) { const b = ctx.catalog.byId.get(e.opening.id), plies = b.lines[[...e.edge.lines][0]].plies, k = plies.findIndex(p => key(p.fen) === key(e.node.fen)); if (k >= 0) cont = plies.slice(k, k + 12); }
+  const S = { ply: f ? dev : Math.min(Math.max(book, 0), n), mode: 'game', ci: 0 }, cover = courseOf(A)(g), [bl, bt] = BAND[band(outcome(g, evals()))];
 
   mount(box, html`<section class="gv card gv2">
-    <div class="gv-board"><div id="gvb"></div>
-      <div class="gv-nav"><button class="iconbtn" data-gv="first" aria-label="Start">${icon('first', 18)}</button><button class="iconbtn" data-gv="prev" aria-label="Back">${icon('left', 18)}</button><button class="iconbtn" data-gv="next1" aria-label="Forward">${icon('right', 18)}</button><button class="iconbtn" data-gv="last" aria-label="End">${icon('last', 18)}</button>${d ? html`<button class="btn sm" data-gv="dev">${icon('flag', 14)} Where you left prep</button>` : ''}</div>
+    <div class="gv-board"><div class="boardrow"><div id="gvev"></div><div class="boardwrap"><div id="gvb"></div></div></div>
+      <div class="gv-nav"><button class="iconbtn" data-gv="first" aria-label="Start">${icon('first', 18)}</button><button class="iconbtn" data-gv="prev" aria-label="Back">${icon('left', 18)}</button><button class="iconbtn" data-gv="next1" aria-label="Forward">${icon('right', 18)}</button><button class="iconbtn" data-gv="last" aria-label="End">${icon('last', 18)}</button>${f ? html`<button class="btn sm" data-gv="dev">${icon('flag', 14)} The move that mattered</button>` : ''}</div>
     </div>
     <div class="gv-panel">
       <div class="row between"><span class="gv-title"><span class="res ${g.res}">${RES[g.res] || g.res}</span> vs <b>${g.opponent}</b> <span class="muted small">${dateOf(g)}</span></span><button class="iconbtn" data-gv="close" aria-label="Close">${icon('x', 18)}</button></div>
-      <p class="muted small">${g.named ? html`<a class="gv-name" href="#lib-${g.named.slug}">${g.named.eco} · ${g.named.name}</a>` : g.opening}${TC[g.tc] ? ` · ${TC[g.tc][1]}` : ''}</p>
+      <p class="muted small">${g.named ? html`<a class="gv-name" href="#lib-${g.named.slug}">${g.named.name}</a>` : g.opening}${TC[g.tc] ? ` · ${TC[g.tc][1]}` : ''}</p>
+      <div id="gvg"></div>
       <div class="gv-moves mono" id="gvm"></div>
-      ${d ? html`<div class="prep">
-        <div class="prep-h">${icon('target', 16)} <b>Your prep</b></div>
-        <div class="prep-row bad"><span class="mv bad">${moveLabel(d.played, d.ply)}</span><span>${m ? m.why : `You played ${d.played}. Your course plays something else here.`}</span></div>
-        <div class="prep-row good"><span class="mv good">${moveLabel(e.edge.san, d.ply)}</span><span>${e.edge.note || 'The move your course plays here.'}</span></div>
-        ${alts.length ? html`<div class="prep-row"><span class="muted small">Also good</span><span>${alts.map(a => html`<span class="mv">${moveLabel(a, d.ply)}</span> `)}</span></div>` : ''}
-        ${cont.length > 1 ? html`<div class="prep-cont"><span class="muted small">The course continues</span><div class="mono" id="gvc2">${cont.map((p, i) => html`<button class="mv-b ${p.by === g.color ? 'me' : ''}" data-ci="${i + 1}">${i === 0 || (d.ply + i) % 2 === 0 ? `${Math.floor((d.ply + i) / 2) + 1}${(d.ply + i) % 2 ? '...' : '.'}` : ''}${p.san}</button>`)}</div>
+      ${f ? html`<div class="prep">
+        <div class="prep-row bad"><span class="mv bad">${moveLabel(f.played, f.ply)}</span><span>${whyBad(f)}</span></div>
+        <div class="prep-row good"><span class="mv good">${moveLabel(f.bestSan, f.ply)}</span><span>${whyGood(f)}</span></div>
+        ${cont.length > 1 ? html`<div class="prep-cont"><span class="muted small">Your course goes on</span><div class="mono">${cont.map((p, i) => html`<button class="mv-b ${p.by === g.color ? 'me' : ''}" data-ci="${i + 1}">${i === 0 || (f.ply + i) % 2 === 0 ? `${Math.floor((f.ply + i) / 2) + 1}${(f.ply + i) % 2 ? '...' : '.'}` : ''}${p.san}</button>`)}</div>
           <button class="btn sm" data-gv="playcourse">${icon('play', 14)} Play the course moves</button></div>` : ''}
-      </div>` : html`<div class="coach">${g.status === 'them' ? html`<div class="who">Your opponent left the book</div><div class="msg">On move ${Math.floor(g.at / 2) + 1} your opponent played ${g.moves[g.at]}, which your courses do not cover yet.</div>` : (!g.openingId || g.status === 'other') && g.named ? html`<div class="who">Not in your courses yet</div><div class="msg">This game was the ${g.named.name}.${coverOf(ctx.analysis, g) ? ` The ${coverOf(ctx.analysis, g).opening.name} course covers it: add it to your checks to see where you left it.` : ' No course covers it yet; you can explore its main moves.'}</div>
-          <div class="row">${coverOf(ctx.analysis, g) ? html`<button class="btn sm primary" data-gv="add">${icon('plus', 14)} Check against ${coverOf(ctx.analysis, g).opening.name}</button>` : ''}<a class="btn sm" href="#lib-${g.named.slug}">${icon('book', 14)} Explore</a></div>` : html`<div class="who">No mistake in this game</div><div class="msg">You stayed inside your preparation for ${Math.ceil(book / 2)} moves.</div>`}</div>`}
+      </div>` : html`<div class="coach good"><div class="who">No opening mistake found</div><div class="msg">${bt === 'ok' ? 'You came out of the opening with the better position.' : g.status === 'them' ? `Your opponent left your course with ${moveLabel(g.moves[g.at], g.at)}, and you handled it.` : 'You played the opening soundly.'}</div></div>`}
       <div class="row gv-acts">
-        ${d ? html`<button class="btn primary lg" data-gv="try">${icon('play', 17)} Try from here</button>` : g.openingId ? html`<a class="btn" href="#opening-${g.openingId}">Open course</a>` : ''}
+        ${f ? html`<button class="btn primary lg" data-gv="try">${icon('target', 17)} Practise this</button>` : cover ? html`<a class="btn primary" href="#opening-${cover.opening.id}">${icon('book', 16)} ${cover.opening.name}</a>` : ''}
         <button class="btn" data-gv="next">Next game ${icon('right', 16)}</button>
+        ${g.headers.Link && /^https:\/\/(www\.)?chess\.com\//.test(g.headers.Link) ? html`<a class="btn" href="${g.headers.Link}" target="_blank" rel="noopener">Open on Chess.com</a>` : ''}
       </div>
     </div></section>`);
-  const bd = createBoard($('#gvb', box), { orient: g.color });
+  const evb = createEvalBar($('#gvev', box), g.color), bd = createBoard($('#gvb', box), { orient: g.color, onSet: x => evb.set(x) });
   function show() {
     if (S.mode === 'course') {
-      const p = cont[S.ci - 1];
-      const after = S.ci < cont.length ? cont[S.ci].fen : (() => { const t = new Chess(p.fen); t.move(p.san); return t.fen(); })();
-      bd.set(after, p.uci); bd.arrows(S.ci < cont.length ? [arrowFor(cont[S.ci].uci, cont[S.ci].by === g.color ? 'g' : 'b')] : []);
+      const p = cont[S.ci - 1], t = new Chess(p.fen); t.move(p.san);
+      bd.set(t.fen(), p.uci); bd.arrows(S.ci < cont.length ? [arrowFor(cont[S.ci].uci, cont[S.ci].by === g.color ? 'g' : 'b')] : []);
     } else {
       bd.set(fens[S.ply], ucis[S.ply]);
-      bd.arrows(d && S.ply === dev ? [arrowFor(d.uci, 'r'), arrowFor(e.edge.uci, 'g')] : d && S.ply === dev + 1 ? [ringOn(d.uci.slice(2, 4), 'r')] : []);
+      bd.arrows(f && S.ply === dev ? [arrowFor(f.uci, 'r'), arrowFor(f.best, 'g')] : f && S.ply === dev + 1 ? [ringOn(f.uci.slice(2, 4), 'r'), ...(f.reply ? [arrowFor(f.reply, 'b')] : [])] : []);
     }
-    let h = '';
-    g.moves.slice(0, n).forEach((san, k) => {
-      if (k % 2 === 0) h += `<span class="n">${k / 2 + 1}.</span>`;
-      const cls = k === dev ? 'dev' : k < book ? 'bk' : '';
-      h += `<button class="mv-b ${cls} ${S.mode === 'game' && k === S.ply - 1 ? 'cur' : ''}" data-ply="${k + 1}">${san}</button>`;
-    });
-    $('#gvm', box).innerHTML = h;
-    $('#gvm .cur', box)?.scrollIntoView({ block: 'nearest' });
-    box.querySelectorAll('[data-ci]').forEach(b => b.classList.toggle('cur', S.mode === 'course' && +b.dataset.ci === S.ci));
+    mount($('#gvm', box), html`${g.moves.slice(0, n).map((san, k) => html`${k % 2 === 0 ? html`<span class="n">${k / 2 + 1}.</span>` : ''}<button class="mv-b ${k === dev ? 'dev' : k < book ? 'bk' : ''} ${S.mode === 'game' && k === S.ply - 1 ? 'cur' : ''}" data-ply="${k + 1}">${san}</button>`)}`);
+    mount($('#gvg', box), evalGraph(g, S.mode === 'game' ? S.ply : -1));
+    const cur = $('#gvm .cur', box); if (cur) cur.parentElement.scrollTop = cur.offsetTop - cur.parentElement.offsetTop - 40;
+    $$('[data-ci]', box).forEach(b => b.classList.toggle('cur', S.mode === 'course' && +b.dataset.ci === S.ci));
   }
   let timer = null;
   const stop = () => { clearInterval(timer); timer = null; };
-  box.onclick = ev => {
-    const t = ev.target.closest('[data-gv],[data-ply],[data-ci]'); if (!t) return;
-    if (t.dataset.ply) { stop(); S.mode = 'game'; S.ply = +t.dataset.ply; return show(); }
-    if (t.dataset.ci) { stop(); S.mode = 'course'; S.ci = +t.dataset.ci; return show(); }
-    const a = t.dataset.gv;
+  const act = a => {
     if (a !== 'playcourse') stop();
     if (a === 'first') { S.mode = 'game'; S.ply = 0; }
     if (a === 'prev') { if (S.mode === 'course') { S.ci--; if (S.ci < 1) { S.mode = 'game'; S.ply = dev; } } else S.ply = Math.max(0, S.ply - 1); }
     if (a === 'next1') { if (S.mode === 'course') S.ci = Math.min(cont.length, S.ci + 1); else S.ply = Math.min(n, S.ply + 1); }
     if (a === 'last') { S.mode = 'game'; S.ply = n; }
     if (a === 'dev') { S.mode = 'game'; S.ply = dev; }
-    if (a === 'playcourse') { stop(); S.mode = 'course'; S.ci = 0; timer = setInterval(() => { S.ci++; show(); if (S.ci >= cont.length) stop(); }, 700); return; }
-    if (a === 'close') { mount(box, ''); $$('.gcard2.sel', out).forEach(c2 => c2.classList.remove('sel')); return; }
-    if (a === 'try') return playFrom(d);
-    if (a === 'add') { const cb = coverOf(ctx.analysis, g); store.update(s => { s.gamesCheck = [...new Set([...(s.gamesCheck || []), cb.opening.id])]; }); analyse(ctx.analysis.src); return results(document.getElementById('main')); }
-    if (a === 'next') { const nx = nextOf(); const el = $(`.gcard2[data-g="${nx.i}"]`, out); el ? el.click() : openGame(out, nx, nextOf); return; }
+    if (a === 'playcourse') { stop(); S.mode = 'course'; S.ci = 0; timer = setInterval(() => { if (!box.isConnected) return stop(); S.ci++; show(); if (S.ci >= cont.length) stop(); }, 700); return; }
+    if (a === 'close') return void mount(box, '');
+    if (a === 'try') return practise([f]);
+    if (a === 'next') return open(nextOf());
     show();
   };
-  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  box.onclick = ev => {
+    const t = ev.target.closest('[data-gv],[data-ply],[data-ci]'); if (!t) return;
+    if (t.dataset.ply) { stop(); S.mode = 'game'; S.ply = +t.dataset.ply; return show(); }
+    if (t.dataset.ci) { stop(); S.mode = 'course'; S.ci = +t.dataset.ci; return show(); }
+    act(t.dataset.gv);
+  };
+  box.tabIndex = -1;
+  box.onkeydown = ev => { const a = { ArrowLeft: 'prev', ArrowRight: 'next1', Escape: 'close' }[ev.key]; if (a) { ev.preventDefault(); act(a); } };
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' }); box.focus({ preventScroll: true });
   show();
 }
-const uciOf = mv => 'abcdefgh'[mv.from & 7] + ((mv.from >> 3) + 1) + 'abcdefgh'[mv.to & 7] + ((mv.to >> 3) + 1);

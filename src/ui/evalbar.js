@@ -26,7 +26,7 @@ export async function evaluate(fen, depth = 4) {
     const r = await analyse(fen);
     if (r) {
       const c = new Chess(fen), m = c.moves().find(x => uci(x) === r.bestUci);
-      return { fen, cp: r.cp, best: m ? c.san(m) : '', bestUci: r.bestUci, depth: r.depth, engine: 'stockfish' };
+      return { fen, cp: r.cp, best: m ? c.san(m) : '', bestUci: r.bestUci, pv: r.pv, depth: r.depth, engine: 'stockfish' };
     }
   }
   return builtin(fen, depth);

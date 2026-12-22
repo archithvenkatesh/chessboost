@@ -9,7 +9,7 @@ import { analyseGames, openingName } from '../src/core/insights.js';
 const pgn = fs.readFileSync(path.join(root, 'content/samples/sample-games.pgn'), 'utf8');
 const A = analyseGames(parsePGN(pgn), 'sample_player', catalog().books);
 
-test('finds every sample game for the player', () => assert.equal(A.games.length, 13));
+test('finds every sample game for the player', () => assert.equal(A.games.length, 29));
 test('groups the repeated Caro-Kann ...e6 mistake', () => {
   const d = A.deviations[0];
   assert.equal(d.played, 'e6');

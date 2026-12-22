@@ -46,7 +46,7 @@ async function checkNewGames() {
   try {
     const games = await fetchNewGames(u, since);
     store.update(x => { x.gamesSeen = Date.now(); });
-    if (games.length) toast({ ic: 'chart', title: `${games.length} new game${games.length > 1 ? 's' : ''} on Chess.com`, text: 'See where you left your preparation.', action: 'Open My games', href: '#games', ms: 12000 });
+    if (games.length) toast({ ic: 'chart', title: 'New games on Chess.com', text: 'See how your openings went.', action: 'Open My games', href: '#games', ms: 12000 });
   } catch { /* offline or blocked: try again next visit */ }
 }
 
