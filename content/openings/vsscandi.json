@@ -261,7 +261,10 @@
           "note": "White keeps the queens on and opens the d-file for the rook."
         }
       ],
-      "plan": "White is a pawn down but far ahead in development. Chase the queen with f2–f4 and use the d-file while the black king is still in the centre."
+      "plan": "White is a pawn down but far ahead in development. Chase the queen with f2–f4 and use the d-file while the black king is still in the centre.",
+      "reviewed": {
+        "Ne5": "Main theory move; White keeps an edge at depth 21."
+      }
     },
     {
       "id": "qd6",

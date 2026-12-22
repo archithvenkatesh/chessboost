@@ -1985,7 +1985,10 @@
           "note": "King safe. The h2 pawn is protected."
         }
       ],
-      "plan": "Black has an isolated pawn on d5. Block it with a knight on d4 by way of e2, and develop with b2–b3 and Bb2."
+      "plan": "Black has an isolated pawn on d5. Block it with a knight on d4 by way of e2, and develop with b2–b3 and Bb2.",
+      "reviewed": {
+        "dxe5": "Equal at depth 21 and simple to play."
+      }
     },
     {
       "id": "semi-slav-6-b6",

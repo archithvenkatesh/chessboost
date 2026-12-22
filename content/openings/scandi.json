@@ -521,7 +521,10 @@
           ]
         }
       ],
-      "source": "mainline"
+      "source": "mainline",
+      "reviewed": {
+        "c5": "Within 0.2 of the best move at depth 21."
+      }
     },
     {
       "id": "5-bc4-move-order",

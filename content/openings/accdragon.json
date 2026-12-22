@@ -163,7 +163,10 @@
           "note": "The knight wins the pawn back and attacks the d4 bishop at the same time."
         }
       ],
-      "plan": "Black has won the pawn back and the knight is hitting the bishop on d4. If White takes on c2 with the rook, Black gets a rook and a pawn for two pieces. Look for ...b4 to push the c3 knight away."
+      "plan": "Black has won the pawn back and the knight is hitting the bishop on d4. If White takes on c2 with the rook, Black gets a rook and a pawn for two pieces. Look for ...b4 to push the c3 knight away.",
+      "reviewed": {
+        "Nxc2": "Equal when checked deeper (depth 21); it wins the pawn back."
+      }
     },
     {
       "id": "classical-bc4-castle",

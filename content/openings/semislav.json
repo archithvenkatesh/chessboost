@@ -1283,34 +1283,30 @@
           "note": "White castles."
         },
         {
-          "san": "b6",
-          "note": "Prepares the long diagonal.",
+          "san": "Be7",
+          "note": "Black develops and gets ready to castle.",
           "alts": [
-            "Be7",
             "Bd6"
           ]
         },
         {
           "san": "b3",
-          "note": "White does the same."
+          "note": "White prepares to put the bishop on b2."
         },
         {
-          "san": "Bb7",
-          "note": "Controls e4."
+          "san": "O-O",
+          "note": "The king is safe before the centre opens."
         },
         {
           "san": "Bb2",
-          "note": "White develops."
+          "note": "White finishes development."
         },
         {
-          "san": "Be7",
-          "note": "Prepares to castle with an even position.",
-          "alts": [
-            "Bd6"
-          ]
+          "san": "b6",
+          "note": "The bishop will go to b7, where it looks along the diagonal at e4."
         }
       ],
-      "plan": "Castle and take the c-file with ...Rc8. The bishop on b7 and a knight on e4 make a strong team. Watch for Ne5 followed by f2–f4."
+      "plan": "Put the last bishop on b7 with ...Bb7 and bring a rook to c8. Trade with ...cxd4 when the c-file helps you more than White. Watch for Ne5 followed by f2–f4."
     },
     {
       "id": "catalan-5-g3",

@@ -324,11 +324,27 @@
           "note": "Black develops."
         },
         {
-          "san": "O-O",
-          "note": "King safe before the pawns advance."
+          "san": "f4",
+          "note": "White gains space at once and opens a path for the queen to f2."
+        },
+        {
+          "san": "Qd4",
+          "note": "The queen attacks the a4 knight."
+        },
+        {
+          "san": "Nc3",
+          "note": "The knight returns to the centre and covers e4."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Black castles and brings a rook to the d-file."
+        },
+        {
+          "san": "Qf2",
+          "note": "White offers to trade queens before Black can start an attack."
         }
       ],
-      "plan": "Push f2–f4 and e4–e5 to gain time on Black's pieces. The a4 knight can return to c3. Watch the pressure on your king's diagonal."
+      "plan": "If the queens stay on, chase the black queen with Be3 and castle. If they come off, White has the healthier pawns, because Black has doubled c-pawns."
     },
     {
       "id": "steinitz-4-qh4",

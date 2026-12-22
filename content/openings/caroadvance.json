@@ -340,7 +340,10 @@
           ]
         }
       ],
-      "plan": "You have a solid centre. Trade pieces on d4 and press on the queenside with Rc1. The e3 bishop supports everything."
+      "plan": "You have a solid centre. Trade pieces on d4 and press on the queenside with Rc1. The e3 bishop supports everything.",
+      "reviewed": {
+        "cxd4": "Natural recapture; equal at depth 21."
+      }
     },
     {
       "id": "short-c5-nd7",
