@@ -1,21 +1,28 @@
 /**
- * Home is the catalog. A slim header, what you are working on (if anything), then every opening as a
- * big-board card with simple filters, most popular first. Like a shop window: pick one and start.
+ * Home. New visitors get a board they can play on at once and four signposts to the parts of the app.
+ * Returning players get one "Continue" card and what is due today. Below that sits the catalog:
+ * big boards in three shelves, with picture filters. Search lives in the top bar only.
  */
 import * as store from '../core/store.js';
-import { ctx, allBuilt, progress, dueLines, startedOpenings, introFen, introMoves, lineStatus, canAccess, startSession } from '../app.js';
+import { ctx, allBuilt, progress, dueLines, startedOpenings, introFen, lineStatus, canAccess, startSession } from '../app.js';
 import { html, mount, on, $, $$, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
+import { glyph, levelBars } from '../ui/glyphs.js';
 import { staticBoard } from '../ui/board.js';
+import { pieceSrc } from '../ui/pieces.js';
+import { ring, DAILY_GOAL } from '../ui/topbar.js';
+import { playableDemo } from '../ui/demo.js';
 import { planSession } from '../core/session.js';
-import { openingBadge } from '../ui/badge.js';
 import { openBuilder, LEVELS } from './onboard.js';
 
+const king = side => html`<img class="kg ${side}" src="${pieceSrc(side === 'w' ? 'K' : 'k')}" alt="">`;
 const FILTERS = [
-  ['all', 'All'], ['level', 'For my level'], ['w', 'White'], ['b', 'Black'], ['vs-e4', 'Against 1.e4'], ['vs-d4', 'Against 1.d4'], ['traps', 'Traps'], ['mine', 'My repertoire'],
+  ['all', 'All', () => icon('grid', 16)], ['w', 'White', () => king('w')], ['b', 'Black', () => king('b')],
+  ['vs-e4', 'vs 1.e4', () => king('b')], ['vs-d4', 'vs 1.d4', () => king('b')],
+  ['traps', 'Traps', () => icon('flag', 16)], ['level', 'My level', () => icon('chart', 16)], ['mine', 'Saved', () => icon('star', 16)],
 ];
 /** The unfiltered catalog is split into shelves, so it stays easy to scan as courses are added. */
-const SHELVES = [['w', 'Play as White'], ['vs-e4', 'As Black against 1.e4'], ['vs-d4', 'As Black against 1.d4']];
+const SHELVES = [['w', 'Play as White', 'w'], ['vs-e4', 'Black against 1.e4', 'b'], ['vs-d4', 'Black against 1.d4', 'b']];
 const SHELF_SIZE = 8;
 const match = (b, f, q, starred) => {
   const o = b.opening;
@@ -29,99 +36,116 @@ const match = (b, f, q, starred) => {
   return q.split(/\s+/).every(w => hay.includes(w));
 };
 
+function learn(b, li) {
+  startSession({ title: b.opening.name, back: `#opening-${b.opening.id}`, mode: 'learn', lines: [li], course: { id: b.opening.id, line: li, mode: 'learn' }, rounds: planSession({ built: b, lineIdx: [li], mode: 'learn' }) });
+}
+
+const newHero = s => html`<section class="hh">
+    <div class="hh-t"><h1>Learn chess openings by playing them</h1><p>Every move explained, right on the board.</p></div>
+    <div class="hh-b" id="demo"></div>
+    <div class="hh-a">
+      <button class="btn primary xl" data-act="try">${icon('play', 18)} Start learning</button>
+      <a class="btn xl" href="#games">${chesscomMark()} ${s.profile.chesscom ? 'Check my games' : 'Check my Chess.com games'}</a>
+    </div>
+  </section>
+  <nav class="where" aria-label="What you can do here">
+    <button data-act="browse">${glyph('learn', 44)}<b>Learn</b><small>Pick an opening</small></button>
+    <a href="#train">${glyph('train', 44)}<b>Train</b><small>Play from memory</small></a>
+    <a href="#games">${glyph('games', 44)}<b>My games</b><small>Find your mistakes</small></a>
+    <a href="#library">${glyph('explorer', 44)}<b>Explorer</b><small>Look up any opening</small></a>
+  </nav>`;
+
+function backHero(started, due, s) {
+  const b = started[0], o = b.opening, p = progress(b), li = o.lines.findIndex(l => lineStatus(o.id, l) === 'new' && canAccess(l));
+  const today = s.activity[store.today()] || 0, streak = store.streak();
+  return html`<h1 class="sr">Home</h1><section class="now">
+    <article class="now-c">
+      <a class="now-b" href="#opening-${o.id}">${staticBoard(li >= 0 ? b.lines[li].finalFen : introFen(b), o.side)}</a>
+      <div class="now-t"><small>${icon('play', 13)} Continue</small><h2>${o.name}</h2><p>${li >= 0 ? o.lines[li].name : 'Every open line learned'}</p>
+        <div class="bar"><i style="width:${p.learned / p.total * 100}%"></i></div>
+        ${li >= 0 ? html`<button class="btn primary lg" data-act="learn" data-id="${o.id}" data-li="${li}">${icon('play', 17)} Next line</button>` : html`<a class="btn primary lg" href="#opening-${o.id}">${icon('target', 17)} Train it</a>`}</div>
+    </article>
+    <article class="now-d">
+      <div class="now-ring">${ring(today, DAILY_GOAL)}<span><b>${Math.min(today, DAILY_GOAL)}</b><small>of ${DAILY_GOAL}</small></span></div>
+      <div class="now-s"><span class="${streak ? 'on' : ''}" title="Days in a row">${icon('flame', 22)}<b>${streak}</b></span><span class="${due.length ? 'due' : ''}" title="Lines due for review">${icon('clock', 22)}<b>${due.length}</b></span></div>
+      ${due.length ? html`<button class="btn primary lg full" data-act="review">${icon('clock', 17)} Review ${plural(due.length, 'line')}</button>` : html`<a class="btn lg full" href="#train">${icon('target', 17)} Train</a>`}
+    </article>
+  </section>
+  ${started.length > 1 ? html`<section class="strip" aria-label="Your openings">${started.slice(1, 5).map(x => {
+    const q = progress(x);
+    return html`<a class="scard" href="#opening-${x.opening.id}">${staticBoard(introFen(x), x.opening.side)}<span><b>${x.opening.name}</b><span class="bar"><i style="width:${q.learned / q.total * 100}%"></i></span></span></a>`;
+  })}</section>` : ''}`;
+}
+
 export function homeView(root) {
   const s = store.get(), v = ctx.openingsView;
   const all = allBuilt().slice().sort((a, b) => a.opening.popularity - b.opening.popularity);
-  const started = startedOpenings(), due = dueLines();
+  const order = id => { const i = (s.recent || []).indexOf(id); return i < 0 ? 99 : i; };
+  const started = startedOpenings().sort((a, b) => order(a.opening.id) - order(b.opening.id)), due = dueLines();
   const starred = new Set(s.starred || []);
   if (!FILTERS.some(([k]) => k === v.filter)) v.filter = 'all';
+  let stopDemo = null;
 
   mount(root, html`<div class="page home">
-    <header class="hero2 ${started.length ? 'back' : 'new'}">
-      <div>
-        <h1 class="h1">${started.length ? 'Pick up where you left off' : 'Learn openings by playing them'}</h1>
-        <p class="lede">${started.length ? 'Your openings are below. Learn a new line, or train the ones you know from memory.' : 'Choose an opening and play the moves on a real board. Every move is explained, wrong moves are taken back, and lines come back for review until you know them.'}</p>
-        ${started.length ? '' : html`<ol class="steps3"><li><b>1</b>Pick an opening</li><li><b>2</b>Learn it move by move</li><li><b>3</b>Train it from memory</li></ol>`}
-      </div>
-      <div class="row hero2-cta">
-        ${due.length ? html`<button class="btn primary lg" data-act="review">${icon('clock', 16)} Review ${plural(due.length, 'line')}</button>`
-          : started.length ? '' : html`<button class="btn primary lg" data-act="try">${icon('play', 16)} Try a free lesson</button>`}
-        <button class="btn lg" data-act="build">${icon('layers', 16)} ${s.starred?.length ? 'Edit my repertoire' : 'Build my repertoire'}</button>
-        <a class="btn lg cc-btn" href="#games">${chesscomMark()} ${s.profile.chesscom ? 'My Chess.com games' : 'Analyse my Chess.com games'}</a>
-      </div>
-    </header>
-
-    ${started.length ? html`<section class="strip" aria-label="Continue">${started.slice(0, 3).map(b => {
-      const p = progress(b), o = b.opening, nl = o.lines.findIndex(l => lineStatus(o.id, l) === 'new' && canAccess(l));
-      return html`<article class="scard">
-        <a href="#opening-${o.id}" class="scard-board">${staticBoard(introFen(b), o.side)}</a>
-        <div class="scard-body"><a href="#opening-${o.id}" class="scard-name">${o.name}</a>
-          <div class="meter tight"><div class="bar"><i style="width:${p.learned / p.total * 100}%"></i></div><span>${p.learned} learned</span></div>
-          ${nl >= 0 ? html`<button class="btn sm primary" data-act="learn" data-id="${o.id}" data-li="${nl}">${icon('play', 14)} Next line</button>` : html`<a class="btn sm" href="#opening-${o.id}">Open</a>`}</div>
-      </article>`;
-    })}</section>` : ''}
-
-    <div class="catbar">
-      <div class="chips" role="group" aria-label="Filter openings">${FILTERS.map(([k, l]) => (k === 'mine' && !starred.size) || (k === 'level' && !s.profile.level) ? '' : html`<button class="chip" data-f="${k}" aria-pressed="${v.filter === k}">${l}</button>`)}</div>
-      <label class="search sm">${icon('search', 17)}<input id="oq" type="search" placeholder="Search openings" value="${v.q || ''}" aria-label="Search openings"></label>
+    <div id="top">${started.length ? backHero(started, due, s) : newHero(s)}</div>
+    <div class="catbar" id="catbar">
+      <div class="fchips" role="group" aria-label="Filter openings">${FILTERS.map(([k, l, ic]) => (k === 'mine' && !starred.size) || (k === 'level' && !s.profile.level) ? '' : html`<button data-f="${k}" aria-pressed="false">${ic()}<span>${l}</span></button>`)}</div>
+      <button class="btn sm" data-act="build">${icon('sliders', 15)} ${starred.size ? 'Edit my set' : 'Help me choose'}</button>
     </div>
-    <div class="ogrid cat" id="cat"></div>
+    <div class="qbar" id="qbar"></div>
+    <div class="cat" id="cat"></div>
     <div id="libhits"></div>
-    <a class="xpromo" href="#library">${icon('compass', 22)}<span><b>Your opening is not here?</b><small>Every named opening is in the Explorer, with the moves rated players choose and Stockfish's view.</small></span><span class="btn">Open the Explorer ${icon('right', 15)}</span></a>
+    <a class="xpromo2" href="#library">${glyph('explorer', 34)}<b>Look up any other opening</b>${icon('right', 20)}</a>
   </div>`);
+
+  if (!started.length) stopDemo = playableDemo($('#demo', root), ctx.catalog.byId.get('italian'), () => learn(ctx.catalog.byId.get('italian'), 0));
 
   const draw = () => {
     const q = (v.q || '').trim().toLowerCase().replaceAll('’', "'");
     const list = all.filter(b => (!b.opening.generated || v.filter === 'mine' || q) && match(b, v.filter, q, starred));
     $$('.catbar [data-f]', root).forEach(x => x.setAttribute('aria-pressed', x.dataset.f === v.filter));
+    $('#top', root).hidden = !!q; // results sit right under the search box
+    mount($('#qbar', root), q ? html`<button class="qchip" data-act="clear" aria-label="Clear search">${icon('search', 15)} ${v.q.trim()} ${icon('x', 15)}</button>` : '');
     const cards = l => l.map(b => openingCard(b, starred.has(b.opening.id)));
     const shelved = v.filter === 'all' && !q;
     $('#cat', root).classList.toggle('ogrid', !shelved);
-    mount($('#cat', root), shelved ? html`${SHELVES.map(([k, title]) => {
+    mount($('#cat', root), shelved ? html`${SHELVES.map(([k, title, side]) => {
       const l = list.filter(b => match(b, k, '', starred));
-      return html`<section class="shelf"><div class="shead"><h2 class="h2">${title}</h2>${l.length > SHELF_SIZE ? html`<button class="btn sm" data-f="${k}" data-jump>Show all ${icon('right', 14)}</button>` : ''}</div>
+      return html`<section class="shelf"><div class="shead"><h2>${king(side)} ${title}</h2>${l.length > SHELF_SIZE ? html`<button class="more" data-f="${k}" data-jump>See all ${icon('right', 16)}</button>` : ''}</div>
         <div class="ogrid cat">${cards(l.slice(0, SHELF_SIZE))}</div></section>`;
-    })}` : list.length ? html`${cards(list)}` : html`<p class="muted empty">No course matches. <button class="linkbtn" data-act="clear">Show all</button></p>`);
+    })}` : list.length ? html`${cards(list)}` : html`<div class="nores">${icon('search', 30)}<b>No course found</b><button class="btn sm" data-act="clear">Show all</button></div>`);
     const hits = q.length >= 3 && ctx.names ? ctx.names.list.filter(e => e.name.toLowerCase().includes(q)).sort((a, b) => a.moves.length - b.moves.length).slice(0, 8) : [];
-    mount($('#libhits', root), hits.length ? html`<section class="libhits"><div class="shead"><h2 class="h3">In the Explorer</h2><a class="linkbtn" href="#library">Search every opening</a></div>
+    mount($('#libhits', root), hits.length ? html`<section class="libhits"><div class="shead"><h2>${glyph('explorer', 24)} In the Explorer</h2></div>
       <div class="lh-row">${hits.map(e => html`<a class="lh" href="#lib-${e.slug}"><span class="tag">${e.eco}</span><b>${e.name}</b></a>`)}</div></section>` : '');
   };
   on(root, 'click', '[data-f]', (e, el) => {
     const jump = 'jump' in el.dataset;
     v.filter = el.dataset.f;
     draw();
-    if (jump) $('.catbar', root).scrollIntoView({ block: 'center' });
+    if (jump) $('#catbar', root).scrollIntoView({ block: 'start' });
   });
-  on(root, 'click', '[data-act="clear"]', () => { v.filter = 'all'; v.q = ''; $('#oq', root).value = ''; draw(); });
-  $('#oq', root).addEventListener('input', e => { v.q = e.target.value; draw(); });
-  on(root, 'click', '[data-act="learn"]', (e, el) => {
-    const b = ctx.catalog.byId.get(el.dataset.id), li = +el.dataset.li;
-    startSession({ title: b.opening.name, back: `#opening-${b.opening.id}`, mode: 'learn', lines: [li], course: { id: b.opening.id, line: li, mode: 'learn' }, rounds: planSession({ built: b, lineIdx: [li], mode: 'learn' }) });
+  on(root, 'click', '[data-act]', (e, el) => {
+    const a = el.dataset.act;
+    if (a === 'clear') { v.filter = 'all'; v.q = ''; const box = $('#tbq'); if (box) box.value = ''; draw(); }
+    if (a === 'learn') learn(ctx.catalog.byId.get(el.dataset.id), +el.dataset.li);
+    if (a === 'try') learn(ctx.catalog.byId.get('italian'), 0);
+    if (a === 'build') openBuilder(0);
+    if (a === 'browse') $('#catbar', root).scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (a === 'review') startSession({ title: 'Review', back: '#train', rounds: due.map(d => ({ built: d.built, lines: [d.index], mode: 'drill' })) });
   });
-  on(root, 'click', '[data-act="build"]', () => openBuilder(0));
-  on(root, 'click', '[data-act="try"]', () => {
-    const b = ctx.catalog.byId.get('italian');
-    startSession({ title: b.opening.name, back: `#opening-${b.opening.id}`, mode: 'learn', lines: [0], course: { id: 'italian', line: 0, mode: 'learn' }, rounds: planSession({ built: b, lineIdx: [0], mode: 'learn' }) });
-  });
-  on(root, 'click', '[data-act="review"]', () => startSession({ title: 'Review', back: '#train', rounds: due.map(d => ({ built: d.built, lines: [d.index], mode: 'drill' })) }));
+  addEventListener('cb:filter', draw); // typing in the top bar while Home is open
   draw();
+  return () => { removeEventListener('cb:filter', draw); stopDemo?.(); };
 }
 
 /** A plain pawn mark for the Chess.com button. (Not Chess.com's own logo: see docs/DESIGN.md.) */
 export const chesscomMark = () => html`<span class="cc-mark" aria-hidden="true">${icon('pawn', 15)}</span>`;
 
-/** Big-board course card, shared by Home and the Train page. */
+/** Course card: the board, the name, and small pictures for level, traps and progress. */
 export function openingCard(b, starred = false) {
-  const o = b.opening, p = progress(b), traps = o.lines.filter(l => l.trap).length;
-  return html`<a class="ocard calm" href="#opening-${o.id}">
-    <div class="oc-boardw">${staticBoard(introFen(b), o.side)}${starred ? html`<span class="oc-star" title="In your repertoire">${icon('star', 14)}</span>` : ''}</div>
-    <div class="oc-body">
-      <div class="oc-top">${openingBadge(b)}<h3>${o.name}</h3></div>
-      <p class="mono oc-moves">${introMoves(b)}</p>
-      <p class="oc-sum">${o.summary}</p>
-      <div class="oc-foot">
-        ${p.learned ? html`<div class="meter tight"><div class="bar"><i style="width:${p.learned / p.total * 100}%"></i></div></div>` : ''}
-        <div class="oc-count"><span class="side-badge ${o.side}">${o.side === 'w' ? 'White' : 'Black'}</span><span class="tag">${o.level}</span>${traps ? html`<span class="tag trapt">${icon('flag', 12)} Traps</span>` : ''}${p.learned ? html`<span>${p.learned} learned</span>` : ''}</div>
-      </div>
-    </div></a>`;
+  const o = b.opening, p = progress(b), traps = o.lines.some(l => l.trap);
+  return html`<a class="ocard calm" href="#opening-${o.id}" title="${o.summary}">
+    <div class="oc-boardw">${staticBoard(introFen(b), o.side)}${starred ? html`<span class="oc-star" title="Saved">${icon('star', 14)}</span>` : ''}</div>
+    <div class="oc-row"><h3>${o.name}</h3>${traps ? html`<span class="oc-trap" role="img" aria-label="Has traps" title="Has traps">${icon('flag', 15)}</span>` : ''}${levelBars(o.level)}</div>
+    ${p.learned ? html`<div class="bar oc-bar"><i style="width:${p.learned / p.total * 100}%"></i></div>` : ''}</a>`;
 }

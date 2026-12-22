@@ -39,9 +39,8 @@ export function libraryView(root) {
     }).sort((a, b) => (b.games - a.games) || (b.list.length - a.list.length));
     mount(root, html`<div class="page lib">
       <header class="lib-head">
-        <div><span class="eyebrow">${icon('compass', 14)} Explorer</span><h1 class="h1">Every opening</h1>
-          <p class="muted">Every named opening, with the moves rated players choose and how they score. ${M ? html`<span class="src-note">Statistics from rated Lichess games, scored by Stockfish.</span>` : ''}</p></div>
-        <label class="lib-search">${icon('search', 18)}<input id="lq" type="search" placeholder="Search a name, ECO code or moves: Najdorf, B90, e4 c5" value="${LV.q}" autocomplete="off"></label>
+        <div><h1 class="h1">Look up any opening</h1>${M ? html`<p class="muted"><span class="src-note">Statistics from rated Lichess games</span></p>` : ''}</div>
+        <label class="lib-search">${icon('search', 18)}<input id="lq" type="search" placeholder="Name, code or moves" value="${LV.q}" autocomplete="off"></label>
       </header>
       <div class="chips" role="group" aria-label="First move" id="lfirst">${FIRST.map(([k, l]) => html`<button class="chip" data-first="${k}" aria-pressed="${LV.first === k}">${l}</button>`)}</div>
       <div id="lres"></div>

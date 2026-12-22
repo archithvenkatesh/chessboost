@@ -14,9 +14,8 @@ import { icon } from '../ui/icons.js';
 import { createBoard, arrowFor } from '../ui/board.js';
 import { createEvalBar } from '../ui/evalbar.js';
 import { openingBadge } from '../ui/badge.js';
+import { levelBars, statusIcon } from '../ui/glyphs.js';
 import { makeDbCourse } from './library.js';
-
-const STATUS = { new: 'New', learning: 'Learning', strong: 'Strong', due: 'Due' };
 
 function defaultLine(b) {
   const o = b.opening, last = store.get().lastLine?.[o.id];
@@ -50,23 +49,20 @@ export function openingView(root, id) {
       </section>
 
       <aside class="cpanel">
-        <a class="back" href="${o.generated ? `#lib-${o.generated.from}` : '#home'}">${icon('left', 16)} ${o.generated ? 'Back to the explorer' : 'All openings'}</a>
-        <div class="cp-title">${openingBadge(b, 'lg')}<div><h1 class="h1">${o.name}</h1><p class="mono muted small">${introMoves(b)}</p></div>
+        <a class="back" href="${o.generated ? `#lib-${o.generated.from}` : '#home'}">${icon('left', 16)} ${o.generated ? 'Back to the explorer' : 'Openings'}</a>
+        <div class="cp-title">${openingBadge(b, 'lg')}<div><h1 class="h1">${o.name}</h1><p class="cp-sub"><span class="side-badge ${o.side}">${o.side === 'w' ? 'White' : 'Black'}</span>${levelBars(o.level)}<span class="mono muted small">${introMoves(b)}</span></p></div>
           <button class="iconbtn star ${starred() ? 'on' : ''}" data-act="star" aria-pressed="${starred()}" title="${starred() ? 'Remove from my repertoire' : 'Add to my repertoire'}">${icon('star', 20)}</button></div>
-        <div class="tags"><span class="side-badge ${o.side}">You play ${o.side === 'w' ? 'White' : 'Black'}</span><span class="tag">${o.eco}</span><span class="tag">${o.level}</span></div>
-        ${o.generated ? html`<div class="gen-note">${icon('database', 16)}<span><b>From the database, not yet reviewed</b><small>Built from ${o.generated.games.toLocaleString('en-US')} rated Lichess games${o.generated.month ? ` (${o.generated.month})` : ''}. Moves are checked by Stockfish; the notes are statistics, not a coach's explanations.</small></span><button class="btn sm ghost" data-act="rebuild" title="Build it again from the latest data">${icon('refresh', 14)}</button></div>` : html`<p class="cp-plan">${o.plan}</p>`}
-        <div class="cp-prog"><div class="segs">${o.lines.map(l => html`<i class="${lineStatus(o.id, l)}"></i>`)}</div><span>${p.learned ? `${p.learned} learned` : 'Not started'}${p.due ? html` · <b class="due-t">${p.due} due</b>` : ''}</span></div>
+                ${o.generated ? html`<div class="gen-note">${icon('database', 16)}<span><b>From the database, not yet reviewed</b><small>Built from ${o.generated.games.toLocaleString('en-US')} rated Lichess games${o.generated.month ? ` (${o.generated.month})` : ''}. Moves are checked by Stockfish; the notes are statistics, not a coach's explanations.</small></span><button class="btn sm ghost" data-act="rebuild" title="Build it again from the latest data">${icon('refresh', 14)}</button></div>` : ''}
+        <div class="cp-prog"><div class="segs">${o.lines.map(l => html`<i class="${lineStatus(o.id, l)}"></i>`)}</div><span>${p.learned ? `${p.learned} learned` : ''}${p.due ? html` · <b class="due-t">${p.due} due</b>` : ''}</span></div>
         <div class="cp-cta">
           ${dueHere.length ? html`<button class="btn primary lg" data-act="review">${icon('clock', 17)} Review ${plural(dueHere.length, 'line')}</button>`
             : nextNew >= 0 ? html`<button class="btn primary lg" data-act="learnnext">${icon('play', 17)} ${p.learned ? 'Learn next line' : 'Start learning'}</button>`
             : html`<button class="btn primary lg pro" data-act="unlocknext">${icon('crown', 17)} Unlock every line</button>`}
           <button class="btn lg" data-act="trainpick" ${p.learned ? '' : 'disabled'} title="${p.learned ? 'Choose lines and play them from memory in random order' : 'Learn a line first, then train it here'}">${icon('target', 17)} Train</button>
         </div>
-        ${p.learned ? '' : html`<p class="cp-how">${icon('bulb', 15)} <span><b>Learn</b> shows each move with an arrow and explains it. <b>Train</b> asks you to play the line from memory and takes back wrong moves.</span></p>`}
-        <details class="ideas-d" ${p.learned ? '' : 'open'}><summary>Key ideas ${icon('down', 16)}</summary><ul class="ideas">${o.ideas.map(x => html`<li>${x}</li>`)}</ul></details>
+        <details class="ideas-d"><summary><span>${icon('bulb', 17)} The plan</span>${icon('down', 16)}</summary>${o.generated ? '' : html`<p class="cp-plan">${o.plan}</p>`}<ul class="ideas">${o.ideas.map(x => html`<li>${x}</li>`)}</ul></details>
         <div class="clist">
-          <div class="cl-head"><h2 class="h3">Lines</h2><span class="muted small">Main lines first, then the sidelines</span></div>
-          <div class="pickbar" id="pickbar" hidden>
+                    <div class="pickbar" id="pickbar" hidden>
             <div><b>Choose lines to train</b><span class="muted small">They come in random order. You play each one from memory.</span></div>
             <div class="row"><button class="btn sm" data-act="pickall">All learned</button><button class="btn sm" data-act="picknone">Clear</button><button class="btn sm ghost" data-act="pickcancel">Cancel</button></div>
           </div>
@@ -169,14 +165,14 @@ export function openingView(root, id) {
 }
 
 function row(b, l, i) {
-  const o = b.opening, ok = canAccess(l), st = lineStatus(o.id, l), n = Math.ceil(b.lines[i].plies.length / 2), learned = st !== 'new';
+  const o = b.opening, ok = canAccess(l), st = lineStatus(o.id, l), learned = st !== 'new';
   return html`<div class="lrow2 ${ok ? '' : 'locked'}" data-li="${i}" tabindex="0">
     <span class="ln"><span class="ln-n">${i + 1}</span><span class="ln-c">${icon('check2', 14)}</span></span>
-    <div class="lr2-main"><b>${l.name}</b><span class="lr2-meta">${n} moves${l.trap ? html` · <span class="trapflag">${trapLabel(b.lines[i])}</span>` : ''}${l.free ? ' · free' : ''}</span>
+    <div class="lr2-main"><b>${l.name}</b>${l.trap ? html`<span class="lr2-meta"><span class="trapflag">${trapLabel(b.lines[i])}</span></span>` : ''}
       <div class="lr2-open"><p>${l.idea}</p>${ok ? html`<div class="row">${learned
         ? html`<button class="btn sm primary" data-run="drill" data-li="${i}">${icon('target', 13)} Train from memory</button><button class="btn sm" data-run="learn" data-li="${i}">${icon('play', 13)} Learn again</button>`
         : html`<button class="btn sm primary" data-run="learn" data-li="${i}">${icon('play', 13)} Learn</button><button class="btn sm" data-run="drill" data-li="${i}">${icon('target', 13)} Train</button>`}</div>`
         : html`<button class="btn sm pro" data-run="learn" data-li="${i}">${icon('crown', 13)} Unlock with Pro</button>`}</div></div>
-    ${ok ? html`<span class="st ${st}">${STATUS[st]}</span>` : html`<span class="st pro">${icon('lock', 12)} Pro</span>`}
+    ${statusIcon(ok ? st : 'locked')}
   </div>`;
 }

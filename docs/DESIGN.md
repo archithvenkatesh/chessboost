@@ -42,6 +42,14 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 - Under 900px: top bar, bottom tab bar, single column. The board stays as large as the viewport allows.
 - Every page leads with its title and one line of context. One primary action per card.
 
+## Pictures before words
+
+- Each area has one colour pictogram (`glyph()` in `src/ui/glyphs.js`), used in the sidebar, the tab bar, Home and My games. These are the only multi-colour icons.
+- Level is `levelBars()`, a line's status is `statusIcon()`. Both carry the word in the tooltip and for screen readers. Do not add text pills for them.
+- Before adding a sentence, ask whether the button, picture or board already says it. No helper text under section titles.
+- Say a thing once per screen: no repeated counters, searches or connect buttons.
+- New shell and Home styles go in `src/styles/pro-ui.css`.
+
 ## Copy
 
 - Sentence case everywhere, including buttons ("Start review", not "Start Review").
@@ -69,8 +77,10 @@ Chess.com-style: warm charcoal surfaces (`--bg #302e2b`, `--panel #262421`) and 
 
 ## Screens (v0.6)
 
-- First visit: Home says what the app does in one sentence, shows three steps (Pick an opening, Learn it move by move, Train it from memory) and one primary button, "Try a free lesson", which starts the Italian main line in Learn mode. Returning users see "Pick up where you left off" and the Continue strip instead.
-- Home is the catalog: a one-line header, a "Continue" strip once the user has started, filter chips and the opening cards, most popular first. There is no separate Openings page (`#openings` shows Home).
+- First visit: Home opens on a playable board (`src/ui/demo.js`): the visitor plays the first three moves of the Italian lesson, then "Keep going" opens the full lesson. Next to it are one headline, one line of text and two buttons. Below sit four signposts (Learn, Train, My games, Explorer).
+- Returning players see one Continue card with a big board, a card for today (goal ring, streak, due lines, one button) and their other openings.
+- Catalog: three shelves (Play as White, Black against 1.e4, Black against 1.d4) with "See all". A card is the board, the name, a flag if it has traps, and three bars for the level. The summary is only in the tooltip and on the course page. There is no separate Openings page (`#openings` shows Home).
+- Search lives in the top bar only and filters while typing. Never add a second search box to Home.
 - Course page: board left (line name, previous/next line, moves, note), one panel right (title, star for My repertoire, one primary action, plan, key ideas, numbered lines that open in place).
 - Learn and Train sit side by side on the course page. Train opens a picker: rows get check boxes (learned lines pre-selected) and a sticky "Train N lines in random order" button starts a drill of each chosen line from memory. Spar (opponent picks the line) sits next to it.
 - The end of every line shows "What's next": the line's plan as points, with arrows on the board for the moves it names (green: aim for, red: watch for). Clicking a move chip shows that arrow alone. Then Train it, Next line and Play on vs computer.
@@ -86,6 +96,6 @@ Chess.com-style: warm charcoal surfaces (`--bg #302e2b`, `--panel #262421`) and 
 - Repertoire builder (`src/views/onboard.js`): level (pawn, knight, queen tiles), then White, against 1.e4 and against 1.d4, best for the level first. It opens after the first finished line; the sign-up sheet comes after the second.
 - Achievements (`src/core/achievements.js`) are worked out from progress and shown on Train; new ones and new Chess.com games show as toasts (`src/ui/toast.js`).
 - My games: a mistake only counts once the player has played two moves of a course; before that the game is "an opening your courses do not cover yet". Mistakes are judged against the course the game was following.
-- The sidebar ends with the Pro card and an account row (avatar, name, plan) that opens Preferences.
+- The sidebar is a flat, darker rail: four areas, then Go Pro, the account row and Sign up. Streak and goal live in the top bar only; do not repeat them.
 - Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`.
 - "Connect with Chess.com" uses a plain pawn mark, not Chess.com's logo. Their logo is their trademark: only use it with their brand assets and permission, and put the file in `assets/`.

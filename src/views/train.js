@@ -22,9 +22,9 @@ export function trainView(root) {
   const todayN = s.activity[store.today()] || 0, streakN = store.streak();
   const learnedAll = started.reduce((a, b) => a + learnedIdx(b).length, 0);
   // The one thing to do now: reviews first, then a mix of what you know, then a new line.
-  const next = due.length ? { act: 'review', label: `Review ${plural(due.length, 'line')}`, sub: 'They are due today. Clean runs push them further out.', ic: 'clock' }
-    : learnedAll ? { act: 'mixall', label: 'Train a mix of your lines', sub: 'Every line you have learned, in random order, from memory.', ic: 'shuffle' }
-    : { act: 'learn', label: 'Learn your first line', sub: 'Pick an opening and play it move by move.', ic: 'play' };
+  const next = due.length ? { act: 'review', label: `Review ${plural(due.length, 'line')}`, sub: 'Due today', ic: 'clock' }
+    : learnedAll ? { act: 'mixall', label: 'Train a mix of your lines', sub: 'Random order, from memory', ic: 'shuffle' }
+    : { act: 'learn', label: 'Learn your first line', sub: 'Pick an opening', ic: 'play' };
 
   mount(root, html`<div class="page train2">
     <section class="tr-hero">
@@ -33,50 +33,49 @@ export function trainView(root) {
         <h1 class="h1">${todayN >= DAILY_GOAL ? 'Goal done for today' : todayN ? 'Keep going' : 'Ready to train?'}</h1>
         <div class="tr-stats">
           <div class="tr-ring">${ring(todayN, DAILY_GOAL)}<span><b>${todayN}</b>/${DAILY_GOAL}</span></div>
-          <div><b>${todayN}</b><small>moves today</small></div>
           <div><b class="fl">${icon('flame', 18)} ${streakN}</b><small>day streak</small></div>
           <div><b>${due.length}</b><small>due now</small></div>
           <div><b>${learnedAll}</b><small>lines learned</small></div>
         </div>
         <button class="tr-go" data-act="${next.act}">${icon(next.ic, 22)}<span><b>${next.label}</b><small>${next.sub}</small></span>${icon('right', 20)}</button>
       </div>
-      <div class="tr-heat"><div class="row between"><b>Last 12 weeks</b><span class="muted small">Moves played per day</span></div>${heatmap(s.activity)}</div>
+      <div class="tr-heat"><div class="row between"><b>Last 12 weeks</b></div>${heatmap(s.activity)}</div>
     </section>
 
     ${due.length ? html`<section class="section"><div class="shead"><h2 class="h2">Due for review</h2><button class="btn primary" data-act="review">${icon('clock', 16)} Review all</button></div>
       <div class="tr-strip">${due.slice(0, 8).map(d => { const l = d.built.opening.lines[d.index], bl = d.built.lines[d.index]; return html`<button class="tr-due" data-due1="${d.built.opening.id}:${d.index}">${staticBoard(bl.finalFen, d.built.opening.side, 'thumb')}<span><b>${l.name}</b><small>${d.built.opening.name}</small></span></button>`; })}</div></section>` : ''}
 
-    <section class="section"><div class="shead"><h2 class="h2">Your openings</h2><span class="muted small">Mix: every learned line in random order. Spar: the opponent picks the line.</span></div>
+    <section class="section"><div class="shead"><h2 class="h2">Your openings</h2></div>
       ${started.length ? html`<div class="tr-ops">${started.map(b => { const p = progress(b), n = learnedIdx(b).length, o = b.opening, pct = Math.round(p.learned / p.total * 100);
         return html`<article class="tr-op">
           <a class="tr-op-b" href="#opening-${o.id}">${staticBoard(introFen(b), o.side, 'thumb')}<span class="tr-pct" style="--p:${pct}">${pct}%</span></a>
           <div class="tr-op-t"><a href="#opening-${o.id}"><b>${o.name}</b></a><small>${p.learned} learned · ${p.strong} strong${p.due ? html` · <span class="due-t">${p.due} due</span>` : ''}</small>
             <div class="meter tight"><div class="bar"><i style="width:${pct}%"></i></div></div>
-            <div class="row"><button class="btn sm primary" data-act="mix" data-id="${o.id}" ${n ? '' : 'disabled'}>${icon('shuffle', 14)} Mix</button><button class="btn sm" data-act="spar" data-id="${o.id}" ${n > 1 ? '' : 'disabled'}>${icon('bolt', 14)} Spar</button><a class="btn sm" href="#opening-${o.id}">Choose lines</a></div></div>
+            <div class="row"><button class="btn sm primary" title="Every learned line in random order" data-act="mix" data-id="${o.id}" ${n ? '' : 'disabled'}>${icon('shuffle', 14)} Mix</button><button class="btn sm" title="Your opponent picks the line" data-act="spar" data-id="${o.id}" ${n > 1 ? '' : 'disabled'}>${icon('bolt', 14)} Spar</button><a class="btn sm" href="#opening-${o.id}">Choose lines</a></div></div>
         </article>`; })}</div>`
-        : html`<div class="tr-empty">${icon('book', 28)}<div><b>No openings started yet</b><p class="muted">Learn a line and it shows up here, ready to train.</p></div><a class="btn primary" href="#home">Browse openings</a></div>`}
+        : html`<div class="tr-empty">${icon('book', 28)}<div><b>No openings started yet</b></div><a class="btn primary" href="#home">Browse openings</a></div>`}
     </section>
 
     <section class="tr-duo">
-      <article class="tr-card spar"><div><span class="eyebrow">${icon('bolt', 15)} Spar</span><h2 class="h3">Spar your whole repertoire</h2><p class="muted">Five rounds. The opponent plays moves from every line you know, across all your openings for that colour.</p>
+      <article class="tr-card spar"><div><span class="eyebrow">${icon('bolt', 15)} Spar</span><h2 class="h3">Spar your whole repertoire</h2><p class="muted">Your opponent picks from every line you know.</p>
         <div class="row">${['w', 'b'].map(side => html`<button class="btn ${side === 'w' ? 'primary' : ''}" data-act="sparall" data-side="${side}" ${bySide(side).length ? '' : 'disabled'}>As ${side === 'w' ? 'White' : 'Black'}</button>`)}</div></div>
         <div class="tr-card-art">${staticBoard('r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', 'w', 'thumb', [arrowFor('f3g5', 'g'), arrowFor('d7d5', 'r')])}</div></article>
       <article class="tr-card games"><div><span class="eyebrow">${icon('chart', 15)} From your games</span><h2 class="h3">Fix your real mistakes</h2>
-        <p class="muted">${fixes.length ? 'The opening moves that cost you the most in your own games. Find the better move and play on.' : 'Connect Chess.com and the opening moves that cost you the most become a drill.'}</p>
+        <p class="muted">${fixes.length ? 'Replay the moves that cost you the most.' : 'Turn mistakes from your own games into a drill.'}</p>
         ${fixes.length ? html`<button class="btn primary" data-act="games">${icon('target', 16)} Drill them</button>` : html`<a class="btn primary" href="#games">${icon('chart', 16)} Open My games</a>`}</div>
         <div class="tr-card-art">${fixes.length ? staticBoard(fixes[0].fen, fixes[0].color, 'thumb', []) : staticBoard('rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4', 'b', 'thumb', [arrowFor('g8e7', 'r'), arrowFor('b8c6', 'g')])}</div></article>
     </section>
 
-    <section class="section"><div class="shead"><h2 class="h2">Traps</h2><span class="muted small">Every trap is checked by the app: it really wins.</span></div>
+    <section class="section"><div class="shead"><h2 class="h2">Traps</h2></div>
       <div class="trapgrid wide">${allTraps().map(({ b, i, l, bl }) => html`<button class="trapcard ${canAccess(l) ? '' : 'locked'}" data-gtrap="${b.opening.id}:${i}">
         ${staticBoard(l.trap.at + 1 < bl.plies.length ? bl.plies[l.trap.at + 1].fen : bl.finalFen, b.opening.side, 'thumb', [arrowFor(bl.plies[l.trap.at].uci, 'r')])}
         <div><span class="trap-tag ${l.trap.type}">${l.trap.type === 'avoid' ? 'Avoid it' : 'Set it'}</span><b>${l.name}</b><span class="trap-res">${b.opening.name} · ${trapLabel(bl)}</span></div>
         <span class="trap-go">${canAccess(l) ? html`${icon('play', 14)} Play` : html`${icon('lock', 14)} Pro`}</span></button>`)}</div></section>
 
-    <section class="section"><div class="shead"><h2 class="h2">Achievements</h2><span class="muted small">${unlocked(s, streakN).length} of ${ACHIEVEMENTS.length} unlocked</span></div>
+    <section class="section"><div class="shead"><h2 class="h2">Achievements</h2></div>
       <div class="badges">${(() => { const on = new Set(unlocked(s, streakN)); return ACHIEVEMENTS.map(a => html`<div class="badge ${on.has(a.id) ? 'on' : ''}"><span class="md">${icon(a.icon, 24)}</span><b>${a.name}</b><small>${a.desc}</small></div>`); })()}</div></section>
 
-    <section class="card tr-week"><div class="shead"><h2 class="h3">Coming up</h2><span class="muted small">Lines come back 1, 3, 7, 16 and 35 days after clean runs</span></div>
+    <section class="card tr-week"><div class="shead"><h2 class="h3">Coming up</h2></div>
       <div class="tr-bars">${days.map((n, d) => html`<div class="tr-bar"><i style="height:${Math.max(4, n / mx * 100)}%" class="${n ? '' : 'z'}"></i><b>${n}</b><span>${d === 0 ? 'Today' : new Date(Date.now() + d * 864e5).toLocaleDateString(undefined, { weekday: 'short' })}</span></div>`)}</div></section>
   </div>`);
 

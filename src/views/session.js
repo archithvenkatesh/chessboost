@@ -357,9 +357,9 @@ export function sessionView(root) {
 /** Learn / Train as two big tiles, Spar and Play vs computer as two small ones: the four ways to use a line. */
 function modeTiles(plan) {
   const cb = ctx.catalog.byId.get(plan.course.id), o = cb.opening, m = plan.course.mode;
-  const learned = o.lines.filter(l => canAccess(l) && lineStatus(o.id, l) !== 'new').length, total = o.lines.length;
+  const learned = o.lines.filter(l => canAccess(l) && lineStatus(o.id, l) !== 'new').length;
   return html`<div class="modes">
-    <button class="mode-t learn ${m === 'learn' ? 'on' : ''}" data-mode="learn">${icon('book', 22)}<span><b>Learn</b><small>Follow the arrows</small></span><em>${learned}/${total}</em></button>
+    <button class="mode-t learn ${m === 'learn' ? 'on' : ''}" data-mode="learn">${icon('book', 22)}<span><b>Learn</b><small>Follow the arrows</small></span></button>
     <button class="mode-t drill ${m !== 'learn' ? 'on' : ''}" data-mode="drill">${icon('target', 22)}<span><b>Train</b><small>Play it from memory</small></span>${learned ? '' : html`<em>${icon('lock', 12)}</em>`}</button>
     <button class="mode-s" data-act="sparcourse" ${learned > 1 ? '' : 'disabled'} title="${learned > 1 ? 'Your opponent picks the line' : 'Learn two lines to spar'}">${icon('bolt', 17)} Spar</button>
     <button class="mode-s" data-act="playnow" title="Play this position against the computer">${icon('flag', 17)} Play vs computer</button>

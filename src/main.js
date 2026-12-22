@@ -8,9 +8,8 @@ import { ctx, setPaywall, dueLines, go } from './app.js';
 import { html, mount, $, $$ } from './ui/dom.js';
 import { icon } from './ui/icons.js';
 import { brand } from './ui/logo.js';
-import { renderTopbar, fetchAvatar, ring, DAILY_GOAL } from './ui/topbar.js';
-import { staticBoard } from './ui/board.js';
-import { startedOpenings, introFen, lineStatus, canAccess } from './app.js';
+import { renderTopbar, fetchAvatar } from './ui/topbar.js';
+import { glyph } from './ui/glyphs.js';
 import { homeView } from './views/home.js';
 import { openingView } from './views/opening.js';
 import { sessionView } from './views/session.js';
@@ -95,19 +94,8 @@ function chrome() {
   $$('[data-due]').forEach(el => { el.textContent = n; el.hidden = !n; });
   const s = store.get();
   $('#proCard').innerHTML = String(s.pro
-    ? html`<a class="procard" href="#pro">${icon('crown', 18)}<div><b>Pro</b><span>All lines unlocked</span></div></a>`
-    : html`<a class="procard" href="#pro">${icon('crown', 18)}<div><b>Go Pro</b><span>Every line and sideline</span></div></a>`);
-  // Today and Continue: what to do next, always one click away.
-  const mid = $('#sideMid');
-  if (mid) {
-    const todayN = s.activity[store.today()] || 0, st = store.streak(), b = startedOpenings()[0];
-    const nl = b ? b.opening.lines.findIndex(l => canAccess(l) && lineStatus(b.opening.id, l) === 'new') : -1;
-    mid.innerHTML = String(html`<a class="sw-today" href="#train">
-        <span class="sw-ring">${ring(todayN, DAILY_GOAL)}</span>
-        <span class="sw-t"><b>${todayN >= DAILY_GOAL ? 'Daily goal done' : `${todayN} of ${DAILY_GOAL} moves`}</b><small>${icon('flame', 12)} ${st} day streak${n ? ` · ${n} due` : ''}</small></span></a>
-      ${b ? html`<a class="sw-cont" href="#opening-${b.opening.id}">${staticBoard(introFen(b), b.opening.side, 'thumb')}<span><small>Continue</small><b>${b.opening.name}</b><em>${nl >= 0 ? 'Next: ' + b.opening.lines[nl].name : 'Train your lines'}</em></span></a>`
-        : html`<a class="sw-cont empty" href="#home"><span><small>Start here</small><b>Pick your first opening</b><em>Free lessons, every move explained</em></span>${icon('right', 16)}</a>`}`);
-  }
+    ? html`<a class="procard" href="#pro">${icon('crown', 18)}<b>Pro</b></a>`
+    : html`<a class="procard" href="#pro">${icon('crown', 18)}<b>Go Pro</b></a>`);
   // Who is using the app, with the way to settings. Like the account corner on Chess.com or Lichess.
   const acct = s.account, u = acct?.name || s.profile.chesscom, av = s.profile.avatar;
   $('#meRow').innerHTML = String(html`<a class="merow" href="#preferences" data-nav="preferences" ${NAV_OF[(location.hash || '#home').slice(1).split('-')[0]] === 'preferences' ? 'aria-current' : ''}>
@@ -119,19 +107,18 @@ function chrome() {
 }
 
 function shell() {
-  const nav = [['home', 'Courses', 'book'], ['library', 'Explorer', 'compass'], ['train', 'Train', 'target'], ['games', 'My games', 'chart']];
+  const nav = [['home', 'Learn', 'learn'], ['train', 'Train', 'train'], ['games', 'My games', 'games'], ['library', 'Explorer', 'explorer']];
   mount($('#side'), html`
     <a class="brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
-    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${icon(ic)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
-    <div class="side-mid" id="sideMid"></div>
+    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 26)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
     <div class="side-foot"><div id="proCard"></div><div id="meRow"></div></div>`);
-  mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${icon(ic, 22)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
+  mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 24)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
   const pw = $('#paywall');
   setPaywall(reason => {
     mount(pw, paywallSheet(reason)); pw.hidden = false;
     $('[data-act="trial"]', pw).focus();
   });
-  addEventListener('cb:search', e => { ctx.openingsView.q = e.detail || ''; ctx.openingsView.filter = 'all'; go('#home'); });
+  addEventListener('cb:search', e => { ctx.openingsView.q = e.detail || ''; ctx.openingsView.filter = 'all'; if (main.dataset.view === 'home') dispatchEvent(new Event('cb:filter')); else if (e.detail) go('#home'); });
   const u = store.get().profile;
   if (u.chesscom && !u.avatar) fetchAvatar(u.chesscom);
   bindPeriod(pw);

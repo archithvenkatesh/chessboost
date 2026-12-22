@@ -18,6 +18,7 @@ import { moveLabel, buildBook, uci } from '../core/repertoire.js';
 import { ctx, paywall, allBuilt, introFen, startedOpenings } from '../app.js';
 import { html, mount, on, $, $$ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
+import { glyph } from '../ui/glyphs.js';
 import { staticBoard, createBoard, arrowFor, ringOn } from '../ui/board.js';
 import { createEvalBar } from '../ui/evalbar.js';
 import { evals, currentFixes, fixCard, practise, whyBad, whyGood } from '../ui/fixes.js';
@@ -71,21 +72,21 @@ export function gamesView(root) {
       <div class="gx-copy">
         <span class="eyebrow">${icon('chart', 15)} My games</span>
         <h1 class="h1">See your openings in your own games</h1>
-        <p class="lede">Stockfish goes through your openings, finds the moves that keep costing you, and turns each one into a position you can practise.</p>
+        <p class="lede">Find the opening moves that cost you games, then fix them.</p>
         <form id="uform" class="gx-form">
           <label class="gx-field">${chesscomMark()}<input id="uname" type="text" autocomplete="off" spellcheck="false" placeholder="Chess.com username or link" aria-label="Chess.com username or profile link"></label>
           <button class="btn primary lg" type="submit">Show my games ${icon('right', 16)}</button>
         </form>
-        <p class="muted small">No password and no sign-in: Chess.com games are public. We read your most recent ones.</p>
-        <button class="gx-drop" type="button" data-act="pick" id="dropzone">${icon('upload', 22)}<span><b>Drop a PGN file here</b><small>or click to choose one. Lichess and Chess.com exports both work.</small></span></button>
+        <p class="muted small">No password needed. Chess.com games are public.</p>
+        <button class="gx-drop" type="button" data-act="pick" id="dropzone">${icon('upload', 22)}<span><b>Drop a PGN file here</b><small>From Lichess or Chess.com</small></span></button>
         <button class="linkbtn" data-act="sample">Or try it with sample games ${icon('right', 13)}</button>
       </div>
       <div class="gx-art" aria-hidden="true">${fan()}</div>
     </section>
     <section class="gx-feats">
-      <div>${icon('target', 20)}<b>The mistakes you repeat</b><p>The opening moves that cost you the most, in any opening, with the reason and the better move.</p></div>
-      <div>${icon('compass', 20)}<b>Your own opening tree</b><p>Walk through everything you play on a board and see where your results drop.</p></div>
-      <div>${icon('check', 20)}<b>See them fixed</b><p>Practise a position, play on, and the report shows when you get it right in a real game.</p></div>
+      <div>${glyph('train', 38)}<b>Mistakes you repeat</b></div>
+      <div>${glyph('explorer', 38)}<b>Every move you play</b></div>
+      <div>${glyph('games', 38)}<b>Your results by opening</b></div>
     </section>`);
     $('#uname', root)?.focus();
   }

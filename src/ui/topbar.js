@@ -19,14 +19,14 @@ export function renderTopbar(el) {
   const done = today >= DAILY_GOAL;
   mount(el, html`
     <a class="brand tb-brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
-    <form class="tb-search" role="search" id="tbsearch"><span>${icon('search', 17)}</span><input id="tbq" type="search" placeholder="Search openings, lines or traps" aria-label="Search openings" autocomplete="off"></form>
+    <form class="tb-search" role="search" id="tbsearch"><span>${icon('search', 17)}</span><input id="tbq" type="search" placeholder="Search openings" aria-label="Search openings" autocomplete="off"></form>
     <div class="tb-right">
-      <a class="tb-stat streak ${streak ? 'on' : ''}" href="#train" title="${streak ? `${streak}-day streak` : 'Train today to start a streak'}">${icon('flame', 18)}<b>${streak}</b><span class="tb-label">day streak</span></a>
-      <a class="tb-stat goal ${done ? 'done' : ''}" href="#train" title="Daily goal: ${DAILY_GOAL} moves">${ring(today, DAILY_GOAL)}<b>${Math.min(today, DAILY_GOAL)}/${DAILY_GOAL}</b><span class="tb-label">${done ? 'goal done' : 'moves today'}</span></a>
+      <a class="tb-stat streak ${streak ? 'on' : ''}" href="#train" title="${streak ? `${streak}-day streak` : 'Train today to start a streak'}">${icon('flame', 18)}<b>${streak}</b></a>
+      <a class="tb-stat goal ${done ? 'done' : ''}" href="#train" title="Today: ${today} of ${DAILY_GOAL} moves">${ring(today, DAILY_GOAL)}<b>${Math.min(today, DAILY_GOAL)}</b></a>
       <div class="tb-profile">
         <button class="avatar-btn" aria-haspopup="menu" aria-expanded="false" id="pbtn">
           ${s.profile.avatar ? html`<img src="${s.profile.avatar}" alt="" referrerpolicy="no-referrer">` : user ? html`<span class="avatar">${user.slice(0, 1).toUpperCase()}</span>` : html`<span class="avatar cc">${icon('pawn', 16)}</span>`}
-          <span class="pname">${user || 'Connect with Chess.com'}</span>${icon('down', 15)}
+          <span class="pname">${user || 'Connect Chess.com'}</span>${icon('down', 15)}
         </button>
         <div class="pmenu" role="menu" hidden id="pmenu">
           ${user ? html`<div class="pm-head"><b>${user}</b><span>Connected to Chess.com</span></div>` : html`<div class="pm-head"><b>Connect with Chess.com</b><span>Enter your Chess.com username. We read your public games to find where you leave your openings. No password needed.</span></div>`}
@@ -55,8 +55,12 @@ export function renderTopbar(el) {
   $('#tbsearch', el).onsubmit = e => {
     e.preventDefault();
     const q = $('#tbq', el).value.trim();
+    clearTimeout(wait);
     window.dispatchEvent(new CustomEvent('cb:search', { detail: q }));
   };
+  // Results appear while typing.
+  let wait = 0;
+  $('#tbq', el).oninput = () => { clearTimeout(wait); wait = setTimeout(() => $('#tbsearch', el).requestSubmit(), 180); };
 }
 
 /** Loads the Chess.com avatar once. Fails quietly (sandboxed previews block the request). */
