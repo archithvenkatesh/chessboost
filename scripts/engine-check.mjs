@@ -33,7 +33,8 @@ const sfPath = sfIdx >= 0 ? (args[sfIdx + 1] && !args[sfIdx + 1].startsWith('--'
 const depth = opt('--depth', sfPath ? 18 : 4), threshold = opt('--threshold', sfPath ? 80 : 150);
 const linesIdx = args.indexOf('--lines'), lineSet = linesIdx >= 0 ? new Set(args[linesIdx + 1].split(',')) : null; // --lines id,id: only these lines
 const only = args.filter((a, i) => !a.startsWith('--') && !(args[i - 1] || '').startsWith('--') && a !== sfPath);
-const ids = only.length ? only : JSON.parse(fs.readFileSync(path.join(root, 'content/index.json'))).openings;
+const partArg = args.indexOf('--part'), [part, parts] = partArg >= 0 ? args[partArg + 1].split('/').map(Number) : [1, 1]; // --part 1/4: every fourth course
+const ids = (only.length ? only : JSON.parse(fs.readFileSync(path.join(root, 'content/index.json'))).openings).filter((_, i) => i % parts === part - 1);
 
 let flagged = 0, checked = 0, planned = 0;
 const t0 = Date.now();
