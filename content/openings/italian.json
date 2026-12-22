@@ -476,34 +476,43 @@
           "note": "Black prepares ...f5."
         },
         {
+          "san": "d4",
+          "note": "Black has spent two moves on the kingside, so take the centre at once. The pawn also shuts the c5-bishop's path to f2."
+        },
+        {
+          "san": "Bb6",
+          "note": "The bishop steps back and still looks at d4."
+        },
+        {
           "san": "h3",
-          "note": "Now the knight is kicked away."
+          "note": "With the centre closed to the bishop, the knight is sent away."
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "The knight returns with nothing to show for the trip."
         },
         {
-          "san": "Nbd2",
-          "note": "The usual knight route begins: d2, f1, g3."
+          "san": "a4",
+          "note": "Gains space and threatens a5, which would trap the b6-bishop."
         },
         {
-          "san": "Nh5",
-          "note": "Black looks at f4."
+          "san": "a6",
+          "note": "Black gives the bishop the a7 square."
         },
         {
-          "san": "Re1",
-          "note": "Back to the best square. The rook supports e4 again and clears e2."
+          "san": "Bb3",
+          "note": "Moves the bishop to safety in advance, away from ...Na5 and ...d5."
         },
         {
-          "san": "Qf6",
-          "note": "Black wants ...Nf4 with an attack."
+          "san": "h6",
+          "note": "Black stops Bg5 and Ng5."
         },
         {
-          "san": "Nf1",
-          "note": "Heads for e3 or g3 and opens the c1 bishop, which guards f4."
+          "san": "Be3",
+          "note": "Supports d4 and stands against the b6-bishop. Your centre is strong and your pieces come out easily."
         }
       ],
-      "plan": "Drive the h5 knight away or trade it with Ng3 or Ne3. Then prepare d3–d4. Black's king on h8 and queen on f6 have used up time."
+      "plan": "You hold the full centre. Play Nbd2 and bring the rook back with Re1. If Black takes on d4, recapture with the c-pawn."
     },
     {
       "id": "fried-liver-8-nce7",

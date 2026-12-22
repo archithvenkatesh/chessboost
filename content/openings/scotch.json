@@ -519,19 +519,20 @@
           "san": "Nf6"
         },
         {
-          "san": "Nc3",
-          "note": "Develop and protect e4."
-        },
-        {
-          "san": "Be7"
-        },
-        {
           "san": "e5",
-          "note": "Kick the knight at once: it has no good square, and you gain more time."
+          "note": "Kick the knight at once. It has no good square, and you gain more time."
         },
         {
           "san": "Ng8",
-          "note": "The knight goes home, a sign that the opening has gone wrong for Black."
+          "note": "The knight goes home, a sign that the opening has gone wrong for Black. After 6...c5 you play 7.Qe3 and the knight still has to move."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops with a clear lead. The knight can jump to e4 and d6."
+        },
+        {
+          "san": "Be7",
+          "note": "Black tries to develop and blocks the e-file."
         },
         {
           "san": "Bf4",
