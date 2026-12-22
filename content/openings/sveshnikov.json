@@ -884,7 +884,10 @@
           "note": "Solid. The d4 pawn is fixed as a target."
         }
       ],
-      "plan": "White has an isolated pawn on d4 and no attack. Develop with ...Be7 and ...O-O, put a rook on d8 and use the d5 square. Trades bring you closer to a good endgame."
+      "plan": "White has an isolated pawn on d4 and no attack. Develop with ...Be7 and ...O-O, put a rook on d8 and use the d5 square. Trades bring you closer to a good endgame.",
+      "reviewed": {
+        "Nf6": "One of the two main replies to the Alapin; a shallow search underrates it."
+      }
     },
     {
       "id": "closed-sicilian",
