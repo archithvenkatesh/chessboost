@@ -15,7 +15,7 @@ All colours, radii and fonts are CSS custom properties in `src/styles/tokens.css
 | `--raise`, `--raise-edge` | Raised controls (nav items, buttons, tiles) and their bottom edge |
 | `--good`, `--bad`, `--warn` and their `-soft` versions | Correct move, mistake, dubious move or due |
 | `--pro` | The Pro crown and upsells, nowhere else |
-| `--sq-l`, `--sq-d` | Board squares, set by `[data-board]` themes: steel (default), slate, green, walnut |
+| `--sq-l`, `--sq-d` | Board squares, set by `[data-board]` themes: green (jade, default), walnut, steel, slate |
 
 Radius: 16–20px for cards, 11px for controls. Controls are tactile: a 3px darker bottom border that collapses on press (`translateY(2px)`). Shadows only on overlays, the hero board and boards in play.
 
@@ -66,14 +66,14 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 
 ## Palette
 
-Chess.com-style: warm charcoal surfaces (`--bg #302e2b`, `--panel #262421`) and their green (`--accent #81b64c`, edge `#45753c`, white text on green buttons). Buttons are chunky with a darker bottom edge. Light theme overrides live in `tokens.css`.
+Our own: cool dark slate surfaces (`--bg #202829`, `--panel #182021`) and a jade accent (`--accent #1fa67e`, edge `#12694f`, white text on jade buttons), with amber for rewards (`--star`). It must feel as solid as the big chess sites but not share their colours: no Chess.com green (`#81b64c`), no cream and grass-green board, no yellow highlights. Buttons are chunky with a darker bottom edge. Light theme overrides live in `tokens.css`.
 
 ## Board
 
-- Highlights follow Chess.com: soft yellow on the last move (`--hl-last`) and the selected piece (`--hl-sel`), light grey dots for legal moves and a grey ring on capturable pieces (`--hl-dot`). Never use the accent green or anything dark for these: on a light square it reads as a hole in the board.
-- Clicking the selected piece again puts it down. Dragging shows a white frame on the square under the cursor.
+- Highlights: soft amber on the last move (`--hl-last`) and the selected piece (`--hl-sel`), light grey dots for legal moves and a grey ring on capturable pieces (`--hl-dot`). Never use the accent or anything dark for these: on a light square it reads as a hole in the board.
+- Dragging: the piece jumps under the pointer on press (larger on touch, so the finger does not hide it), follows it without delay and stays where it is dropped. It never flies back and slides again; only a move that is not allowed glides back. Clicked and opponent moves slide in 0.18 s, and a captured piece stays until the other one arrives. A small check or cross on the square marks a right or wrong move. Clicking the selected piece again puts it down.
 - Pieces: "Classic" is cburnett (the Wikipedia and Lichess set, inlined), plus Shaded (Celtic), Paper (Papercut) and Ornate (Fantasy), loaded from `assets/pieces/` when chosen. Credits and licences are in `assets/pieces/README.md`; only add sets that allow commercial use, then run `node scripts/build-pieces.mjs`.
-- Boards: Green (default), Walnut, Steel, Slate. Preferences shows a live board to try them on.
+- Boards: Jade (default, stored as `green`), Walnut, Steel, Slate. Preferences shows a live board to try them on.
 
 ## Screens (v0.6)
 
@@ -82,8 +82,8 @@ Chess.com-style: warm charcoal surfaces (`--bg #302e2b`, `--panel #262421`) and 
 - Catalog: three shelves (Play as White, Black against 1.e4, Black against 1.d4) with "See all". A card is the board, the name, a flag if it has traps, and three bars for the level. The summary is only in the tooltip and on the course page. There is no separate Openings page (`#openings` shows Home).
 - Search lives in the top bar only and filters while typing. Never add a second search box to Home.
 - Course page: board left (line name, previous/next line, moves, note), one panel right (title, star for My repertoire, one primary action, plan, key ideas, numbered lines that open in place).
-- Learn and Train sit side by side on the course page. Train opens a picker: rows get check boxes (learned lines pre-selected) and a sticky "Train N lines in random order" button starts a drill of each chosen line from memory. Spar (opponent picks the line) sits next to it.
-- The end of every line shows "What's next": the line's plan as points, with arrows on the board for the moves it names (green: aim for, red: watch for). Clicking a move chip shows that arrow alone. Then Train it, Next line and Play on vs computer.
+- Course page: one large card with the next step (Start, Continue or Review), then two tabs. Learn is the path of lines: a tick when learned, a ring on the next one, up to three stars, and one main button on the open row. Practise lists only learned lines with check boxes, for a drill in random order or Spar. Under the board, first, back, forward and last step through the moves, as do the arrow keys. On phones the next step comes before the board.
+- The end of every line is a reward card: stars, points, best run, daily goal, and one large button for the next step. After Learn that is always "Play it from memory"; after a clean run, the next line; after slips, "Try again". Other choices are small. "What's next" follows: the line's plan with arrows on the board (green: aim for, red: watch for). No offer or sign-up sheet may cover this card; they wait for Home (`ctx.offer`).
 - On phones the catalog is two cards per row and the hero buttons stack.
 - My games, first visit: one big username box (a Chess.com profile link works too), a PGN drop zone (files can also be dropped anywhere on the page), sample games, and a picture of three game boards. With a username saved, the page loads the games straight away and shows skeleton boards while it fetches.
 - My games, with games loaded: four large tab buttons, Report, Mistakes, Your moves and Games, then the filters (time control, result, colour, compare with). On phones the tabs stay under the top bar.
@@ -92,8 +92,9 @@ Chess.com-style: warm charcoal surfaces (`--bg #302e2b`, `--panel #262421`) and 
   - Your moves: the player's own opening tree on a playable board. Frequency is a word (always, often, sometimes, rarely), never a count.
   - Games: every game as a board with a result badge. A game opens beside a graph of how it went; the move that mattered is one button away.
 - Never print how many games, lines or courses there are. Percentages, bars and words such as "often" are fine.
-- Trainer: Learn and Train are two big tiles at the top of the panel (green and blue when active), with Spar and Play vs computer below. An engine bar sits left of the board (built-in engine in a worker, `src/ui/evalbar.js`); after a wrong move the coach shows the engine score of that move against the course move.
-- Repertoire builder (`src/views/onboard.js`): level (pawn, knight, queen tiles), then White, against 1.e4 and against 1.d4, best for the level first. It opens after the first finished line; the sign-up sheet comes after the second.
+- Trainer: a close button and progress bar, the line picker, then the two steps, 1 Learn and 2 From memory. Back and forward buttons, the left and right arrow keys and the move list look back through the line without losing the position (`browse` in `views/session.js`). On phones the lesson hides the app bars and keeps the controls at the bottom. An engine bar sits left of the board (`src/ui/evalbar.js`); after a wrong move the coach shows the engine score of that move against the course move.
+- Rewards (`src/core/xp.js`): points per finished line (most for a clean run from memory), a daily goal in points, levels with a piece as rank (Pawn to King), three stars per line (learned, remembered, strong), a counter for correct moves in a row, short sounds and confetti (`src/ui/confetti.js`, off with reduced motion). Points are never taken away. Keep the words plain: no exclamation marks, no emoji.
+- Repertoire builder (`src/views/onboard.js`): level (pawn, knight, queen tiles), then White, against 1.e4 and against 1.d4, best for the level first. It opens on Home after the first finished line; the sign-up sheet comes later, also on Home.
 - Achievements (`src/core/achievements.js`) are worked out from progress and shown on Train; new ones and new Chess.com games show as toasts (`src/ui/toast.js`).
 - My games: a mistake only counts once the player has played two moves of a course; before that the game is "an opening your courses do not cover yet". Mistakes are judged against the course the game was following.
 - The sidebar is a flat, darker rail: four areas, then Go Pro, the account row and Sign up. Streak and goal live in the top bar only; do not repeat them.

@@ -2,7 +2,7 @@
 import * as store from '../core/store.js';
 import { dueInDays } from '../core/srs.js';
 import { ctx, dueLines, startedOpenings, progress, lineStatus, canAccess, startSession, trapLabel, paywall, startMix, introFen } from '../app.js';
-import { ring, DAILY_GOAL } from '../ui/topbar.js';
+import { ring, DAILY_GOAL, levelLine } from '../ui/topbar.js';
 import { ACHIEVEMENTS, unlocked } from '../core/achievements.js';
 import { planSession } from '../core/session.js';
 import { staticBoard, arrowFor } from '../ui/board.js';
@@ -10,6 +10,9 @@ import { shuffle } from '../core/session.js';
 import { html, mount, on, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { currentFixes, practise } from '../ui/fixes.js';
+import { xpOn } from '../core/xp.js';
+
+const DAY_MOVES = 20; // a normal day in the activity calendar
 
 export function trainView(root) {
   const due = dueLines(), started = startedOpenings(), s = store.get();
@@ -19,7 +22,7 @@ export function trainView(root) {
   const days = Array.from({ length: 7 }, (_, d) => cards.filter(x => dueInDays(x.c) === d).length);
   const mx = Math.max(1, ...days);
   const fixes = currentFixes().filter(f => f.state === 'open' && f.severity !== 'fine').slice(0, s.pro ? 10 : 6);
-  const todayN = s.activity[store.today()] || 0, streakN = store.streak();
+  const todayN = xpOn(s, store.today()), streakN = store.streak();
   const learnedAll = started.reduce((a, b) => a + learnedIdx(b).length, 0);
   // The one thing to do now: reviews first, then a mix of what you know, then a new line.
   const next = due.length ? { act: 'review', label: `Review ${plural(due.length, 'line')}`, sub: 'Due today', ic: 'clock' }
@@ -32,11 +35,11 @@ export function trainView(root) {
         <span class="eyebrow">${icon('target', 15)} Today</span>
         <h1 class="h1">${todayN >= DAILY_GOAL ? 'Goal done for today' : todayN ? 'Keep going' : 'Ready to train?'}</h1>
         <div class="tr-stats">
-          <div class="tr-ring">${ring(todayN, DAILY_GOAL)}<span><b>${todayN}</b>/${DAILY_GOAL}</span></div>
+          <div class="tr-ring">${ring(todayN, DAILY_GOAL)}<span><b>${todayN}</b>XP</span></div>
           <div><b class="fl">${icon('flame', 18)} ${streakN}</b><small>day streak</small></div>
           <div><b>${due.length}</b><small>due now</small></div>
-          <div><b>${learnedAll}</b><small>lines learned</small></div>
         </div>
+        ${levelLine(s)}
         <button class="tr-go" data-act="${next.act}">${icon(next.ic, 22)}<span><b>${next.label}</b><small>${next.sub}</small></span>${icon('right', 20)}</button>
       </div>
       <div class="tr-heat"><div class="row between"><b>Last 12 weeks</b></div>${heatmap(s.activity)}</div>
@@ -113,7 +116,7 @@ function heatmap(activity) {
   const end = new Date(); end.setHours(0, 0, 0, 0);
   const start = new Date(end); start.setDate(end.getDate() - 7 * 11 - ((end.getDay() + 6) % 7));
   const cells = [];
-  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) { const n = activity[store.today(d)] || 0; cells.push(html`<i class="h${n === 0 ? 0 : n < 10 ? 1 : n < DAILY_GOAL ? 2 : n < DAILY_GOAL * 2 ? 3 : 4}" title="${d.toLocaleDateString()}: ${n} moves"></i>`); }
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) { const n = activity[store.today(d)] || 0; cells.push(html`<i class="h${n === 0 ? 0 : n < 10 ? 1 : n < DAY_MOVES ? 2 : n < DAY_MOVES * 2 ? 3 : 4}" title="${d.toLocaleDateString()}: ${n} moves"></i>`); }
   return html`<div class="heat">${cells}</div><div class="heat-key"><span class="muted small">Less</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span class="muted small">More</span></div>`;
 }
 

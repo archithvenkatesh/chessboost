@@ -1,5 +1,5 @@
 /**
- * Small synthesised sounds (Web Audio, no files): move, capture, correct, wrong.
+ * Small synthesised sounds (Web Audio, no files): move, capture, correct, wrong, line complete, level up.
  * Off when Preferences > Sounds is off, and silent until the page has had a user gesture.
  */
 import { get } from '../core/store.js';
@@ -21,12 +21,15 @@ function knock(a, vol, len) {
   s.buffer = b; s.connect(f).connect(g).connect(a.destination); s.start();
 }
 
-export function play(kind) {
+/** @param {string} kind @param {number} run correct moves in a row: the "good" sound climbs a little with it */
+export function play(kind, run = 0) {
   if (get().settings.sounds === false || !navigator.userActivation?.hasBeenActive) return;
   const a = ctx(); if (!a) return;
   if (a.state === 'suspended') a.resume();
   if (kind === 'move') { knock(a, .55, .05); tone(a, { f: 220, f2: 140, t: .05, vol: .05 }); }
   if (kind === 'capture') { knock(a, .8, .08); tone(a, { f: 180, f2: 90, t: .08, vol: .09 }); }
-  if (kind === 'good') { tone(a, { f: 660, t: .09, vol: .08 }); tone(a, { f: 990, t: .14, vol: .07, at: .07 }); }
+  if (kind === 'good') { const k = 2 ** (Math.min(run, 12) / 24); tone(a, { f: 660 * k, t: .09, vol: .08 }); tone(a, { f: 990 * k, t: .14, vol: .07, at: .07 }); }
+  if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(a, { f, t: i === 3 ? .42 : .16, vol: .09, at: i * .1, type: 'triangle' }));
+  if (kind === 'level') [659, 784, 988, 1319].forEach((f, i) => tone(a, { f, t: i === 3 ? .5 : .14, vol: .09, at: .5 + i * .09, type: 'triangle' }));
   if (kind === 'bad') { tone(a, { f: 200, f2: 150, t: .18, type: 'triangle', vol: .1 }); }
 }

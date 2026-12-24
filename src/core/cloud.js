@@ -109,6 +109,8 @@ export function merge(local, remote) {
   for (const [k, c] of Object.entries(remote.srs || {})) { const l = out.srs[k]; if (!l || (c.last || 0) > (l.last || 0)) out.srs[k] = c; }
   out.activity = { ...local.activity };
   for (const [d, n] of Object.entries(remote.activity || {})) out.activity[d] = Math.max(out.activity[d] || 0, n);
+  out.xp = { ...(local.xp || {}) };
+  for (const [d, n] of Object.entries(remote.xp || {})) out.xp[d] = Math.max(out.xp[d] || 0, n);
   const join = k => [...new Set([...(newer[k] || []), ...(local[k] || []), ...(remote[k] || [])])];
   out.starred = join('starred'); out.badges = join('badges'); out.recent = [...new Set([...(newer.recent || []), ...(local.recent || []), ...(remote.recent || [])])].slice(0, 8);
   out.dbCourses = { ...(remote.dbCourses || {}), ...(local.dbCourses || {}) };

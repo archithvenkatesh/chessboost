@@ -73,7 +73,7 @@ function route() {
   const h = (location.hash || '#home').slice(1);
   let view = homeView, args = [], name = 'home';
   for (const [re, v] of ROUTES) { const m = re.exec(h); if (m) { view = v(); args = m.slice(1); name = h.split('-')[0]; break; } }
-  $$('[data-nav]').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === NAV_OF[name]));
+  $$('[data-nav]').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === (name === 'session' && ctx.session?.course && ctx.session.back !== '#train' ? 'home' : NAV_OF[name])));
   // A fresh <main> per route drops every delegated listener the previous view attached.
   const fresh = main.cloneNode(false); main.replaceWith(fresh); main = fresh;
   main.scrollTop = 0; window.scrollTo(0, 0);
@@ -86,7 +86,7 @@ function route() {
 let topSig = '';
 function chrome() {
   const st = store.get();
-  const sig = [store.streak(), st.activity[store.today()] || 0, st.profile.chesscom, st.profile.avatar, st.pro, st.account?.name].join('|');
+  const sig = [store.streak(), st.xp?.[store.today()] || 0, st.profile.chesscom, st.profile.avatar, st.pro, st.account?.name].join('|');
   const tb = $('#topbar');
   // Re-render the top bar only when what it shows changed, and never while the user is typing in it or has its menu open.
   if (sig !== topSig && !tb.contains(document.activeElement) && ($('#pmenu', tb)?.hidden ?? true)) { topSig = sig; renderTopbar(tb); }

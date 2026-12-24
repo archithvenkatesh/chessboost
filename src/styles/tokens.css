@@ -1,36 +1,37 @@
 /* ChessBoost design tokens. Dark is the default; [data-theme=light] switches. See docs/DESIGN.md. */
 :root {
   color-scheme: dark;
-  --bg: #302e2b;
-  --panel: #262421;
-  --panel-2: #1f1e1b;
-  --raise: #3d3a36;
-  --raise-edge: #1b1a18;
-  --hover: #46433f;
-  --line: #3a3733;
-  --line-2: #4a4641;
+  --bg: #202829;
+  --panel: #182021;
+  --panel-2: #131a1b;
+  --raise: #2b3637;
+  --raise-edge: #101617;
+  --hover: #354243;
+  --line: #2a3435;
+  --line-2: #3b494a;
   --text: #f3f5f7;
-  --muted: #b0aeab;
-  --faint: #7c7975;
+  --muted: #a6b2b2;
+  --faint: #728080;
 
-  --accent: #81b64c;
-  --accent-hover: #95c95c;
-  --accent-edge: #45753c;
+  --accent: #1fa67e;
+  --accent-hover: #27bb8f;
+  --accent-edge: #12694f;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(129, 182, 76, .16);
-  --good: #81b64c;
-  --good-soft: rgba(129, 182, 76, .14);
+  --accent-soft: rgba(31, 166, 126, .16);
+  --good: #35c497;
+  --good-soft: rgba(31, 166, 126, .14);
   --bad: #fa5a45;
   --bad-soft: rgba(255, 106, 85, .12);
   --warn: #f5b546;
+  --star: #f5b546;
   --warn-soft: rgba(245, 181, 70, .12);
   --pro: #f5b546;
 
-  /* Board highlights, as on Chess.com: soft yellow for the last move and the selected piece, light dots for legal moves. */
-  --hl-last: rgba(255, 255, 51, .42);
-  --hl-sel: rgba(255, 255, 51, .5);
+  /* Board highlights: warm amber for the last move and the selected piece, soft dots for legal moves. */
+  --hl-last: rgba(255, 196, 61, .46);
+  --hl-sel: rgba(255, 188, 41, .6);
   --hl-dot: rgba(0, 0, 0, .14);
-  --arrow-good: #15781b;
+  --arrow-good: #0d7a5a;
   --arrow-bad: #e8432f;
   --arrow-hint: #2a6ad6;
 
@@ -55,20 +56,21 @@
   --text: #0f1216;
   --muted: #5d6570;
   --faint: #8c939c;
-  --accent: #1fbf67;
-  --accent-hover: #22cc6e;
-  --accent-edge: #158a4a;
+  --accent: #16946e;
+  --accent-hover: #1aa57b;
+  --accent-edge: #0d6249;
   --accent-ink: #ffffff;
-  --good: #14894b;
+  --good: #0f7f5d;
   --bad: #d13b23;
   --warn: #a96500;
+  --star: #eda51c;
   --shadow: 0 24px 60px rgba(20, 24, 30, .18);
 }
 
 /* Board themes: light square, dark square. */
 [data-board=steel] { --sq-l: #e6ebf2; --sq-d: #7590b1; }
 [data-board=slate] { --sq-l: #dee3e6; --sq-d: #8ca2ad; }
-[data-board=green] { --sq-l: #ebecd0; --sq-d: #739552; }
+[data-board=green] { --sq-l: #e6eee6; --sq-d: #5a9a8c; }
 [data-board=walnut] { --sq-l: #f0d9b5; --sq-d: #b58863; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

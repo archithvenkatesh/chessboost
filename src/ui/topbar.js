@@ -6,23 +6,31 @@ import * as store from '../core/store.js';
 import { html, mount, on, $ } from './dom.js';
 import { icon } from './icons.js';
 import { brand } from './logo.js';
+import { pieceSrc } from './pieces.js';
+import { DAILY_XP, xpOn, levelOf, totalXp } from '../core/xp.js';
 
-export const DAILY_GOAL = 20; // moves played per day
+export const DAILY_GOAL = DAILY_XP; // points per day (core/xp.js)
 
 export function ring(n, goal) {
   const p = Math.min(1, n / goal), r = 15, c = 2 * Math.PI * r;
   return html`<svg class="goal-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="${r}" class="track"/><circle cx="18" cy="18" r="${r}" class="fill" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}"/></svg>`;
 }
 
+/** Level, rank piece and the way to the next level. Used on Home and Train. */
+export function levelLine(s) {
+  const lv = levelOf(totalXp(s));
+  return html`<div class="lvline" title="${lv.left} XP to level ${lv.level + 1}"><img src="${pieceSrc(lv.piece)}" alt=""><span><b>Level ${lv.level} · ${lv.rank}</b><span class="bar"><i style="width:${lv.pct}%"></i></span></span></div>`;
+}
+
 export function renderTopbar(el) {
-  const s = store.get(), streak = store.streak(), today = s.activity[store.today()] || 0, user = s.profile.chesscom;
+  const s = store.get(), streak = store.streak(), today = xpOn(s, store.today()), user = s.profile.chesscom;
   const done = today >= DAILY_GOAL;
   mount(el, html`
     <a class="brand tb-brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
     <form class="tb-search" role="search" id="tbsearch"><span>${icon('search', 17)}</span><input id="tbq" type="search" placeholder="Search openings" aria-label="Search openings" autocomplete="off"></form>
     <div class="tb-right">
       <a class="tb-stat streak ${streak ? 'on' : ''}" href="#train" title="${streak ? `${streak}-day streak` : 'Train today to start a streak'}">${icon('flame', 18)}<b>${streak}</b></a>
-      <a class="tb-stat goal ${done ? 'done' : ''}" href="#train" title="Today: ${today} of ${DAILY_GOAL} moves">${ring(today, DAILY_GOAL)}<b>${Math.min(today, DAILY_GOAL)}</b></a>
+      <a class="tb-stat goal ${done ? 'done' : ''}" href="#train" title="Today: ${today} of ${DAILY_GOAL} XP">${ring(today, DAILY_GOAL)}<b>${Math.min(today, DAILY_GOAL)}</b></a>
       <div class="tb-profile">
         <button class="avatar-btn" aria-haspopup="menu" aria-expanded="false" id="pbtn">
           ${s.profile.avatar ? html`<img src="${s.profile.avatar}" alt="" referrerpolicy="no-referrer">` : user ? html`<span class="avatar">${user.slice(0, 1).toUpperCase()}</span>` : html`<span class="avatar cc">${icon('pawn', 16)}</span>`}

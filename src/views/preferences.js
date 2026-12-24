@@ -16,7 +16,7 @@ import { fetchAvatar } from '../ui/topbar.js';
 import { openAuth } from './auth.js';
 import { openBuilder, LEVELS as PLAYER_LEVELS } from './onboard.js';
 
-const BOARDS = [['green', 'Green'], ['walnut', 'Walnut'], ['steel', 'Steel'], ['slate', 'Slate']];
+const BOARDS = [['green', 'Jade'], ['walnut', 'Walnut'], ['steel', 'Steel'], ['slate', 'Slate']];
 const SPEEDS = [['fast', 'Fast'], ['normal', 'Normal'], ['slow', 'Slow']];
 const SAMPLE = 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
 

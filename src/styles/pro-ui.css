@@ -154,9 +154,9 @@
 @media (prefers-reduced-motion: reduce) { .demo-b .arrows line, .demo-b .arrows path { animation: none; } }
 
 /* Kings sit on a board square, so both colours read on any background. */
-.kg { padding: 1px; border-radius: 5px; background: #ebecd0; }
-.kg.w { background: #739552; }
-.fchips button[aria-pressed=true] .kg.w { background: #4d6e2f; }
+.kg { padding: 1px; border-radius: 5px; background: #e6eee6; }
+.kg.w { background: #5a9a8c; }
+.fchips button[aria-pressed=true] .kg.w { background: #0f6b51; }
 .shead h2 .kg { padding: 2px; border-radius: 7px; }
 /* The "today" card already shows these numbers. */
 .col:has(.now) .tb-stat { display: none; }

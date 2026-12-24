@@ -10,10 +10,12 @@ import { icon } from '../ui/icons.js';
 import { glyph, levelBars } from '../ui/glyphs.js';
 import { staticBoard } from '../ui/board.js';
 import { pieceSrc } from '../ui/pieces.js';
-import { ring, DAILY_GOAL } from '../ui/topbar.js';
+import { ring, DAILY_GOAL, levelLine } from '../ui/topbar.js';
+import { xpOn } from '../core/xp.js';
 import { playableDemo } from '../ui/demo.js';
 import { planSession } from '../core/session.js';
-import { openBuilder, LEVELS } from './onboard.js';
+import { openBuilder, LEVELS, maybeOfferBuilder } from './onboard.js';
+import { maybeAskToSignUp } from './auth.js';
 
 const king = side => html`<img class="kg ${side}" src="${pieceSrc(side === 'w' ? 'K' : 'k')}" alt="">`;
 const FILTERS = [
@@ -57,7 +59,7 @@ const newHero = s => html`<section class="hh">
 
 function backHero(started, due, s) {
   const b = started[0], o = b.opening, p = progress(b), li = o.lines.findIndex(l => lineStatus(o.id, l) === 'new' && canAccess(l));
-  const today = s.activity[store.today()] || 0, streak = store.streak();
+  const today = xpOn(s, store.today()), streak = store.streak();
   return html`<h1 class="sr">Home</h1><section class="now">
     <article class="now-c">
       <a class="now-b" href="#opening-${o.id}">${staticBoard(li >= 0 ? b.lines[li].finalFen : introFen(b), o.side)}</a>
@@ -66,8 +68,9 @@ function backHero(started, due, s) {
         ${li >= 0 ? html`<button class="btn primary lg" data-act="learn" data-id="${o.id}" data-li="${li}">${icon('play', 17)} Next line</button>` : html`<a class="btn primary lg" href="#opening-${o.id}">${icon('target', 17)} Train it</a>`}</div>
     </article>
     <article class="now-d">
-      <div class="now-ring">${ring(today, DAILY_GOAL)}<span><b>${Math.min(today, DAILY_GOAL)}</b><small>of ${DAILY_GOAL}</small></span></div>
+      <div class="now-ring">${ring(today, DAILY_GOAL)}<span><b>${today}</b><small>of ${DAILY_GOAL} XP</small></span></div>
       <div class="now-s"><span class="${streak ? 'on' : ''}" title="Days in a row">${icon('flame', 22)}<b>${streak}</b></span><span class="${due.length ? 'due' : ''}" title="Lines due for review">${icon('clock', 22)}<b>${due.length}</b></span></div>
+      ${levelLine(s)}
       ${due.length ? html`<button class="btn primary lg full" data-act="review">${icon('clock', 17)} Review ${plural(due.length, 'line')}</button>` : html`<a class="btn lg full" href="#train">${icon('target', 17)} Train</a>`}
     </article>
   </section>
@@ -78,6 +81,7 @@ function backHero(started, due, s) {
 }
 
 export function homeView(root) {
+  if (ctx.offer) { ctx.offer = false; if (!maybeOfferBuilder()) maybeAskToSignUp(); }
   const s = store.get(), v = ctx.openingsView;
   const all = allBuilt().slice().sort((a, b) => a.opening.popularity - b.opening.popularity);
   const order = id => { const i = (s.recent || []).indexOf(id); return i < 0 ? 99 : i; };

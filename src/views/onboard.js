@@ -87,7 +87,7 @@ export function openBuilder(start = 0) {
 export function maybeOfferBuilder() {
   const s = store.get();
   if (s.built || Object.keys(s.srs).length < 1) return false;
-  setTimeout(() => openBuilder(0), 900);
+  setTimeout(() => openBuilder(0), 700);
   store.update(x => { x.built = true; });
   return true;
 }

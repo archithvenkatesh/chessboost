@@ -2,6 +2,8 @@
  * Interactive chessboard: click-to-move and drag, animated pieces, arrows, highlights.
  * The board knows the rules (it keeps a Chess instance) but not the training logic:
  * it reports attempted moves through onMove(from, to) and the caller decides what happens.
+ * A dragged piece sits centred under the pointer from the first press and stays exactly where it is
+ * dropped. If the caller does not call set() for the attempt, the piece glides back.
  */
 import { Chess, parseSquare } from '../core/engine.js';
 import { pieceSrc } from './pieces.js';
@@ -38,8 +40,8 @@ export function createBoard(el, opts = {}) {
   el.dataset.board = get().settings.board;
   el.classList.toggle('nocoords', !get().settings.coords);
   const showDests = get().settings.dests !== false, showLast = get().settings.lastmove !== false;
-  el.innerHTML = `<div class="sqs"></div><div class="pcs"></div><svg class="arrows" viewBox="0 0 8 8"><defs>${Object.entries(COLORS).map(([k, c]) => `<marker id="ah${k}${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`).join('')}</defs><g></g></svg><div class="flash"></div>`;
-  const sqs = el.querySelector('.sqs'), pcs = el.querySelector('.pcs'), arrowG = el.querySelector('.arrows g'), flash = el.querySelector('.flash');
+  el.innerHTML = `<div class="sqs"></div><div class="pcs"></div><svg class="arrows" viewBox="0 0 8 8"><defs>${Object.entries(COLORS).map(([k, c]) => `<marker id="ah${k}${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`).join('')}</defs><g></g></svg><div class="flash"></div><div class="bdg" hidden></div>`;
+  const sqs = el.querySelector('.sqs'), pcs = el.querySelector('.pcs'), arrowG = el.querySelector('.arrows g'), flash = el.querySelector('.flash'), badge = el.querySelector('.bdg');
   const cell = s => { const f = s & 7, r = s >> 3; return orient === 'w' ? [f, 7 - r] : [7 - f, r]; };
   const sqAt = (col, row) => orient === 'w' ? (7 - row) * 8 + col : row * 8 + (7 - col);
 
@@ -69,21 +71,23 @@ export function createBoard(el, opts = {}) {
   function drawPieces(instant) {
     const want = [];
     for (let s = 0; s < 64; s++) if (chess.b[s]) want.push({ s, p: chess.b[s] });
-    const old = pieces.slice(), next = [], pending = [];
+    const old = pieces.slice(), next = [], pending = [], moved = [];
     for (const w of want) { const i = old.findIndex(o => o.p === w.p && o.s === w.s); if (i >= 0) next.push(old.splice(i, 1)[0]); else pending.push(w); }
     for (const w of pending) {
       let best = -1, bd = 99;
       old.forEach((o, i) => { if (o.p === w.p) { const d = Math.abs((o.s & 7) - (w.s & 7)) + Math.abs((o.s >> 3) - (w.s >> 3)); if (d < bd) { bd = d; best = i; } } });
-      if (best >= 0) { const o = old.splice(best, 1)[0]; o.s = w.s; next.push(o); continue; }
+      if (best >= 0) { const o = old.splice(best, 1)[0]; o.s = w.s; next.push(o); moved.push(o); continue; }
       const node = document.createElement('div');
       node.className = 'pc'; node.style.backgroundImage = `url("${pieceSrc(w.p)}")`; node.style.transition = 'none';
       pcs.appendChild(node);
       const o = { el: node, p: w.p, s: w.s }; place(o); void node.offsetWidth; node.style.transition = '';
       next.push(o);
     }
-    old.forEach(o => o.el.remove());
+    // A captured piece stays until the capturing piece arrives. Moving pieces pass above the others.
+    old.forEach(o => { if (!instant && moved.some(m => m.s === o.s)) { o.el.classList.add('gone'); setTimeout(() => o.el.remove(), 150); } else o.el.remove(); });
     pieces = next;
-    for (const o of pieces) { o.el.classList.remove('drag'); if (instant) o.el.style.transition = 'none'; place(o); if (instant) { void o.el.offsetWidth; o.el.style.transition = ''; } }
+    if (!instant) moved.forEach(o => { o.el.classList.add('mv'); clearTimeout(o.t); o.t = setTimeout(() => o.el.classList.remove('mv'), 230); });
+    for (const o of pieces) { o.el.classList.remove('drag', 'touch'); if (instant) o.el.style.transition = 'none'; place(o); if (instant) { void o.el.offsetWidth; o.el.style.transition = ''; } }
   }
   function drawArrows() {
     arrowG.innerHTML = arrows.map(a => {
@@ -101,44 +105,68 @@ export function createBoard(el, opts = {}) {
   };
   const own = s => { const p = chess.b[s]; return p && (p === p.toUpperCase() ? 'w' : 'b') === interactive; };
   const canGo = (f, t) => chess.moves().some(m => m.from === f && m.to === t);
-  let drag = null, over = -1;
+  let drag = null, over = -1, sets = 0;
+  /** Puts the dragged piece's centre under the pointer. On touch it is larger, so the finger does not hide it. */
+  function follow(e) {
+    const { r } = drag, w = r.width / 8;
+    drag.pc.el.style.transform = `translate(${e.clientX - r.left - w / 2}px,${e.clientY - r.top - w / 2}px)${drag.touch ? ' scale(1.5)' : ''}`;
+  }
+  /** Reports a move. When the caller answers with set(), that draws the position; when not, the pieces go back. */
+  function report(from, to) {
+    const n = sets;
+    opts.onMove && opts.onMove(from, to);
+    if (n === sets) { drawPieces(); decorate(); }
+  }
   el.addEventListener('pointerdown', e => {
-    if (!interactive || chess.turn !== interactive || e.button > 0) return;
+    if (!interactive || chess.turn !== interactive || e.button > 0 || drag) return;
     const s = sqFromEvent(e); if (s < 0) return;
-    if (selected >= 0 && s !== selected && canGo(selected, s)) { const f = selected; selected = -1; decorate(); opts.onMove && opts.onMove(f, s); return; }
+    if (selected >= 0 && s !== selected && canGo(selected, s)) { const f = selected; selected = -1; decorate(); report(f, s); return; }
     if (own(s)) {
       // Pressing the selected piece again (without dragging it) clears the selection on release.
       const again = s === selected;
       selected = s; decorate();
       const pc = pieces.find(o => o.s === s);
-      if (pc) { drag = { pc, s, moved: false, again, x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); }
+      if (pc) {
+        drag = { pc, s, moved: false, again, x: e.clientX, y: e.clientY, id: e.pointerId, touch: e.pointerType === 'touch', r: el.getBoundingClientRect() };
+        pc.el.classList.add('drag'); pc.el.classList.toggle('touch', drag.touch); el.classList.add('dragging');
+        follow(e);
+        el.setPointerCapture(e.pointerId);
+      }
       e.preventDefault();
     } else { selected = -1; decorate(); }
   });
   el.addEventListener('pointermove', e => {
-    if (!drag) return;
+    if (!drag || e.pointerId !== drag.id) return;
+    follow(e);
     if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return;
-    const r = el.getBoundingClientRect(), w = r.width / 8;
-    drag.moved = true; drag.pc.el.classList.add('drag');
-    // Scale inside the same transform, after the move, so the piece stays centred under the pointer.
-    drag.pc.el.style.transform = `translate(${e.clientX - r.left - w / 2}px,${e.clientY - r.top - w / 2}px) scale(1.1)`;
+    drag.moved = true;
     const s = sqFromEvent(e), o = s >= 0 && s !== drag.s && canGo(drag.s, s) ? s : -1;
     if (o !== over) { over = o; decorate(); }
   });
+  const letGo = () => { const d = drag; drag = null; over = -1; el.classList.remove('dragging'); return d; };
   el.addEventListener('pointerup', e => {
-    if (!drag) return;
-    const d = drag; drag = null; over = -1;
-    const s = sqFromEvent(e);
-    if (d.moved && s >= 0 && s !== d.s && canGo(d.s, s)) { selected = -1; decorate(); drawPieces(true); opts.onMove && opts.onMove(d.s, s); return; }
+    if (!drag || e.pointerId !== drag.id) return;
+    const s = sqFromEvent(e), d = letGo();
+    if (d.moved && s >= 0 && s !== d.s && canGo(d.s, s)) {
+      // Drop: the piece snaps to the square under the pointer. No second flight from where it came.
+      const hit = pieces.find(o => o.s === s && o !== d.pc);
+      if (hit) { hit.el.remove(); pieces = pieces.filter(o => o !== hit); }
+      d.pc.s = s; d.pc.el.classList.remove('drag', 'touch'); d.pc.el.style.transition = 'none'; place(d.pc); void d.pc.el.offsetWidth; d.pc.el.style.transition = '';
+      selected = -1; decorate();
+      return report(d.s, s);
+    }
     if (!d.moved && d.again) selected = -1;
-    decorate(); drawPieces();
+    decorate(); drawPieces(!d.moved);
   });
-  el.addEventListener('pointercancel', () => { if (drag) { drag = null; over = -1; decorate(); drawPieces(); } });
+  const cancel = () => { if (drag) { letGo(); decorate(); drawPieces(); } };
+  el.addEventListener('pointercancel', cancel);
+  el.addEventListener('contextmenu', e => { if (interactive) { e.preventDefault(); cancel(); } });
   drawSquares(); drawPieces(true); decorate();
 
   return {
     set(fen, lastUci) {
       const before = chess.b.filter(Boolean).length;
+      sets++; if (drag) letGo();
       chess = new Chess(fen); selected = -1;
       if (lastUci && opts.sound !== false) play(chess.b.filter(Boolean).length < before ? 'capture' : 'move');
       last = lastUci ? [parseSquare(lastUci.slice(0, 2)), parseSquare(lastUci.slice(2, 4))] : null;
@@ -149,7 +177,16 @@ export function createBoard(el, opts = {}) {
     interactive(c) { interactive = c; el.classList.toggle('live', !!c); },
     arrows(a) { arrows = a || []; drawArrows(); },
     mark(list) { marks = list || []; decorate(); },
-    flash(kind) { play(kind); flash.className = 'flash ' + kind; clearTimeout(flash._t); flash._t = setTimeout(() => { flash.className = 'flash'; }, 500); },
+    /** Sound plus a mark: a small check or cross on the square, and a red frame for a wrong move. `run` = correct moves in a row. */
+    flash(kind, square = -1, run = 0) {
+      play(kind, run);
+      flash.className = 'flash ' + kind; clearTimeout(flash._t); flash._t = setTimeout(() => { flash.className = 'flash'; }, 500);
+      badge.hidden = true; if (square < 0) return;
+      const [c, r] = cell(square);
+      badge.className = 'bdg ' + kind; badge.style.left = `${(c + 1) * 12.5}%`; badge.style.top = `${r * 12.5}%`;
+      badge.innerHTML = `<svg viewBox="0 0 24 24"><path d="${kind === 'good' ? 'M6 12.5l4 4L18 8' : 'M7.5 7.5l9 9M16.5 7.5l-9 9'}"/></svg>`;
+      void badge.offsetWidth; badge.hidden = false; clearTimeout(badge._t); badge._t = setTimeout(() => { badge.hidden = true; }, 1000);
+    },
     get fen() { return chess.fen(); },
   };
 }

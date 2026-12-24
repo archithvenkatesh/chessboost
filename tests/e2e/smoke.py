@@ -8,7 +8,7 @@ import os, sys
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('BASE', 'http://localhost:5173/')
-PRESS = "a => { const b = [...document.querySelectorAll(`[data-act=${a}]`)].find(x => x.offsetParent && !x.disabled); b?.click(); return !!b }"
+PRESS = "a => { const b = [...document.querySelectorAll(`[data-act=${a}]`)].find(x => x.getClientRects().length && !x.disabled); b?.click(); return !!b }"
 SCREENS = [
     ('#home', '.ogrid'), ('#library', '.lib-grid'), ('#lib-sicilian-defense', '.cpanel'), ('#opening-italian', '.cpanel'),
     ('#train', '.page'), ('#games', '.page'), ('#pro', '.page'), ('#preferences', '.prefs'), ('#credits', '.credit-list'),

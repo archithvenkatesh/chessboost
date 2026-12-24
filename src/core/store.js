@@ -15,6 +15,7 @@ const DEFAULTS = () => ({
   account: null,           // { name, email, since } once signed up (prototype: kept in this browser only)
   nudge: 0,                // times the sign-up sheet was shown
   activity: {},            // { "2026-12-19": movesPlayed }
+  xp: {},                  // { "2026-12-19": points earned } see core/xp.js
   recent: [],              // opening ids, most recent first
   starred: [],             // opening ids in "My repertoire"
   lastLine: {},            // { openingId: lineIndex } last line opened per course
@@ -31,6 +32,7 @@ function load() {
     if (!raw) return DEFAULTS();
     const s = JSON.parse(raw);
     const d = DEFAULTS();
+    if (!s.xp) s.xp = { ...(s.activity || {}) }; // progress from before points existed: one point per move played
     return { ...d, ...s, settings: { ...d.settings, ...(s.settings || {}) }, profile: { ...d.profile, ...(s.profile || {}) } };
   } catch { return DEFAULTS(); }
 }
@@ -49,6 +51,7 @@ export function update(fn, opts = {}) {
 export const subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
 /** Replaces the whole state (sync download). Missing keys get their defaults. */
 export function replace(s) {
+  if (!s.xp) s = { ...s, xp: { ...(s.activity || {}) } };
   const d = DEFAULTS();
   update(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, d, s, { settings: { ...d.settings, ...(s.settings || {}) }, profile: { ...d.profile, ...(s.profile || {}) } }); }, { keepTime: true });
 }
@@ -59,6 +62,10 @@ export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth
 
 export function logActivity(moves = 1) {
   update(s => { const t = today(); s.activity[t] = (s.activity[t] || 0) + moves; });
+}
+
+export function addXp(n) {
+  update(s => { const t = today(); s.xp = { ...(s.xp || {}), [t]: (s.xp?.[t] || 0) + n }; });
 }
 
 /** Consecutive days with activity, ending today or yesterday. */

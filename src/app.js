@@ -105,5 +105,15 @@ export function startMix(built, lineIdx) {
 /** Starts a training session from any view. rounds: [{ built, lines, mode, spar?, startFen? }] */
 export function startSession(plan) {
   ctx.session = { ...plan, createdAt: Date.now() };
+  try { if (plan.course) sessionStorage.setItem(LAST, JSON.stringify({ course: plan.course, back: plan.back })); else sessionStorage.removeItem(LAST); } catch { /* storage unavailable */ }
   go('#session');
+}
+const LAST = 'chessboost:lesson';
+/** The course line that was open before the page was reloaded, as a session plan, or null. */
+export function lastCourse() {
+  try {
+    const { course: c, back } = JSON.parse(sessionStorage.getItem(LAST)), built = ctx.catalog.byId.get(c.id);
+    if (!canAccess(built.opening.lines[c.line])) return null;
+    return ctx.session = { title: built.opening.name, back, mode: c.mode, lines: [c.line], course: c, rounds: planSession({ built, lineIdx: [c.line], mode: c.mode }) };
+  } catch { return null; }
 }
