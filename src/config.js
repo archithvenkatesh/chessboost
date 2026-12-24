@@ -4,8 +4,8 @@
  * Leave url empty to run without accounts: progress then stays in this browser only.
  */
 export const SUPABASE = {
-  url: '',      // e.g. 'https://abcdefghijkl.supabase.co'
-  anonKey: '',  // Project Settings > API > Project API keys > anon public
+  url: 'https://ixkxglundjliafizpqte.supabase.co',
+  anonKey: 'sb_publishable_vwFNC3W1z7XmvTu_Y12iiA_nAOcRzvG', // the publishable key, never a secret key
   google: false, // true once Authentication > Providers > Google is switched on
 };
 

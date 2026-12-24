@@ -19,7 +19,8 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 - [x] **Courses for common missing openings** (v0.9.1): Alapin Sicilian, French Advance, Caro-Kann Advance, Anti-Scandinavian, 150 Attack (White); Dutch Stonewall, Pirc (Black). *Next:* grow each toward 20+ lines, add an Open Sicilian for White, a Modern and an Alekhine course for White.
 - [x] **Stockfish in the browser** (v0.9) for the eval bar, with the built-in engine as fallback.
 - [x] **Lessons that feel like a game** (v1.1): new drag and slide, looking back through moves, Learn then From memory as two clear steps, course path and Practise tab, points, levels, stars and reward cards, and our own colours. *Next:* streak protection and weekly goals once accounts are live.
-- [ ] **Accounts and sync.** Code done in v0.9 (`src/core/cloud.js`, Supabase over fetch, email and optional Google sign-in, merge on sign-in, upload after changes). *Remaining:* create the Supabase project and fill in `src/config.js` (steps in `docs/ACCOUNTS.md`). *Done when:* progress survives a new browser after sign-in.
+- [x] **Accounts and sync** (v1.2): Supabase project connected; sign-up, login, new password, merge on sign-in, upload after changes, separate progress per account on a shared browser.
+- [ ] **Own mail service** (SMTP in Supabase), so confirmation and "forgot password" emails reach everyone. *Done when:* "Confirm email" is on and a stranger can sign up.
 - [ ] **Billing.** Stripe Checkout for Pro ($29/year, $4.99/month are placeholders). A webhook sets `pro` on the account. Remove the local Pro switch. *Done when:* a test-mode purchase unlocks Pro across devices.
 
 ## Next

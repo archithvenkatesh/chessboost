@@ -9,6 +9,7 @@ import * as cloud from '../core/cloud.js';
 import { SUPABASE } from '../config.js';
 import { html, mount, $ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
+import { toast } from '../ui/toast.js';
 import { staticBoard, arrowFor } from '../ui/board.js';
 
 const ART = 'r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4';
@@ -32,7 +33,7 @@ export function authSheet(mode = 'signup', reason = '') {
       <button class="btn primary lg full" type="submit">${up ? 'Create free account' : 'Log in'}</button>
       ${!up && cloud.enabled() ? html`<button type="button" class="linkbtn" data-act="forgot">Forgot your password?</button>` : ''}
       <button type="button" class="linkbtn auth-later" data-act="close">${up ? 'Maybe later' : 'Cancel'}</button>
-      <p class="muted small auth-note">${icon('lock', 12)} ${cloud.enabled() ? html`Your password goes straight to our sign-in service and is never stored by the app. By continuing you agree to the <a href="#terms" data-act="close">terms</a> and <a href="#privacy" data-act="close">privacy policy</a>.` : 'Preview: accounts are not live yet. Your name and email stay in this browser, and the password is not stored or sent anywhere.'}</p>
+      <p class="muted small auth-note">${icon('lock', 12)} <span>${cloud.enabled() ? html`Your password goes straight to our sign-in service and is never stored by the app. By continuing you agree to the <a href="#terms" data-act="close">terms</a> and <a href="#privacy" data-act="close">privacy policy</a>.` : 'Preview: accounts are not live yet. Your name and email stay in this browser, and the password is not stored or sent anywhere.'}</span></p>
     </form>
   </div>`;
 }
@@ -50,7 +51,7 @@ export function openAuth(mode = 'signup', reason = '') {
     if (a?.dataset.act === 'forgot') {
       const email = String($('[name=email]', pw).value || '').trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('#autherr', pw).textContent = 'Enter your email above first.'; return; }
-      cloud.resetPassword(email).then(() => { $('#autherr', pw).textContent = 'Check your email for a link to set a new password.'; }, x => { $('#autherr', pw).textContent = x.message; });
+      cloud.resetPassword(email).then(() => { $('#autherr', pw).textContent = 'Check your email for a link to set a new password.'; }, x => { $('#autherr', pw).textContent = plain(x); });
     }
   };
   $('#authf', pw).addEventListener('submit', async e => {
@@ -63,13 +64,46 @@ export function openAuth(mode = 'signup', reason = '') {
     if (cloud.enabled()) {
       const btn = $('[type=submit]', pw); btn.disabled = true;
       try {
-        if (mode === 'signup' && await cloud.signUp(email, pass, name) === 'confirm-email') { btn.disabled = false; return err(`Almost done: open the link we sent to ${email}, then log in.`); }
-        if (mode !== 'signup') await cloud.signIn(email, pass);
-      } catch (x) { btn.disabled = false; return err(/invalid login/i.test(x.message) ? 'That email and password do not match.' : x.message); }
+        const r = mode === 'signup' ? await cloud.signUp(email, pass, name) : await cloud.signIn(email, pass);
+        if (r === 'confirm-email') return confirmSent(pw, email);
+        if (r === 'exists') { btn.disabled = false; return err('There is already an account with this email. Log in instead.'); }
+      } catch (x) { btn.disabled = false; return err(plain(x)); }
     } else store.update(s => { s.account = { name, email, since: s.account?.since || Date.now() }; });
     pw.hidden = true; pw.onclick = null;
   });
   setTimeout(() => $(mode === 'signup' ? '[name=name]' : '[name=email]', pw)?.focus(), 50);
+}
+
+/** Supabase's messages in our own words. */
+function plain(x) {
+  const m = x.message || '';
+  if (/invalid login/i.test(m)) return 'That email and password do not match.';
+  if (/not confirmed/i.test(m)) return 'Open the link in the email we sent you first, then log in.';
+  if (/already registered/i.test(m)) return 'There is already an account with this email. Log in instead.';
+  if (/rate limit/i.test(m) || x.status === 429) return 'Too many emails were sent just now. Try again later.';
+  if (/not authorized/i.test(m)) return 'We could not send an email to this address yet.';
+  if (x instanceof TypeError) return 'No connection. Check your internet and try again.';
+  return m;
+}
+function confirmSent(pw, email) {
+  mount($('#authf', pw), html`<h2 class="h2">Check your email</h2><p class="muted">Open the link we sent to <b>${email}</b>. It brings you back here, signed in.</p><button type="button" class="btn primary lg full" data-act="close">Done</button>`);
+}
+
+/** Opened by the link in a "forgot password" email. */
+export function openNewPassword() {
+  const pw = $('#paywall');
+  mount(pw, html`<div class="sheet auth" role="dialog" aria-modal="true" aria-labelledby="autht"><form class="auth-f" id="authf" novalidate>
+    <h2 class="h2" id="autht">Choose a new password</h2>
+    <label class="fld"><span>New password</span><input name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+    <p class="auth-err small" id="autherr" aria-live="polite"></p>
+    <button class="btn primary lg full" type="submit">Save password</button></form></div>`);
+  pw.hidden = false; pw.onclick = null;
+  $('#authf', pw).addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = $('[name=password]', pw).value, err = t => { $('#autherr', pw).textContent = t; };
+    if (v.length < 8) return err('The password needs at least 8 characters.');
+    try { await cloud.setPassword(v); pw.hidden = true; toast({ ic: 'check', title: 'Password saved' }); } catch (x) { err(plain(x)); }
+  });
 }
 
 /** After a couple of finished lines, once per few lines, ask a guest to save their progress. */

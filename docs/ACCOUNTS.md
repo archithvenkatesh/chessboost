@@ -1,6 +1,6 @@
 # Accounts and sync
 
-ChessBoost uses [Supabase](https://supabase.com) for sign-in and for saving progress, called with plain `fetch`
+ChessBoost uses [Supabase](https://supabase.com) for sign-in and for saving progress, connected since v1.2 and called with plain `fetch`
 from `src/core/cloud.js` (no SDK, no build step). Without a project configured, the app runs locally and the
 sign-up sheet says that accounts are a preview.
 
@@ -11,10 +11,11 @@ sign-up sheet says that accounts are a preview.
 2. **SQL Editor > New query**, paste the SQL below and run it.
 3. **Authentication > URL Configuration**: set *Site URL* to `https://archithvenkatesh.github.io/chessboost/` and add
    `http://localhost:5173/` under *Redirect URLs* for local work.
-4. **Authentication > Providers > Email**: leave it on. "Confirm email" on is safer; the sheet then asks people to
-   open the link before logging in.
+4. **Authentication > Providers > Email**: leave it on. Supabase's built-in mail only reaches the project's own team
+   and only a few times an hour, so switch "Confirm email" **off** until an own mail service is set under
+   **Authentication > Emails > SMTP Settings**. After that, switch it on again. "Forgot password" needs it too.
 5. Optional: **Authentication > Providers > Google**, then set `google: true` in `src/config.js`.
-6. **Project Settings > API**: copy the *Project URL* and the *anon public* key into `src/config.js`, commit, push.
+6. **Project Settings > API**: copy the *Project URL* and the *publishable* (or *anon public*) key into `src/config.js`, commit, push.
 
 The anon key is public by design. Security comes from row-level security: every row belongs to one user and
 only that user can read or write it.

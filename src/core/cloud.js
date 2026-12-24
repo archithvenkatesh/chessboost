@@ -10,13 +10,15 @@
 import { SUPABASE, SITE_URL } from '../config.js';
 import * as store from './store.js';
 
-const KEY = 'chessboost:auth';
+const KEY = 'chessboost:auth', OWNER = 'chessboost:owner'; // OWNER: whose progress this browser holds
 export const enabled = () => !!(SUPABASE.url && SUPABASE.anonKey);
 let session = read(), pushTimer = null, unsub = null;
 const listeners = new Set();
 export const onChange = fn => { listeners.add(fn); return () => listeners.delete(fn); };
 export const user = () => session?.user || null;
 export const status = { last: 0, error: '' };
+/** Set by a link from an email: 'recovery' (choose a new password) or an error text to show once. */
+export const link = { recovery: false, error: '' };
 
 function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } }
 function save(s) {
@@ -30,20 +32,31 @@ async function api(path, { method = 'GET', body, auth = true, headers = {} } = {
   const h = { apikey: SUPABASE.anonKey, 'content-type': 'application/json', ...headers };
   if (auth && session) { await fresh(); h.authorization = `Bearer ${session.access_token}`; }
   const r = await fetch(SUPABASE.url.replace(/\/$/, '') + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
-  const text = await r.text(), j = text ? JSON.parse(text) : null;
-  if (!r.ok) throw new Error(j?.msg || j?.error_description || j?.message || j?.error || `Request failed (${r.status})`);
+  const text = await r.text(); let j = null;
+  try { j = text ? JSON.parse(text) : null; } catch { /* an error page, not JSON */ }
+  if (!r.ok) throw Object.assign(new Error(j?.msg || j?.error_description || j?.message || j?.error || `Request failed (${r.status})`), { status: r.status });
   return j;
 }
 async function fresh() {
   if (!session || session.expires_at - 60 > Date.now() / 1000) return;
   try { save(fromAuth(await api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: session.refresh_token }, auth: false }))); }
-  catch { save(null); throw new Error('Your session ended. Log in again.'); }
+  catch (e) {
+    // Only a refusal ends the session. Offline or a server hiccup must not log anyone out.
+    if (!(e.status >= 400 && e.status < 500 && e.status !== 429)) throw e;
+    endSession(); throw new Error('Your session ended. Log in again.');
+  }
 }
 
-/** @returns {Promise<'signed-in'|'confirm-email'>} */
+function endSession() {
+  clearTimeout(pushTimer); unsub?.(); unsub = null; save(null);
+  store.update(s => { s.account = null; }, { keepTime: true });
+}
+
+/** @returns {Promise<'signed-in'|'confirm-email'|'exists'>} */
 export async function signUp(email, password, name) {
   const j = await api(`/auth/v1/signup?redirect_to=${encodeURIComponent(SITE_URL)}`, { method: 'POST', body: { email, password, data: { name } }, auth: false });
-  if (!j.access_token) return 'confirm-email';
+  // For an address that already has an account, Supabase answers with a user without identities.
+  if (!j.access_token) return (j.user || j).identities?.length === 0 ? 'exists' : 'confirm-email';
   save(fromAuth(j)); await afterSignIn(); return 'signed-in';
 }
 export async function signIn(email, password) {
@@ -54,9 +67,13 @@ export async function resetPassword(email) {
   await api(`/auth/v1/recover?redirect_to=${encodeURIComponent(SITE_URL)}`, { method: 'POST', body: { email }, auth: false });
 }
 export async function signOut() {
-  try { if (session) await api('/auth/v1/logout', { method: 'POST' }); } catch { /* already gone */ }
-  save(null);
-  store.update(s => { s.account = null; });
+  try { if (session) { await push(); await api('/auth/v1/logout?scope=local', { method: 'POST' }); } } catch { /* offline or already gone */ }
+  endSession();
+}
+/** After a recovery link: the person is signed in and picks a new password. */
+export async function setPassword(password) {
+  await api('/auth/v1/user', { method: 'PUT', body: { password } });
+  link.recovery = false;
 }
 
 /** Google sign-in (only when the Google provider is switched on in Supabase, see config.js). */
@@ -65,8 +82,13 @@ export function google() { location.href = `${SUPABASE.url.replace(/\/$/, '')}/a
 /** Supabase's email links return with #access_token=...; store the session and clean the address. */
 export function captureRedirect() {
   const h = location.hash;
-  if (!enabled() || !/access_token=/.test(h)) return false;
+  if (!enabled() || !/(access_token|error_description)=/.test(h)) return false;
   const p = new URLSearchParams(h.slice(1));
+  if (!p.get('access_token')) {
+    link.error = p.get('error_code') === 'otp_expired' ? 'That link has expired or was already used.' : p.get('error_description');
+    history.replaceState(null, '', location.pathname + '#home'); return true;
+  }
+  link.recovery = p.get('type') === 'recovery';
   save({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_at: Math.floor(Date.now() / 1000) + +(p.get('expires_in') || 3600), user: null });
   history.replaceState(null, '', location.pathname + '#home');
   return true;
@@ -74,7 +96,12 @@ export function captureRedirect() {
 
 async function afterSignIn() {
   if (!session.user?.id) { const u = await api('/auth/v1/user'); session.user = { id: u.id, email: u.email, name: u.user_metadata?.name || '' }; save(session); }
-  store.update(s => { s.account = { name: session.user.name || s.account?.name || session.user.email.split('@')[0], email: session.user.email, since: s.account?.since || Date.now(), cloud: true }; });
+  // Progress of another account on this browser must not end up in this one. A guest's progress comes along.
+  let owner = null;
+  try { owner = localStorage.getItem(OWNER); } catch { /* private mode */ }
+  if (owner && owner !== session.user.id) store.reset();
+  try { localStorage.setItem(OWNER, session.user.id); } catch { /* private mode */ }
+  store.update(s => { s.account = { name: session.user.name || s.account?.name || session.user.email.split('@')[0], email: session.user.email, since: s.account?.since || Date.now(), cloud: true }; }, { keepTime: true });
   await pull();
   watch();
 }
@@ -124,7 +151,8 @@ export function merge(local, remote) {
 
 /** On start: refresh the session and sync. */
 export async function start() {
-  if (!enabled() || !session) return;
+  if (!enabled()) return;
+  if (!session) { if (store.get().account) store.update(s => { s.account = null; }, { keepTime: true }); return; } // a preview account from before sign-in was live
   try { if (!session.user?.id) await afterSignIn(); else { await fresh(); await pull(); watch(); } }
   catch (e) { status.error = e.message; }
 }

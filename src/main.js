@@ -17,7 +17,7 @@ import { trainView } from './views/train.js';
 import { gamesView } from './views/games.js';
 import { proView, paywallSheet, bindPeriod } from './views/pro.js';
 import { preferencesView } from './views/preferences.js';
-import { openAuth } from './views/auth.js';
+import { openAuth, openNewPassword } from './views/auth.js';
 import { ACHIEVEMENTS, unlocked } from './core/achievements.js';
 import { toast } from './ui/toast.js';
 import { fetchNewGames } from './core/chesscom.js';
@@ -149,7 +149,10 @@ async function boot() {
   store.subscribe(chrome);
   store.subscribe(checkBadges); checkBadges();
   setTimeout(checkNewGames, 2500);
-  cloud.start();
+  cloud.start().then(() => {
+    if (cloud.link.recovery) openNewPassword();
+    if (cloud.link.error) toast({ ic: 'x', title: 'The link did not work', text: cloud.link.error });
+  });
   addEventListener('hashchange', route);
   route();
   document.body.classList.add('ready');

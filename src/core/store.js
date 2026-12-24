@@ -55,7 +55,7 @@ export function replace(s) {
   const d = DEFAULTS();
   update(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, d, s, { settings: { ...d.settings, ...(s.settings || {}) }, profile: { ...d.profile, ...(s.profile || {}) } }); }, { keepTime: true });
 }
-export function reset() { update(s => Object.assign(s, DEFAULTS())); }
+export function reset() { update(s => Object.assign(s, DEFAULTS(), { account: s.account || null })); }
 
 /** Local calendar date, never UTC. */
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
