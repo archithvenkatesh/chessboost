@@ -48,6 +48,7 @@ jobs:
           if [ -d _engine ]; then rm -rf _engine/.git && mkdir -p _site/assets/engine && cp -r _engine/. _site/assets/engine/; fi
           # Version the service worker cache with the commit, so a deploy replaces old files.
           sed -i "s/__BUILD__/${GITHUB_SHA::8}/" _site/sw.js
+          node scripts/build-pages.mjs _site
           du -sh _site _site/* | sort -h | tail -8
       - name: Move Pro lessons to the database (only when payments are on)
         env:

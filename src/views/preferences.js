@@ -80,7 +80,7 @@ export function preferencesView(root) {
         </section>
         <section class="card prefs">
           <h2 class="h3">About</h2>
-          <div class="about-links"><a href="#credits">${icon('heart', 15)} Credits and licences</a><a href="#privacy">${icon('shield', 15)} Privacy</a><a href="#terms">${icon('file', 15)} Terms</a><a href="https://github.com/archithvenkatesh/chessboost" target="_blank" rel="noopener">${icon('link', 15)} Source code</a></div>
+          <div class="about-links"><a href="openings/">${icon('book', 15)} Read the openings</a><a href="#credits">${icon('heart', 15)} Credits and licences</a><a href="#privacy">${icon('shield', 15)} Privacy</a><a href="#terms">${icon('file', 15)} Terms</a><a href="https://github.com/archithvenkatesh/chessboost" target="_blank" rel="noopener">${icon('link', 15)} Source code</a></div>
           <p class="muted small">Engine: <span id="engname">checking…</span>. Opening names and statistics: Lichess (CC0).</p>
           ${window.cbInstall ? html`<button class="btn sm primary" data-act="install">${icon('download', 14)} Install ChessBoost as an app</button>` : ''}
         </section>

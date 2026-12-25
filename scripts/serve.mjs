@@ -4,6 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pageAt } from './build-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PORT) || 5173;
@@ -13,6 +14,11 @@ http.createServer((req, res) => {
   const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   let file = path.normalize(path.join(root, url === '/' ? 'index.html' : url));
   if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
+  if (/^\/openings(\/|$)/.test(url)) { // the reading pages are not files here: render them (scripts/build-pages.mjs)
+    if (!url.endsWith('/')) { res.writeHead(302, { location: url + '/' }).end(); return; }
+    const p = pageAt(url.slice(1));
+    res.writeHead(p ? 200 : 404, { 'content-type': TYPES['.html'], 'cache-control': 'no-store' }).end(p ? p.html : 'Not found'); return;
+  }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found'); return; }
     res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(data);

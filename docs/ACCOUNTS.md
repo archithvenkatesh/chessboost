@@ -73,7 +73,8 @@ Secret keys belong only in Supabase and GitHub settings, never in this repositor
 
 ## Moving to an own domain
 
-Change the address in `SITE_URL` (`src/config.js`), the tags in `index.html`, `sitemap.xml` and `robots.txt`. In Supabase update **Authentication > URL Configuration** and the `SITE_URL` secret. In
+Change the address in `SITE_URL` (`src/config.js`), the tags in `index.html`, and `robots.txt` (the opening pages and the sitemap follow `SITE_URL`). Add the new address in Google Search
+Console and submit its sitemap. In Supabase update **Authentication > URL Configuration** and the `SITE_URL` secret. In
 Google Cloud add the domain to the consent screen's authorised domains. Keep the old address redirecting for a while:
 progress of people without an account is stored per address and does not move by itself.
 

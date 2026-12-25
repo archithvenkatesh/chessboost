@@ -21,6 +21,13 @@ views/*.js  <── app.js (ctx, helpers) <───┘
 - **views/** render pages and handle events. Each view is `fooView(root, ...routeArgs)` and may return a cleanup function.
 - **app.js** is the shared context: the loaded catalog, the session hand-off between views, and helpers such as `lineStatus()` and `dueLines()`.
 
+## Reading pages for search engines
+
+The app lives behind one address (`#routes`), which search engines see as one page. `scripts/build-pages.mjs` therefore writes
+`/openings/` and a plain HTML page per course from the same JSON, plus `sitemap.xml`. The deploy runs it; `npm start` renders
+the pages on the fly; nothing generated is committed. Free lines are written out in full, Pro lines appear by name only.
+Styles are in `src/styles/article.css`. Changing a course `name` changes its address, so avoid it.
+
 ## Data model
 
 `buildOpening(json)` returns:
