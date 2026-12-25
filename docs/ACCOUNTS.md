@@ -14,7 +14,10 @@ sign-up sheet says that accounts are a preview.
 4. **Authentication > Providers > Email**: leave it on. Supabase's built-in mail only reaches the project's own team
    and only a few times an hour, so switch "Confirm email" **off** until an own mail service is set under
    **Authentication > Emails > SMTP Settings**. After that, switch it on again. "Forgot password" needs it too.
-5. Optional: **Authentication > Providers > Google**, then set `google: true` in `src/config.js`.
+5. Optional, Google: in Google Cloud create an OAuth client (*Web application*) with the redirect URI
+   `https://ixkxglundjliafizpqte.supabase.co/auth/v1/callback`, then paste its client ID and secret under
+   **Authentication > Providers > Google** and switch it on. The app asks Supabase which providers are on, so the
+   button appears by itself. The client secret belongs only in Supabase, never in this repo.
 6. **Project Settings > API**: copy the *Project URL* and the *publishable* (or *anon public*) key into `src/config.js`, commit, push.
 
 The anon key is public by design. Security comes from row-level security: every row belongs to one user and

@@ -76,7 +76,13 @@ export async function setPassword(password) {
   link.recovery = false;
 }
 
-/** Google sign-in (only when the Google provider is switched on in Supabase, see config.js). */
+let google_ = null;
+/** Whether Google sign-in is switched on in the Supabase project. Asked once per visit; false when offline. */
+export function googleOn() {
+  if (!enabled()) return Promise.resolve(false);
+  return google_ ||= api('/auth/v1/settings', { auth: false }).then(j => !!j?.external?.google, () => { google_ = null; return false; });
+}
+/** Leaves for Google and comes back through captureRedirect(). */
 export function google() { location.href = `${SUPABASE.url.replace(/\/$/, '')}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(SITE_URL)}`; }
 
 /** Supabase's email links return with #access_token=...; store the session and clean the address. */
@@ -85,7 +91,7 @@ export function captureRedirect() {
   if (!enabled() || !/(access_token|error_description)=/.test(h)) return false;
   const p = new URLSearchParams(h.slice(1));
   if (!p.get('access_token')) {
-    link.error = p.get('error_code') === 'otp_expired' ? 'That link has expired or was already used.' : p.get('error_description');
+    link.error = p.get('error_code') === 'otp_expired' ? 'That link has expired or was already used.' : p.get('error') === 'access_denied' ? 'Signing in was cancelled.' : p.get('error_description');
     history.replaceState(null, '', location.pathname + '#home'); return true;
   }
   link.recovery = p.get('type') === 'recovery';
@@ -95,7 +101,7 @@ export function captureRedirect() {
 }
 
 async function afterSignIn() {
-  if (!session.user?.id) { const u = await api('/auth/v1/user'); session.user = { id: u.id, email: u.email, name: u.user_metadata?.name || '' }; save(session); }
+  if (!session.user?.id) { const u = await api('/auth/v1/user'); session.user = { id: u.id, email: u.email, name: u.user_metadata?.name || u.user_metadata?.full_name || '' }; save(session); }
   // Progress of another account on this browser must not end up in this one. A guest's progress comes along.
   let owner = null;
   try { owner = localStorage.getItem(OWNER); } catch { /* private mode */ }

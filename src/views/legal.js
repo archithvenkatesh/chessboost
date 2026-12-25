@@ -36,7 +36,7 @@ const privacy = () => html`<h1 class="h1">Privacy</h1><p class="muted small">Las
   <h2 class="h3">What stays in your browser</h2>
   <p>Your progress (lines learned, review schedule, streak, settings, starred openings and the courses you build) is saved in this browser's local storage. ${cloud.enabled() ? '' : 'Nothing is sent to us.'}</p>
   ${cloud.enabled() ? html`<h2 class="h3">If you create an account</h2>
-  <p>We store your email address, your name and a copy of your progress so it appears on every device you use. Sign-in is handled by Supabase; your password is sent to it over an encrypted connection and is never stored by the app itself. You can delete your account and data at any time by writing to us.</p>` : ''}
+  <p>We store your email address, your name and a copy of your progress so it appears on every device you use. Sign-in is handled by Supabase; your password is sent to it over an encrypted connection and is never stored by the app itself. If you continue with Google, we receive your name and email address from Google and nothing else. You can delete your account and data at any time by writing to us.</p>` : ''}
   <h2 class="h3">Chess.com games</h2>
   <p>When you enter a Chess.com username, your browser downloads that player's public games straight from Chess.com and analyses them on your device. The username is saved in this browser so My games can load them again.</p>
   <h2 class="h3">Explorer and engine</h2>

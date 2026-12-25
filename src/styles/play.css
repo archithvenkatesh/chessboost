@@ -135,3 +135,4 @@
 :root[data-theme=light] .evalbar { background: #57534e; box-shadow: 0 0 0 1px var(--line-2); }
 :root[data-theme=light] .path .lrow2:not(.done):not(.next):not(.locked) .ln, :root[data-theme=light] .twostep button:not(.on) i { background: var(--hover); }
 :root[data-theme=light] :is(.twostep hr, .sp-bar), :root[data-theme=light] .path .lrow2:not(.done) + .lrow2::before { background: var(--line-2); }
+.gbox { display: grid; gap: inherit; }
