@@ -17,7 +17,7 @@ All colours, radii and fonts are CSS custom properties in `src/styles/tokens.css
 | `--pro` | The Pro crown and upsells, nowhere else |
 | `--sq-l`, `--sq-d` | Board squares, set by `[data-board]` themes: green (jade, default), walnut, steel, slate |
 
-Radius: 16–20px for cards, 11px for controls. Controls are tactile: a 3px darker bottom border that collapses on press (`translateY(2px)`). Shadows only on overlays, the hero board and boards in play.
+Radius: 16–20px for cards, 11px for controls. Controls are tactile: a 3px darker bottom border that collapses on press (`translateY(2px)`); on the sidebar tiles it is 5px. Shadows only on overlays, the hero board and boards in play.
 
 ## Logo
 
@@ -44,7 +44,7 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 
 ## Pictures before words
 
-- Each area has one colour pictogram (`glyph()` in `src/ui/glyphs.js`), used in the sidebar, the tab bar, Home and My games. These are the only multi-colour icons.
+- Each area has one clay pictogram (`glyph()` in `src/ui/glyphs.js`), used in the sidebar, the tab bar, Home and My games; Pro and the streak have one too. These are the only multi-colour icons. They are our own small 3D models with chess in them (a pawn on a book, a board under a magnifying glass), drawn into `assets/glyphs/` by `scripts/build-glyphs.mjs`. For a new one, add a model there so it shares the light and the clay; do not trace or paste in icons from other sites.
 - Level is `levelBars()`, a line's status is `statusIcon()`. Both carry the word in the tooltip and for screen readers. Do not add text pills for them.
 - Before adding a sentence, ask whether the button, picture or board already says it. No helper text under section titles.
 - Say a thing once per screen: no repeated counters, searches or connect buttons.
@@ -97,7 +97,7 @@ Our own: cool dark slate surfaces (`--bg #202829`, `--panel #182021`) and a jade
 - Repertoire builder (`src/views/onboard.js`): level (pawn, knight, queen tiles), then White, against 1.e4 and against 1.d4, best for the level first. It opens on Home after the first finished line; the sign-up sheet comes later, also on Home.
 - Achievements (`src/core/achievements.js`) are worked out from progress and shown on Train; new ones and new Chess.com games show as toasts (`src/ui/toast.js`).
 - My games: a mistake only counts once the player has played two moves of a course; before that the game is "an opening your courses do not cover yet". Mistakes are judged against the course the game was following.
-- The sidebar is a flat, darker rail: four areas, then the week, Go Pro, the account row with the dark/light switch, and Sign up. The week shows the streak and a box per day, Monday to Sunday. On desktop the streak lives there only, and the goal in the top bar only; phones have no sidebar, so there the streak stays in the top bar. The button by the logo folds the sidebar to a 76px rail (`settings.rail`), which gives the board more room. On short windows the day boxes are left out.
+- The sidebar is a column of raised tiles (`.tile` in `pro-ui.css`), each with a clay pictogram: Learn, a line, then Train, My games and Explorer; at the bottom Go Pro, the week, Sign up and the account row with the dark/light button. The tile you are on is sunk, with a green outline and a thick green edge. Go Pro carries a "Free now" tag while `BILLING.on` is false, because that is true; no invented discounts, visitor counts or seasonal items. The week shows the streak and a box per day, Monday to Sunday. On desktop the streak lives there only, and the goal in the top bar only; phones have no sidebar, so there the streak stays in the top bar. The arrows beside the logo fold the sidebar to square tiles, 72px wide (`settings.rail`), which gives the board more room; the label of a tile then shows beside it on hover and keyboard focus. On short windows the day boxes are left out and the tiles get lower.
 - Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`, where N covers everything above the board plus 16px below it (108px in a lesson).
 - "Connect with Chess.com" uses a plain pawn mark, not Chess.com's logo. Their logo is their trademark: only use it with their brand assets and permission, and put the file in `assets/`.
 
