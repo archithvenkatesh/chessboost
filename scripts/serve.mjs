@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pageAt } from './build-pages.mjs';
-import { allOpenings, withPreloads } from './build-site.mjs';
+import { allOpenings, popularity, withPreloads } from './build-site.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PORT) || 5173;
@@ -21,6 +21,7 @@ http.createServer((req, res) => {
     res.writeHead(p ? 200 : 404, { 'content-type': TYPES['.html'], 'cache-control': 'no-store' }).end(p ? p.html : 'Not found'); return;
   }
   if (url === '/content/all.json') { res.writeHead(200, { 'content-type': TYPES['.json'], 'cache-control': 'no-store' }).end(allOpenings(root)); return; } // made by the deploy (scripts/build-site.mjs)
+  if (url === '/data/explorer/named.json' && !fs.existsSync(file)) { const games = popularity(root); if (games) { res.writeHead(200, { 'content-type': TYPES['.json'], 'cache-control': 'no-store' }).end(JSON.stringify(games)); return; } }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found'); return; }
     res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(url === '/' || url === '/index.html' ? withPreloads(String(data), root) : data);
