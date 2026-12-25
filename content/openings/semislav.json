@@ -1384,9 +1384,17 @@
             "Be7",
             "Nbd7"
           ]
+        },
+        {
+          "san": "b3",
+          "note": "Tries to break up the pawns."
+        },
+        {
+          "san": "cxb3",
+          "note": "Takes before White wins the pawn back."
         }
       ],
-      "plan": "You are a pawn up. Finish with ...Be7, ...O-O and ...Nbd7, and break with ...c5. White has pressure in the centre, so do not hurry on the queenside."
+      "plan": "Black holds the extra pawn. Develop with ...Nbd7 and break with c6–c5."
     }
   ]
 }

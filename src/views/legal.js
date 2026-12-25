@@ -3,6 +3,7 @@
  * The privacy and terms text is a starting point written for how the app works today; have it reviewed
  * before charging money (docs/ROADMAP.md).
  */
+import { BILLING, CONTACT } from '../config.js';
 import { html, mount } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import * as cloud from '../core/cloud.js';
@@ -36,21 +37,22 @@ const privacy = () => html`<h1 class="h1">Privacy</h1><p class="muted small">Las
   <h2 class="h3">What stays in your browser</h2>
   <p>Your progress (lines learned, review schedule, streak, settings, starred openings and the courses you build) is saved in this browser's local storage. ${cloud.enabled() ? '' : 'Nothing is sent to us.'}</p>
   ${cloud.enabled() ? html`<h2 class="h3">If you create an account</h2>
-  <p>We store your email address, your name and a copy of your progress so it appears on every device you use. Sign-in is handled by Supabase; your password is sent to it over an encrypted connection and is never stored by the app itself. If you continue with Google, we receive your name and email address from Google and nothing else. You can delete your account and data at any time by writing to us.</p>` : ''}
+  <p>We store your email address, your name and a copy of your progress so it appears on every device you use. Sign-in is handled by Supabase; your password is sent to it over an encrypted connection and is never stored by the app itself. If you continue with Google, we receive your name and email address from Google and nothing else. You can delete your account and everything saved with it at any time in Preferences.</p>` : ''}
   <h2 class="h3">Chess.com games</h2>
   <p>When you enter a Chess.com username, your browser downloads that player's public games straight from Chess.com and analyses them on your device. The username is saved in this browser so My games can load them again.</p>
   <h2 class="h3">Explorer and engine</h2>
   <p>Explorer statistics and the Stockfish engine are files served with the app; looking up a position does not send it to anyone.</p>
+  ${BILLING.on ? html`<h2 class="h3">Payments</h2><p>Stripe handles payments and receives your email address and card details. We store which plan you have and when it renews.</p>` : ''}
   <h2 class="h3">Cookies and tracking</h2>
-  <p>ChessBoost uses no advertising, no tracking cookies and no analytics that identify you. Fonts load from Google Fonts. Errors are kept on your device until you choose to send them from Preferences.</p>
-  <h2 class="h3">Contact</h2><p>Questions or deletion requests: open an issue at github.com/archithvenkatesh/chessboost.</p>`;
+  <p>ChessBoost uses no advertising and no tracking cookies. We count daily totals, such as visits and finished lines. These totals hold no names, accounts or addresses, and browsers that ask not to be tracked are left out. Fonts load from Google Fonts. Errors are kept on your device until you choose to send them from Preferences.</p>
+  <h2 class="h3">Contact</h2><p>Questions: ${CONTACT ? html`<a href="mailto:${CONTACT}">${CONTACT}</a>` : html`open an issue at <a href="https://github.com/archithvenkatesh/chessboost/issues" target="_blank" rel="noopener">github.com/archithvenkatesh/chessboost</a>. Issues are public, so leave out personal details`}.</p>`;
 
 const terms = () => html`<h1 class="h1">Terms of use</h1><p class="muted small">Last updated ${UPDATED}</p>
   <p>ChessBoost is a chess training app. By using it you agree to these terms.</p>
   <h2 class="h3">Using the app</h2>
   <p>You may use the free courses for personal training. Do not copy course content in bulk, resell it or use the app to cheat in games that are in progress.</p>
   <h2 class="h3">Pro</h2>
-  <p>Pro unlocks every line and sideline. Prices, billing periods and cancellation are shown before you pay. Payments are not live yet; the "Start free trial" button in this version unlocks Pro in this browser only.</p>
+  <p>Pro unlocks every line and sideline. Prices, billing periods and cancellation are shown before you pay. ${BILLING.on ? 'Payments are handled by Stripe; we never see your card number. The plan renews until you cancel it on the Pro page.' : 'Pro is free at the moment. If that changes, nobody is charged without choosing a plan first.'}</p>
   <h2 class="h3">Accuracy</h2>
   <p>Courses are written and checked carefully, and database courses come from real game statistics and Stockfish, but chess analysis can contain mistakes. The app is provided as it is, without warranty.</p>
   <h2 class="h3">Open source parts</h2>

@@ -10,9 +10,9 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 - [x] **What's next at the end of every line** (v0.5): every line has a plan, shown as points with arrows for the moves it names.
 - [x] **Mixed training** (v0.5): Train next to Learn on every course, a picker to choose lines, and a random-order drill.
 - [ ] **Grow the most popular courses to 40 lines each**, then the rest to 25+. Status in v0.5: Italian, Ruy, Najdorf, London, Queen's Gambit about 32 to 35; Caro-Kann 28, French 21. See `docs/LINES.md` for the full list. Write drafts in a scratch file, add them with `npm run add-lines`, engine-check them with `--lines`, and read the CI Stockfish report before merging.
-- [ ] **Grow the smaller courses** (Vienna, Morra, King's Gambit, Four Knights, Alekhine, Kan, Stafford) to 15+ lines each.
+- [x] **Grow the smaller courses** (v1.3): every course has 12 or more lines, and short lines were extended.
 - [ ] **Engine-check all content.** Add `scripts/engine-check.mjs`, which runs Stockfish (WASM or a local binary) on every student move and every mistake, and flags student moves more than 0.6 pawns worse than the best move and "mistakes" that are not at least 0.8 pawns worse than the repertoire move. *Done when:* the report runs locally, findings are fixed or documented, and CI can run it on changed files.
-- [ ] **Write the missing notes.** About 250 student moves still use the factual fallback (`npm run stats`). Start with free lines, then the most popular courses. *Done when:* every free line has a written note on every student move, and `stats` shows under 100 fallbacks overall.
+- [x] **Write the missing notes** (v1.3): every move of every line has a written note, the opponent's moves included.
 - [ ] **More common mistakes.** Target three verified mistakes per line in main lines (currently 38 across the catalog). Follow the rules in `docs/CONTENT_GUIDE.md`.
 - [ ] **More traps**, each provable by `verify.js`: Siberian trap (Morra, once the correct reply is confirmed), Rubinstein trap (QGD), Fishing Pole (Ruy, Black side), Elephant trap for the QGD course.
 - [x] **Every opening** (v0.9): all named openings from Lichess (`data/openings.json`), the Explorer (`#library`) with move statistics from the Lichess database and Stockfish scores, full opening names in My games, and a picker in My games to choose which courses games are checked against. Database courses are coded but switched off in favour of hand-written courses. See `docs/EXPLORER.md`.
@@ -21,7 +21,7 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 - [x] **Lessons that feel like a game** (v1.1): new drag and slide, looking back through moves, Learn then From memory as two clear steps, course path and Practise tab, points, levels, stars and reward cards, and our own colours. *Next:* streak protection and weekly goals once accounts are live.
 - [x] **Accounts and sync** (v1.2): Supabase project connected; sign-up, login, new password, merge on sign-in, upload after changes, separate progress per account on a shared browser.
 - [ ] **Own mail service** (SMTP in Supabase), so confirmation and "forgot password" emails reach everyone. *Done when:* "Confirm email" is on and a stranger can sign up.
-- [ ] **Billing.** Stripe Checkout for Pro ($29/year, $4.99/month are placeholders). A webhook sets `pro` on the account. Remove the local Pro switch. *Done when:* a test-mode purchase unlocks Pro across devices.
+- [ ] **Switch billing on.** Checkout, webhook, customer portal and protected Pro lessons are written and off (`BILLING` in `src/config.js`), tested only against a simulated Stripe. Steps in `docs/ACCOUNTS.md`. *Done when:* a test-mode purchase unlocks Pro across devices.
 
 ## Next
 
@@ -41,7 +41,7 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 - [x] PWA (v0.9): `manifest.webmanifest`, icons and `sw.js` (network first, cached copy offline). *Next:* an install button in Preferences.
 - [ ] Course editor for coaches (visual tree editor that writes the same JSON).
 - [ ] Localisation (content stays in English first; UI strings move to a dictionary).
-- [ ] Privacy-respecting analytics: session completions, line completion rates, paywall views. Errors are already logged on the device (`core/errors.js`, sent by the user from Preferences); forward them to a hosted tracker when one is chosen.
+- [x] Privacy-respecting visitor numbers (v1.3): daily totals only, see `docs/ACCOUNTS.md`. *Next:* forward the errors in `core/errors.js` to a hosted tracker when one is chosen.
 - [ ] Have the privacy and terms pages (`src/views/legal.js`) reviewed before billing goes live.
 
 ## Decisions

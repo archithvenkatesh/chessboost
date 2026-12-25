@@ -1,5 +1,10 @@
-/** Pricing page and the paywall sheet. Prices are placeholders until billing is connected (see docs/ROADMAP.md). */
+/** Pricing page and the paywall sheet. While BILLING.on is false, Pro is free for everyone (docs/ACCOUNTS.md). */
 import * as store from '../core/store.js';
+import * as cloud from '../core/cloud.js';
+import { BILLING } from '../config.js';
+import { track } from '../core/track.js';
+import { openAuth } from './auth.js';
+import { toast } from '../ui/toast.js';
 import { ctx, introFen } from '../app.js';
 import { html, mount, on } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -43,7 +48,20 @@ function compare() {
     <tbody>${ROWS.map(([l, f, p]) => html`<tr><td>${l}</td><td>${cell(f)}</td><td class="pro-col">${cell(p)}</td></tr>`)}</tbody></table>`;
 }
 
+const BUTTON = BILLING.on ? 'Start 7-day free trial' : 'Unlock Pro for free';
+const SMALL = BILLING.on ? 'Free for 7 days, then the price above. Cancel any time before then and you pay nothing.' : 'Everything in Pro is free while ChessBoost is new. No card needed.';
+
+/** The one place where Pro starts. Without billing it opens Pro here; with billing it leaves for Stripe. */
+export async function getPro(btn, done) {
+  track('pro_click');
+  if (!BILLING.on) { store.update(s => { s.pro = true; }); return done(); }
+  if (!cloud.user()) return openAuth('signup', 'Create an account first, so Pro works on every device you use.');
+  btn.disabled = true;
+  try { await cloud.billing('checkout', period); } catch (e) { btn.disabled = false; toast({ ic: 'x', title: 'That did not work', text: e.message }); }
+}
+
 function priceBlock() {
+  if (!BILLING.on) return html`<div class="price-block"><div class="price"><b>$0</b><span>for now</span></div></div>`;
   const p = PRICE[period];
   return html`<div class="price-block">
     <div class="seg" role="group" aria-label="Billing period"><button data-period="year" aria-pressed="${period === 'year'}">Yearly <em class="save">Save 52%</em></button><button data-period="month" aria-pressed="${period === 'month'}">Monthly</button></div>
@@ -73,10 +91,10 @@ export function paywallSheet(ctxInfo) {
     <ul class="benefits">${benefits(n).map(([ic, t, d]) => html`<li><span class="b-ic">${icon(ic, 18)}</span><div><b>${t}</b><p>${d}</p></div></li>`)}</ul>
     <div class="pw-foot">
       ${priceBlock()}
-      <div class="pw-cta"><button class="btn primary lg full" data-act="trial">Start 7-day free trial</button><button class="btn full" data-act="close">Maybe later</button></div>
+      <div class="pw-cta"><button class="btn primary lg full" data-act="trial">${BUTTON}</button><button class="btn full" data-act="close">Maybe later</button></div>
     </div>
     <details class="pw-more"><summary>Compare Free and Pro ${icon('down', 16)}</summary>${compare()}</details>
-    <p class="muted small center-t">Prototype: no payment is taken. The trial turns Pro on in this browser.</p>
+    <p class="muted small center-t">${SMALL}</p>
   </div>`;
 }
 
@@ -86,7 +104,7 @@ export function bindPeriod(root) {
 }
 
 export function proView(root) {
-  const n = numbers(), pro = store.get().pro;
+  const n = numbers(), pro = store.get().pro, plan = cloud.plan, thanks = location.hash === '#pro-thanks';
   const freeList = ['The main lines of every opening', 'Every move explained', 'Common mistakes refuted on the board', 'Spaced-repetition review', 'Opening report from your recent Chess.com games', 'Play on against the computer'];
   const proList = ['Every line, sideline and trap', 'Spar your whole repertoire', 'Opening report from far more of your games', 'Every game mistake, playable again', 'New lines as they are added'];
   mount(root, html`<div class="page pro-page">
@@ -99,16 +117,16 @@ export function proView(root) {
         <a class="btn full lg" href="#home">Start learning</a>
       </article>
       <article class="plan2 pro">
-        <h2>Pro <em>Most popular</em></h2>
+        <h2>Pro</h2>
         ${priceBlock()}
         <p class="muted small">Everything in Free, plus:</p>
         <ul>${proList.map(t => html`<li>${icon('check', 16)} ${t}</li>`)}</ul>
-        ${pro ? html`<span class="pill good">${icon('check', 14)} Pro is active in this browser</span><button class="btn full" data-act="off">Switch back to Free</button>` : html`<button class="btn primary lg full" data-act="on">Start 7-day free trial</button>`}
+        ${pro ? html`<span class="pill good">${icon('check', 14)} Pro is active</span>${BILLING.on ? html`${plan?.renews_at ? html`<p class="muted small">${plan.cancels ? 'Ends' : 'Renews'} on ${new Date(plan.renews_at).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' })}</p>` : ''}<button class="btn full" data-act="portal">Manage or cancel</button>` : html`<button class="btn full" data-act="off">Switch back to Free</button>`}` : html`<button class="btn primary lg full" data-act="on">${BUTTON}</button>`}
       </article>
     </section>
     <ul class="benefits two-col">${benefits(n).map(([ic, t, d]) => html`<li><span class="b-ic">${icon(ic, 18)}</span><div><b>${t}</b><p>${d}</p></div></li>`)}</ul>
     <section class="section"><h2 class="h2" style="margin-bottom:14px">Free and Pro, side by side</h2>${compare()}</section>
-    <p class="muted small">Prototype: no payment is taken. The trial turns Pro on in this browser.</p>
+    <p class="muted small">${SMALL}</p>
     <section class="faq"><h2 class="h3">Questions</h2>
       <details><summary>What stays free?</summary><p>The main lines of every opening, every explanation and mistake note inside them, review, play-on against the computer, and the opening report from your recent games.</p></details>
       <details><summary>How are the lines checked?</summary><p>Every move is checked for legality, every course gives one answer per position, every trap is proven by a search, and the engine check flags moves that lose material. Lines follow mainstream opening theory.</p></details>
@@ -116,5 +134,16 @@ export function proView(root) {
     </section>
   </div>`);
   bindPeriod(root);
-  on(root, 'click', '[data-act="on"],[data-act="off"]', (e, el) => { store.update(s => { s.pro = el.dataset.act === 'on'; }); proView(root); });
+  on(root, 'click', '[data-act="on"]', (e, el) => getPro(el, () => proView(root)));
+  on(root, 'click', '[data-act="off"]', () => { store.update(s => { s.pro = false; }); proView(root); });
+  on(root, 'click', '[data-act="portal"]', async (e, el) => { el.disabled = true; try { await cloud.billing('portal'); } catch (x) { el.disabled = false; toast({ ic: 'x', title: 'That did not work', text: x.message }); } });
+  // Back from Stripe: the plan arrives a few seconds later, so ask again until it is there.
+  if (thanks && !pro) {
+    let n = 0; const t = setInterval(async () => {
+      if (location.hash !== '#pro-thanks' || ++n > 15) return clearInterval(t);
+      try { await cloud.checkPlan(); } catch { return; }
+      if (store.get().pro) { clearInterval(t); history.replaceState(null, '', '#pro'); toast({ ic: 'crown', title: 'Welcome to Pro', text: 'Every line is open.' }); proView(root); }
+    }, 2000);
+    return () => clearInterval(t);
+  }
 }

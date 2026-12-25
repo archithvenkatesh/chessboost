@@ -631,9 +631,25 @@
         {
           "san": "Nc2",
           "note": "Protects d4 and keeps the chain."
+        },
+        {
+          "san": "Nb4",
+          "note": "Tries to trade the knight that protects d4."
+        },
+        {
+          "san": "Nxb4",
+          "note": "Trades, since Black's bishop will then be misplaced."
+        },
+        {
+          "san": "Bxb4+",
+          "note": "Takes back with check."
+        },
+        {
+          "san": "Bd2",
+          "note": "Blocks and offers a trade of Black's good bishop."
         }
       ],
-      "plan": "Play Na3 and Nc2 to hold d4, then castle. If the knight sits on f5, Bd3 can trade it."
+      "plan": "White has more space. After the trade, play Bd2 and Bd3, and use the kingside."
     },
     {
       "id": "b6",
@@ -848,6 +864,144 @@
         }
       ],
       "plan": "Castle and play Re1 and Na3 or Bf4. If Black takes on e5 and plays ...c4, the bishop on c2 eyes the kingside."
+    },
+    {
+      "id": "french-advance-cxd4-early",
+      "name": "4...cxd4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The early trade gives you the c3 square.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "cxd4",
+          "note": "Trades early, which frees c3 for White's knight."
+        },
+        {
+          "san": "cxd4",
+          "note": "Takes back and keeps the chain."
+        },
+        {
+          "san": "Nc6",
+          "note": "Attacks d4."
+        },
+        {
+          "san": "Nf3",
+          "note": "Protects d4."
+        },
+        {
+          "san": "Nge7",
+          "note": "Heads for f5 to attack d4."
+        },
+        {
+          "san": "Nc3",
+          "note": "The knight takes its best square, the gift of the early trade."
+        },
+        {
+          "san": "Nf5",
+          "note": "Attacks d4."
+        },
+        {
+          "san": "Bb5",
+          "note": "Pins the c6 knight, so d4 is under less pressure."
+        },
+        {
+          "san": "Qb6",
+          "note": "Attacks b5 and d4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles with a lead in space."
+        }
+      ],
+      "plan": "White has more space and a free c3 square. Castle short and use the kingside with Bd3 or g2–g4."
+    },
+    {
+      "id": "french-advance-bd7-qb6",
+      "name": "5...Bd7 6.Be2 Qb6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Castle and keep the centre together.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Bd7"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "Qb6",
+          "note": "Attacks d4 and b2."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles and indirectly protects b2."
+        },
+        {
+          "san": "cxd4",
+          "note": "Opens the c-file."
+        },
+        {
+          "san": "cxd4",
+          "note": "Takes back."
+        },
+        {
+          "san": "Nge7",
+          "note": "Heads for f5."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and accepts pressure on d4."
+        }
+      ],
+      "plan": "White has more space. Protect d4 with Be3 when needed and expand with a2–a3 and b2–b4."
     },
     {
       "id": "b6-ne7",

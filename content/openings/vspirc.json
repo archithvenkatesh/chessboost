@@ -422,9 +422,17 @@
         {
           "san": "a4",
           "note": "Stops ...b5."
+        },
+        {
+          "san": "b6",
+          "note": "Prepares Bb7."
+        },
+        {
+          "san": "h3",
+          "note": "Stops Ng4 and prepares Be3."
         }
       ],
-      "plan": "Castle, play Re1, a4 and Bf1 or h3. White has more space and Black's position is solid but passive."
+      "plan": "White has more space. Use e4–e5 or Bf4 to press on d6."
     },
     {
       "id": "pirc-e5",
@@ -483,9 +491,17 @@
         {
           "san": "O-O-O+",
           "note": "Castles with check and takes the open d-file."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Blocks the check."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and attacks e5."
         }
       ],
-      "plan": "Castle long and play f3 and g4. The open d-file helps White's rooks, and Black's king is still in the centre."
+      "plan": "White has a lead in development. Aim at f7 with Bc4 and Nf3."
     },
     {
       "id": "pirc-ng4",
@@ -837,6 +853,187 @@
         }
       ],
       "plan": "The h7 knight is shut out. Play f3–f4 or Nge2 and castle long. The centre is yours."
+    },
+    {
+      "id": "czech-pirc-qa5",
+      "name": "Czech Pirc: 3...c6 4.Be3 Qa5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Protect e4 with the bishop and take the centre with f4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Qa5",
+          "note": "Pins the c3 knight to attack e4."
+        },
+        {
+          "san": "Bd3",
+          "note": "Protects e4 and develops."
+        },
+        {
+          "san": "e5",
+          "note": "Takes a share of the centre."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and attacks e5."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Protects e5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles. White is ahead in development."
+        },
+        {
+          "san": "Be7",
+          "note": "Prepares to castle."
+        },
+        {
+          "san": "a4",
+          "note": "Gains space and stops b5, which would push the c3 knight away."
+        }
+      ],
+      "plan": "White has more space. Open the game with dxe5 at a good moment, or put the queen on d2 with Qd2 and connect the rooks."
+    },
+    {
+      "id": "philidor-by-pirc",
+      "name": "3...e5 4.Nf3 exd4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Castle long against the Philidor setup.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "exd4",
+          "note": "Opens the centre and gives White more space."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Takes back with a central knight."
+        },
+        {
+          "san": "Be7",
+          "note": "Prepares to castle."
+        },
+        {
+          "san": "Bf4",
+          "note": "Develops and prepares to castle long."
+        },
+        {
+          "san": "O-O",
+          "note": "The king is safe."
+        },
+        {
+          "san": "Qd2",
+          "note": "Clears the way for the king."
+        },
+        {
+          "san": "Nc6",
+          "note": "Attacks d4."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Protects d4 with the rook and faces the d6 pawn."
+        }
+      ],
+      "plan": "White has more space and a safe king. Push f2–f3 and g2–g4 to attack on the kingside."
+    },
+    {
+      "id": "modern-nc6",
+      "name": "Modern: 3...d6 4.Be3 Nc6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Gain space with d5 when the knight has committed.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Bg7"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Be3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Attacks d4 straight away."
+        },
+        {
+          "san": "Qd2",
+          "note": "Supports the centre and prepares Bh6."
+        },
+        {
+          "san": "e5",
+          "note": "Hits d4 again."
+        },
+        {
+          "san": "d5",
+          "note": "Closes the centre with gain of time."
+        },
+        {
+          "san": "Nce7",
+          "note": "Heads back, blocking the other knight."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Castles long, where the king is safe behind a closed centre."
+        }
+      ],
+      "plan": "White has more space. Castle long, then attack with Bh6 and h2–h4."
     }
   ]
 }

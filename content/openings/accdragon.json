@@ -844,9 +844,17 @@
         {
           "san": "e5",
           "note": "Takes the d4 square away and fixes the centre in Black's favour."
+        },
+        {
+          "san": "Qd2",
+          "note": "Prepares Bh6 to trade the dark-squared bishops."
+        },
+        {
+          "san": "Qe7",
+          "note": "Protects c5 and e5 and keeps the king flexible."
         }
       ],
-      "plan": "Hold the dark squares with ...e5 and ...Qe7, then castle. The knight goes from d7 to f8 and e6, where it eyes d4 and f4. Keep the bishop pair and open the game slowly."
+      "plan": "Black has a solid position with two bishops. Trade on h6 or castle, then bring the d7 knight to e6 through f8."
     },
     {
       "id": "alapin",

@@ -28,42 +28,48 @@
       "idea": "Opposite-wing attacks.",
       "moves": [
         {
-          "san": "d4"
+          "san": "d4",
+          "note": "White takes the centre with the queen's pawn."
         },
         {
           "san": "Nf6",
           "note": "Develops and controls e4 without committing the central pawns."
         },
         {
-          "san": "c4"
+          "san": "c4",
+          "note": "Gains space and controls d5."
         },
         {
           "san": "g6",
           "note": "The King's Indian. Black lets White build a big centre and plans to attack it later."
         },
         {
-          "san": "Nc3"
+          "san": "Nc3",
+          "note": "Supports e4, which gives White a broad pawn centre."
         },
         {
           "san": "Bg7",
           "note": "Completes the fianchetto. The bishop aims down the long diagonal at White's centre."
         },
         {
-          "san": "e4"
+          "san": "e4",
+          "note": "White takes the whole centre. Black will attack it later."
         },
         {
           "san": "d6",
           "note": "Controls e5 and prepares ...e5. This is the King's Indian setup."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and controls e5 and d4."
         },
         {
           "san": "O-O",
           "note": "King safety first. Black waits to strike with ...e5."
         },
         {
-          "san": "Be2"
+          "san": "Be2",
+          "note": "A quiet square that lets White castle quickly."
         },
         {
           "san": "e5",
@@ -80,7 +86,8 @@
           ]
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "The king is safe, so White can answer e5 with d5."
         },
         {
           "san": "Nc6",
@@ -107,42 +114,48 @@
           ]
         },
         {
-          "san": "Ne1"
+          "san": "Ne1",
+          "note": "Heads for d3 to support c5, and clears the way for f3."
         },
         {
           "san": "Nd7",
           "note": "Prepares ...f5. The knight will return to f6 later."
         },
         {
-          "san": "Nd3"
+          "san": "Nd3",
+          "note": "Supports c5 and keeps an eye on f4."
         },
         {
           "san": "f5",
           "note": "The key King's Indian break. Black attacks e4 and prepares a kingside pawn storm."
         },
         {
-          "san": "Bd2"
+          "san": "Bd2",
+          "note": "Develops and prepares Rc1 for the c-file."
         },
         {
           "san": "Nf6",
           "note": "The knight returns to f6 to pressure e4 and support ...f4 and ...g5."
         },
         {
-          "san": "f3"
+          "san": "f3",
+          "note": "Protects e4 so that Black cannot open the kingside at once."
         },
         {
           "san": "f4",
           "note": "Black locks the kingside and prepares ...g5–g4 to open lines against White's king."
         },
         {
-          "san": "c5"
+          "san": "c5",
+          "note": "White's main break. It opens the queenside while Black attacks the king."
         },
         {
           "san": "g5",
           "note": "Continues the pawn storm: ...g4 comes next to open lines against White's king."
         },
         {
-          "san": "Rc1"
+          "san": "Rc1",
+          "note": "Puts the rook on the file that will open after cxd6."
         },
         {
           "san": "Ng6",
@@ -239,21 +252,24 @@
           "note": "Slow down White's queenside play."
         },
         {
-          "san": "a3"
+          "san": "a3",
+          "note": "Prepares b4, which Black's pawn on a5 held back."
         },
         {
           "san": "Nd7",
           "note": "The knight makes room for ...f5."
         },
         {
-          "san": "Rb1"
+          "san": "Rb1",
+          "note": "Supports b4 so that White can take back with the pawn."
         },
         {
           "san": "f5",
           "note": "Start the kingside attack."
         },
         {
-          "san": "b4"
+          "san": "b4",
+          "note": "Gains space and prepares c5."
         },
         {
           "san": "Kh8",
@@ -350,14 +366,16 @@
           "note": "The knight makes room for ...f5."
         },
         {
-          "san": "Re1"
+          "san": "Re1",
+          "note": "Leaves f1 for the bishop and answers Nf4 calmly."
         },
         {
           "san": "f5",
           "note": "Strike on the kingside."
         },
         {
-          "san": "Ng5"
+          "san": "Ng5",
+          "note": "Aims at e6, which f5 has weakened."
         },
         {
           "san": "Nf6",
@@ -406,28 +424,32 @@
           "note": "Castle before committing to a plan."
         },
         {
-          "san": "Be3"
+          "san": "Be3",
+          "note": "Supports d4 and prepares Qd2 and castling long."
         },
         {
           "san": "e5",
           "note": "The thematic central strike."
         },
         {
-          "san": "d5"
+          "san": "d5",
+          "note": "Closes the centre so that a wing attack is safer."
         },
         {
           "san": "Nh5",
           "note": "Prepares ...f5."
         },
         {
-          "san": "Qd2"
+          "san": "Qd2",
+          "note": "Prepares to castle long and trade bishops with Bh6."
         },
         {
           "san": "f5",
           "note": "Black opens the f-file against White's centre."
         },
         {
-          "san": "O-O-O"
+          "san": "O-O-O",
+          "note": "The king goes to the queenside. White can now push g4 and h4."
         },
         {
           "san": "Nd7",
@@ -496,21 +518,24 @@
           "note": "King safety before hitting White's big centre."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops behind the four pawns and prepares e5."
         },
         {
           "san": "c5",
           "note": "Hit the centre at once."
         },
         {
-          "san": "d5"
+          "san": "d5",
+          "note": "Gains even more space, but the pawns need support."
         },
         {
           "san": "e6",
           "note": "Undermines the d5-pawn and opens the e-file."
         },
         {
-          "san": "Be2"
+          "san": "Be2",
+          "note": "Gets ready to castle before the centre opens."
         },
         {
           "san": "exd5",
@@ -525,7 +550,8 @@
           "note": "Trades off a defender of e4."
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "Castles. White will look for e5."
         },
         {
           "san": "Nbd7",
@@ -554,49 +580,56 @@
           "san": "g6"
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and keeps e4 for later."
         },
         {
           "san": "Bg7",
           "note": "Completes the fianchetto."
         },
         {
-          "san": "g3"
+          "san": "g3",
+          "note": "The Fianchetto Variation. The bishop on g2 makes Black's kingside attack harder."
         },
         {
           "san": "O-O",
           "note": "King safety first."
         },
         {
-          "san": "Bg2"
+          "san": "Bg2",
+          "note": "The bishop guards the king and presses on d5."
         },
         {
           "san": "d6",
           "note": "Controls e5 and prepares the King's Indian setup."
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "The king is very safe here, so the fight moves to the centre."
         },
         {
           "san": "Nbd7",
           "note": "Supports ...e5."
         },
         {
-          "san": "Nc3"
+          "san": "Nc3",
+          "note": "Develops and prepares e4."
         },
         {
           "san": "e5",
           "note": "The classical central strike."
         },
         {
-          "san": "e4"
+          "san": "e4",
+          "note": "Takes the full centre before Black can push e4."
         },
         {
           "san": "c6",
           "note": "Prepares ...Qb6 or ...Qa5 and controls d5."
         },
         {
-          "san": "h3"
+          "san": "h3",
+          "note": "Stops Ng4 and prepares Be3."
         },
         {
           "san": "Qb6",
@@ -635,56 +668,79 @@
           "san": "Nf6"
         },
         {
-          "san": "Bf4"
+          "san": "Bf4",
+          "note": "The London. White develops the bishop before playing e3."
         },
         {
           "san": "g6",
           "note": "The King's Indian setup works well against the London, because the f4-bishop does not bother the g7-bishop."
         },
         {
-          "san": "e3"
+          "san": "e3",
+          "note": "Builds a solid pawn triangle and opens the f1 bishop."
         },
         {
           "san": "Bg7",
           "note": "Completes the fianchetto."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and controls e5."
         },
         {
           "san": "O-O",
           "note": "Castle first, then decide on the centre."
         },
         {
-          "san": "Be2"
+          "san": "Be2",
+          "note": "Modest development. White wants to castle."
         },
         {
           "san": "d6",
           "note": "Prepares ...e5, which would gain time on the f4-bishop."
         },
         {
-          "san": "h3"
+          "san": "h3",
+          "note": "Gives the bishop a retreat on h2."
         },
         {
           "san": "c5",
           "note": "Hits the d4-pawn from the side."
         },
         {
-          "san": "c3"
+          "san": "c3",
+          "note": "Supports d4 and blunts the bishop on g7."
         },
         {
           "san": "Nc6",
           "note": "Develops and adds pressure on d4."
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "Finishes development with a solid position."
         },
         {
           "san": "Re8",
           "note": "Supports ...e5, which will hit the bishop and open the centre."
+        },
+        {
+          "san": "dxc5",
+          "note": "Trades in the centre."
+        },
+        {
+          "san": "dxc5",
+          "note": "Takes back and opens the d-file."
+        },
+        {
+          "san": "Bh2",
+          "note": "Moves the bishop out of e5's way."
+        },
+        {
+          "san": "Ne4",
+          "note": "Takes the central square and opens the g7 bishop."
         }
       ],
-      "plan": "Black prepares ...e5. Play ...e5 next. If White takes, recapture and use the d-file, or push on to e4 to gain space."
+      "plan": "Black is comfortable. Take the strong square with ...Ne4 and push e7–e5."
     },
     {
       "id": "petrosian-7-d5",
@@ -738,14 +794,16 @@
           "note": "Stops b4 and gives the knight c5."
         },
         {
-          "san": "Bg5"
+          "san": "Bg5",
+          "note": "The Petrosian idea: pin the f6 knight to slow down f5."
         },
         {
           "san": "h6",
           "note": "Asks the bishop: after Bh4, Black can break the pin with ...g5 when needed."
         },
         {
-          "san": "Bh4"
+          "san": "Bh4",
+          "note": "Keeps the pin and invites g5, which weakens Black's king."
         },
         {
           "san": "Na6",
@@ -806,14 +864,16 @@
           "note": "Recapture. The position is symmetrical and Black is fine."
         },
         {
-          "san": "Qxd8"
+          "san": "Qxd8",
+          "note": "Trades queens. White wants a quiet endgame."
         },
         {
           "san": "Rxd8",
           "note": "Recapture with the rook, which now controls the d-file."
         },
         {
-          "san": "Bg5"
+          "san": "Bg5",
+          "note": "Pins the knight on f6 and looks at e7 and d8."
         },
         {
           "san": "Re8",
@@ -855,7 +915,8 @@
           "san": "d6"
         },
         {
-          "san": "Be2"
+          "san": "Be2",
+          "note": "Prepares to castle and stops Ng4 ideas from hurting."
         },
         {
           "san": "O-O",
@@ -870,28 +931,32 @@
           "note": "Hit d4 instead."
         },
         {
-          "san": "d5"
+          "san": "d5",
+          "note": "Gains space and shuts out the bishop on g7 for now."
         },
         {
           "san": "e6",
           "note": "Open the e-file."
         },
         {
-          "san": "Qd2"
+          "san": "Qd2",
+          "note": "Protects the bishop and stops h6."
         },
         {
           "san": "exd5",
           "note": "Trade to open lines."
         },
         {
-          "san": "exd5"
+          "san": "exd5",
+          "note": "Keeps the position closed and simple."
         },
         {
           "san": "Re8",
           "note": "Take the e-file."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops before the e-file becomes a problem."
         },
         {
           "san": "Bg4",
@@ -952,21 +1017,24 @@
           "note": "Hit the bishop."
         },
         {
-          "san": "Bg5"
+          "san": "Bg5",
+          "note": "Avoids a trade and makes Black weaken with f6."
         },
         {
           "san": "f6",
           "note": "Kick it again."
         },
         {
-          "san": "Bh4"
+          "san": "Bh4",
+          "note": "Keeps the bishop, though it may be out of play here."
         },
         {
           "san": "Nc6",
           "note": "Develop and press d4."
         },
         {
-          "san": "d5"
+          "san": "d5",
+          "note": "Closes the centre with gain of time on the knight."
         },
         {
           "san": "Ne7",
@@ -1015,28 +1083,39 @@
           "note": "Castle."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops now that h3 has stopped Bg4 and Ng4."
         },
         {
           "san": "e5",
           "note": "Take space."
         },
         {
-          "san": "d5"
+          "san": "d5",
+          "note": "Closes the centre, and White can think about g4 next."
         },
         {
           "san": "a5",
           "note": "Secure c5 for the knight."
         },
         {
-          "san": "Bg5"
+          "san": "Bg5",
+          "note": "Pins the f6 knight and slows down f5."
         },
         {
           "san": "Na6",
           "note": "The knight heads for c5."
+        },
+        {
+          "san": "Bd3",
+          "note": "Protects e4 and slows down f5."
+        },
+        {
+          "san": "Qe8",
+          "note": "Steps out of the pin and prepares Nh5 or Nd7."
         }
       ],
-      "plan": "The knight goes to c5 via a6. Play ...Nh7 or ...Nd7 and ...f5, the usual King's Indian break."
+      "plan": "Black prepares f7–f5. Play ...Nd7 or ...Nh5 first, and use c5 for a knight with ...Nc5."
     },
     {
       "id": "samisch-7-nge2",
@@ -1090,21 +1169,24 @@
           "note": "Prepare ...b5 and control d5."
         },
         {
-          "san": "Qd2"
+          "san": "Qd2",
+          "note": "Lines up with the bishop and prepares to castle long."
         },
         {
           "san": "Nbd7",
           "note": "Develop."
         },
         {
-          "san": "d5"
+          "san": "d5",
+          "note": "Closes the centre to gain space."
         },
         {
           "san": "cxd5",
           "note": "Open the c-file."
         },
         {
-          "san": "cxd5"
+          "san": "cxd5",
+          "note": "Opens the c-file and keeps a strong pawn on d5."
         },
         {
           "san": "a6",
@@ -1171,14 +1253,16 @@
           "note": "Recapture: the f-file opens against f4."
         },
         {
-          "san": "Bd3"
+          "san": "Bd3",
+          "note": "Protects e4 and prepares to castle."
         },
         {
           "san": "Nc6",
           "note": "Develop and head for d4."
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "Castles. The backward d6 pawn is White's target."
         },
         {
           "san": "Nd4",
@@ -1239,14 +1323,16 @@
           "note": "Take the centre."
         },
         {
-          "san": "Rd1"
+          "san": "Rd1",
+          "note": "Puts the rook opposite the d6 pawn."
         },
         {
           "san": "Re8",
           "note": "Support e5 and prepare ...exd4."
         },
         {
-          "san": "Nc3"
+          "san": "Nc3",
+          "note": "Develops and controls d5 and e4."
         },
         {
           "san": "c6",

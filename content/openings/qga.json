@@ -867,9 +867,17 @@
           "alts": [
             "Nxe4"
           ]
+        },
+        {
+          "san": "Bg5",
+          "note": "Pins or trades the f6 knight."
+        },
+        {
+          "san": "O-O-O+",
+          "note": "Castles with check and connects the pieces."
         }
       ],
-      "plan": "White's king is stuck in the centre with open lines around it. Bring the rook to d8 by castling long and the bishop to c5. The e4 pawn is weak too."
+      "plan": "Black has quick development for a weak e-pawn. Use ...Bc5 and the d-file."
     },
     {
       "id": "central-3-e4-qxd4",
@@ -1150,9 +1158,25 @@
         {
           "san": "Nc6",
           "note": "Adds pressure on d4 before White can support it. The c8 bishop stays flexible and can go to g4 next."
+        },
+        {
+          "san": "Bg5",
+          "note": "Pins the f6 knight."
+        },
+        {
+          "san": "h6",
+          "note": "Asks the bishop to decide."
+        },
+        {
+          "san": "Bh4",
+          "note": "Keeps the pin."
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the f3 knight and attacks d4."
         }
       ],
-      "plan": "White's d4 pawn is isolated. Pin its defender with ...Bg4 and trade pieces. If White chases the bishop with g2–g4, the kingside gets weak."
+      "plan": "Black presses on the isolated d4 pawn. Keep the pin and use ...Nb4 to reach d5."
     },
     {
       "id": "gambit-4-nc3",
@@ -1566,9 +1590,25 @@
           "alts": [
             "Nb4"
           ]
+        },
+        {
+          "san": "dxe5",
+          "note": "Takes a pawn."
+        },
+        {
+          "san": "Qxd3",
+          "note": "Trades queens to break up White's pawns."
+        },
+        {
+          "san": "exd3",
+          "note": "Takes back."
+        },
+        {
+          "san": "Nb4",
+          "note": "Attacks d3 and c2 at once, which matters more than the e5 pawn."
         }
       ],
-      "plan": "Your pieces come out quickly while the queen moves again. Trade queens if White takes on e5. The b6 knight controls c4 and d5."
+      "plan": "Black wins back the pawn. Develop with ...Bg4 or ...Nb4 and castle long."
     }
   ]
 }

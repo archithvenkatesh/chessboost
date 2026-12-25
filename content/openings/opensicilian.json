@@ -941,9 +941,25 @@
         {
           "san": "c4",
           "note": "Grips d5 and stops ...b5."
+        },
+        {
+          "san": "g6",
+          "note": "Prepares Bg7."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and adds control of d5."
+        },
+        {
+          "san": "Bg7",
+          "note": "Attacks the d4 knight."
+        },
+        {
+          "san": "Be3",
+          "note": "Protects the knight."
         }
       ],
-      "plan": "Play Nc3, Be3 and Rc1. The pawn on c4 makes Black's ...b5 and ...d5 hard to achieve."
+      "plan": "White has the Maroczy bind. Continue with f2–f3 and Rac1, and stop b5 and d5."
     },
     {
       "id": "najdorf-ng4",
@@ -1316,9 +1332,25 @@
         {
           "san": "Be3",
           "note": "Challenges the bishop on a7."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
+        },
+        {
+          "san": "Nc3",
+          "note": "Protects e4 and develops."
+        },
+        {
+          "san": "d6",
+          "note": "Stops e5."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Castles and puts the rook opposite the d6 pawn."
         }
       ],
-      "plan": "Play Qe2, Be3 or c4 and Nc3. The bishop on a7 bites on d4, so keep that square covered."
+      "plan": "White has more space. Castle long or push f2–f4 for a kingside attack."
     },
     {
       "id": "pin",

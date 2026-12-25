@@ -27,28 +27,32 @@
       "idea": "The classical Slav setup.",
       "moves": [
         {
-          "san": "d4"
+          "san": "d4",
+          "note": "White takes the centre with the queen's pawn."
         },
         {
           "san": "d5",
           "note": "Take the centre and keep ...c6 ready for the Slav."
         },
         {
-          "san": "c4"
+          "san": "c4",
+          "note": "Attacks d5 to gain more of the centre."
         },
         {
           "san": "c6",
           "note": "Supports d5 and keeps the c8-bishop's diagonal open."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and controls e5."
         },
         {
           "san": "Nf6",
           "note": "Develops and keeps ...dxc4 for the right moment."
         },
         {
-          "san": "Nc3"
+          "san": "Nc3",
+          "note": "Puts more pressure on d5 and prepares e4."
         },
         {
           "san": "dxc4",
@@ -88,14 +92,16 @@
           "note": "Pins the knight and controls e4."
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "The king is safe. White will aim for e4."
         },
         {
           "san": "O-O",
           "note": "King safety. Black's development is complete and the position is balanced."
         },
         {
-          "san": "Qe2"
+          "san": "Qe2",
+          "note": "Supports e4, White's main plan in the centre."
         },
         {
           "san": "Nbd7",
@@ -175,21 +181,24 @@
           "san": "c6"
         },
         {
-          "san": "cxd5"
+          "san": "cxd5",
+          "note": "The Exchange Slav. The structure is even on both sides."
         },
         {
           "san": "cxd5",
           "note": "A symmetrical structure."
         },
         {
-          "san": "Nc3"
+          "san": "Nc3",
+          "note": "Develops and attacks d5."
         },
         {
           "san": "Nf6",
           "note": "Develops and protects d5."
         },
         {
-          "san": "Bf4"
+          "san": "Bf4",
+          "note": "Develops outside the pawns and controls e5."
         },
         {
           "san": "Nc6",
@@ -206,14 +215,16 @@
           ]
         },
         {
-          "san": "e3"
+          "san": "e3",
+          "note": "Supports d4 and opens the f1 bishop."
         },
         {
           "san": "Bf5",
           "note": "Develops the bishop outside the pawn chain, the point of the Slav."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and controls e5."
         },
         {
           "san": "e6",
@@ -280,7 +291,8 @@
           "san": "Nf6"
         },
         {
-          "san": "e3"
+          "san": "e3",
+          "note": "Protects c4 but shuts in the c1 bishop."
         },
         {
           "san": "Bf5",
@@ -302,7 +314,8 @@
           "note": "Keeps the bishop. If Nxg6, hxg6 opens the h-file for Black's rook."
         },
         {
-          "san": "Nxg6"
+          "san": "Nxg6",
+          "note": "Takes the bishop. White gets the pair, Black gets the open h-file."
         },
         {
           "san": "hxg6",
@@ -377,14 +390,16 @@
           "note": "Challenge the knight."
         },
         {
-          "san": "Nxc4"
+          "san": "Nxc4",
+          "note": "Wins the pawn back and covers e5."
         },
         {
           "san": "Qc7",
           "note": "The queen supports ...e5."
         },
         {
-          "san": "g3"
+          "san": "g3",
+          "note": "Prepares Bf4 to fight against e5."
         },
         {
           "san": "e5",
@@ -466,21 +481,24 @@
           "note": "The bishop goes back and stays on the long diagonal."
         },
         {
-          "san": "e3"
+          "san": "e3",
+          "note": "Opens the f1 bishop to take back on c4."
         },
         {
           "san": "e5",
           "note": "Strike the centre."
         },
         {
-          "san": "Bxc4"
+          "san": "Bxc4",
+          "note": "Wins the pawn back and looks at f7."
         },
         {
           "san": "exd4",
           "note": "Open the position."
         },
         {
-          "san": "exd4"
+          "san": "exd4",
+          "note": "Takes back. White has an isolated pawn and active pieces."
         },
         {
           "san": "Be7",
@@ -549,21 +567,24 @@
           "note": "Hold the c4-pawn."
         },
         {
-          "san": "a4"
+          "san": "a4",
+          "note": "Attacks b5 before Black can support it."
         },
         {
           "san": "b4",
           "note": "Kick the knight."
         },
         {
-          "san": "Na2"
+          "san": "Na2",
+          "note": "The knight steps back from the b4 pawn and attacks it."
         },
         {
           "san": "e6",
           "note": "Solid."
         },
         {
-          "san": "Bxc4"
+          "san": "Bxc4",
+          "note": "Wins the pawn back with a developed bishop."
         },
         {
           "san": "Be7",
@@ -628,14 +649,16 @@
           "note": "Hold the c4-pawn."
         },
         {
-          "san": "e5"
+          "san": "e5",
+          "note": "Pushes the knight and gains space for the pawn White gave up."
         },
         {
           "san": "Nd5",
           "note": "The knight takes the outpost."
         },
         {
-          "san": "a4"
+          "san": "a4",
+          "note": "Attacks the b5 pawn, which holds Black's extra pawn."
         },
         {
           "san": "e6",
@@ -684,28 +707,47 @@
           "note": "Take: the light bishops leave, which suits Black."
         },
         {
-          "san": "Qxd3"
+          "san": "Qxd3",
+          "note": "Takes back with the queen on a good central square."
         },
         {
           "san": "e6",
           "note": "Solid."
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "Castles and prepares e4."
         },
         {
           "san": "Nbd7",
           "note": "Develop."
         },
         {
-          "san": "Nc3"
+          "san": "Nc3",
+          "note": "Develops and supports e4."
         },
         {
           "san": "Bd6",
           "note": "Develop."
+        },
+        {
+          "san": "e4",
+          "note": "Takes the centre."
+        },
+        {
+          "san": "dxe4",
+          "note": "Trades."
+        },
+        {
+          "san": "Nxe4",
+          "note": "Takes back."
+        },
+        {
+          "san": "Nxe4",
+          "note": "Trades a pair of knights to ease the game."
         }
       ],
-      "plan": "Black is solid and equal. Play ...Bd6 and ...O-O, then ...e5 or ...dxc4 to free the game."
+      "plan": "Black is level. Use ...Qc7 and prepare c6–c5 or e6–e5."
     },
     {
       "id": "slav-5-cxd5",
@@ -747,21 +789,39 @@
           "note": "Recapture."
         },
         {
-          "san": "Nc3"
+          "san": "Nc3",
+          "note": "Develops and attacks d5."
         },
         {
           "san": "e6",
           "note": "Solid."
         },
         {
-          "san": "Ne5"
+          "san": "Ne5",
+          "note": "Takes a strong square and prepares to push the f5 bishop with g4."
         },
         {
           "san": "Nfd7",
           "note": "Challenge the knight."
+        },
+        {
+          "san": "g4",
+          "note": "Gains space and attacks the bishop."
+        },
+        {
+          "san": "Bg6",
+          "note": "Steps back."
+        },
+        {
+          "san": "Nxg6",
+          "note": "Takes the bishop."
+        },
+        {
+          "san": "hxg6",
+          "note": "Opens the h-file for the rook."
         }
       ],
-      "plan": "Black is equal. Play ...Nc6, ...Bd6 and ...O-O, and use the c-file."
+      "plan": "Black has a solid position with an open h-file. Develop with ...Nc6 and castle long or stay in the centre."
     },
     {
       "id": "slav-4-qc2",
@@ -797,28 +857,47 @@
           "note": "Take."
         },
         {
-          "san": "Qxc4"
+          "san": "Qxc4",
+          "note": "Takes the pawn back, though the queen can be chased."
         },
         {
           "san": "Bf5",
           "note": "Develop with tempo-like pressure on c2."
         },
         {
-          "san": "Nc3"
+          "san": "Nc3",
+          "note": "Develops and prepares e4."
         },
         {
           "san": "e6",
           "note": "Solid."
         },
         {
-          "san": "g3"
+          "san": "g3",
+          "note": "Prepares Bg2, because e4 is well guarded."
         },
         {
           "san": "Nbd7",
           "note": "Develop."
+        },
+        {
+          "san": "Bg2",
+          "note": "Develops."
+        },
+        {
+          "san": "Be7",
+          "note": "Prepares to castle."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles. Black has no weak points."
         }
       ],
-      "plan": "Black develops with tempo. Play ...Be7 and ...O-O, then ...Bg4 or ...a5."
+      "plan": "Black is solid with a good bishop. Use ...Ne4 and c6–c5."
     },
     {
       "id": "slav-3-nc3",
@@ -848,7 +927,8 @@
           "note": "Develop."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and reaches the main line."
         },
         {
           "san": "dxc4"
@@ -873,9 +953,21 @@
         },
         {
           "san": "Bb4"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Qe2"
+        },
+        {
+          "san": "Nbd7"
         }
       ],
-      "plan": "This is the main Slav. Castle and play ...Nbd7. White wants e3–e4, so keep the f5 bishop trained on e4."
+      "plan": "Black has the main line. Meet e4 with ...Bg6 and castle."
     },
     {
       "id": "slav-3-e3",
@@ -905,7 +997,8 @@
           "note": "Develop."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and keeps the centre solid."
         },
         {
           "san": "Bf5"
@@ -936,9 +1029,219 @@
         {
           "san": "Nbd7",
           "note": "Supports ...c5 and ...e5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Bd6"
+        },
+        {
+          "san": "e4",
+          "note": "Takes the centre."
+        },
+        {
+          "san": "dxe4",
+          "note": "Trades to reduce White's space."
         }
       ],
-      "plan": "A solid equal position. Develop with ...Be7 and ...O-O and break with ...c5 or ...e5."
+      "plan": "Black is solid. Castle and prepare e6–e5 or c6–c5."
+    },
+    {
+      "id": "slav-3-nc3-bg5",
+      "name": "3.Nc3 Nf6 4.Bg5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Take on c4 and strike with e5.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pins the knight and adds pressure to d5."
+        },
+        {
+          "san": "dxc4",
+          "note": "Takes, because White cannot win the pawn back at once."
+        },
+        {
+          "san": "a4",
+          "note": "Stops b5."
+        },
+        {
+          "san": "e5",
+          "note": "Opens the centre while White is behind on the kingside."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and protects d4."
+        },
+        {
+          "san": "exd4",
+          "note": "Opens the centre."
+        },
+        {
+          "san": "Qxd4",
+          "note": "Takes back."
+        },
+        {
+          "san": "Qxd4",
+          "note": "Trades queens, which suits Black."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Takes back."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Protects the knight and heads for c5."
+        }
+      ],
+      "plan": "Black is active in an open game. Trade queens if offered, and develop with ...Bb4 and ...Nbd7."
+    },
+    {
+      "id": "slav-4-g3",
+      "name": "3.Nf3 Nf6 4.g3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Develop the bishop and castle. The Catalan bishop faces a wall.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "g3",
+          "note": "Prepares a Catalan bishop."
+        },
+        {
+          "san": "Bf5",
+          "note": "Develops before e6 closes the diagonal."
+        },
+        {
+          "san": "Bg2",
+          "note": "Looks at d5."
+        },
+        {
+          "san": "e6",
+          "note": "Supports d5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Be7",
+          "note": "Prepares to castle."
+        },
+        {
+          "san": "Nc3",
+          "note": "Attacks d5 and supports e4."
+        },
+        {
+          "san": "h6",
+          "note": "Makes a retreat for the bishop."
+        },
+        {
+          "san": "b3",
+          "note": "Protects c4."
+        },
+        {
+          "san": "O-O",
+          "note": "Black has a solid position with no bad pieces."
+        }
+      ],
+      "plan": "Black is solid. Finish development with ...Nbd7, and drop the bishop back to h7 when e4 comes."
+    },
+    {
+      "id": "slav-exchange-nf3",
+      "name": "Exchange Slav: 4.Nf3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Copy White's development and break the symmetry later.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "cxd5"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops the king's knight first."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and protects d5."
+        },
+        {
+          "san": "Nc3",
+          "note": "Attacks d5."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and looks at d4."
+        },
+        {
+          "san": "Bf4",
+          "note": "Develops outside the pawns."
+        },
+        {
+          "san": "Bf5",
+          "note": "Copies the good bishop."
+        },
+        {
+          "san": "e3",
+          "note": "Supports d4."
+        },
+        {
+          "san": "e6"
+        }
+      ],
+      "plan": "The position is level. Develop with ...Bg4 or ...Bf5, then e7–e6, and use the c-file."
     }
   ]
 }

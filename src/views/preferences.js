@@ -7,6 +7,7 @@ import * as cloud from '../core/cloud.js';
 import { errorReport } from '../core/errors.js';
 import { engineName } from '../ui/evalbar.js';
 import { html, mount, on, $ } from '../ui/dom.js';
+import { toast } from '../ui/toast.js';
 import { icon } from '../ui/icons.js';
 import { staticBoard, createBoard } from '../ui/board.js';
 import { PIECE_SETS } from '../ui/pieces.js';
@@ -54,10 +55,10 @@ export function preferencesView(root) {
         </section>
         <section class="card prefs">
           <h2 class="h3">Account</h2>
-          <div class="acct">
+          <div class="acct wide">
             <span class="acct-av">${icon('user', 18)}</span>
             <div class="acct-t"><b>${st.account ? st.account.name : 'Guest'}</b><small>${st.account ? html`${st.account.email}${cloud.enabled() && cloud.user() ? html` · <span class="ok-t">${icon('check', 11)} Synced${cloud.status.last ? ` ${new Date(cloud.status.last).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}</span>` : cloud.enabled() ? '' : ' · saved in this browser'}` : cloud.enabled() ? 'Create a free account to keep your progress on every device' : 'Create a free account to keep your progress'}</small>${cloud.status.error ? html`<small class="err-t">${cloud.status.error}</small>` : ''}</div>
-            ${st.account ? html`<button class="btn sm" data-act="logout">Log out</button>` : html`<button class="btn sm primary" data-act="signup">Sign up</button><button class="btn sm" data-act="login">Log in</button>`}
+            ${st.account ? html`<button class="btn sm" data-act="logout">Log out</button>${cloud.user() ? html`<button class="btn sm ghost danger" data-act="delacct">Delete account</button>` : ''}` : html`<button class="btn sm primary" data-act="signup">Sign up</button><button class="btn sm" data-act="login">Log in</button>`}
           </div>
           <div class="acct">
             ${p.avatar ? html`<img class="acct-av" src="${p.avatar}" alt="" referrerpolicy="no-referrer">` : html`<span class="acct-av">${p.chesscom ? p.chesscom.slice(0, 1).toUpperCase() : icon('pawn', 20)}</span>`}
@@ -118,6 +119,12 @@ export function preferencesView(root) {
     const a = el.dataset.act, box = $('#pjson', root);
     if (a === 'signup' || a === 'login') { openAuth(a); const u0 = store.subscribe(() => { u0(); redraw(); }); }
     if (a === 'logout') { if (cloud.enabled()) await cloud.signOut(); else store.update(x => { x.account = null; }); redraw(); }
+    if (a === 'delacct') {
+      if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Delete for good?'; return; }
+      el.disabled = true;
+      try { await cloud.deleteAccount(); redraw(); toast({ ic: 'check', title: 'Account deleted', text: 'Your login and saved progress are gone.' }); }
+      catch (x) { el.disabled = false; toast({ ic: 'x', title: 'Your account was not deleted', text: x.status === 404 ? 'This does not work yet. Write to us and we will delete it.' : x.message }); }
+    }
     if (a === 'errors') { box.value = errorReport(); msg('Diagnostics copied below. Send them to us with what you were doing.'); try { await navigator.clipboard.writeText(box.value); } catch { box.select(); } }
     if (a === 'builder') openBuilder(0);
     if (a === 'install' && window.cbInstall) { window.cbInstall.prompt(); window.cbInstall = null; el.remove(); }

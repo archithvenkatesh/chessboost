@@ -565,9 +565,25 @@
             "dxc5",
             "Nb5"
           ]
+        },
+        {
+          "san": "cxd4",
+          "note": "Trades in the centre."
+        },
+        {
+          "san": "exd4",
+          "note": "Takes back and keeps e5 supported."
+        },
+        {
+          "san": "Nc6",
+          "note": "Attacks e5 and d4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles. White keeps the strong knight on e5."
         }
       ],
-      "plan": "The knight on e5 is hard to remove. You can castle long with Qd2 or keep the king in the centre and play g2–g4. Trade dark-squared bishops to weaken the king."
+      "plan": "White attacks on the kingside with the h5 clamp in mind. Castle long, then prepare f2–f3 and g2–g4."
     },
     {
       "id": "main-3-c6",
@@ -744,9 +760,25 @@
           "alts": [
             "dxc5"
           ]
+        },
+        {
+          "san": "Nxe5",
+          "note": "Trades the strong knight."
+        },
+        {
+          "san": "dxe5",
+          "note": "Takes back and pushes the f6 knight."
+        },
+        {
+          "san": "Nd7",
+          "note": "Steps back."
+        },
+        {
+          "san": "a4",
+          "note": "Stops b5 before Black gains space."
         }
       ],
-      "plan": "The knight on e5 is the key piece, so support it and play f2–f4 ideas later. Take on c5 if Black does nothing, and play e3–e4 when your pieces are ready."
+      "plan": "White has space on the kingside. Push f2–f4 to hold e5 and look for e3–e4."
     },
     {
       "id": "nb5-bb4",
@@ -1333,9 +1365,25 @@
             "Bh6",
             "Kb1"
           ]
+        },
+        {
+          "san": "b4",
+          "note": "Pushes the c3 knight."
+        },
+        {
+          "san": "Nce2",
+          "note": "Steps back and stays close to the king."
+        },
+        {
+          "san": "Qa5",
+          "note": "Attacks a2."
+        },
+        {
+          "san": "Kb1",
+          "note": "Protects a2 and steps off the c1 square."
         }
       ],
-      "plan": "Attack on the kingside with h4–h5 and Bh6 to trade the g7 bishop. Your king is safe on b1. Watch for ...b5–b4, which hits the c3 knight."
+      "plan": "White attacks faster. Push h4–h5 and trade bishops with Bh6."
     },
     {
       "id": "trap-nbd7",

@@ -34,7 +34,8 @@
           "note": "Take the centre."
         },
         {
-          "san": "e5"
+          "san": "e5",
+          "note": "Takes an equal share of the centre."
         },
         {
           "san": "f4",
@@ -73,7 +74,8 @@
           "note": "Build the centre and open your bishop's path to f4."
         },
         {
-          "san": "d6"
+          "san": "d6",
+          "note": "Pushes the knight away from e5."
         },
         {
           "san": "Nd3",
@@ -88,14 +90,16 @@
           "note": "Regain the f4 pawn with a lead in development and pressure on the loose kingside."
         },
         {
-          "san": "Bg7"
+          "san": "Bg7",
+          "note": "The bishop attacks d4 and guards the king's side."
         },
         {
           "san": "c3",
           "note": "Secure d4 and prepare Qe2."
         },
         {
-          "san": "Qe7"
+          "san": "Qe7",
+          "note": "Pins down the e-file and protects the knight on e4."
         },
         {
           "san": "Qe2",
@@ -132,7 +136,7 @@
       "chapter": "Main lines",
       "free": true,
       "idea": "Play Bxf4 (after Nh3 or Ne2), Nc3 and Bc4 or Bd3.",
-      "plan": "Take the f4 pawn back with Nxf4 or Bxf4. Play Qd2 and castle long. Your centre is broad and Black's king is loose.",
+      "plan": "White has the centre and quick play for the pawn. Use Nb5 and Nd5 to attack c7, and take aim at f4.",
       "moves": [
         {
           "san": "e4"
@@ -158,14 +162,16 @@
           "note": "Take the centre while Black is undeveloped."
         },
         {
-          "san": "g5"
+          "san": "g5",
+          "note": "Holds on to the f4 pawn with a pawn chain."
         },
         {
           "san": "h4",
           "note": "Undermine the g5 pawn before Black consolidates."
         },
         {
-          "san": "g4"
+          "san": "g4",
+          "note": "Keeps the kingside closed and pushes the knight."
         },
         {
           "san": "Ng1",
@@ -186,6 +192,22 @@
         {
           "san": "Nge2",
           "note": "Attacks f4 a second time and protects d4."
+        },
+        {
+          "san": "Bh6",
+          "note": "Protects f4."
+        },
+        {
+          "san": "Qd2",
+          "note": "Attacks f4 a second time."
+        },
+        {
+          "san": "Nbc6",
+          "note": "Attacks d4."
+        },
+        {
+          "san": "Nb5",
+          "note": "Threatens a fork on c7 and protects d4."
         }
       ],
       "source": "mainline",
@@ -233,14 +255,16 @@
           "note": "Check first to disrupt Black's development."
         },
         {
-          "san": "c6"
+          "san": "c6",
+          "note": "Blocks the check and offers a pawn for quick development."
         },
         {
           "san": "dxc6",
           "note": "Take the pawn: now Black is the one down material for a moment."
         },
         {
-          "san": "Nxc6"
+          "san": "Nxc6",
+          "note": "Takes back with a developed knight. Black still has the f4 pawn."
         },
         {
           "san": "d4",
@@ -290,7 +314,7 @@
       "chapter": "Sidelines",
       "free": true,
       "idea": "This is the Modern Defence position.",
-      "plan": "This is the Modern Defence position. Castle, win back the f4 pawn and use your central majority.",
+      "plan": "White will win back f4. Use Ne4 or Nc4 and put pressure on f4 with the c1 bishop.",
       "moves": [
         {
           "san": "e4"
@@ -334,6 +358,18 @@
         },
         {
           "san": "d4"
+        },
+        {
+          "san": "Bd6"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Nbd2"
         }
       ],
       "source": "mainline",
@@ -373,14 +409,16 @@
           "note": "Hit the advanced pawn immediately."
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and protects e4."
         },
         {
           "san": "dxe4",
           "note": "Take it."
         },
         {
-          "san": "Nxe4"
+          "san": "Nxe4",
+          "note": "Takes back with a strong knight in the centre."
         },
         {
           "san": "Nf3",
@@ -395,14 +433,16 @@
           "note": "Pin the e4 knight against Black's king."
         },
         {
-          "san": "Bf5"
+          "san": "Bf5",
+          "note": "Protects the knight on e4."
         },
         {
           "san": "Nc3",
           "note": "Add a second attacker on e4."
         },
         {
-          "san": "Qe7"
+          "san": "Qe7",
+          "note": "Protects e4 again and lines up on the e-file."
         },
         {
           "san": "Be3",
@@ -445,14 +485,16 @@
           "note": "Kick the knight."
         },
         {
-          "san": "Nh5"
+          "san": "Nh5",
+          "note": "The knight looks silly on the edge but holds the f4 pawn."
         },
         {
           "san": "d4",
           "note": "Build the centre."
         },
         {
-          "san": "d6"
+          "san": "d6",
+          "note": "Attacks the e5 pawn that cramps Black."
         },
         {
           "san": "Qe2",
@@ -501,42 +543,603 @@
           "note": "Develop."
         },
         {
-          "san": "d6"
+          "san": "d6",
+          "note": "Protects e5 and the bishop on c5."
         },
         {
           "san": "c3",
           "note": "Prepare d4."
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
         },
         {
           "san": "d4",
           "note": "Take the centre."
         },
         {
-          "san": "exd4"
+          "san": "exd4",
+          "note": "Trades before White can choose a better moment."
         },
         {
           "san": "cxd4",
           "note": "Recapture."
         },
         {
-          "san": "Bb4+"
+          "san": "Bb4+",
+          "note": "Moves the bishop away from the d4 pawn with check."
         },
         {
           "san": "Bd2",
           "note": "Block."
         },
         {
-          "san": "Bxd2+"
+          "san": "Bxd2+",
+          "note": "Trades the bishop, which had no good square left."
         },
         {
           "san": "Nbxd2",
           "note": "Recapture and develop."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Bd3",
+          "note": "Protects e4 and prepares to castle."
+        },
+        {
+          "san": "c5",
+          "note": "Attacks the centre."
+        },
+        {
+          "san": "d5",
+          "note": "Gains space and keeps the centre closed."
         }
       ],
-      "plan": "White has the centre. Castle after Bd3, and keep the d4-pawn protected.",
+      "plan": "White has a strong centre. Castle and prepare e4–e5.",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
+    },
+    {
+      "id": "kgd-bc5-nc6",
+      "name": "Declined: 2...Bc5 3.Nf3 Nc6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Win the e5 pawn safely with c3 and d4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Protects e5 only once, which is not enough."
+        },
+        {
+          "san": "fxe5",
+          "note": "Now the pawn can be taken safely, because Qh4+ is covered."
+        },
+        {
+          "san": "d6",
+          "note": "Offers a pawn for quick development."
+        },
+        {
+          "san": "exd6",
+          "note": "Accepts it."
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the knight. Black hopes for activity."
+        },
+        {
+          "san": "c3",
+          "note": "Prepares d4 to shut out the c5 bishop."
+        },
+        {
+          "san": "Qxd6",
+          "note": "Takes one pawn back."
+        },
+        {
+          "san": "d4",
+          "note": "Closes the bishop's diagonal and takes the centre."
+        },
+        {
+          "san": "O-O-O",
+          "note": "Castles with pressure on d4."
+        },
+        {
+          "san": "Be2",
+          "note": "Breaks the pin and gets ready to castle."
+        }
+      ],
+      "plan": "White is a pawn up. Finish with O-O, then use the f-file and the extra centre pawn.",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
+    },
+    {
+      "id": "kgd-bc5-exf4",
+      "name": "Declined: 2...Bc5 3.Nf3 exf4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Gain time on the bishop and win the pawn back.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "Bc5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "exf4",
+          "note": "Takes, but the bishop on c5 is now in the way."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre and pushes the bishop."
+        },
+        {
+          "san": "Bb6",
+          "note": "Steps back and keeps looking at d4."
+        },
+        {
+          "san": "Bxf4",
+          "note": "Wins the pawn back with a developed bishop."
+        },
+        {
+          "san": "d6",
+          "note": "Stops e5."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and protects e4."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
+        },
+        {
+          "san": "Qd2",
+          "note": "Prepares to castle long."
+        },
+        {
+          "san": "Nc6",
+          "note": "Adds pressure to d4."
+        },
+        {
+          "san": "O-O-O",
+          "note": "The rook protects d4 and the king is safe."
+        }
+      ],
+      "plan": "White has the full centre. Castle long, then push e4–e5 or play Bc4 to aim at f7.",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
+    },
+    {
+      "id": "kgd-2-nc6",
+      "name": "Declined: 2...Nc6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Develop, keep the tension, and take the bishop pair.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "Nc6",
+          "note": "Protects e5 and develops."
+        },
+        {
+          "san": "Nf3",
+          "note": "Adds pressure to e5 and stops Qh4+."
+        },
+        {
+          "san": "d6",
+          "note": "Protects e5 again."
+        },
+        {
+          "san": "Bc4",
+          "note": "Points at f7."
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the f3 knight."
+        },
+        {
+          "san": "h3",
+          "note": "Asks the bishop to decide."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Gives up the bishop pair."
+        },
+        {
+          "san": "Qxf3",
+          "note": "The queen joins the bishop in looking at f7."
+        },
+        {
+          "san": "Nd4",
+          "note": "Attacks the queen and c2."
+        },
+        {
+          "san": "Qd3",
+          "note": "Protects c2 and e4."
+        },
+        {
+          "san": "Qh4+",
+          "note": "A check that only helps White gain time."
+        },
+        {
+          "san": "g3",
+          "note": "Blocks and attacks the queen."
+        },
+        {
+          "san": "Qe7",
+          "note": "The queen steps back."
+        },
+        {
+          "san": "c3",
+          "note": "Pushes the knight away and takes d4."
+        }
+      ],
+      "plan": "White has two bishops and more space. Castle next, then open the f-file with fxe5.",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
+    },
+    {
+      "id": "falkbeer-qxd5",
+      "name": "Falkbeer: 3...Qxd5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Attack the queen and win a pawn with every developing move.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5",
+          "note": "Takes back, but the queen comes out too early."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and attacks the queen."
+        },
+        {
+          "san": "Qe6",
+          "note": "Protects e5 and pins nothing."
+        },
+        {
+          "san": "fxe5",
+          "note": "Wins a pawn for the moment."
+        },
+        {
+          "san": "Qxe5+",
+          "note": "Takes it back with check."
+        },
+        {
+          "san": "Be2",
+          "note": "Blocks and develops. The queen has moved three times."
+        },
+        {
+          "san": "Qa5",
+          "note": "Leaves the open file."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and prepares to castle."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops."
+        },
+        {
+          "san": "O-O",
+          "note": "The king is safe while Black still needs several moves."
+        }
+      ],
+      "plan": "White has quick development and an open e-file. Castle next and put a rook on e1 with Re1.",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
+    },
+    {
+      "id": "falkbeer-3-c6",
+      "name": "Nimzowitsch Counter-Gambit: 3...c6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Give the extra pawn back for easy development.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "c6",
+          "note": "Offers a pawn to develop quickly."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops instead of grabbing more pawns."
+        },
+        {
+          "san": "exf4",
+          "note": "Takes the gambit pawn."
+        },
+        {
+          "san": "Nf3",
+          "note": "Stops Qh4+ and develops."
+        },
+        {
+          "san": "Be7",
+          "note": "Prepares to castle."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre and opens the c1 bishop."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and attacks d5."
+        },
+        {
+          "san": "dxc6",
+          "note": "Trades the front pawn before it is lost."
+        },
+        {
+          "san": "Nxc6",
+          "note": "Takes back with a developed knight."
+        },
+        {
+          "san": "Bxf4",
+          "note": "Wins the f4 pawn back."
+        }
+      ],
+      "plan": "The game is open and level. Castle next, then use the f-file with Be5 or Qd2.",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
+    },
+    {
+      "id": "kgd-2-d6",
+      "name": "Declined: 2...d6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Build a solid centre and open the f-file.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "d6",
+          "note": "Protects e5 and keeps everything solid."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and adds pressure to e5."
+        },
+        {
+          "san": "Nc6",
+          "note": "Protects e5 again."
+        },
+        {
+          "san": "Bc4",
+          "note": "Points at f7."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
+        },
+        {
+          "san": "d3",
+          "note": "Protects e4 and opens the c1 bishop."
+        },
+        {
+          "san": "Be7",
+          "note": "Prepares to castle."
+        },
+        {
+          "san": "O-O",
+          "note": "Puts the rook on the f-file."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles too."
+        },
+        {
+          "san": "c3",
+          "note": "Takes d4 away from the c6 knight and prepares d4."
+        }
+      ],
+      "plan": "White has the open f-file. Open it with fxe5 at a good moment, then gain space with d3–d4.",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
+    },
+    {
+      "id": "cunningham-be7",
+      "name": "Cunningham Defence: 3...Be7",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Let the king step to f1. The centre is worth more than castling.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "exf4"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Be7",
+          "note": "Plans a check on h4 to stop White from castling."
+        },
+        {
+          "san": "Bc4",
+          "note": "Develops and leaves f1 for the king."
+        },
+        {
+          "san": "Bh4+",
+          "note": "The check that Be7 prepared."
+        },
+        {
+          "san": "Kf1",
+          "note": "A safe square. Black's bishop on h4 now has little to do."
+        },
+        {
+          "san": "d6",
+          "note": "Opens the c8 bishop."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the full centre and attacks f4."
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the f3 knight."
+        },
+        {
+          "san": "Bxf4",
+          "note": "Wins the pawn back."
+        },
+        {
+          "san": "Ne7",
+          "note": "Develops and keeps the h4 bishop supported."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops. White has the centre and Black has a small lead in king safety."
+        }
+      ],
+      "plan": "White has the centre and will win f4 back. Play Bxf4 and Nc3, then h3 to push the bishop.",
+      "reviewed": {
+        "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
+      }
+    },
+    {
+      "id": "kg-3-nc6",
+      "name": "Accepted: 3...Nc6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Take the centre with d4 and use the e-file.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "f4"
+        },
+        {
+          "san": "exf4"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and waits with the kingside pawns."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre and attacks f4."
+        },
+        {
+          "san": "d5",
+          "note": "Strikes back at once."
+        },
+        {
+          "san": "exd5",
+          "note": "Takes, and the queen will come out early."
+        },
+        {
+          "san": "Qxd5",
+          "note": "Takes back."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and attacks the queen."
+        },
+        {
+          "san": "Bb4",
+          "note": "Pins the knight to save time."
+        },
+        {
+          "san": "Be2",
+          "note": "Develops and prepares to castle. The pawn on d4 is protected."
+        }
+      ],
+      "plan": "White has quick play for the pawn. Bring the rook to e1, push the f4 pawn's protector with g2–g3, and keep the king safe on g1.",
       "reviewed": {
         "f4": "The King's Gambit itself: a pawn for the initiative, fully playable at club level."
       }

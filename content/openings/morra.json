@@ -32,35 +32,40 @@
           "note": "Take the centre and open lines for the queen and the f1-bishop."
         },
         {
-          "san": "c5"
+          "san": "c5",
+          "note": "The Sicilian. Black fights for d4 from the side."
         },
         {
           "san": "d4",
           "note": "Strike in the centre at once. After ...cxd4, White offers the c-pawn: the Smith-Morra Gambit."
         },
         {
-          "san": "cxd4"
+          "san": "cxd4",
+          "note": "Takes the pawn and invites the gambit."
         },
         {
           "san": "c3",
           "note": "The Morra Gambit: a pawn for rapid development and open lines."
         },
         {
-          "san": "dxc3"
+          "san": "dxc3",
+          "note": "Accepts the gambit. Black is a pawn up but behind in development."
         },
         {
           "san": "Nxc3",
           "note": "Recapturing develops the knight. White now leads in development by two or three moves."
         },
         {
-          "san": "Nc6"
+          "san": "Nc6",
+          "note": "Develops and controls d4 and e5."
         },
         {
           "san": "Nf3",
           "note": "Develops and covers d4 and e5."
         },
         {
-          "san": "d6"
+          "san": "d6",
+          "note": "Stops e5 and prepares to develop the kingside."
         },
         {
           "san": "Bc4",
@@ -109,7 +114,8 @@
           "note": "Keeps the bishop and knight off g4."
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "The king is out of the centre at last. White keeps pressure on d6."
         },
         {
           "san": "Be3",
@@ -173,7 +179,8 @@
           "note": "Gains space with tempo on the knight."
         },
         {
-          "san": "Nd5"
+          "san": "Nd5",
+          "note": "The knight is safe in the centre for now."
         },
         {
           "san": "cxd4",
@@ -188,14 +195,16 @@
           "note": "Defends e5 and develops."
         },
         {
-          "san": "Nc6"
+          "san": "Nc6",
+          "note": "Develops and adds pressure to d4."
         },
         {
           "san": "Bc4",
           "note": "Hits the d5-knight."
         },
         {
-          "san": "Nb6"
+          "san": "Nb6",
+          "note": "Moves away from the bishop and attacks it."
         },
         {
           "san": "Bb5",
@@ -275,7 +284,8 @@
           "note": "Recaptures with a developing move."
         },
         {
-          "san": "Nc6"
+          "san": "Nc6",
+          "note": "Develops and controls the centre. Black has returned the pawn."
         },
         {
           "san": "c4",
@@ -365,21 +375,24 @@
           "note": "Castle."
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
         },
         {
           "san": "Bg5",
           "note": "Pin the knight."
         },
         {
-          "san": "e6"
+          "san": "e6",
+          "note": "Blocks the bishop on c4 and covers d5."
         },
         {
           "san": "Qe2",
           "note": "Prepare Rfd1."
         },
         {
-          "san": "Be7"
+          "san": "Be7",
+          "note": "Breaks the pin and prepares to castle."
         },
         {
           "san": "Rfd1",
@@ -463,21 +476,39 @@
           "note": "Develop and aim at e6."
         },
         {
-          "san": "a6"
+          "san": "a6",
+          "note": "Stops Nb5 and prepares b5."
         },
         {
           "san": "O-O",
           "note": "Castle."
         },
         {
-          "san": "Nge7"
+          "san": "Nge7",
+          "note": "Develops while keeping f6 free of a pin or an e5 push."
         },
         {
           "san": "Bg5",
           "note": "Pin the knight."
+        },
+        {
+          "san": "h6",
+          "note": "Asks the bishop to decide."
+        },
+        {
+          "san": "Be3",
+          "note": "Keeps the bishop and looks at b6."
+        },
+        {
+          "san": "b5",
+          "note": "Pushes the c4 bishop."
+        },
+        {
+          "san": "Bb3",
+          "note": "Keeps the bishop on the diagonal towards e6."
         }
       ],
-      "plan": "White has the lead in development. Play Qe2 and Rfd1, and use the d-file against d6."
+      "plan": "White has quick development for the pawn. Put rooks on c1 and d1, and break with e4–e5 or f2–f4."
     },
     {
       "id": "morra-4-d6",
@@ -516,7 +547,8 @@
           "note": "Develop."
         },
         {
-          "san": "Nc6"
+          "san": "Nc6",
+          "note": "Develops and controls e5."
         },
         {
           "san": "Nf3",
@@ -576,21 +608,24 @@
           "note": "Take."
         },
         {
-          "san": "Qxd5"
+          "san": "Qxd5",
+          "note": "Takes back. The queen is active but may be chased."
         },
         {
           "san": "cxd4",
           "note": "Recapture."
         },
         {
-          "san": "Nc6"
+          "san": "Nc6",
+          "note": "Attacks d4 and develops."
         },
         {
           "san": "Nf3",
           "note": "Develop."
         },
         {
-          "san": "Bg4"
+          "san": "Bg4",
+          "note": "Pins the knight that protects d4."
         },
         {
           "san": "Nc3",
@@ -606,6 +641,488 @@
         }
       ],
       "plan": "After the knight moves, Bb5 pins the queen to the king and Black has to give material. If Black avoids that, you have a big lead in development."
+    },
+    {
+      "id": "morra-declined-d3-d6",
+      "name": "3...d3 4.Bxd3 d6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black gives the pawn back. Build the Maroczy bind.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Bxd3"
+        },
+        {
+          "san": "d6",
+          "note": "Sets up quietly and controls e5."
+        },
+        {
+          "san": "c4",
+          "note": "Takes control of d5, which makes Black's freeing move d5 very hard."
+        },
+        {
+          "san": "Nd7",
+          "note": "Develops and looks at c5 and e5."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and adds control of d5."
+        },
+        {
+          "san": "Ngf6",
+          "note": "Develops and looks at e4."
+        },
+        {
+          "san": "Nge2",
+          "note": "Develops while keeping the f-pawn free."
+        },
+        {
+          "san": "b6",
+          "note": "Prepares Bb7 to press on e4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles. White is ahead in space and safe."
+        }
+      ],
+      "plan": "White has a space advantage. Finish with b2–b3 and Bb2, then Rc1 and Nd5 when Black weakens the d5 square."
+    },
+    {
+      "id": "morra-declined-d3-e6",
+      "name": "3...d3 4.Bxd3 e6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Take the centre with f4 and develop behind it.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Bxd3"
+        },
+        {
+          "san": "e6",
+          "note": "Prepares d5."
+        },
+        {
+          "san": "Qe2",
+          "note": "Supports e4 so that d5 can be met calmly."
+        },
+        {
+          "san": "d6",
+          "note": "Chooses a small centre and stops e5."
+        },
+        {
+          "san": "f4",
+          "note": "Gains space on the kingside."
+        },
+        {
+          "san": "e5",
+          "note": "Stops White from pushing e5 or f5 comfortably."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and attacks e5."
+        },
+        {
+          "san": "Nc6",
+          "note": "Protects e5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles and puts the rook behind the f-pawn."
+        }
+      ],
+      "plan": "White has more space and quicker play. Castle next, then f4–f5 opens lines towards the king."
+    },
+    {
+      "id": "morra-declined-d3-g6",
+      "name": "3...d3 4.Bxd3 g6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Meet the Dragon setup with a bind on d5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "d3"
+        },
+        {
+          "san": "Bxd3"
+        },
+        {
+          "san": "g6",
+          "note": "Prepares to put the bishop on the long diagonal."
+        },
+        {
+          "san": "c4",
+          "note": "Takes control of d5 at once."
+        },
+        {
+          "san": "Bg7",
+          "note": "The bishop looks down the long diagonal."
+        },
+        {
+          "san": "Ne2",
+          "note": "Develops while keeping the f-pawn free."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and controls d4."
+        },
+        {
+          "san": "Nbc3",
+          "note": "Blocks the long diagonal and supports d5."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and prepares to castle."
+        },
+        {
+          "san": "O-O",
+          "note": "The king is safe."
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles too."
+        },
+        {
+          "san": "h3",
+          "note": "Stops Ng4, so that Be3 can come without trouble."
+        }
+      ],
+      "plan": "White's pawns on c4 and e4 hold d5. Play Be3 and Rc1, then f2–f4 to gain space on the kingside."
+    },
+    {
+      "id": "morra-d5-nf6",
+      "name": "3...d5 4.exd5 Nf6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Check first, then offer a pawn for quick development.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Nf6",
+          "note": "Attacks d5 with the knight instead of the queen."
+        },
+        {
+          "san": "Bb5+",
+          "note": "A check that makes Black's bishop block an important square."
+        },
+        {
+          "san": "Bd7",
+          "note": "Blocks and offers a trade."
+        },
+        {
+          "san": "Bc4",
+          "note": "Steps back to protect d5. The bishop on d7 now stands in the queen's way."
+        },
+        {
+          "san": "b5",
+          "note": "Gains time on the bishop."
+        },
+        {
+          "san": "Bb3",
+          "note": "Keeps protecting d5."
+        },
+        {
+          "san": "dxc3",
+          "note": "Takes a second pawn."
+        },
+        {
+          "san": "Nxc3",
+          "note": "Develops with a threat to the b5 pawn."
+        },
+        {
+          "san": "g6",
+          "note": "Prepares Bg7."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and prepares to castle."
+        }
+      ],
+      "plan": "White has active pieces for the pawn. Castle next and put a rook on e1 with Re1, where it looks at the king."
+    },
+    {
+      "id": "morra-e6-d6",
+      "name": "Morra accepted: 4...d6 and 5...e6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "The classical setup by another move order. Aim the pieces at e5 and d6.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "Bc4"
+        },
+        {
+          "san": "e6",
+          "note": "Blunts the bishop on c4."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and prepares to castle."
+        },
+        {
+          "san": "a6",
+          "note": "Stops Nb5 and prepares b5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles before starting any action."
+        },
+        {
+          "san": "Be7",
+          "note": "Prepares to castle."
+        },
+        {
+          "san": "Qe2",
+          "note": "Clears d1 for the rook and supports e5."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
+        },
+        {
+          "san": "Rd1",
+          "note": "The rook stands opposite the d6 pawn and the queen behind it."
+        }
+      ],
+      "plan": "White has the usual Morra setup. Put the rook on d1 with Rd1 and look for e4–e5 to open the centre."
+    },
+    {
+      "id": "morra-accepted-g6",
+      "name": "Morra accepted: 4...g6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Push e5 before Black finishes the kingside setup.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "g6",
+          "note": "Heads for the long diagonal, a slow setup against a gambit."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and prepares e5."
+        },
+        {
+          "san": "Bg7",
+          "note": "The bishop reaches its best diagonal."
+        },
+        {
+          "san": "Bc4",
+          "note": "Points at f7."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and controls e5."
+        },
+        {
+          "san": "e5",
+          "note": "Shuts the g7 bishop out and takes f6 from the knight."
+        },
+        {
+          "san": "d6",
+          "note": "Attacks the pawn that cramps Black."
+        },
+        {
+          "san": "Qb3",
+          "note": "Attacks f7 and b7 at the same time."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Takes the pawn and leaves f7 with one protector fewer."
+        },
+        {
+          "san": "Nxe5",
+          "note": "Trades the knight that guarded f7."
+        }
+      ],
+      "plan": "White opens lines while Black's king is still in the centre. After the trades, look for O-O and Bf4 with quick pressure."
+    },
+    {
+      "id": "morra-accepted-e6",
+      "name": "Morra accepted: 4...e6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Develop quickly and answer the queenside push.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "dxc3"
+        },
+        {
+          "san": "Nxc3"
+        },
+        {
+          "san": "e6",
+          "note": "Keeps the choice between d5, d6 and a6 open."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops first. The f1 bishop can wait for Black's setup."
+        },
+        {
+          "san": "a6",
+          "note": "Stops Nb5 and prepares b5."
+        },
+        {
+          "san": "Be2",
+          "note": "A flexible square, since b5 would only hit a bishop on c4.",
+          "alts": [
+            "Bc4"
+          ]
+        },
+        {
+          "san": "b5",
+          "note": "Gains space and prepares Bb7."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles and frees the rook."
+        },
+        {
+          "san": "Bb7",
+          "note": "Attacks e4."
+        },
+        {
+          "san": "Bf4",
+          "note": "Develops and takes control of d6 and e5."
+        },
+        {
+          "san": "Nf6",
+          "note": "Attacks e4 again."
+        },
+        {
+          "san": "e5",
+          "note": "Pushes the knight and takes control of d6."
+        }
+      ],
+      "plan": "White has open lines for the pawn. Put rooks on c1 and d1, starting with Rc1, and use the lead in development before Black castles."
     }
   ]
 }

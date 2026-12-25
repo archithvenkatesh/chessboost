@@ -7,7 +7,7 @@
  *          push a few seconds after each change.
  * Without a configured project, enabled() is false and the app keeps working locally.
  */
-import { SUPABASE, SITE_URL } from '../config.js';
+import { SUPABASE, SITE_URL, BILLING } from '../config.js';
 import * as store from './store.js';
 
 const KEY = 'chessboost:auth', OWNER = 'chessboost:owner'; // OWNER: whose progress this browser holds
@@ -49,7 +49,35 @@ async function fresh() {
 
 function endSession() {
   clearTimeout(pushTimer); unsub?.(); unsub = null; save(null);
-  store.update(s => { s.account = null; }, { keepTime: true });
+  store.update(s => { s.account = null; if (BILLING.on) s.pro = false; }, { keepTime: true });
+}
+
+/** Deletes the login and everything saved with it on the server, then clears this browser. */
+export async function deleteAccount() {
+  clearTimeout(pushTimer);
+  await api('/rest/v1/rpc/delete_my_account', { method: 'POST', body: {} });
+  endSession(); store.reset();
+  try { localStorage.removeItem(OWNER); } catch { /* private mode */ }
+}
+
+/** The paid plan of this account ({ pro, plan, renews_at, cancels }) or null. The server decides, never the browser. */
+export let plan = null;
+export async function checkPlan() {
+  if (!BILLING.on) return;
+  if (!session) { plan = null; if (store.get().pro) store.update(s => { s.pro = false; }, { keepTime: true }); return; }
+  const rows = await api(`/rest/v1/entitlements?select=pro,plan,renews_at,cancels&user_id=eq.${session.user.id}`);
+  plan = rows?.[0] || null;
+  const pro = !!plan?.pro && (!plan.renews_at || Date.parse(plan.renews_at) > Date.now() - 3 * 864e5);
+  if (store.get().pro !== pro) store.update(s => { s.pro = pro; }, { keepTime: true });
+  if (pro && !proLines) { proLines = await api('/rest/v1/pro_content?select=id,data'); onProLines(proLines); }
+}
+let proLines = null, onProLines = () => {};
+/** Called with the Pro lessons once the server has handed them out. */
+export const setProLines = fn => { onProLines = fn; };
+/** Leaves for Stripe: action 'checkout' (with plan 'year' or 'month') or 'portal'. */
+export async function billing(action, period) {
+  const { url } = await api('/functions/v1/billing', { method: 'POST', body: { action, plan: period } });
+  location.href = url;
 }
 
 /** @returns {Promise<'signed-in'|'confirm-email'|'exists'>} */
@@ -112,6 +140,7 @@ async function afterSignIn() {
   store.update(s => { s.account = { name: session.user.name || s.account?.name || session.user.email.split('@')[0], email: session.user.email, since: s.account?.since || Date.now(), cloud: true }; }, { keepTime: true });
   await pull();
   watch();
+  await checkPlan();
 }
 
 /** Downloads the saved state and merges it with this browser's. */
@@ -160,7 +189,7 @@ export function merge(local, remote) {
 /** On start: refresh the session and sync. */
 export async function start() {
   if (!enabled()) return;
-  if (!session) { if (store.get().account) store.update(s => { s.account = null; }, { keepTime: true }); return; } // a preview account from before sign-in was live
-  try { if (!session.user?.id) await afterSignIn(); else { await fresh(); await pull(); watch(); } }
+  if (!session) { await checkPlan(); if (store.get().account) store.update(s => { s.account = null; }, { keepTime: true }); return; } // a preview account from before sign-in was live
+  try { if (!session.user?.id) await afterSignIn(); else { await fresh(); await pull(); watch(); await checkPlan(); } }
   catch (e) { status.error = e.message; }
 }

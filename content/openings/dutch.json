@@ -477,9 +477,25 @@
         {
           "san": "g4",
           "note": "Keeps the kingside closed and gains space."
+        },
+        {
+          "san": "Bc4",
+          "note": "Takes the open diagonal towards g8."
+        },
+        {
+          "san": "Nh5",
+          "note": "Attacks the g3 bishop."
+        },
+        {
+          "san": "Nge2",
+          "note": "Protects g3."
+        },
+        {
+          "san": "e6",
+          "note": "Closes the diagonal of the c4 bishop."
         }
       ],
-      "plan": "The g3 bishop is short of squares. Play ...f4 when it traps or limits it. Develop with ...Nc6 and castle long if needed."
+      "plan": "Black holds space on the kingside. Win the bishop pair with ...Nxg3 and develop with ...Nc6."
     },
     {
       "id": "staunton",
@@ -613,9 +629,25 @@
         {
           "san": "c5",
           "note": "Attacks d4. The c3 knight blocks White's own c-pawn, so it cannot help."
+        },
+        {
+          "san": "Nb5",
+          "note": "Attacks the d6 bishop."
+        },
+        {
+          "san": "Bxe5",
+          "note": "Trades before White takes the bishop."
+        },
+        {
+          "san": "dxe5",
+          "note": "Takes back."
+        },
+        {
+          "san": "Ne4",
+          "note": "Jumps to the strong square that f5 supports."
         }
       ],
-      "plan": "Break up White's centre with ...cxd4 or ...Nc6. The knight on e5 can be traded. Your f5 pawn controls e4."
+      "plan": "Black is solid. Trade in the centre with ...cxd4 and bring the knight to c6 with ...Nc6."
     },
     {
       "id": "stonewall-nc3",
@@ -968,9 +1000,17 @@
         {
           "san": "O-O",
           "note": "King safe."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Ne4",
+          "note": "Takes the square the Stonewall is built around."
         }
       ],
-      "plan": "The dark-squared bishops are gone, so the e4 and e5 squares matter most. Play ...Nbd7 and ...Ne4 and develop the c8 bishop with ...b6."
+      "plan": "Black has a strong knight on e4 and easy play. Develop with ...Nd7 and b7–b6."
     },
     {
       "id": "staunton-f3",
@@ -1039,9 +1079,25 @@
         {
           "san": "Be7",
           "note": "Breaks the pin and prepares to castle."
+        },
+        {
+          "san": "Bb5+",
+          "note": "Checks to provoke a pawn move."
+        },
+        {
+          "san": "c6",
+          "note": "Blocks and gains control of d5."
+        },
+        {
+          "san": "Bc4",
+          "note": "Points at e6."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develops and supports the f6 knight."
         }
       ],
-      "plan": "You are a pawn up. Castle and return it if White gets active. The f-file is open for your rook."
+      "plan": "Black is safe. Continue with ...Nbd7 and ...Nd5 to trade pieces."
     },
     {
       "id": "krejcik",
@@ -1098,9 +1154,89 @@
           "alts": [
             "c5"
           ]
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops."
+        },
+        {
+          "san": "e6",
+          "note": "Opens the f8 bishop and supports d5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Bd6",
+          "note": "Develops and points at g3."
         }
       ],
-      "plan": "You have a solid centre and White's kingside is open. Develop with ...Bf5 and ...e6, then castle long or short."
+      "plan": "Black has active pieces and equal pawns. Castle and use the f-file."
+    },
+    {
+      "id": "dutch-2-e3",
+      "name": "2.e3: quiet setup",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Take space with e5 while White waits.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "f5"
+        },
+        {
+          "san": "e3",
+          "note": "A quiet move that keeps the c1 bishop in."
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops and controls e4."
+        },
+        {
+          "san": "Bd3",
+          "note": "Looks at f5."
+        },
+        {
+          "san": "d6",
+          "note": "Prepares e5."
+        },
+        {
+          "san": "c4",
+          "note": "Gains space."
+        },
+        {
+          "san": "e5",
+          "note": "Takes the centre, since White has not stopped it."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops."
+        },
+        {
+          "san": "g6",
+          "note": "Protects f5 and prepares Bg7."
+        },
+        {
+          "san": "Nge2",
+          "note": "Develops."
+        },
+        {
+          "san": "Bg7",
+          "note": "Looks at d4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "O-O",
+          "note": "Black is comfortable, with a pawn on e5 already."
+        }
+      ],
+      "plan": "Black has a free game. Castle, then gain space on the kingside with e5–e4."
     }
   ]
 }

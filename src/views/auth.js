@@ -6,6 +6,7 @@
  */
 import * as store from '../core/store.js';
 import * as cloud from '../core/cloud.js';
+import { track } from '../core/track.js';
 import { html, mount, $ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { toast } from '../ui/toast.js';
@@ -66,6 +67,7 @@ export function openAuth(mode = 'signup', reason = '') {
       const btn = $('[type=submit]', pw); btn.disabled = true;
       try {
         const r = mode === 'signup' ? await cloud.signUp(email, pass, name) : await cloud.signIn(email, pass);
+        if (mode === 'signup' && r !== 'exists') track('sign_up');
         if (r === 'confirm-email') return confirmSent(pw, email);
         if (r === 'exists') { btn.disabled = false; return err('There is already an account with this email. Log in instead.'); }
       } catch (x) { btn.disabled = false; return err(plain(x)); }

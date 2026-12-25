@@ -10,3 +10,12 @@ export const SUPABASE = {
 
 /** Where Supabase sends people back after they confirm their email or reset their password. */
 export const SITE_URL = 'https://archithvenkatesh.github.io/chessboost/';
+
+/**
+ * Payments (docs/ACCOUNTS.md, Billing). While off, Pro is free for everyone and nothing is charged.
+ * Switch on only after the Stripe steps are done: Pro then comes from the server and the Pro lessons leave the public files.
+ */
+export const BILLING = { on: false };
+
+/** Public address for questions. Empty: people are sent to the GitHub issues page. */
+export const CONTACT = '';

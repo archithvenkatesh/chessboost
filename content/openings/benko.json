@@ -927,9 +927,17 @@
           "alts": [
             "e5"
           ]
+        },
+        {
+          "san": "Qc2",
+          "note": "Protects e4 and prepares to castle."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develops and controls e5."
         }
       ],
-      "plan": "The queenside is closed, so play in the centre and on the kingside. The breaks are ...e6 and ...e5 with ...f5. Your king is safe."
+      "plan": "Black has space on the queenside. Prepare e7–e6 to open the centre, or play a7–a5 to secure b4."
     },
     {
       "id": "declined-nd2",
@@ -1004,9 +1012,25 @@
         {
           "san": "Bg7",
           "note": "The long diagonal is open again."
+        },
+        {
+          "san": "Bd3",
+          "note": "Develops and protects e4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles before White does."
+        },
+        {
+          "san": "Ngf3",
+          "note": "Develops."
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the knight that protects d4, the square Black wants to control."
         }
       ],
-      "plan": "White's centre is broad but the b-file is contested. Castle, challenge with ...Nbd7 and ...e6, and use the a5 square for the queen."
+      "plan": "Black attacks White's pawns. Castle, then use ...Nbd7 and ...Qa5 on the queenside."
     },
     {
       "id": "no-d5-e3",
@@ -1079,9 +1103,25 @@
         {
           "san": "d5",
           "note": "Takes a full share of the centre and leaves White with a weak d-pawn."
+        },
+        {
+          "san": "cxd5",
+          "note": "Trades in the centre."
+        },
+        {
+          "san": "Nxd5",
+          "note": "Takes back and blocks the d-pawn."
+        },
+        {
+          "san": "Qb3",
+          "note": "Attacks the d5 knight."
+        },
+        {
+          "san": "Nb6",
+          "note": "Steps back. The d4 pawn is now easier to attack."
         }
       ],
-      "plan": "White has a likely isolated pawn on d4. Develop with ...Nc6 and ...Bg4 and press on it. The g7 bishop already points that way."
+      "plan": "Black plays against the isolated d4 pawn. Attack it with ...Nc6 and the g7 bishop."
     },
     {
       "id": "nf3-2-pseudo",
@@ -1130,6 +1170,229 @@
         }
       ],
       "plan": "Your queenside pawns gain space for free. Continue with ...g6, ...Bg7 and ...O-O. If White takes on f6, recapture with the queen or the g-pawn and use the bishop pair."
+    },
+    {
+      "id": "benko-nc3-b4",
+      "name": "Benko: 4.Nc3 b4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Push the knight back and build a normal setup with extra space.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "b5"
+        },
+        {
+          "san": "Nc3",
+          "note": "Attacks b5 instead of taking it."
+        },
+        {
+          "san": "b4",
+          "note": "Gains space and time on the knight."
+        },
+        {
+          "san": "Nb1",
+          "note": "Goes back to start again from d2."
+        },
+        {
+          "san": "g6",
+          "note": "Prepares the usual fianchetto."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops."
+        },
+        {
+          "san": "Bg7",
+          "note": "The bishop gets a long open diagonal."
+        },
+        {
+          "san": "g3",
+          "note": "Prepares to castle behind a fianchetto."
+        },
+        {
+          "san": "d6",
+          "note": "Stops e5 and opens the c8 bishop."
+        },
+        {
+          "san": "Bg2",
+          "note": "Develops."
+        },
+        {
+          "san": "O-O",
+          "note": "Black is safe and has easy play."
+        }
+      ],
+      "plan": "Black has gained space on the queenside. Castle and prepare the e7–e6 break."
+    },
+    {
+      "id": "benko-b3",
+      "name": "Benko: 4.b3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Trade on c4 and attack the centre with e6.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "b5"
+        },
+        {
+          "san": "b3",
+          "note": "Protects c4 but weakens the long diagonal."
+        },
+        {
+          "san": "bxc4",
+          "note": "Opens the b-file."
+        },
+        {
+          "san": "bxc4",
+          "note": "Takes back."
+        },
+        {
+          "san": "g6",
+          "note": "Aims the bishop at the weakened diagonal."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops."
+        },
+        {
+          "san": "Bg7",
+          "note": "Looks at c3 and a1."
+        },
+        {
+          "san": "Bb2",
+          "note": "Faces the g7 bishop on the long diagonal."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "e3",
+          "note": "Opens the f1 bishop. Pushing to e4 would lose a pawn to Nxe4."
+        },
+        {
+          "san": "d6",
+          "note": "Stops e5 and opens the c8 bishop."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops."
+        },
+        {
+          "san": "e6",
+          "note": "Attacks the pawn chain."
+        }
+      ],
+      "plan": "Black attacks White's centre. Finish the trade with ...exd5, then use the b-file and the g7 bishop."
+    },
+    {
+      "id": "benko-declined-e3-c5",
+      "name": "3.e3 g6: White pushes c5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Jump to e4 and attack the d4 pawn.",
+      "moves": [
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "e3"
+        },
+        {
+          "san": "g6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and protects d4."
+        },
+        {
+          "san": "Bg7",
+          "note": "The bishop looks at d4 along the long diagonal."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and controls d5."
+        },
+        {
+          "san": "O-O"
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "cxd4"
+        },
+        {
+          "san": "exd4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "c5",
+          "note": "Closes the queenside but gives up the pressure on d5."
+        },
+        {
+          "san": "Ne4",
+          "note": "Takes the strong central square."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Nxc3",
+          "note": "Damages White's pawns."
+        },
+        {
+          "san": "bxc3",
+          "note": "Takes back."
+        },
+        {
+          "san": "b6",
+          "note": "Attacks the front pawn of the chain."
+        }
+      ],
+      "plan": "Black has active pieces. Attack the pawn chain with b7–b6 and pin with ...Bg4."
     }
   ]
 }

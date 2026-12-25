@@ -959,7 +959,9 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 .pf-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--panel-2); }
 .pf-row b { font-size: 14px; }
 .acct { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--panel-2); }
-.acct-t { flex: 1; display: grid; gap: 2px; } .acct-t b { font-size: 14px; } .acct-t small { font-size: 12px; color: var(--muted); }
+.acct-t { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .acct.wide { flex-wrap: wrap; } .acct.wide .acct-t { flex-basis: calc(100% - 46px); } .acct.wide .btn { flex: 1; } }
+ .acct-t b { font-size: 14px; } .acct-t small { font-size: 12px; color: var(--muted); }
 .acct-av.pro { background: rgba(245, 181, 70, .16); color: var(--pro); }
 @media (max-width: 640px) { .prefs2 .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pcsets { grid-template-columns: minmax(0, 1fr); } }
 

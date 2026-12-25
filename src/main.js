@@ -2,7 +2,8 @@
  * Entry point: loads the catalog, renders the shell and routes between views.
  * Routes use plain hashes: #home, #openings, #opening-<id>, #session, #train, #games, #pro, #preferences.
  */
-import { loadCatalog } from './core/catalog.js';
+import { loadCatalog, unlock } from './core/catalog.js';
+import { track, trackVisit } from './core/track.js';
 import * as store from './core/store.js';
 import { ctx, setPaywall, dueLines, go } from './app.js';
 import { html, mount, $, $$ } from './ui/dom.js';
@@ -15,7 +16,7 @@ import { openingView } from './views/opening.js';
 import { sessionView } from './views/session.js';
 import { trainView } from './views/train.js';
 import { gamesView } from './views/games.js';
-import { proView, paywallSheet, bindPeriod } from './views/pro.js';
+import { proView, paywallSheet, bindPeriod, getPro } from './views/pro.js';
 import { preferencesView } from './views/preferences.js';
 import { openAuth, openNewPassword } from './views/auth.js';
 import { ACHIEVEMENTS, unlocked } from './core/achievements.js';
@@ -59,7 +60,7 @@ const ROUTES = [
   [/^session$/, () => sessionView],
   [/^train$/, () => trainView],
   [/^games$/, () => gamesView],
-  [/^pro$/, () => proView],
+  [/^pro(?:-thanks)?$/, () => proView],
   [/^preferences$/, () => preferencesView],
   [/^(account|login|signup)$/, () => homeView],
   [/^library$/, () => libraryView],
@@ -117,7 +118,7 @@ function shell() {
   mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 24)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
   const pw = $('#paywall');
   setPaywall(reason => {
-    mount(pw, paywallSheet(reason)); pw.hidden = false;
+    mount(pw, paywallSheet(reason)); pw.hidden = false; track('paywall');
     $('[data-act="trial"]', pw).focus();
   });
   const u = store.get().profile;
@@ -125,7 +126,7 @@ function shell() {
   bindPeriod(pw);
   pw.addEventListener('click', e => {
     if (e.target === pw || e.target.closest('[data-act="close"]')) pw.hidden = true;
-    if (e.target.closest('[data-act="trial"]')) { store.update(s => { s.pro = true; }); pw.hidden = true; route(); }
+    if (e.target.closest('[data-act="trial"]')) getPro(e.target.closest('[data-act]'), () => { pw.hidden = true; route(); });
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') pw.hidden = true; });
 }
@@ -150,6 +151,13 @@ async function boot() {
   store.subscribe(chrome);
   store.subscribe(checkBadges); checkBadges();
   setTimeout(checkNewGames, 2500);
+  trackVisit();
+  cloud.setProLines(rows => {
+    const old = ctx.catalog.generated;
+    ctx.catalog = unlock(ctx.catalog, rows);
+    for (const b of old || []) addGenerated(b.opening);
+    if (!/^#session/.test(location.hash)) route(); // never in the middle of a lesson
+  });
   cloud.start().then(() => {
     if (cloud.link.recovery) openNewPassword();
     if (cloud.link.error) toast({ ic: 'x', title: 'The link did not work', text: cloud.link.error });

@@ -16,7 +16,7 @@ export const ctx = {
 };
 
 export const cardKey = (openingId, lineId) => `${openingId}/${lineId}`;
-export const canAccess = line => line.free || store.get().pro;
+export const canAccess = line => line.free || (store.get().pro && !line.locked);
 
 /** 'new' | 'due' | 'learning' | 'strong' */
 export function lineStatus(openingId, line) {

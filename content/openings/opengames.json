@@ -32,7 +32,8 @@
           "note": "Take the centre and open lines for the queen and the f1-bishop."
         },
         {
-          "san": "e5"
+          "san": "e5",
+          "note": "Takes an equal share of the centre."
         },
         {
           "san": "Nf3",
@@ -65,35 +66,40 @@
           ]
         },
         {
-          "san": "Nxe4"
+          "san": "Nxe4",
+          "note": "Takes the pawn back now that the queen cannot win the knight."
         },
         {
           "san": "Nc3",
           "note": "Offers a knight trade that leaves White with quick development."
         },
         {
-          "san": "Nxc3"
+          "san": "Nxc3",
+          "note": "Trades knights. Material is level."
         },
         {
           "san": "dxc3",
           "note": "Recapturing towards the centre opens the d-file and the c1-bishop."
         },
         {
-          "san": "Be7"
+          "san": "Be7",
+          "note": "Prepares to castle quickly."
         },
         {
           "san": "Be3",
           "note": "Develops and prepares to castle long. White's lead in development is the edge."
         },
         {
-          "san": "Nc6"
+          "san": "Nc6",
+          "note": "Develops and controls d4 and e5."
         },
         {
           "san": "Qd2",
           "note": "Connects the rooks for long castling and a kingside pawn storm."
         },
         {
-          "san": "Be6"
+          "san": "Be6",
+          "note": "Develops and prepares to castle on either side."
         },
         {
           "san": "O-O-O",
@@ -175,7 +181,8 @@
           "note": "Strike the centre while Black is cramped."
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
         },
         {
           "san": "Nc3",
@@ -190,21 +197,24 @@
           "note": "Aims at f7."
         },
         {
-          "san": "Be7"
+          "san": "Be7",
+          "note": "Covers the f7 square's neighbours and prepares to castle."
         },
         {
           "san": "O-O",
           "note": "King safety. White has more space."
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "The king is safe. Black's position is solid but cramped."
         },
         {
           "san": "Re1",
           "note": "Supports e4 and prepares Bf1 or a4."
         },
         {
-          "san": "c6"
+          "san": "c6",
+          "note": "Prepares b5 and gives the queen the c7 square."
         },
         {
           "san": "a4",
@@ -292,35 +302,40 @@
           "san": "Qh5+"
         },
         {
-          "san": "Ke7"
+          "san": "Ke7",
+          "note": "The only legal move besides g6, which loses a rook. The king walks into trouble."
         },
         {
           "san": "Qxe5+",
           "note": "Check again, picking up a pawn and keeping the king in the open."
         },
         {
-          "san": "Kf7"
+          "san": "Kf7",
+          "note": "Stepping back is forced. The bishop now joins the hunt."
         },
         {
           "san": "Bc4+",
           "note": "The king is in the open."
         },
         {
-          "san": "d5"
+          "san": "d5",
+          "note": "Gives up a pawn to let the c8 bishop out and slow the attack."
         },
         {
           "san": "Bxd5+",
           "note": "Another check. White has three pawns for the knight and a strong attack."
         },
         {
-          "san": "Kg6"
+          "san": "Kg6",
+          "note": "The king has to go forward, where it is even less safe."
         },
         {
           "san": "h4",
           "note": "Threatens h5 mate."
         },
         {
-          "san": "h5"
+          "san": "h5",
+          "note": "Stops the h-pawn, but the light squares are weak."
         },
         {
           "san": "Bxb7",
@@ -357,28 +372,32 @@
           "note": "Grab the centre pawn."
         },
         {
-          "san": "Qf6"
+          "san": "Qf6",
+          "note": "Attacks the knight and protects f5."
         },
         {
           "san": "d4",
           "note": "Defends the knight with a pawn."
         },
         {
-          "san": "d6"
+          "san": "d6",
+          "note": "Pushes the knight away from e5."
         },
         {
           "san": "Nc4",
           "note": "The knight retreats to a safe square."
         },
         {
-          "san": "fxe4"
+          "san": "fxe4",
+          "note": "Wins the pawn back, but Black is behind in development."
         },
         {
           "san": "Nc3",
           "note": "Develops and attacks e4."
         },
         {
-          "san": "Qg6"
+          "san": "Qg6",
+          "note": "Protects e4 and keeps the queen active."
         },
         {
           "san": "f3",
@@ -395,9 +414,17 @@
             "Bf4",
             "d5"
           ]
+        },
+        {
+          "san": "Be7",
+          "note": "Plans a check on h4."
+        },
+        {
+          "san": "Ne3",
+          "note": "Covers f5 and d5 and gives the king air."
         }
       ],
-      "plan": "You are a pawn up with a strong centre. Develop with Be3 and Qe2 and push d4–d5 to hit the c6 knight."
+      "plan": "White has a strong centre and quicker development. Castle after Bd3 or Be2 and use the f-file."
     },
     {
       "id": "damiano-3-qe7",
@@ -430,7 +457,8 @@
           "note": "Retreat the knight."
         },
         {
-          "san": "Qxe4+"
+          "san": "Qxe4+",
+          "note": "Wins the pawn back, but the queen will lose time."
         },
         {
           "san": "Be2",
@@ -480,14 +508,16 @@
           "note": "Take."
         },
         {
-          "san": "e4"
+          "san": "e4",
+          "note": "Pushes the knight before White can use the extra pawn."
         },
         {
           "san": "Qe2",
           "note": "Hit the e4-pawn."
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and protects e4."
         },
         {
           "san": "d3",
@@ -512,9 +542,25 @@
         {
           "san": "dxe4",
           "note": "Wins the pawn with tempo on the queen."
+        },
+        {
+          "san": "Qc6",
+          "note": "Moves away and looks at c2 and e4."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and protects e4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "f3",
+          "note": "Makes e4 solid. White is a clear pawn ahead."
         }
       ],
-      "plan": "You are a pawn up. Attack the queen with Nc3, then castle. The f2–f4 push supports your centre later."
+      "plan": "White is a pawn up. Finish development with Nb3 and Be3, then castle long."
     },
     {
       "id": "philidor-3-exd4",
@@ -547,21 +593,24 @@
           "note": "Recapture."
         },
         {
-          "san": "Nf6"
+          "san": "Nf6",
+          "note": "Develops and attacks e4."
         },
         {
           "san": "Nc3",
           "note": "Develop."
         },
         {
-          "san": "Be7"
+          "san": "Be7",
+          "note": "Develops and prepares to castle quickly."
         },
         {
           "san": "Bf4",
           "note": "Develop actively."
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "The king is safe. White has a little more space."
         },
         {
           "san": "Qd2",
@@ -597,6 +646,226 @@
         }
       ],
       "plan": "Attack with g2–g4–g5 and h2–h4. The queen on d4 is strong. Black's d6 pawn is weak, so keep the bishop on f4."
+    },
+    {
+      "id": "elephant-qxd5",
+      "name": "Elephant Gambit: 3.exd5 Qxd5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Chase the queen and open the centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5",
+          "note": "Takes back with the queen, which will be chased."
+        },
+        {
+          "san": "Nc3",
+          "note": "Develops and attacks the queen."
+        },
+        {
+          "san": "Qe6",
+          "note": "Protects e5."
+        },
+        {
+          "san": "Bb5+",
+          "note": "Checks to provoke a weakening pawn move."
+        },
+        {
+          "san": "c6",
+          "note": "Blocks and attacks the bishop."
+        },
+        {
+          "san": "Ba4",
+          "note": "Keeps the bishop on an open diagonal."
+        },
+        {
+          "san": "e4",
+          "note": "Pushes the knight."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles, since taking the knight would open the e-file."
+        }
+      ],
+      "plan": "White has a big lead in development. Castle and use the open d- and e-files with Re1."
+    },
+    {
+      "id": "philidor-bg4",
+      "name": "Philidor: 3.d4 Bg4",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Win the bishop pair and trade into a better endgame, or attack f7 and b7.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the knight but gives up a piece's worth of time."
+        },
+        {
+          "san": "dxe5",
+          "note": "Forces matters in the centre."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Black must take, or lose a pawn."
+        },
+        {
+          "san": "Qxf3",
+          "note": "Takes back with the queen."
+        },
+        {
+          "san": "dxe5",
+          "note": "Wins the pawn back."
+        },
+        {
+          "san": "Bc4",
+          "note": "Threatens mate on f7."
+        },
+        {
+          "san": "Nf6",
+          "note": "Blocks the queen."
+        },
+        {
+          "san": "Qb3",
+          "note": "Attacks f7 and b7 together."
+        }
+      ],
+      "plan": "White attacks f7 and b7 at once. After ...Qe7, develop with Nc3 and Bg5 rather than take on b7."
+    },
+    {
+      "id": "latvian-nc6",
+      "name": "Latvian Gambit: 3...Nc6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Check on h5 and win the exchange.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "f5"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nc6",
+          "note": "Attacks the knight but leaves the king open."
+        },
+        {
+          "san": "Qh5+",
+          "note": "Uses the weak diagonal at once."
+        },
+        {
+          "san": "g6",
+          "note": "Blocks. The h7 pawn is now pinned to the rook."
+        },
+        {
+          "san": "Nxg6",
+          "note": "Takes a pawn and attacks the rook."
+        },
+        {
+          "san": "Nf6",
+          "note": "Attacks the queen."
+        },
+        {
+          "san": "Qh4",
+          "note": "Keeps the knight on g6 protected in a tactical way."
+        },
+        {
+          "san": "hxg6",
+          "note": "Takes the knight."
+        },
+        {
+          "san": "Qxh8",
+          "note": "Wins the rook. White is well ahead."
+        }
+      ],
+      "plan": "White wins material. Bring the queen back with Qh4 and develop before Black gets play."
+    },
+    {
+      "id": "latvian-nf6",
+      "name": "Latvian Gambit: 3...Nf6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Aim at f7 and keep the extra pawn.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "f5"
+        },
+        {
+          "san": "Nxe5"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develops but leaves f7 weak."
+        },
+        {
+          "san": "Bc4",
+          "note": "Threatens Bf7+ and Nf7."
+        },
+        {
+          "san": "Qe7",
+          "note": "Covers f7 and attacks the knight."
+        },
+        {
+          "san": "d4",
+          "note": "Protects the knight and takes the centre."
+        },
+        {
+          "san": "Nc6",
+          "note": "Attacks the knight again."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles, since the threats on the e-file favour White."
+        }
+      ],
+      "plan": "White has the better pieces and an extra pawn. Castle and use the open centre with Re1."
     },
     {
       "id": "petrov-punishing-3-nxe4",
@@ -637,14 +906,16 @@
           "note": "Takes the knight. Black wins the piece back with ...d6, because the e5-knight is pinned to White's queen."
         },
         {
-          "san": "d6"
+          "san": "d6",
+          "note": "Tries to win the pinned knight back."
         },
         {
           "san": "d4",
           "note": "Defends the pinned knight."
         },
         {
-          "san": "dxe5"
+          "san": "dxe5",
+          "note": "Takes the knight. White ends up a pawn ahead."
         },
         {
           "san": "dxe5",
@@ -697,21 +968,24 @@
           "note": "Open the centre while Black's pieces are tangled."
         },
         {
-          "san": "Nxe5"
+          "san": "Nxe5",
+          "note": "Takes back and allows a trick on f7."
         },
         {
           "san": "Nxe5",
           "note": "Trade knights. After ...dxe5, Bxf7+ wins a pawn."
         },
         {
-          "san": "dxe5"
+          "san": "dxe5",
+          "note": "Takes back and opens the d-file, which costs a pawn."
         },
         {
           "san": "Bxf7+",
           "note": "The bishop sacrifice deflects the king."
         },
         {
-          "san": "Kxf7"
+          "san": "Kxf7",
+          "note": "The king must take, and that leaves the queen without a protector."
         },
         {
           "san": "Qxd8",
@@ -825,7 +1099,8 @@
           "note": "Take the knight. After ...dxc6 Black has open lines but is a pawn down."
         },
         {
-          "san": "dxc6"
+          "san": "dxc6",
+          "note": "Opens lines for both bishops. This is what Black gets for the pawn."
         },
         {
           "san": "d3",
@@ -850,7 +1125,8 @@
           ]
         },
         {
-          "san": "Bc5"
+          "san": "Bc5",
+          "note": "Points at f2. Every Black trap starts with this bishop."
         },
         {
           "san": "Be2",

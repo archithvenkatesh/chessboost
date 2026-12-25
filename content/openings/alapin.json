@@ -107,14 +107,16 @@
           "note": "White trades, so Black gets doubled e-pawns or brings the queen to e6."
         },
         {
-          "san": "Qxe6"
+          "san": "Qxe6",
+          "note": "Takes back and stays in the centre."
         },
         {
           "san": "Nxd4",
           "note": "Wins the pawn back. White is well developed and Black's king is still in the centre."
         },
         {
-          "san": "Nxd4"
+          "san": "Nxd4",
+          "note": "Trades the knights, which leaves White with a sound centre pawn."
         },
         {
           "san": "cxd4",
@@ -776,9 +778,25 @@
         {
           "san": "Re1",
           "note": "Protects e4 and supports a later e5 or d5."
+        },
+        {
+          "san": "e6",
+          "note": "Stops d5 but weakens d6."
+        },
+        {
+          "san": "dxc5",
+          "note": "Takes to open the d-file."
+        },
+        {
+          "san": "dxc5",
+          "note": "Takes back."
+        },
+        {
+          "san": "e5",
+          "note": "Gains space and shuts out the g7 bishop."
         }
       ],
-      "plan": "Castle, play h3 and Re1, and keep the centre with d4 and e4. If Black takes on d4, recapture with the c-pawn."
+      "plan": "White has more space after the trade. Use e4 for a knight with Nbd2 and Ne4."
     },
     {
       "id": "nc6",
@@ -843,9 +861,25 @@
         {
           "san": "Nc3",
           "note": "Develops with tempo on the queen."
+        },
+        {
+          "san": "Bb4",
+          "note": "Pins the knight that attacks the queen."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles, so the pin no longer matters much."
+        },
+        {
+          "san": "Qa5",
+          "note": "Attacks the pinned knight again."
+        },
+        {
+          "san": "h3",
+          "note": "Asks the g4 bishop to decide before White breaks the other pin."
         }
       ],
-      "plan": "Finish development with Be2, O-O and Nc3. The isolated d-pawn gives White space and open lines."
+      "plan": "White has active pieces for the isolated pawn. Play h2–h3 to question the bishop, and Bd2 to break the pin."
     },
     {
       "id": "g6",
@@ -1073,9 +1107,25 @@
         {
           "san": "Qb3",
           "note": "Attacks b7 and keeps an eye on f7, so Black has to spend time defending while White stays a pawn up."
+        },
+        {
+          "san": "Nbd7",
+          "note": "Heads for b6 to win d5 back."
+        },
+        {
+          "san": "Ne2",
+          "note": "Develops without blocking the f3 pawn. Castling comes next."
+        },
+        {
+          "san": "Nb6",
+          "note": "Attacks the bishop and d5."
+        },
+        {
+          "san": "Bb5+",
+          "note": "Checks to disturb Black's development before the pawn falls."
         }
       ],
-      "plan": "Develop with Ne2, d4 and O-O. White is a pawn up; Black has some development in return."
+      "plan": "White keeps the extra pawn for now. Castle, and support d5 with c3–c4."
     },
     {
       "id": "e6-qxd5",
@@ -1210,9 +1260,169 @@
         {
           "san": "O-O",
           "note": "Castles. White has the centre."
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the f3 knight to attack d4."
+        },
+        {
+          "san": "Be3",
+          "note": "Protects d4."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Removes a protector of d4."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Takes back and keeps the centre covered."
         }
       ],
-      "plan": "Castle, play h3 and Be3. The d4 and e4 pawns give White more space."
+      "plan": "White has the bishop pair and a strong centre. Push d4–d5 to gain space, or put a rook on c1 with Rc1."
+    },
+    {
+      "id": "alapin-nc6-d5",
+      "name": "2...Nc6 3.d4 cxd4 4.cxd4 d5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Reach a Panov-style position with a developed pawn centre.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4",
+          "note": "Trades before White can push d5."
+        },
+        {
+          "san": "cxd4",
+          "note": "Takes back and keeps two pawns in the centre."
+        },
+        {
+          "san": "d5",
+          "note": "Strikes at the centre before White is settled."
+        },
+        {
+          "san": "exd5",
+          "note": "Pulls the queen out."
+        },
+        {
+          "san": "Qxd5",
+          "note": "Takes back and attacks d4."
+        },
+        {
+          "san": "Nf3",
+          "note": "Protects d4 and develops."
+        },
+        {
+          "san": "Bg4",
+          "note": "Pins the knight that protects d4."
+        },
+        {
+          "san": "Nc3",
+          "note": "Attacks the queen and lets Black take on f3."
+        },
+        {
+          "san": "Bxf3",
+          "note": "Removes the protector of d4."
+        },
+        {
+          "san": "gxf3",
+          "note": "Takes back. The queen is still attacked."
+        },
+        {
+          "san": "Qxd4",
+          "note": "Wins a pawn but falls behind."
+        },
+        {
+          "san": "Qxd4",
+          "note": "Trades queens to use the lead in development."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Takes back."
+        },
+        {
+          "san": "Nb5",
+          "note": "Threatens a fork on c7 and the knight on d4."
+        }
+      ],
+      "plan": "White has active pieces and the better pawns are Black's. Use the lead in development with Nb5 or O-O-O."
+    },
+    {
+      "id": "alapin-d6-g6",
+      "name": "2...d6 3.d4 cxd4 4.cxd4 Nf6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Build the full centre and develop behind it.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "c3"
+        },
+        {
+          "san": "d6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "cxd4",
+          "note": "Trades and lets White keep the centre."
+        },
+        {
+          "san": "cxd4",
+          "note": "White has two pawns side by side."
+        },
+        {
+          "san": "Nf6",
+          "note": "Attacks e4."
+        },
+        {
+          "san": "Nc3",
+          "note": "Protects e4 and develops."
+        },
+        {
+          "san": "g6",
+          "note": "Prepares Bg7 to attack d4."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and protects d4."
+        },
+        {
+          "san": "Bg7",
+          "note": "Looks at d4."
+        },
+        {
+          "san": "Be2"
+        },
+        {
+          "san": "O-O",
+          "note": "Black castles."
+        },
+        {
+          "san": "O-O"
+        }
+      ],
+      "plan": "White has the better centre. Castle, then push e4–e5 or d4–d5 when the pieces are ready."
     }
   ]
 }

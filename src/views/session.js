@@ -5,6 +5,7 @@
  * The rules of each round live in core/session.js, points in core/xp.js; this file only renders and reacts.
  * While a line is played, the left and right arrows look back through its moves (see `browse`).
  */
+import { track } from '../core/track.js';
 import * as store from '../core/store.js';
 import { review, newCard } from '../core/srs.js';
 import { Round, planSession } from '../core/session.js';
@@ -275,7 +276,7 @@ export function sessionView(root) {
     const r = S.round, spec = plan.rounds[S.i], o = r.built.opening, lines = r.reached(), learn = spec.mode === 'learn';
     const clean = r.slips === 0, got = saveRound(clean, lines);
     if (spec.spar) lines.forEach(l => uncovered.get(o.id)?.delete(l));
-    S.finished = true;
+    S.finished = true; track('line_finished');
     S.reached[S.i] = { clean, lines, opening: o };
     if (clean) S.clean++;
     board.interactive(null); progressBar(true); turn('done', '');

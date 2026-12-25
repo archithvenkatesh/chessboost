@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://archithvenkatesh.github.io/chessboost/sitemap.xml

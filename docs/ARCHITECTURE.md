@@ -16,7 +16,7 @@ views/*.js  <── app.js (ctx, helpers) <───┘
                      └─ core/chesscom.js (API)
 ```
 
-- **core/** is pure and covered by `node --test`. The I/O boundaries are `catalog.js`, `chesscom.js`, `store.js`, `names.js` (`loadNames`), `explorer.js` (replaceable loader), `stockfish.js` (worker), `cloud.js` (Supabase) and `errors.js` (local error log).
+- **core/** is pure and covered by `node --test`. The I/O boundaries are `catalog.js`, `chesscom.js`, `store.js`, `names.js` (`loadNames`), `explorer.js` (replaceable loader), `stockfish.js` (worker), `cloud.js` (Supabase), `track.js` (daily totals) and `errors.js` (local error log).
 - **ui/** holds reusable widgets with no app knowledge.
 - **views/** render pages and handle events. Each view is `fooView(root, ...routeArgs)` and may return a cleanup function.
 - **app.js** is the shared context: the loaded catalog, the session hand-off between views, and helpers such as `lineStatus()` and `dueLines()`.

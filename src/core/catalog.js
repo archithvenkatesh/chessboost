@@ -16,6 +16,12 @@ export function makeCatalog(openings) {
   return { built, byId, books: { w: buildBook(built, 'w'), b: buildBook(built, 'b') } };
 }
 
+/** Puts the Pro lessons from the server in place of their locked stand-ins. rows: [{ id, data: [line] }] */
+export function unlock(catalog, rows) {
+  const full = new Map(rows.map(r => [r.id, new Map(r.data.map(l => [l.id, l]))]));
+  return makeCatalog(catalog.built.map(({ opening: o }) => ({ ...o, lines: o.lines.map(l => (l.locked && full.get(o.id)?.get(l.id)) || l) })));
+}
+
 export const GROUPS = {
   e4: { label: '1.e4', side: 'w', hint: 'Openings that start with the king\u2019s pawn' },
   d4: { label: '1.d4', side: 'w', hint: 'Openings that start with the queen\u2019s pawn' },

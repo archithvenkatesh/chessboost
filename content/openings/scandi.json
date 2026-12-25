@@ -28,14 +28,16 @@
       "idea": "The standard setup with ...c6 before ...Bf5.",
       "moves": [
         {
-          "san": "e4"
+          "san": "e4",
+          "note": "White opens with the king's pawn."
         },
         {
           "san": "d5",
           "note": "The Scandinavian: challenge e4 at once."
         },
         {
-          "san": "exd5"
+          "san": "exd5",
+          "note": "Accepts the challenge. White will gain time on the queen."
         },
         {
           "san": "Qxd5",
@@ -60,14 +62,16 @@
           ]
         },
         {
-          "san": "d4"
+          "san": "d4",
+          "note": "Takes the centre and opens the c1 bishop."
         },
         {
           "san": "Nf6",
           "note": "Develops and controls e4 and d5."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and prepares to castle."
         },
         {
           "san": "c6",
@@ -169,7 +173,8 @@
           "note": "Develop."
         },
         {
-          "san": "d3"
+          "san": "d3",
+          "note": "A quieter setup that keeps the bishop's diagonal open."
         },
         {
           "san": "c6",
@@ -184,7 +189,8 @@
           "note": "Develop; if Nd5, ...Qd8 is fine."
         },
         {
-          "san": "Nge2"
+          "san": "Nge2",
+          "note": "Develops without blocking the f-pawn, and can go to g3 or f4."
         },
         {
           "san": "e6",
@@ -258,7 +264,8 @@
           "san": "c6"
         },
         {
-          "san": "Bd2"
+          "san": "Bd2",
+          "note": "Prepares a discovered attack on the queen by moving the c3 knight."
         },
         {
           "san": "Bf5",
@@ -332,14 +339,16 @@
           "san": "Qxd5"
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops first and saves Nc3 for later."
         },
         {
           "san": "Nf6",
           "note": "Develops before committing the bishop."
         },
         {
-          "san": "d4"
+          "san": "d4",
+          "note": "Takes the centre and opens lines."
         },
         {
           "san": "Bg4",
@@ -360,7 +369,8 @@
           "note": "Pressure on d4."
         },
         {
-          "san": "h3"
+          "san": "h3",
+          "note": "Asks the bishop to decide."
         },
         {
           "san": "Bh5",
@@ -407,21 +417,24 @@
           "note": "The bishop goes outside the chain first."
         },
         {
-          "san": "d4"
+          "san": "d4",
+          "note": "Supports e5. White gets an Advance structure."
         },
         {
           "san": "e6",
           "note": "Builds a French-style chain with the light-squared bishop already outside it."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and backs up d4."
         },
         {
           "san": "c5",
           "note": "Black attacks d4, like in the Caro-Kann Advance."
         },
         {
-          "san": "c3"
+          "san": "c3",
+          "note": "Protects d4 before Black adds more pressure."
         },
         {
           "san": "Nc6",
@@ -446,9 +459,17 @@
         {
           "san": "bxc6",
           "note": "Supports d5 and opens the b-file."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "a5",
+          "note": "Gains space and prepares Ba6, where the bishop finds a good diagonal."
         }
       ],
-      "plan": "Take on d4 or play ...Bg4 to attack the centre. The c6 pawn supports d5, and the b-file is open for your rook."
+      "plan": "Black has two bishops and an open b-file. Trade on d4 and play ...Ne7 to finish development."
     },
     {
       "id": "2-nc3-the-push-2-d4",
@@ -473,21 +494,24 @@
           "note": "Gain space with tempo."
         },
         {
-          "san": "Nce2"
+          "san": "Nce2",
+          "note": "The knight has to move again. It heads for g3."
         },
         {
           "san": "e5",
           "note": "Build a big centre."
         },
         {
-          "san": "Ng3"
+          "san": "Ng3",
+          "note": "Covers f5 and e4, but White has fallen behind in time."
         },
         {
           "san": "Be6",
           "note": "Develop and stop Bc4."
         },
         {
-          "san": "c3"
+          "san": "c3",
+          "note": "Attacks Black's strong centre at once."
         },
         {
           "san": "c5",
@@ -566,7 +590,8 @@
           "note": "Give the queen a retreat and secure d5."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and prepares to castle."
         },
         {
           "san": "Bf5"
@@ -582,9 +607,21 @@
         },
         {
           "san": "Bb4"
+        },
+        {
+          "san": "O-O-O"
+        },
+        {
+          "san": "Nbd7"
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Bxc3"
         }
       ],
-      "plan": "This is the main line. Trade on c3 when White plays a3 and castle short."
+      "plan": "Black has the main setup. Take on c3 and put a knight on d5 with ...Nd5."
     },
     {
       "id": "5-bd2-move-order",
@@ -626,7 +663,8 @@
           "note": "Secure d5 and give the queen room on c7."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and keeps the discovered attack in hand."
         },
         {
           "san": "Bf5"
@@ -643,9 +681,21 @@
         },
         {
           "san": "Bb4"
+        },
+        {
+          "san": "O-O-O"
+        },
+        {
+          "san": "Nbd7"
+        },
+        {
+          "san": "a3"
+        },
+        {
+          "san": "Bxc3"
         }
       ],
-      "plan": "This is the main line again. Castle and trade on c3 if White plays a3."
+      "plan": "Black has the main setup. Take on c3 and put a knight on d5 with ...Nd5."
     },
     {
       "id": "8-nd5-trick",
@@ -705,7 +755,8 @@
           "note": "Step back and keep the knight pinned against nothing."
         },
         {
-          "san": "Nxf6+"
+          "san": "Nxf6+",
+          "note": "Trades knights and takes a defender off the kingside."
         },
         {
           "san": "Qxf6",
@@ -766,14 +817,16 @@
           "note": "Solid."
         },
         {
-          "san": "Re1"
+          "san": "Re1",
+          "note": "Puts the rook on the e-file, facing e6."
         },
         {
           "san": "Nbd7",
           "note": "Develop and cover e5."
         },
         {
-          "san": "Bd2"
+          "san": "Bd2",
+          "note": "Lines up against the queen on a5."
         },
         {
           "san": "Qc7",
@@ -810,7 +863,8 @@
           "note": "Develop."
         },
         {
-          "san": "Nf3"
+          "san": "Nf3",
+          "note": "Develops and answers the pin before it comes."
         },
         {
           "san": "Bg4"
@@ -828,9 +882,27 @@
         },
         {
           "san": "Nc6"
+        },
+        {
+          "san": "h3"
+        },
+        {
+          "san": "Bh5"
+        },
+        {
+          "san": "c4"
+        },
+        {
+          "san": "Qd7"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "O-O-O"
         }
       ],
-      "plan": "Press on d4 with ...O-O-O or develop with ...Be7. The g4 bishop holds the knight that protects d4."
+      "plan": "Black plays for pressure on d4. Castle long and use ...Bxf3 at a good moment."
     },
     {
       "id": "4-nf3-move-order",
@@ -866,7 +938,8 @@
           "note": "Develop."
         },
         {
-          "san": "d4"
+          "san": "d4",
+          "note": "Takes the centre and reaches the main line."
         },
         {
           "san": "c6"
@@ -883,9 +956,21 @@
         },
         {
           "san": "e6"
+        },
+        {
+          "san": "Qe2"
+        },
+        {
+          "san": "Bb4"
+        },
+        {
+          "san": "O-O-O"
+        },
+        {
+          "san": "Nbd7"
         }
       ],
-      "plan": "This is the main line of the Scandinavian. Develop with ...Bb4 and ...Nbd7. The pawns on c6 and e6 leave no weaknesses."
+      "plan": "Black has the main setup. Castle, then prepare c6–c5 or ...Nd5."
     },
     {
       "id": "blackmar-diemer-2-d4",
@@ -909,42 +994,174 @@
           "note": "Take the pawn."
         },
         {
-          "san": "Nc3"
+          "san": "Nc3",
+          "note": "Attacks e4. White wants open lines more than the pawn."
         },
         {
           "san": "Nf6",
           "note": "Develop and defend e4."
         },
         {
-          "san": "f3"
+          "san": "f3",
+          "note": "Offers the pawn for good so that every piece gets a line."
         },
         {
           "san": "exf3",
           "note": "Take again: White gets open lines for two pawns' worth of play, but only one is gone."
         },
         {
-          "san": "Nxf3"
+          "san": "Nxf3",
+          "note": "White has the f-file and quick development for a pawn."
         },
         {
           "san": "e6",
           "note": "The Euwe Defence: solid and safe."
         },
         {
-          "san": "Bd3"
+          "san": "Bd3",
+          "note": "Aims at h7, the usual attacking target here."
         },
         {
           "san": "Be7",
           "note": "Develop."
         },
         {
-          "san": "O-O"
+          "san": "O-O",
+          "note": "Puts the rook on the open f-file. Black should stay calm and develop."
         },
         {
           "san": "O-O",
           "note": "Castle."
+        },
+        {
+          "san": "Bg5",
+          "note": "Pins the f6 knight."
+        },
+        {
+          "san": "c5",
+          "note": "Attacks d4 at once. Quick play in the centre is the best answer to an attack."
         }
       ],
-      "plan": "Black is a pawn up and solid. Play ...c5 or ...Nbd7 and ...b6, and keep the f6-knight ready to defend h7."
+      "plan": "Black is a pawn up. Attack d4 with ...Nc6 or c7–c5 and trade pieces."
+    },
+    {
+      "id": "scandi-nc3-d4-d3",
+      "name": "2.Nc3 d4 3.Nce2 e5 4.d3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Gain space with c5 and develop freely.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "Nc3"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "Nce2"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "d3",
+          "note": "Holds e4 and waits."
+        },
+        {
+          "san": "c5",
+          "note": "Supports d4 and gains space."
+        },
+        {
+          "san": "f4",
+          "note": "Attacks the centre from the side."
+        },
+        {
+          "san": "exf4",
+          "note": "Takes before White can push f5."
+        },
+        {
+          "san": "Bxf4",
+          "note": "Takes back."
+        },
+        {
+          "san": "Nc6",
+          "note": "Develops and controls e5."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops."
+        },
+        {
+          "san": "Bd6",
+          "note": "Offers to trade White's active bishop."
+        }
+      ],
+      "plan": "Black has a space advantage. Castle, then play on the queenside with b7–b5."
+    },
+    {
+      "id": "scandi-nf3-nc3",
+      "name": "3.Nf3 Nf6 4.Nc3",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Go back to the main line with Qa5.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "exd5"
+        },
+        {
+          "san": "Qxd5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "Nf6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Attacks the queen a move later than usual."
+        },
+        {
+          "san": "Qa5",
+          "note": "The usual square, safe and active."
+        },
+        {
+          "san": "Bc4",
+          "note": "Develops and looks at f7."
+        },
+        {
+          "san": "c6",
+          "note": "Gives the queen a way home and controls d5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Bf5",
+          "note": "Develops before e6."
+        },
+        {
+          "san": "d4",
+          "note": "Takes the centre."
+        },
+        {
+          "san": "e6"
+        }
+      ],
+      "plan": "Black has the normal Scandinavian setup. Castle and prepare c6–c5 later."
     }
   ]
 }

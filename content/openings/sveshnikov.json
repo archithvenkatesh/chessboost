@@ -732,9 +732,25 @@
           "alts": [
             "Be7"
           ]
+        },
+        {
+          "san": "Be3",
+          "note": "Attacks c5."
+        },
+        {
+          "san": "cxd4",
+          "note": "Trades before White can win the pawn."
+        },
+        {
+          "san": "Nxd4",
+          "note": "Takes back."
+        },
+        {
+          "san": "Bd7",
+          "note": "Protects c6 and develops."
         }
       ],
-      "plan": "Finish development with ...Be7 and ...O-O, then take on d4 to give White an isolated pawn or a free game with equal chances. The bishop pair is close if White loses time."
+      "plan": "Black is active. Finish with ...Be7 and castle."
     },
     {
       "id": "rossolimo-e6-bxc6",
@@ -798,9 +814,25 @@
           "alts": [
             "f6"
           ]
+        },
+        {
+          "san": "Nbd2",
+          "note": "Heads for c4."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Nc4",
+          "note": "Supports e5."
+        },
+        {
+          "san": "f6",
+          "note": "Attacks e5 and opens the f-file."
         }
       ],
-      "plan": "Build a big centre with ...d7–d5 and ...Be7. The light-squared bishop can go to a6, where it presses on d3. Castle short and open the f-file later with ...f7–f6."
+      "plan": "Black has two bishops and extra centre pawns. Attack e5 with f7–f6 and castle."
     },
     {
       "id": "alapin-nf6",
@@ -998,9 +1030,17 @@
           "alts": [
             "h6"
           ]
+        },
+        {
+          "san": "O-O",
+          "note": "Castles."
+        },
+        {
+          "san": "Be6",
+          "note": "Develops and controls d5."
         }
       ],
-      "plan": "Expand on the queenside with ...Rb8 and ...b7–b5, while ...f7–f5 is ready on the other wing. Your knight can settle on d4. Watch for f2–f4, White's main break."
+      "plan": "Black is solid. Break with f7–f5 or play on the queenside with b7–b5."
     },
     {
       "id": "grand-prix",

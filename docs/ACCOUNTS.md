@@ -8,7 +8,7 @@ sign-up sheet says that accounts are a preview.
 
 1. Create a free project at supabase.com. Pick a region near most users and save the database password in a
    password manager (the app never needs it).
-2. **SQL Editor > New query**, paste the SQL below and run it.
+2. **SQL Editor > New query**, paste all of `supabase/setup.sql` and run it. Run it again whenever that file changes.
 3. **Authentication > URL Configuration**: set *Site URL* to `https://archithvenkatesh.github.io/chessboost/` and add
    `http://localhost:5173/` under *Redirect URLs* for local work.
 4. **Authentication > Providers > Email**: leave it on. Supabase's built-in mail only reaches the project's own team
@@ -23,30 +23,7 @@ sign-up sheet says that accounts are a preview.
 The anon key is public by design. Security comes from row-level security: every row belongs to one user and
 only that user can read or write it.
 
-```sql
--- One row of saved progress per user.
-create table public.progress (
-  user_id uuid primary key references auth.users on delete cascade,
-  data jsonb not null,
-  updated_at timestamptz not null default now()
-);
-alter table public.progress enable row level security;
-create policy "read own progress"   on public.progress for select using (auth.uid() = user_id);
-create policy "insert own progress" on public.progress for insert with check (auth.uid() = user_id);
-create policy "update own progress" on public.progress for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
-create policy "delete own progress" on public.progress for delete using (auth.uid() = user_id);
-
--- Pro status, written only by the server (Stripe webhook, see Billing below). Users can read their own row.
-create table public.entitlements (
-  user_id uuid primary key references auth.users on delete cascade,
-  pro boolean not null default false,
-  plan text,
-  renews_at timestamptz,
-  stripe_customer text
-);
-alter table public.entitlements enable row level security;
-create policy "read own entitlement" on public.entitlements for select using (auth.uid() = user_id);
-```
+The SQL is in [`supabase/setup.sql`](../supabase/setup.sql). It is safe to run again after an update.
 
 ## How sync works
 
@@ -62,11 +39,43 @@ create policy "read own entitlement" on public.entitlements for select using (au
 - **Email links** (confirmation, password reset) come back as `#access_token=...`; `captureRedirect()` stores the
   session and switches the address to `#home`.
 
-## Billing (next step)
+## Delete account
 
-Stripe Checkout for Pro, with a Supabase Edge Function as the webhook that writes `public.entitlements`.
-The app then reads `entitlements.pro` after sign-in instead of the local "Start free trial" switch. Needs a
-Stripe account in test mode first; see `docs/ROADMAP.md`.
+Preferences > Account > *Delete account* calls `delete_my_account()` from `setup.sql`. It removes the login, and the
+progress and Pro rows go with it. Someone with a running Pro plan has to cancel first.
+
+## Visitor numbers
+
+`src/core/track.js` adds one to a daily total: `visit`, `new_visitor`, `line_finished`, `sign_up`, `paywall`,
+`pro_click`. No ids, accounts or addresses are sent or stored. Read them in Supabase under **Table Editor > daily_totals**.
+
+## Billing
+
+The code is finished but switched off, and it has only been tested with a simulated Stripe. While `BILLING.on` is false in
+`src/config.js`, Pro is free for everyone. To switch it on:
+
+1. Run `supabase/setup.sql`.
+2. In Stripe (start in test mode) create one product "ChessBoost Pro" with a yearly and a monthly price, and switch on
+   the customer portal under **Settings > Billing > Customer portal**.
+3. In Supabase under **Edge Functions**, create `billing` and `stripe-webhook` from the files in `supabase/functions/`.
+   Switch *Verify JWT* **off** for `stripe-webhook` only: Stripe signs its requests instead.
+4. Under **Edge Functions > Secrets** add `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PRICE_YEAR`, `PRICE_MONTH` and
+   `SITE_URL`. In Stripe, add a webhook to `https://ixkxglundjliafizpqte.supabase.co/functions/v1/stripe-webhook` for
+   `customer.subscription.created`, `.updated` and `.deleted`; it shows the webhook secret.
+5. In GitHub under **Settings > Secrets and variables > Actions** add `SUPABASE_SERVICE_KEY` (the Supabase secret key).
+   The deploy then takes the Pro lessons out of the public site and stores them in `pro_content`
+   (`scripts/split-pro.mjs`), where only people with Pro can read them.
+6. Make the repository private, or the lessons can still be read there. GitHub Pages needs a paid plan for private
+   repositories and is not meant for running a business, so move the hosting first.
+7. Set `BILLING.on` to true, push, and buy Pro with Stripe's test card before using live keys.
+
+Secret keys belong only in Supabase and GitHub settings, never in this repository.
+
+## Moving to an own domain
+
+Change the address in `SITE_URL` (`src/config.js`), the tags in `index.html`, `sitemap.xml` and `robots.txt`. In Supabase update **Authentication > URL Configuration** and the `SITE_URL` secret. In
+Google Cloud add the domain to the consent screen's authorised domains. Keep the old address redirecting for a while:
+progress of people without an account is stored per address and does not move by itself.
 
 ## Server-side new-game alerts (next step)
 

@@ -481,9 +481,25 @@
         {
           "san": "Be3",
           "note": "Protects d4 again and develops."
+        },
+        {
+          "san": "Nd7",
+          "note": "Protects c5."
+        },
+        {
+          "san": "Nbd2",
+          "note": "Finishes development and supports c4."
+        },
+        {
+          "san": "Be7",
+          "note": "Prepares to castle."
+        },
+        {
+          "san": "dxc5",
+          "note": "Takes at the moment when Black has to spend time to win it back."
         }
       ],
-      "plan": "Play Be3, Nbd2 and dxc5 or c4 when it helps. White keeps the space; Black's pieces are a little cramped."
+      "plan": "White has more space. Take on c5 and use b2–b4 to gain time, or play c3–c4."
     },
     {
       "id": "qb6",
@@ -544,9 +560,17 @@
         {
           "san": "Nb3",
           "note": "Controls c5, the square for Black's freeing move."
+        },
+        {
+          "san": "a5",
+          "note": "Plans a4 to push the knight."
+        },
+        {
+          "san": "a4",
+          "note": "Stops the pawn and fixes a5 as a target."
         }
       ],
-      "plan": "The b3 knight can go to c5. Gain space with a2–a4–a5 to chase the queen and develop with Be3."
+      "plan": "White has more space on both wings. Play c2–c3 and Bd2, and slowly prepare a kingside push."
     },
     {
       "id": "c5",
@@ -676,9 +700,25 @@
         {
           "san": "Nb3",
           "note": "Controls c5."
+        },
+        {
+          "san": "a5",
+          "note": "Plans a4 to push the knight."
+        },
+        {
+          "san": "a4",
+          "note": "Stops it and gains a target on a5."
+        },
+        {
+          "san": "Nf5",
+          "note": "Develops the knight to a good square."
+        },
+        {
+          "san": "c3",
+          "note": "Protects d4, the square the knight attacks."
         }
       ],
-      "plan": "Play c3 or c4 and Nb3. The knight heading for f5 can be met with g4 when the time comes."
+      "plan": "White has space and a safe king. Play c2–c3 and use the b3 knight with Nxa5 ideas or f2–f4."
     },
     {
       "id": "short-c5-qb6",
@@ -735,9 +775,25 @@
         {
           "san": "O-O",
           "note": "Castles."
+        },
+        {
+          "san": "Qxb2",
+          "note": "Takes a risky pawn."
+        },
+        {
+          "san": "Qe1",
+          "note": "Protects c3 and prepares Rb1 to chase the queen."
+        },
+        {
+          "san": "c4",
+          "note": "Closes the centre."
+        },
+        {
+          "san": "Rb1",
+          "note": "Attacks the queen. White will win time and get the b-file."
         }
       ],
-      "plan": "Play O-O and Na4 or dxc5 to gain time on the queen. Taking on b2 costs Black time.",
+      "plan": "White has a strong initiative for the pawn. Open the centre with dxc5 or Nb5.",
       "reviewed": {
         "O-O": "A deeper search rates castling and dxc5 as equal; castling offers the b2 pawn for quick development."
       }
@@ -801,9 +857,362 @@
         {
           "san": "c3",
           "note": "Supports b4 and d4."
+        },
+        {
+          "san": "a6",
+          "note": "Asks the bishop to decide."
+        },
+        {
+          "san": "Ba4",
+          "note": "Keeps the pin on the c6 knight."
+        },
+        {
+          "san": "Ng6",
+          "note": "Attacks e5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles. The extra pawn and the pin both count."
         }
       ],
-      "plan": "Hold the c5 pawn with Be3 and b4, or give it back for a lead in development."
+      "plan": "White keeps the pawn for a while. Castle and use d4 with Nd4, and expand with b2–b4."
+    },
+    {
+      "id": "caro-advance-bf5-h6",
+      "name": "3...Bf5 4.Nf3 h6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black spends a move on h6. Chase the bishop.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "Bf5"
+        },
+        {
+          "san": "Nf3"
+        },
+        {
+          "san": "h6",
+          "note": "Makes a home for the bishop on h7, but it costs a move."
+        },
+        {
+          "san": "Nh4",
+          "note": "Attacks the bishop before it can hide."
+        },
+        {
+          "san": "Bc8",
+          "note": "Goes back home. Other squares cost more."
+        },
+        {
+          "san": "Bd3",
+          "note": "Takes the diagonal the bishop has left."
+        },
+        {
+          "san": "e6",
+          "note": "Closes the diagonal of the c8 bishop, which is now shut in."
+        },
+        {
+          "san": "Nf3",
+          "note": "Returns with a gain of several moves."
+        },
+        {
+          "san": "c5",
+          "note": "Attacks d4."
+        },
+        {
+          "san": "c3",
+          "note": "Keeps the pawn chain solid."
+        }
+      ],
+      "plan": "White has gained time and space. Continue with O-O and c2–c3, then Nbd2 to finish development."
+    },
+    {
+      "id": "caro-c5-bf5",
+      "name": "3...c5 4.dxc5 Nc6 5.Bb5 Bf5",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Hold the extra pawn on c5 with b4.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "dxc5"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "Bf5",
+          "note": "Develops the bishop before e6."
+        },
+        {
+          "san": "b4",
+          "note": "Protects c5. Black has no quick way to break the chain."
+        },
+        {
+          "san": "e6",
+          "note": "Opens the f8 bishop."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and protects e5."
+        },
+        {
+          "san": "Ne7",
+          "note": "Protects c6 again."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles with an extra pawn."
+        },
+        {
+          "san": "a6",
+          "note": "Asks the bishop to decide."
+        },
+        {
+          "san": "Ba4",
+          "note": "Keeps the pin on the c6 knight."
+        }
+      ],
+      "plan": "White is a pawn up with a queenside majority. Castle, then use the pinned knight with Nd4."
+    },
+    {
+      "id": "caro-c5-qa5",
+      "name": "3...c5 4.dxc5 Nc6 5.Bb5 Qa5+",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Block with the knight and keep the pawn.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "dxc5"
+        },
+        {
+          "san": "Nc6"
+        },
+        {
+          "san": "Bb5"
+        },
+        {
+          "san": "Qa5+",
+          "note": "Checks and attacks the b5 bishop."
+        },
+        {
+          "san": "Nc3",
+          "note": "Blocks and protects the bishop."
+        },
+        {
+          "san": "e6",
+          "note": "Attacks the c5 pawn."
+        },
+        {
+          "san": "Be3",
+          "note": "Protects c5."
+        },
+        {
+          "san": "Ne7",
+          "note": "Supports the c6 knight."
+        },
+        {
+          "san": "a3",
+          "note": "Prepares b4, which attacks the queen."
+        },
+        {
+          "san": "Bd7",
+          "note": "Breaks the pin."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and protects e5."
+        }
+      ],
+      "plan": "White will hold c5 with b2–b4. Then castle and use the lead in development."
+    },
+    {
+      "id": "caro-c5-e6",
+      "name": "3...c5 4.dxc5 e6",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Let Black take the pawn and use the d4 square.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "c5"
+        },
+        {
+          "san": "dxc5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepares to take c5 back with the bishop."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and controls d4."
+        },
+        {
+          "san": "Bxc5",
+          "note": "Takes the pawn back."
+        },
+        {
+          "san": "Bd3",
+          "note": "Points at the kingside, where Black will castle."
+        },
+        {
+          "san": "Nc6",
+          "note": "Attacks e5."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles and is ready to protect e5 with the rook."
+        },
+        {
+          "san": "Nge7",
+          "note": "Develops towards g6."
+        },
+        {
+          "san": "Bf4",
+          "note": "Protects e5, the pawn that gives White space."
+        }
+      ],
+      "plan": "White has the d4 square and more space. Put a knight there with Nd4, castle, and aim at the kingside."
+    },
+    {
+      "id": "caro-advance-3-e6",
+      "name": "3...e6: a French a move down",
+      "chapter": "Sidelines",
+      "free": false,
+      "idea": "Black shuts in the bishop. Play a better French Advance.",
+      "moves": [
+        {
+          "san": "e4"
+        },
+        {
+          "san": "c6"
+        },
+        {
+          "san": "d4"
+        },
+        {
+          "san": "d5"
+        },
+        {
+          "san": "e5"
+        },
+        {
+          "san": "e6",
+          "note": "Closes the bishop in. It becomes a French Defence a move behind."
+        },
+        {
+          "san": "Nf3",
+          "note": "Develops and supports d4."
+        },
+        {
+          "san": "c5",
+          "note": "Attacks d4, spending a second move on this pawn."
+        },
+        {
+          "san": "c3",
+          "note": "Supports the chain."
+        },
+        {
+          "san": "Nc6",
+          "note": "Adds pressure to d4."
+        },
+        {
+          "san": "Bd3",
+          "note": "Develops actively, which White can afford with the extra move."
+        },
+        {
+          "san": "Nge7",
+          "note": "Heads for f5 or g6."
+        },
+        {
+          "san": "O-O",
+          "note": "Castles before the centre opens."
+        },
+        {
+          "san": "cxd4",
+          "note": "Opens the c-file."
+        },
+        {
+          "san": "cxd4",
+          "note": "Takes back and keeps the chain."
+        },
+        {
+          "san": "Nf5",
+          "note": "Attacks d4."
+        },
+        {
+          "san": "Bxf5",
+          "note": "Removes the attacker of d4."
+        }
+      ],
+      "plan": "White has a French Advance with an extra move. Keep d4 protected, and use the kingside space with Bg5 or h2–h4."
     }
   ]
 }
