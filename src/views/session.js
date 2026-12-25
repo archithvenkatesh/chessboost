@@ -1,7 +1,8 @@
 /**
  * Training session: plays a list of rounds (learn, drill or spar) on the board.
- * A course line always runs in two steps: Learn (follow the arrows), then From memory. Each finished line
- * shows a reward card with one clear next step; longer sessions end with a results page.
+ * A course line always runs in two steps: Learn (Dart says what to play and why, then you play it), then From memory.
+ * Each finished line shows a reward card with one clear next step; longer sessions end with a results page.
+ * A round with `finish` starts from a won position of the player's own game and is played out against the computer.
  * The rules of each round live in core/session.js, points in core/xp.js; this file only renders and reacts.
  * While a line is played, the left and right arrows look back through its moves (see `browse`).
  */
@@ -12,12 +13,14 @@ import { Round, planSession } from '../core/session.js';
 import { describeMove } from '../core/describe.js';
 import { explainWrong, otherCourse } from '../core/why.js';
 import { moveLabel, numbered } from '../core/repertoire.js';
-import { levelOf, lineXp, stars, totalXp, xpOn, DAILY_XP } from '../core/xp.js';
+import { levelOf, lineXp, stars, totalXp, xpOn, DAILY_XP, XP } from '../core/xp.js';
+import { material } from '../core/verify.js';
 import { ctx, cardKey, startSession, paywall, lastCourse } from '../app.js';
 import { html, mount, on, $, sleep, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
-import { createBoard, arrowFor } from '../ui/board.js';
-import { starRow, statusIcon } from '../ui/glyphs.js';
+import { createBoard, arrowFor, ringOn } from '../ui/board.js';
+import { glyph, starRow, statusIcon } from '../ui/glyphs.js';
+import { dart, pointed } from '../ui/coach.js';
 import { pieceSrc } from '../ui/pieces.js';
 import { confetti } from '../ui/confetti.js';
 import { play } from '../ui/sound.js';
@@ -51,7 +54,7 @@ export function sessionView(root) {
       ${plan.course ? html`<div class="lp"><button class="lp-btn" id="lpbtn" aria-haspopup="true" aria-expanded="false"><span><small id="where"></small><b id="title"></b></span>${icon('down', 18)}</button><div class="lp-menu" id="lpmenu" hidden></div></div>${stepper(plan)}`
         : html`<div class="lp-plain"><small id="where"></small><b id="title"></b></div>`}
       <div class="talk" id="talk">
-        <div class="turn" id="turn" aria-live="polite"></div>
+        <div class="talk-h">${glyph('coach', 44)}<div class="turn" id="turn" aria-live="polite"></div></div>
         <div class="coach" id="coach" aria-live="polite"></div>
         <div class="look" id="look" hidden></div>
       </div>
@@ -100,12 +103,24 @@ export function sessionView(root) {
     renderMoves();
   }
   const step1 = d => browse((live.look ?? S.round?.history.length ?? 0) + d);
-  const coach = (kind, who, msg, extra = '') => { const el = $('#coach', root); el.className = 'coach' + (kind ? ' ' + kind : ''); $('.sess', root)?.classList.remove('ended'); mount(el, html`<div class="who">${who}</div><div class="msg">${msg}</div>${extra}`); el.scrollTop = 0; return el; };
+  const coach = (kind, who, msg, extra = '', first = '') => { const el = $('#coach', root); el.className = 'coach' + (kind ? ' ' + kind : ''); $('.sess', root)?.classList.remove('ended'); mount(el, html`${first}<div class="who">${who}</div><div class="msg">${msg}</div>${extra}`); el.scrollTop = 0; return el; };
   const noteFor = h => h.note || describeMove(h.fenBefore, h.san, null);
+  /**
+   * Learn: what the opponent just did, then what to play now and why, before the move is made. The squares and moves he
+   * names get a ring on the board; only the move to play gets an arrow, so there is no doubt which one it is.
+   */
+  function teach(e) {
+    const r = S.round, last = r.history.at(-1), ply = r.ply, fen = r.c.fen(), slip = S.trap && last && r.ply - 1 === S.trap.at;
+    const p = pointed(e.note || describeMove(fen, e.san, last?.uci), fen, 3), to = parseSquare(e.uci.slice(2, 4));
+    const news = !last ? S.intro : slip ? (S.trap.type === 'avoid' ? `Here comes the trap. ${last.note || ''}` : `That is a blunder. ${last.note || ''}`) : last.note;
+    coach('', html`Now ${moveLabel(e.san, ply)}`, p.text, '', last || news ? html`<div class="news">${last ? html`<b>${moveLabel(last.san, ply - 1)}</b> ` : ''}${news || ''}</div>` : '');
+    const spots = [...new Set(p.marks.map(m => m.ring ? m.from : m.to))].filter(s => s !== to);
+    board.arrows([...spots.map(s => ringOn(s, 'b')), arrowFor(e.uci, 'b')]);
+  }
 
   /** The bar on top fills with every move; in longer sessions each round is one part of it. */
   function progressBar(done = false) {
-    const r = S.round, spec = plan.rounds[S.i], n = Math.max(...spec.lines.map(l => r.built.lines[l].plies.length)) - r.startPly;
+    const r = S.round, spec = plan.rounds[S.i], n = spec.finish ? 60 : Math.max(...spec.lines.map(l => r.built.lines[l].plies.length)) - r.startPly;
     const part = done ? 1 : Math.min(.98, r.history.length / Math.max(1, n)), pct = Math.round((S.i + part) / plan.rounds.length * 100);
     const el = $('#prog', root); el.firstElementChild.style.width = pct + '%'; el.setAttribute('aria-valuenow', pct);
   }
@@ -135,9 +150,15 @@ export function sessionView(root) {
     board.orient(o.side); board.arrows([]); board.mark([]); board.interactive(null);
     board.set(S.round.c.fen(), null);
     const single = spec.lines.length === 1 ? o.lines[spec.lines[0]] : null;
+    if (spec.finish) {
+      S.trap = null; $('#where', root).textContent = o.name; $('#title', root).textContent = single.name;
+      progressBar(); renderMoves();
+      return startPlayOn(`You were winning here${spec.finish.vs ? ` against ${spec.finish.vs}` : ''}, and ${spec.finish.res === 'L' ? 'lost' : 'it ended in a draw'}. Finish it this time.`);
+    }
     S.trap = single && single.trap ? single.trap : null;
     $('#where', root).textContent = `${o.name}${plan.course && S.trap ? ' · ' + trapLabel(S.round.built.lines[spec.lines[0]]) : spec.spar ? ' · Spar' : ''}`;
     $('#title', root).textContent = spec.fromGame ? 'Find the move you missed' : single ? single.name : 'Your opponent picks the line';
+    S.intro = S.trap ? (S.trap.type === 'avoid' ? 'Your opponent will set a trap here. Play the safe moves and do not take the bait.' : 'We set a trap. Play the normal moves and wait for one natural-looking mistake.') : single?.idea || '';
     if (S.trap && !spec.fromGame) coach('warn', S.trap.type === 'avoid' ? 'Trap ahead' : 'Set the trap', S.trap.type === 'avoid' ? 'Your opponent is setting a trap. Play the safe moves and do not take the bait.' : 'Play the normal moves and wait. Your opponent will make one natural-looking mistake.');
     else coach('', spec.fromGame ? 'From your game' : '',
       spec.fromGame ? `This position is from your own games. You played ${spec.fromGame.played}. ${spec.fromGame.engine ? 'What is the better move?' : 'What does your course play?'}` : single ? single.idea : 'Your opponent picks from the lines you chose. Answer every move.');
@@ -157,6 +178,7 @@ export function sessionView(root) {
       S.round.play(s.edge);
       board.set(S.round.c.fen(), lastUci()); renderMoves(); progressBar();
       const h = S.round.history.at(-1);
+      if (S.round.mode === 'learn') { if (S.trap && S.round.ply - 1 === S.trap.at) board.flash('bad'); continue; } // teach() tells it
       if (S.trap && S.round.history.length - 1 + S.round.startPly === S.trap.at) {
         board.flash('bad');
         coach('bad', S.trap.type === 'avoid' ? `${moveLabel(h.san, S.round.ply - 1)}: here comes the trap` : `${moveLabel(h.san, S.round.ply - 1)} is a blunder`, `${h.note ? escapeText(h.note) + ' ' : ''}${S.trap.type === 'avoid' ? 'Find the safe reply.' : 'Now punish it.'}`);
@@ -170,8 +192,8 @@ export function sessionView(root) {
     board.interactive(S.round.side);
     const afterTrap = S.trap && S.round.ply > S.trap.at && S.trap.type === 'set';
     turn('you', afterTrap ? 'Punish the mistake' : S.round.mode === 'learn' ? 'Your move: follow the arrow' : 'Your move, from memory');
-    board.arrows(S.round.mode === 'learn' ? [arrowFor(e.uci, 'b')] : []);
     board.mark([]);
+    if (S.round.mode === 'learn') teach(e); else board.arrows([]);
   }
 
   async function onMove(from, to) {
@@ -187,8 +209,9 @@ export function sessionView(root) {
       if (S.round.mode !== 'learn') combo(clean ? S.combo + 1 : 0);
       S.round.play(res.edge); store.logActivity(1);
       board.set(S.round.c.fen(), lastUci()); board.arrows([]); board.mark([]); board.flash('good', to, S.combo); board.interactive(null); progressBar();
-      const h = S.round.history.at(-1);
-      coach('good', moveLabel(h.san, plyNo), noteFor(h));
+      const h = S.round.history.at(-1), told = S.round.mode === 'learn' && clean && $('#coach .who', root);
+      if (told) { $('#coach', root).className = 'coach good'; told.textContent = moveLabel(h.san, plyNo); } // the reason is on screen already
+      else coach('good', moveLabel(h.san, plyNo), noteFor(h));
       renderMoves();
       return step(S.token);
     }
@@ -260,8 +283,8 @@ export function sessionView(root) {
   /** Saves the result of the round and returns what was earned, for the reward card. */
   function saveRound(clean, lines) {
     const spec = plan.rounds[S.i], o = S.round.built.opening, key = li => cardKey(o.id, o.lines[li].id);
-    const was = store.get(), before = levelOf(totalXp(was)), had = xpOn(was, store.today());
-    const xp = lineXp({ mode: spec.mode, clean, fresh: !was.srs[key(lines[0])] });
+    const was = store.get(), before = levelOf(totalXp(was)), had = xpOn(was, store.today()), fresh = !was.srs[key(lines[0])], due = lines.some(li => lineStatus(o.id, o.lines[li]) === 'due');
+    const xp = lineXp({ mode: spec.mode, clean, fresh });
     if (!spec.fromGame) store.update(s => {
       for (const li of lines) {
         const k = key(li);
@@ -270,6 +293,8 @@ export function sessionView(root) {
       }
     });
     if (spec.fromGame?.id && clean) store.update(s => { s.practised = { ...(s.practised || {}), [spec.fromGame.id]: Date.now() }; });
+    // For the coach's plan of the day (ui/today.js).
+    if (spec.fromGame ? clean : spec.mode === 'learn' ? fresh : due) store.logDone(spec.fromGame ? 'fix' : spec.mode === 'learn' ? 'learn' : 'review');
     store.addXp(xp); S.xp += xp;
     const now = store.get(), level = levelOf(totalXp(now)), today = xpOn(now, store.today());
     return { xp, level, levelUp: level.level > before.level, today, goalNow: had < DAILY_XP && today >= DAILY_XP, stars: spec.fromGame || lines.length !== 1 ? 0 : stars(now.srs[key(lines[0])]) };
@@ -304,8 +329,8 @@ export function sessionView(root) {
       : [B('next', lastIdx ? 'trophy' : 'right', lastIdx ? 'See results' : 'Next', true)];
     const el = coach(`win ${clean ? '' : 'slips'}`, '', '', '');
     $('.sess', root).classList.add('ended');
-    mount(el, html`<div class="win-h">${got.stars ? html`<div class="win-stars">${starRow(got.stars, 38)}</div>` : html`<span class="win-ic">${icon(clean ? 'check2' : 'refresh', 26)}</span>`}
-        <h2>${title}</h2><p>${sub}</p></div>
+    mount(el, html`<div class="win-h with">${dart(clean || learn ? 'glad' : 'hi', 118)}<div>${got.stars ? html`<div class="win-stars">${starRow(got.stars, 34)}</div>` : ''}
+        <h2>${title}</h2><p>${sub}</p></div></div>
       <div class="win-row"><span class="wxp">+${got.xp} XP</span>${!learn && S.best >= 5 ? html`<span class="cb">${icon('bolt', 15)} ${S.best} in a row</span>` : ''}<span class="fl">${icon('flame', 15)} ${plural(store.streak(), 'day')}</span></div>
       ${got.levelUp ? html`<div class="lvup"><img src="${pieceSrc(got.level.piece)}" alt=""><span><b>Level ${got.level.level}</b><small>${got.level.rank}</small></span></div>` : ''}
       ${goalBar(got)}
@@ -338,6 +363,10 @@ export function sessionView(root) {
 
   function hint() {
     if (S.busy || !S.round) return;
+    if (S.playon) { // against the computer: the engine's move
+      const fen = S.round.c.fen(); if (S.round.c.turn !== S.round.side) return;
+      return void evaluate(fen).then(r => { if (r?.bestUci && S.playon && S.round.c.fen() === fen) board.arrows([arrowFor(r.bestUci, 'g')]); });
+    }
     const s = S.round.next(); if (s.type !== 'you') return;
     if (live.look !== null) browse(S.round.history.length);
     if (!S.hintedHere) S.round.hint(); // several hints on one move count as one slip
@@ -362,7 +391,7 @@ export function sessionView(root) {
     if (a === 'restart') startRound();
     if (a === 'flip') board.orient(board.orient() === 'w' ? 'b' : 'w');
     if (a === 'punish') showPunish();
-    if (a === 'back') { S.busy = false; board.set(S.round.c.fen(), lastUci()); step(S.token); coach('', 'Your move', 'Now find the repertoire move.'); }
+    if (a === 'back') { S.busy = false; board.set(S.round.c.fen(), lastUci()); step(S.token); if (S.round.mode !== 'learn') coach('', 'Your move', 'Now find the repertoire move.'); }
     if (a === 'next') { if (S.i < plan.rounds.length - 1) { S.i++; startRound(); } else summary(); }
     if (a === 'again1') { S.playon = false; startRound(); }
     if (a === 'playon') startPlayOn();
@@ -402,8 +431,19 @@ export function sessionView(root) {
     mount($('#lvl', root), dropdown({ id: 'botlvl', label: 'Level', value: String(L.id), options: LEVELS.map(l => [String(l.id), `${l.name} ${l.rating}`]) }));
     bindDropdown(root, 'botlvl', v => { store.update(x => { x.bot = +v; }); playOnCoach(text); });
   }
+  /** The end of a won position played out: that is a task of the coach's plan. */
+  function finished(won, msg) {
+    S.playon = false; board.interactive(null); turn('done', 'Game over');
+    const back = html`<a class="btn ${won ? 'primary xl' : ''}" href="${plan.back || '#home'}">Done</a>`, again = html`<button class="btn ${won ? '' : 'primary xl'}" data-act="again1">${won ? '' : icon('refresh', 18)}<span>${won ? 'Play it again' : 'Try again'}</span></button>`;
+    if (won) { S.finished = true; store.logDone('win'); store.addXp(XP.clean); progressBar(true); play('win'); confetti($('#board', root), { count: 80 }); }
+    const el = coach(`win ${won ? '' : 'slips'}`, '', '', ''); $('.sess', root).classList.add('ended');
+    mount(el, html`<div class="win-h with">${dart(won ? 'glad' : 'hi', 118)}<div><h2>${won ? 'Now it is won' : 'Not this time'}</h2><p>${msg}</p></div></div>${won ? html`<div class="win-row"><span class="wxp">+${XP.clean} XP</span></div>` : ''}<div class="win-acts">${won ? [back, again] : [again, back]}</div>`);
+    return true;
+  }
   function playEnded() {
-    const c = S.round.c;
+    const c = S.round.c, goal = plan.rounds[S.i].finish;
+    if (goal && !c.moves().length) return finished(c.inCheck() && c.turn !== S.round.side, !c.inCheck() ? 'Stalemate, so only a draw. Leave the king a square to go to.' : c.turn === S.round.side ? 'The computer turned it around.' : 'Checkmate.');
+    if (goal && material(c, S.round.side) >= 12) return finished(true, 'The computer gives up. You are too far ahead.');
     if (!c.moves().length) {
       const msg = c.inCheck() ? (c.turn === S.round.side ? 'Checkmate. The computer won this one.' : 'Checkmate. You won.') : 'Stalemate: a draw.';
       S.playon = false; board.interactive(null); turn('done', 'Game over');
@@ -423,9 +463,9 @@ export function sessionView(root) {
     if (playEnded()) return;
     turn('you', 'Your move'); board.interactive(S.round.side);
   }
-  function startPlayOn() {
+  function startPlayOn(text = 'The line is over. Play your plan from here.') {
     S.playon = true; board.arrows([]);
-    playOnCoach('The line is over. Play your plan from here.');
+    playOnCoach(text);
     if (playEnded()) return;
     if (S.round.c.turn === S.round.side) { turn('you', 'Your move'); board.interactive(S.round.side); } else botTurn();
   }
@@ -435,7 +475,7 @@ export function sessionView(root) {
     const san = c.san(m, legal), before = c.fen(); c.move(san);
     S.round.history.push({ san, uci: lastUciOf(m), by: S.round.side, fenBefore: before });
     store.logActivity(1);
-    board.set(c.fen(), lastUciOf(m)); renderMoves();
+    board.set(c.fen(), lastUciOf(m)); board.arrows([]); renderMoves();
     if (playEnded()) return;
     botTurn();
   }

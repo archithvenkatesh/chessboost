@@ -13,10 +13,11 @@ views/*.js  <── app.js (ctx, helpers) <───┘
    ├─ ui/dom.js      ├─ core/srs.js
    └─ ui/icons.js    ├─ core/session.js (rounds)
                      ├─ core/insights.js (games vs repertoire)
-                     └─ core/chesscom.js (API)
+                     ├─ core/coach.js (whole games: where points go)
+                     └─ core/chesscom.js, core/lichess.js (APIs)
 ```
 
-- **core/** is pure and covered by `node --test`. The I/O boundaries are `catalog.js`, `chesscom.js`, `store.js`, `names.js` (`loadNames`), `explorer.js` (replaceable loader), `stockfish.js` (worker), `cloud.js` (Supabase), `track.js` (daily totals) and `errors.js` (local error log).
+- **core/** is pure and covered by `node --test`. The I/O boundaries are `catalog.js`, `chesscom.js`, `lichess.js`, `store.js`, `names.js` (`loadNames`), `explorer.js` (replaceable loader), `stockfish.js` (worker), `cloud.js` (Supabase), `track.js` (daily totals) and `errors.js` (local error log).
 - **ui/** holds reusable widgets with no app knowledge.
 - **views/** render pages and handle events. Each view is `fooView(root, ...routeArgs)` and may return a cleanup function.
 - **app.js** is the shared context: the loaded catalog, the session hand-off between views, and helpers such as `lineStatus()` and `dueLines()`.
@@ -57,7 +58,8 @@ Learn and Drill use one line per round. Spar uses all chosen lines in every roun
 `core/store.js` keeps one versioned object in `localStorage` under `chessboost:v1`:
 
 - `srs`: `{ "<openingId>/<lineId>": { box, due, reps, lapses, last } }`
-- `settings`, `profile.chesscom`, `activity` (per local date), `recent`, `pro`
+- `settings`, `profile.chesscom`, `profile.lichess`, `activity` (per local date), `recent`, `pro`
+- `coach`: the last report with the player's answers; `done`: what was finished today (see `docs/COACH.md`)
 
 All writes go through `update(fn)`; subscribers re-render chrome (the due badge, the Pro card). When you change the shape, bump `version` and migrate in `load()`.
 
@@ -72,7 +74,7 @@ All writes go through `update(fn)`; subscribers re-render chrome (the due badge,
 
 ## Routing
 
-Plain hashes: `#home`, `#openings`, `#opening-<id>`, `#session`, `#train`, `#games`, `#pro`, `#preferences`. `#session` reads its plan from `ctx.session`; after a reload it shows an empty state.
+Plain hashes: `#home`, `#openings`, `#opening-<id>`, `#session`, `#train`, `#coach` and its steps (`#coach-why`, `#coach-report`, ...), `#games`, `#pro`, `#preferences`. `#session` reads its plan from `ctx.session`; after a reload it shows an empty state.
 
 ## Data and services
 

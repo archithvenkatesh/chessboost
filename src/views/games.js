@@ -1,5 +1,5 @@
 /**
- * My games: import from Chess.com (or PGN) and turn the games into an opening report.
+ * My games: import from Chess.com, Lichess or a PGN file and turn the games into an opening report.
  *   Report      the verdict, the positions that cost most, every opening with its results, courses that fit
  *   Mistakes    every costly opening move: your courses say so, or Stockfish does (core/report.js)
  *   Your moves  your own opening tree on a board (ui/gametree.js)
@@ -14,6 +14,7 @@ import { scanGames } from '../core/scan.js';
 import { available, analyse } from '../core/stockfish.js';
 import { lookup } from '../core/explorer.js';
 import { fetchRecentGames, ChessComError } from '../core/chesscom.js';
+import { fetchGames } from '../core/lichess.js';
 import { moveLabel, buildBook, uci } from '../core/repertoire.js';
 import { ctx, paywall, allBuilt, introFen, startedOpenings } from '../app.js';
 import { html, mount, on, $, $$ } from '../ui/dom.js';
@@ -25,22 +26,17 @@ import { evals, currentFixes, fixCard, practise, whyBad, whyGood } from '../ui/f
 import { treeTab } from '../ui/gametree.js';
 import { dropdown, bindDropdown } from '../ui/controls.js';
 import { fetchAvatar } from '../ui/topbar.js';
-import { chesscomMark } from './home.js';
+import { SITE, startBox, startWith, bindStartBox } from '../ui/coach.js';
 
 const FREE_GAMES = 50, PRO_GAMES = 300, FREE_MISTAKES = 6;
 const GF = { tc: 'all', color: 'both', res: 'all' }; // game filters
 const TC = { bullet: ['bolt', 'Bullet'], blitz: ['flame', 'Blitz'], rapid: ['clock', 'Rapid'], daily: ['calendar', 'Daily'] };
 const RES = { W: 'Won', L: 'Lost', D: 'Draw', '-': 'Unfinished' };
 
-/** "MagnusCarlsen", "@magnuscarlsen" or a Chess.com profile link all give the username. */
-export function cleanUsername(v) {
-  const t = String(v || '').trim();
-  const m = /chess\.com\/(?:member|stats\/[a-z]+(?:\/[a-z]+)?|games\/archive)\/([A-Za-z0-9_-]+)/i.exec(t);
-  return (m ? m[1] : t.replace(/^@/, '').replace(/[/?#].*$/, '')).trim();
-}
+/** Whose games to load: [site, name], Chess.com first. */
+const account = (p = store.get().profile) => p.chesscom ? ['chesscom', p.chesscom] : p.lichess ? ['lichess', p.lichess] : ['', ''];
 
 export function gamesView(root) {
-  const s = store.get(), user = s.profile.chesscom;
   mount(root, html`<div class="page games2">
     <div id="gtop"></div>
     <div id="ustatus" aria-live="polite"></div>
@@ -51,12 +47,12 @@ export function gamesView(root) {
   const status = v => mount($('#ustatus', root), v || '');
 
   function top() {
-    const u = store.get().profile.chesscom, A = ctx.analysis;
+    const [site, u] = account(), A = ctx.analysis;
     if (A || u) {
       const av = store.get().profile.avatar;
       mount($('#gtop', root), html`<header class="gx-bar">
         <div class="gx-me">${av ? html`<img src="${av}" alt="" referrerpolicy="no-referrer">` : html`<span>${(A?.src.user || u || '?').slice(0, 1).toUpperCase()}</span>`}
-          <div><h1 class="h2">${A?.sample ? 'Sample games' : (A?.src.user || u)}</h1><p class="muted small">${A ? A.sample ? 'Made-up demo data' : 'Your recent games' : 'Chess.com'}</p></div></div>
+          <div><h1 class="h2">${A?.sample ? 'Sample games' : (A?.src.user || u)}</h1><p class="muted small">${A ? A.sample ? 'Made-up demo data' : 'Your recent games' : SITE[site]}</p></div></div>
         <div class="row">
           <button class="btn sm" data-act="refresh" ${u && !A?.sample ? '' : 'hidden'}>${icon('refresh', 15)} Refresh</button>
           <button class="btn sm" data-act="pgnopen">${icon('upload', 15)} PGN</button>
@@ -66,19 +62,13 @@ export function gamesView(root) {
     } else connectScreen();
   }
 
-  // The first screen: one big username box, a drop zone for PGN files, and a picture of what you get.
+  // The first screen: the start box (username or PGN file) and a picture of what you get.
   function connectScreen() {
     mount($('#gtop', root), html`<section class="gx-hero">
       <div class="gx-copy">
         <h1 class="h1">See your openings in your own games</h1>
         <p class="lede">Find the opening moves that cost you games, then fix them.</p>
-        <form id="uform" class="gx-form">
-          <label class="gx-field">${chesscomMark()}<input id="uname" type="text" autocomplete="off" spellcheck="false" placeholder="Chess.com username or link" aria-label="Chess.com username or profile link"></label>
-          <button class="btn primary lg" type="submit">Show my games ${icon('right', 16)}</button>
-        </form>
-        <p class="muted small">No password needed. Chess.com games are public.</p>
-        <button class="gx-drop" type="button" data-act="pick" id="dropzone">${icon('upload', 22)}<span><b>Drop a PGN file here</b><small>From Lichess or Chess.com</small></span></button>
-        <button class="linkbtn" data-act="sample">Or try it with sample games ${icon('right', 13)}</button>
+        ${startBox(...startWith())}
       </div>
       <div class="gx-art" aria-hidden="true">${fan()}</div>
     </section>
@@ -87,7 +77,6 @@ export function gamesView(root) {
       <div>${glyph('explorer', 38)}<b>Every move you play</b></div>
       <div>${glyph('games', 38)}<b>Your results by opening</b></div>
     </section>`);
-    $('#uname', root)?.focus();
   }
 
   const run = (pgn, user, sample) => {
@@ -96,31 +85,32 @@ export function gamesView(root) {
     if (!A.allCount) return status(html`<div class="notice">${icon('alert', 16)} No games found for <b>${user || 'that player'}</b>. The username must match the White or Black name in the games.</div>`);
     status(''); ui.tab = 'report'; ui.tree = { color: 'w', sans: [] }; top(); results(root);
   };
-  async function load(u) {
-    status(html`<div class="gx-load"><div class="loading-bar"><i></i></div><p class="muted small">Fetching ${u}'s games from Chess.com…</p></div>${skeleton()}`);
+  async function load([site, u] = account()) {
+    status(html`<div class="gx-load"><div class="loading-bar"><i></i></div><p class="muted small">Fetching ${u}'s games from ${SITE[site]}…</p></div>${skeleton()}`);
     try {
       const max = store.get().pro ? PRO_GAMES : FREE_GAMES;
-      const pgn = await fetchRecentGames(u, { max, onProgress: n => { const b = $('.gx-load i', root); if (b) b.style.width = Math.min(100, n / max * 100) + '%'; } });
+      const pgn = site === 'lichess' ? await fetchGames(u, { max }) : await fetchRecentGames(u, { max, onProgress: n => { const b = $('.gx-load i', root); if (b) b.style.width = Math.min(100, n / max * 100) + '%'; } });
       if (!pgn) status(html`<div class="notice">No standard games found for <b>${u}</b>.</div>`); else run(pgn, u, false);
     } catch (err) {
-      status(html`<div class="notice gx-err">${icon('alert', 16)} <span>${err instanceof ChessComError && err.code !== 'network' ? err.message : 'Could not reach Chess.com from this page. In a preview, outside requests are blocked; on the live site this works.'}</span>
+      status(html`<div class="notice gx-err">${icon('alert', 16)} <span>${err instanceof ChessComError && err.code !== 'network' ? err.message : `Could not reach ${SITE[site]} from this page. In a preview, outside requests are blocked; on the live site this works.`}</span>
         <span class="row"><button class="btn sm" data-act="retry">Try again</button><button class="btn sm" data-act="pick">${icon('upload', 14)} Use a PGN file</button><button class="btn sm" data-act="sample">Sample games</button></span></div>`);
     }
   }
-  const connect = u => {
-    u = cleanUsername(u); if (!u) return;
-    if (store.get().profile.chesscom !== u) { store.update(x => { x.profile.chesscom = u; x.profile.avatar = ''; }); fetchAvatar(u); }
-    ctx.analysis = null; top(); load(u);
+  const connect = (site, u) => {
+    if (account().join() !== [site, u].join()) { store.update(x => { x.profile.chesscom = site === 'chesscom' ? u : ''; x.profile.lichess = site === 'lichess' ? u : x.profile.lichess; x.profile.avatar = ''; }); if (site === 'chesscom') fetchAvatar(u); }
+    ctx.analysis = null; top(); load();
   };
-  const readFile = f => f && f.text().then(t => { const u = store.get().profile.chesscom || inferUserName(t); run(t, u, false); });
+  const readText = t => { const u = account()[1], names = inferUserName(t); run(t, u && t.includes(`"${u}"`) ? u : names, false); };
+  const readFile = f => f && f.text().then(readText);
+  const sample = async () => run(await (await fetch('content/samples/sample-games.pgn')).text(), 'sample_player', true);
 
-  root.addEventListener('submit', e => { if (e.target.id === 'uform') { e.preventDefault(); connect($('#uname', root).value); } });
+  bindStartBox(root, o => o.site === 'sample' ? sample() : o.site === 'pgn' ? readText(o.text) : connect(o.site, o.name), { drops: false });
   on(root, 'click', '[data-act]', async (e, el) => {
     const a = el.dataset.act;
-    if (a === 'sample') { const pgn = await (await fetch('content/samples/sample-games.pgn')).text(); run(pgn, 'sample_player', true); }
+    if (a === 'sample') sample();
     if (a === 'pick' || a === 'pgnopen') $('#pgnfile', root).click();
-    if (a === 'retry' || a === 'refresh') load(store.get().profile.chesscom);
-    if (a === 'change') { ctx.analysis = null; store.update(x => { x.profile.chesscom = ''; x.profile.avatar = ''; }); mount($('#results', root), ''); status(''); top(); }
+    if (a === 'retry' || a === 'refresh') load();
+    if (a === 'change') { ctx.analysis = null; store.update(x => { x.profile.chesscom = x.profile.lichess = x.profile.avatar = ''; }); mount($('#results', root), ''); status(''); top(); }
   });
   $('#pgnfile', root).addEventListener('change', e => readFile(e.target.files[0]));
   // Drag a PGN file anywhere on the page.
@@ -133,7 +123,7 @@ export function gamesView(root) {
 
   top();
   if (ctx.analysis) results(root);
-  else if (user) load(user);
+  else if (account()[1]) load();
 }
 
 /** The most frequent player name in a PGN, so a dropped file works without typing a username. */

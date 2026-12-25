@@ -181,6 +181,10 @@ export function merge(local, remote) {
   out.practised = { ...(remote.practised || {}) };
   for (const [k, at] of Object.entries(local.practised || {})) out.practised[k] = Math.max(out.practised[k] || 0, at);
   out.lastLine = { ...(remote.lastLine || {}), ...(local.lastLine || {}) };
+  // The newer report wins. Of today's work, the larger count per task.
+  out.coach = (local.coach?.at || 0) >= (remote.coach?.at || 0) ? local.coach || null : remote.coach;
+  const [a, b] = [local.done, remote.done];
+  out.done = !a || !b || a.day !== b.day ? ((a?.day || '') >= (b?.day || '') ? a || null : b) : { ...a, ...b, ...Object.fromEntries(['fix', 'learn', 'review', 'win'].filter(k => a[k] || b[k]).map(k => [k, Math.max(a[k] || 0, b[k] || 0)])) };
   out.pro = local.pro; out.account = local.account || remote.account;
   out.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);
   return out;

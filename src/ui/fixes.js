@@ -54,9 +54,11 @@ export const often = n => n >= 4 ? 'A habit' : n >= 2 ? 'Keeps happening' : '';
 /** A short course for one engine fix: the moves of the game, the better move, then the engine's main line. */
 async function engineRound(f) {
   const c = new Chess(f.fen), moves = [];
-  for (const u of [f.best]) { const L = c.moves(), m = L.find(x => uci(x) === u); if (!m) return null; moves.push(c.san(m, L)); c.move(moves.at(-1)); }
-  const r = await evaluate(c.fen()).catch(() => null);
-  for (const u of (r?.pv || []).slice(0, 4)) { const L = c.moves(), m = L.find(x => uci(x) === u); if (!m) break; const san = c.san(m, L); c.move(san); moves.push(san); }
+  const add = u => { const L = c.moves(), m = L.find(x => uci(x) === u); if (!m) return false; const san = c.san(m, L); c.move(san); moves.push(san); return true; };
+  if (!add(f.best)) return null;
+  // The coach has worked out how far there is only one good move (core/coach.js); otherwise the engine's main line.
+  const rest = f.line ? f.line.slice(1) : (await evaluate(c.fen()).catch(() => null))?.pv?.slice(0, 4) || [];
+  for (const u of rest) if (!add(u)) break;
   if (moves.length % 2 === 0) moves.pop(); // end on the player's move
   const name = f.games[0]?.named?.name || f.games[0]?.opening || 'Your game';
   const built = buildOpening({ id: 'from-game', name, side: f.color, intro: 1, lines: [{ id: 'fix', name, chapter: 'From your games', free: true, idea: '', moves: [...f.sans, ...moves].map(san => ({ san })) }] });

@@ -6,15 +6,16 @@ Learn chess openings by playing them. Every move comes with the idea behind it, 
 
 ## Features
 
+- **A coach**: Dart reads your last Chess.com or Lichess games with Stockfish, shows where you lose points next to the players you met, and sets a short plan for each day from your own positions (`docs/COACH.md`).
 - **Openings catalog** with filters (side, first move, style, level), search, card and table views.
 - **Course pages** with the plan, key ideas, and lines grouped into chapters (main lines, sidelines, traps).
 - **Session builder:** choose a mode and how many lines.
-  - *Learn*: arrows and an explanation for every move.
+  - *Learn*: the coach explains every move before you play it, and marks what he talks about on the board.
   - *Drill*: from memory, lines in random order.
   - *Spar*: the opponent mixes the chosen lines, so you never know which one is coming.
 - **Mistake feedback:** known wrong moves get a specific explanation and a "show why on the board" replay of the refutation.
 - **Spaced repetition** (Leitner boxes: 1, 3, 7, 16, 35, 80 days) and a review queue.
-- **My games:** import recent Chess.com games (or paste a PGN). See repeated deviations, the correct move with its explanation, and drill those positions.
+- **My games:** import recent Chess.com or Lichess games (or a PGN file). See repeated deviations, the correct move with its explanation, and drill those positions.
 - **Explorer:** every named opening, searchable by name, ECO code or moves, with the moves rated Lichess players choose, how they score and Stockfish's view.
 - **Database courses:** a course for any opening and side, built from those statistics and checked by Stockfish, labelled as not yet reviewed.
 - **Engine bar:** Stockfish 17.1 (WebAssembly) beside the board.
@@ -47,7 +48,8 @@ src/core/                Pure logic, no DOM (runs in Node tests)
   session.js             Training rounds: learn, drill, spar, drill-from-position
   srs.js                 Spaced repetition
   insights.js            Game analysis against the repertoire
-  chesscom.js            Chess.com API client
+  coach.js               Where a player loses points, and the plan of the day
+  chesscom.js, lichess.js  API clients
   describe.js            Factual fallback text for moves without a written note
   store.js               localStorage state
   catalog.js             Loads content in the browser

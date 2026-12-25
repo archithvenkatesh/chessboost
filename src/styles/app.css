@@ -45,7 +45,7 @@ button { cursor: pointer; }
   .app { grid-template-columns: minmax(0, 1fr); }
   .side { display: none; }
   .topbar { display: flex; position: sticky; top: 0; z-index: 20; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--panel); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--panel); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
   .tabbar a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .tabbar a[aria-current] { color: var(--accent-text); }
   .tabbar .count { position: absolute; top: 0; left: 56%; height: 17px; min-width: 17px; font-size: 10px; }
@@ -738,8 +738,6 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 .hero2 .h1 { font-size: clamp(30px, 3.6vw, 44px); }
 .hero2 .lede { margin-top: 8px; }
 .hero2-cta { flex-wrap: wrap; }
-.cc-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--tile-d); color: #fff; }
-.btn.primary .cc-mark { background: rgba(6, 20, 11, .18); color: var(--accent-ink); }
 .avatar.cc { background: var(--tile-d); color: #fff; }
 .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 12px; margin-bottom: 26px; }
 .scard { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); border-bottom: 3px solid var(--raise-edge); }
@@ -956,18 +954,8 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 
 /* My games: first screen */
 .gx-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px; align-items: center; padding: 28px; border-radius: 24px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
-.gx-copy { display: grid; gap: 14px; justify-items: start; }
+.gx-copy { display: grid; gap: 14px; }
 .gx-copy .h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; }
-.gx-form { display: flex; gap: 10px; width: 100%; flex-wrap: wrap; }
-.gx-field { flex: 1 1 300px; display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 54px; border-radius: 14px; border: 1.5px solid var(--line-2); background: var(--bg); transition: border-color .15s, box-shadow .15s; }
-.gx-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.gx-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font-size: 16px; font-weight: 700; }
-.gx-field .cc-mark { transform: scale(1.15); }
-.gx-form .btn.lg { min-height: 54px; }
-.gx-drop { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border-radius: 16px; border: 1.5px dashed var(--line-2); background: color-mix(in srgb, var(--bg) 60%, transparent); color: var(--text); text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
-.gx-drop:hover { border-color: var(--accent); background: var(--accent-soft); }
-.gx-drop .ic { color: var(--accent-text); flex: none; }
-.gx-drop span { display: grid; gap: 2px; } .gx-drop b { font-size: 14.5px; } .gx-drop small { font-size: 12.5px; color: var(--muted); }
 .gx-art { position: relative; min-height: 360px; display: grid; place-items: center; }
 .fan { position: relative; width: min(100%, 420px); aspect-ratio: 1.15; }
 .fan-c { position: absolute; width: 58%; padding: 8px; border-radius: 16px; background: var(--panel-2); border: 1px solid var(--line-2); box-shadow: 0 24px 50px rgba(0, 0, 0, .35); }
@@ -1032,7 +1020,7 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 
 .prefs2 #pjson { min-height: 70px; height: 70px; }
 .linkbtn { display: inline-flex; align-items: center; gap: 4px; }
-@media (max-width: 640px) { .gx-form .btn { flex: 1 1 100%; } .gx-bar .row { width: 100%; } .gx-bar .row .btn { flex: 1; } .gx-tools .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } }
+@media (max-width: 640px) { .gx-bar .row { width: 100%; } .gx-bar .row .btn { flex: 1; } .gx-tools .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } }
 
 /* ---------- v7: my games filters on one line, your openings, game viewer ---------- */
 .gx-tools { flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 8px; }

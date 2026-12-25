@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Draws the clay pictograms in assets/glyphs/ (see src/ui/glyphs.js). They are small 3D models written as distance
- * functions and lit like soft clay, so every icon shares one light, one camera and one surface.
- *   node scripts/build-glyphs.mjs [name ...]      renders 160px WebP files (needs `cwebp` from libwebp on the PATH)
+ * Draws the clay pictograms in assets/glyphs/ and the coach in assets/coach/ (see src/ui/glyphs.js and src/ui/coach.js).
+ * They are small 3D models written as distance functions and lit like soft clay, so every picture shares one light,
+ * one camera and one surface.
+ *   node scripts/build-glyphs.mjs [name ...]      renders 160px WebP files, 360px for the coach (needs `cwebp` from libwebp on the PATH)
  *   node scripts/build-glyphs.mjs --png <folder> [--size 96] [--aa 2] [name ...]      quick PNG previews
  * Axes: x right, y up, z towards the viewer; a model fits in -1..1. To change an icon, edit its model below.
  */
@@ -25,6 +26,10 @@ const disc = (x, y, z, R, d, r) => slab(len2(x, y) - R, z, d, r);
 const slab = (o, z, d, r) => { const a = o + r, b = abs(z) - d + r; return min(max(a, b), 0) + len2(max(a, 0), max(b, 0)) - r; };
 const ring = (x, y, z, R, r) => len2(len2(x, y) - R, z) - r;
 const rod = (x, y, z, ax, ay, az, bx, by, bz, r) => { const px = x - ax, py = y - ay, pz = z - az, vx = bx - ax, vy = by - ay, vz = bz - az, t = min(1, max(0, (px * vx + py * vy + pz * vz) / (vx * vx + vy * vy + vz * vz))); return ball(px - vx * t, py - vy * t, pz - vz * t, r); };
+/** An egg: radii a, b, c. The distance is close enough for the small steps the renderer takes. */
+const egg = (x, y, z, a, b, c) => { const k = sqrt((x / a) ** 2 + (y / b) ** 2 + (z / c) ** 2), g = sqrt((x / a / a) ** 2 + (y / b / b) ** 2 + (z / c / c) ** 2); return k < 1e-4 ? -min(a, b, c) : k * (k - 1) / g; };
+/** Like rod, but it gets thinner or thicker: radius r at the first end, q at the second. */
+const taper = (x, y, z, ax, ay, az, r, bx, by, bz, q) => { const px = x - ax, py = y - ay, pz = z - az, vx = bx - ax, vy = by - ay, vz = bz - az, t = min(1, max(0, (px * vx + py * vy + pz * vz) / (vx * vx + vy * vy + vz * vz))); return ball(px - vx * t, py - vy * t, pz - vz * t, r + (q - r) * t); };
 /** Soft join, like two lumps of clay pressed together. */
 const soft = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return min(a, b) - h * h * k * .25; };
 /** A chain of lumps [x, y, radius], each running into the next. */
@@ -36,6 +41,8 @@ function lick(x, y, z, p) {
   }
   return d;
 }
+/** Carves b out of a with a soft edge. */
+const carve = (a, b, k) => -soft(-a, b, k);
 function poly(x, y, p) {
   let d = 1e9, s = 1;
   for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
@@ -54,7 +61,7 @@ function pawn(x, y, z) {
 }
 
 /* ---------- Models: d = distance, m = colour ---------- */
-const C = { cobalt: '#2f63f5', yellow: '#ffc21f', amber: '#e39a12', cream: '#f6ecd8', coral: '#e4563f', gold: '#f4b13e', blue: '#4a8be0', sky: '#cfe2fb', navy: '#27497f', teal: '#2a9f93', ink: '#214a47', wood: '#8d5a36', orange: '#f2752c', sun: '#ffcf52' };
+const C = { cobalt: '#2f63f5', yellow: '#ffc21f', amber: '#e39a12', cream: '#f6ecd8', coral: '#e4563f', gold: '#f4b13e', blue: '#4a8be0', sky: '#cfe2fb', navy: '#27497f', teal: '#2a9f93', ink: '#214a47', wood: '#8d5a36', orange: '#f2752c', sun: '#ffcf52', milk: '#fbf6ea', blush: '#f0c4ad', sand: '#ecd6b4', dark: '#1b2130', white: '#ffffff' };
 let m = '';
 const pick = (d, a, c) => { if (a < d) { m = c; return a; } return d; };
 const MODELS = {
@@ -114,7 +121,144 @@ const MODELS = {
     d = pick(d, o * .5, C.orange);
     return pick(d, lick(x, y, (z - .21) / .5, [[0, -.5, .29], [-.02, -.24, .18], [.05, .06, .02]]) * .5, C.sun);
   },
+  // A pawn that fell over on its square: a blunder.
+  blunder(x, y, z) {
+    const a = .42, Y = y * cos(a) + z * sin(a), Z = z * cos(a) - y * sin(a); let d = 9;
+    d = pick(d, box(x, Y + .52, Z, .92, .13, .72, .1), C.navy);
+    d = pick(d, box(x, Y + .38, Z, .74, .05, .54, .04), C.cream);
+    // The pawn lies on the rim of its foot and on its head.
+    const t = 1.42, k = 1.62, X = x + .72, V = Y + .02, u = (X * sin(t) + V * cos(t)) / k, v = (V * sin(t) - X * cos(t)) / k;
+    return pick(d, pawn(v, u, (Z - .06) / k) * k, C.coral);
+  },
+  // A present: the chance the opponent hands you.
+  gift(x, y, z) {
+    const a = .5, X = x * cos(a) - z * sin(a), Z = z * cos(a) + x * sin(a), Y = y + .16; let d = 9;
+    d = pick(d, box(X, Y + .2, Z, .6, .5, .6, .08), C.cobalt);
+    d = pick(d, box(X, Y - .3, Z, .68, .15, .68, .07), C.cobalt);
+    d = pick(d, min(box(X, Y + .2, Z, .13, .52, .63, .04), box(X, Y + .2, Z, .63, .52, .13, .04)), C.yellow);
+    d = pick(d, min(box(X, Y - .3, Z, .14, .175, .705, .05), box(X, Y - .3, Z, .705, .175, .14, .05)), C.yellow);
+    for (const s of [-1, 1]) { const u = (x - s * .24) * .8 + s * (Y - .66) * .6, v = (Y - .66) * .8 - s * (x - s * .24) * .6; d = pick(d, (len2(len2(u, v * 1.7) - .19, z) - .075) * .7, C.yellow); }
+    return pick(d, ball(x, Y - .53, z, .12), C.amber);
+  },
+  // A cup, for the games you were winning.
+  trophy(x, y, z) {
+    let d = 9; const r = len2(x, z), t = min(1, max(0, (y + .1) / .8)), R = .2 + .36 * sqrt(t);
+    d = pick(d, max(slab(r - R, y - .3, .44, .05), -(max(r - R + .1, .34 - y))) * .8, C.yellow);
+    d = pick(d, len2(max(r - .53, 0), y - .72) - .07, C.yellow);
+    d = pick(d, soft(slab(r - .1, y + .3, .24, .04), slab(r - .28, y + .5, .07, .06), .12), C.yellow);
+    d = pick(d, slab(r - .42, y + .74, .19, .06), C.cobalt);
+    d = pick(d, box(x, y + .74, z - .38, .2, .08, .07, .03), C.sun);
+    for (const s of [-1, 1]) d = pick(d, max((len2(len2((x - s * .56) / 1.05, (y - .36) / 1.15) - .235, z) - .07), -(s * x - .42)), C.amber);
+    // A star on the front
+    const w = y - .34, sec = 2 * PI / 5, f = abs(((Math.atan2(x, w) % sec) + sec * 1.5) % sec - sec / 2), l = len2(x, w);
+    d = pick(d, slab(l * sin(f) * .62 + (l * cos(f) - .19) * .42, z - sqrt(max(0, R * R - x * x)), .035, .02) * .7, C.cream);
+    return d;
+  },
+  // A signpost: which way now?
+  sign(x, y, z) {
+    let d = 9;
+    d = pick(d, rod(x, y, z, 0, -.8, 0, 0, .84, 0, .085), C.wood);
+    d = pick(d, slab(len2(x, z) - .42, y + .82, .1, .08), C.teal);
+    const plank = (X, Y, a) => { const u = X * cos(a) + Y * sin(a), v = Y * cos(a) - X * sin(a); return slab(poly(u, v, [[-.6, -.2], [.5, -.2], [.78, 0], [.5, .2], [-.6, .2]]) - .04, z - .12, .085, .06); };
+    d = pick(d, plank(x - .06, y - .44, .1), C.cobalt);
+    d = pick(d, plank(-(x + .06), y + .08, .08), C.yellow);
+    return d;
+  },
+  // A chess clock with one side running out.
+  clock(x, y, z) {
+    let d = 9; const Y = y + .1;
+    d = pick(d, box(x, Y, z, .94, .52, .3, .14), C.cobalt);
+    d = pick(d, box(x, Y + .54, z, .84, .08, .26, .05), C.navy);
+    for (const s of [-1, 1]) {
+      d = pick(d, disc(x - s * .44, Y, z - .28, .36, .07, .04), C.cream);
+      d = pick(d, disc(x - s * .44, Y, z - .37, .045, .03, .015), C.dark);
+      const a = s < 0 ? -.35 : 2.3; d = pick(d, rod(x, Y, z, s * .44, 0, .37, s * .44 + sin(a) * .23, cos(a) * .23, .37, .035), s < 0 ? C.coral : C.dark);
+      d = pick(d, rod(x, Y, z, s * .44, 0, .37, s * .44, .17, .37, .035), s < 0 ? C.coral : C.dark);
+      d = pick(d, rod(x, Y, z, s * .44, .5, 0, s * .44, s < 0 ? .58 : .7, 0, .13), C.yellow);
+    }
+    return d;
+  },
 };
+
+/**
+ * Dart, the coach: a chess knight with a cap on backwards and a whistle, in the colours of the logo. The options move the
+ * eyes, brows and mouth. The head is modelled looking at the viewer and then turned, so he looks towards what he says.
+ * Eyes, brows and mouth are flat shapes laid on the clay (`on`), so they always follow it. `lift` raises the foot (a short
+ * neck and a big head, for small sizes) and `zoom` and `up` frame him.
+ */
+const oval = (x, y, a, b) => { const k = len2(x / a, y / b), g = len2(x / a / a, y / b / b); return k < 1e-4 ? -min(a, b) : k * (k - 1) / g; };
+const on = (outline, surface, thick, k = .03) => carve(outline, -(surface - thick), k);
+const dart = ({ yaw = .3, nod = -.1, look = [0, 0], brow = [0, 0, 0], lid = 0, shut = false, mouth = 'smile', zoom = 1, up = 0, lift = 0 } = {}) => {
+  const cA = cos(yaw), sA = sin(yaw), cN = cos(nod), sN = sin(nod);
+  return (px, py, pz) => {
+    const x = px / zoom, y = py / zoom - up, z = pz / zoom;
+    let d = 9;
+    // The foot of the chess piece
+    const r = len2(x, z), flat = (y0, R, h) => { const a = r - R + h, b = abs(y - y0); return len2(max(a, 0), b) - h; };
+    d = pick(d, flat(-.86 + lift, .66, .1), C.cobalt);
+    d = pick(d, flat(-.7 + lift, .53, .07), C.yellow);
+    // Into the frame of the head, which turns and nods around the neck
+    const X = x * cA - z * sA, Z0 = z * cA + x * sA, Y0 = y - .14, Y = Y0 * cN + Z0 * sN, Z = Z0 * cN - Y0 * sN, ax = abs(X);
+    // Neck, chest, skull and muzzle in one piece of clay
+    let h = taper(X, y, Z0, 0, -.62 + lift, -.02, .4, 0, .0, -.1, .3);
+    h = soft(h, egg(X, y + .5 - lift, Z0 - .1, .36, .27, .3), .14);
+    h = soft(h, egg(X, Y - .06, Z + .02, .47, .42, .42), .12);
+    h = soft(h, taper(X, Y, Z, 0, -.03, .2, .3, 0, -.2, .52, .23), .16);
+    d = pick(d, h, C.milk);
+    // The nose, with nostrils and a mouth
+    const nose = egg(X, Y + .215, Z - .585, .26, .205, .21);
+    d = pick(d, nose, C.sand);
+    d = pick(d, on(oval(ax - .11, Y + .135, .036, .05), nose, .012, .02), C.dark);
+    if (mouth === 'smile') d = pick(d, on(max(abs(len2(X, Y + .195) - .115) - .018, Y + .235), nose, .012, .02), C.dark);
+    else if (mouth === 'open') { d = pick(d, on(max(oval(X, Y + .235, .135, .12), Y + .235), nose, .012, .02), C.dark); d = pick(d, on(max(oval(X, Y + .335, .075, .045), Y + .3), nose, .02, .02), C.coral); }
+    else d = pick(d, on(abs(Y + .3 - X * .12) - .016 + max(0, ax - .075) * 2, nose, .012, .02), C.dark);
+    // Mane: lumps down the back of the neck
+    for (const [my, mz, mr] of [[.2, -.44, .17], [-.04, -.5, .18], [-.28, -.47, .165], [-.5, -.38, .14]]) if (my > -.6 + lift) d = pick(d, egg(X * .82, y - my, Z0 - mz, mr, mr * .9, mr), C.yellow);
+    // Ears, through the cap
+    const ex = ax - .33, ey = Y - .5, ez = Z + .06, eu = ex * .93 - ey * .37, ev = ey * .93 + ex * .37;
+    d = pick(d, taper(eu, ev, ez, 0, -.12, 0, .14, 0, .21, .01, .05), C.milk);
+    d = pick(d, taper(eu, ev, ez - .085, 0, -.02, 0, .075, 0, .15, 0, .025), C.blush);
+    // The cap, on backwards: a crown with a gap at the front, a band, a button and the peak behind
+    const ct = cos(.24), st = sin(.24), ky = Y - .15, kz = Z + .05, cv = ky * ct - kz * st, cw = kz * ct + ky * st;
+    let cap = max(egg(X, cv, cw, .505, .44, .49), -cv + .14);
+    cap = carve(cap, egg(X, cv - .12, cw - .48, .16, .115, .13), .04);
+    d = pick(d, cap, C.cobalt);
+    d = pick(d, slab(len2(X, cw) - .5, cv - .15, .042, .037), C.cobalt);
+    d = pick(d, slab(max(len2(X, cw + .3) - .46, cw + .3), cv - .15 - (cw + .4) * .12 + X * X * .35, .035, .03) * .8, C.yellow);
+    d = pick(d, ball(X, cv - .44, cw, .055), C.yellow);
+    // A forelock through the gap of the cap, falling to one side
+    const lock = (ax2, r1, bx, by, r2) => taper(X, cv, cw, ax2, .2, .43, r1, bx, by, .5, r2);
+    d = pick(d, soft(soft(lock(-.02, .075, .13, .06, .042), lock(.03, .07, .02, .045, .036), .04), lock(-.06, .065, -.08, .07, .03), .04), C.yellow);
+    // Eyes and brows
+    if (Z > 0) for (const s of [-1, 1]) {
+      const qx = X - s * .225, qy = Y - .075;
+      if (shut) d = pick(d, on(max(abs(len2(qx, qy + .045) - .09) - .022, -qy - .03), h, .022, .02), C.dark);
+      else {
+        d = pick(d, on(max(oval(qx, qy, .088, .125), qy - .125 + lid * .15), h, .03), C.dark);
+        const lx = qx + .03 - look[0] * .035, ly = qy - .045 + lid * .06 - look[1] * .04;
+        d = pick(d, on(oval(lx, ly, .032, .038), h, .046, .015), C.white);
+        d = pick(d, on(oval(lx - .05, ly + .1, .015, .018), h, .042, .01), C.white);
+      }
+      const b = brow[s < 0 ? 0 : 1] * .05, t = (brow[2] || 0) * .35, ux = X - s * .235, uy = Y - .245 - b, k = min(.082, max(-.082, ux));
+      d = pick(d, on(len2(ux - k, uy + k * k * 2.2 - s * k * t) - .03, h, .034, .025), C.amber);
+    }
+    // A whistle on a cord
+    d = pick(d, len2(len2(X, Z0 - .02) - .4, y + .42 - lift + Z0 * .35) - .026, C.cobalt);
+    const wx = X + .02, wy = y + .62 - lift, wz = Z0 - .47, u = wx * .88 - wy * .47, v = wy * .88 + wx * .47;
+    d = pick(d, disc(u, v, wz, .1, .065, .03), C.coral);
+    d = pick(d, box(u - .13, v - .062, wz, .1, .038, .055, .02), C.coral);
+    d = pick(d, disc(u, v, wz - .05, .042, .02, .01), C.dark);
+    return d * .88 * zoom;
+  };
+};
+/** The coach's faces, drawn larger into assets/coach/. */
+const COACH = {
+  hi: dart({ look: [.4, .05], brow: [.2, .6, .1] }),
+  look: dart({ yaw: .4, nod: 0, look: [.9, -.7], brow: [-.3, .7, -.4], lid: .45, mouth: 'flat' }),
+  glad: dart({ yaw: .26, nod: -.16, shut: true, brow: [.8, .8, 0], mouth: 'open' }),
+};
+/** Small, for the sidebar and beside his words in a lesson: a big head on a short neck. */
+MODELS.coach = dart({ yaw: .12, nod: -.12, look: [.3, .05], brow: [.3, .5, .1], lift: .36, zoom: 1.32, up: -.15 });
 
 /* ---------- Light and camera ---------- */
 const rgb = h => [1, 3, 5].map(i => pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
@@ -156,16 +300,18 @@ function shade(model, ox, oy, oz, out) {
   return true;
 }
 
-function render(model, size, aa) {
-  const px = Buffer.alloc(size * size * 4), out = [0, 0, 0], view = 1.06;
-  for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
+/** `slim` is the part of the width that is kept, in the middle: Dart is taller than he is wide. */
+function render(model, size, aa, slim = 1) {
+  const W = Math.round(size * slim), px = Buffer.alloc(W * size * 4), out = [0, 0, 0], view = 1.06, from = (size - W) / 2;
+  for (let j = 0; j < size; j++) for (let n = 0; n < W; n++) {
+    const i = n + from;
     let r = 0, g = 0, b = 0, a = 0;
     for (let k = 0; k < aa * aa; k++) {
       const u = ((i + ((k % aa) + .5) / aa) / size * 2 - 1) * view, v = (1 - (j + (Math.floor(k / aa) + .5) / aa) / size * 2) * view;
       if (abs(u) > 1.05 || abs(v) > 1.05) continue;
       if (shade(model, ...turn(u, v, 2.4), out)) { r += out[0]; g += out[1]; b += out[2]; a++; }
     }
-    const o = (j * size + i) * 4; if (!a) continue;
+    const o = (j * W + n) * 4; if (!a) continue;
     for (let c = 0; c < 3; c++) px[o + c] = min(255, Math.round(pow(min(1, [r, g, b][c] / a), 1 / 2.2) * 255));
     px[o + 3] = Math.round(a / (aa * aa) * 255);
   }
@@ -173,20 +319,21 @@ function render(model, size, aa) {
 }
 
 /** A plain RGBA PNG. */
-function png(px, size) {
+function png(px, size, W = px.length / 4 / size) {
   const crc = b => { let c = ~0; for (const v of b) { c ^= v; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; } return ~c >>> 0; };
   const part = (type, data) => { const h = Buffer.alloc(4), t = Buffer.concat([Buffer.from(type), data]), e = Buffer.alloc(4); h.writeUInt32BE(data.length); e.writeUInt32BE(crc(t)); return Buffer.concat([h, t, e]); };
-  const head = Buffer.alloc(13); head.writeUInt32BE(size, 0); head.writeUInt32BE(size, 4); head.set([8, 6, 0, 0, 0], 8);
-  const rows = Buffer.concat(Array.from({ length: size }, (_, j) => Buffer.concat([Buffer.from([0]), px.subarray(j * size * 4, (j + 1) * size * 4)])));
+  const head = Buffer.alloc(13); head.writeUInt32BE(W, 0); head.writeUInt32BE(size, 4); head.set([8, 6, 0, 0, 0], 8);
+  const rows = Buffer.concat(Array.from({ length: size }, (_, j) => Buffer.concat([Buffer.from([0]), px.subarray(j * W * 4, (j + 1) * W * 4)])));
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), part('IHDR', head), part('IDAT', zlib.deflateSync(rows, { level: 9 })), part('IEND', Buffer.alloc(0))]);
 }
 
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; };
-const preview = opt('--png', ''), size = +opt('--size', 160), aa = +opt('--aa', 4);
-const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../assets/glyphs');
-for (const name of args.length ? args : Object.keys(MODELS)) {
+const preview = opt('--png', ''), px = +opt('--size', 0), aa = +opt('--aa', 4);
+const assets = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../assets');
+for (const name of args.length ? args : [...Object.keys(MODELS), ...Object.keys(COACH)]) {
+  const model = MODELS[name] || COACH[name], size = px || (MODELS[name] ? 160 : 360), out = path.join(assets, MODELS[name] ? 'glyphs' : 'coach');
   const file = path.join(preview || os.tmpdir(), `${name}.png`), t0 = Date.now();
-  fs.writeFileSync(file, png(render(MODELS[name], size, aa), size));
+  fs.writeFileSync(file, png(render(model, size, aa, COACH[name] ? .72 : 1), size));
   if (!preview) {
     fs.mkdirSync(out, { recursive: true });
     execFileSync('cwebp', ['-quiet', '-q', '88', '-alpha_q', '95', '-m', '6', file, '-o', path.join(out, `${name}.webp`)]); fs.unlinkSync(file);

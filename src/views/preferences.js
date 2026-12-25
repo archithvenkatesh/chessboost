@@ -61,9 +61,9 @@ export function preferencesView(root) {
             ${st.account ? html`<button class="btn sm" data-act="logout">Log out</button>${cloud.user() ? html`<button class="btn sm ghost danger" data-act="delacct">Delete account</button>` : ''}` : html`<button class="btn sm primary" data-act="signup">Sign up</button><button class="btn sm" data-act="login">Log in</button>`}
           </div>
           <div class="acct">
-            ${p.avatar ? html`<img class="acct-av" src="${p.avatar}" alt="" referrerpolicy="no-referrer">` : html`<span class="acct-av">${p.chesscom ? p.chesscom.slice(0, 1).toUpperCase() : icon('pawn', 20)}</span>`}
-            <div class="acct-t"><b>${p.chesscom || 'Not connected'}</b><small>${p.chesscom ? 'Chess.com username, used for My games' : 'Add your Chess.com username to see your own games'}</small></div>
-            ${p.chesscom ? html`<a class="btn sm" href="#games">My games</a><button class="btn sm" data-act="disconnect">Disconnect</button>` : html`<a class="btn sm primary" href="#games">Connect</a>`}
+            ${p.avatar ? html`<img class="acct-av" src="${p.avatar}" alt="" referrerpolicy="no-referrer">` : html`<span class="acct-av">${p.chesscom || p.lichess ? (p.chesscom || p.lichess).slice(0, 1).toUpperCase() : icon('pawn', 20)}</span>`}
+            <div class="acct-t"><b>${p.chesscom || p.lichess || 'Not connected'}</b><small>${p.chesscom || p.lichess ? `${p.chesscom ? 'Chess.com' : 'Lichess'} username, used by the coach and My games` : 'Add your Chess.com or Lichess username to see your own games'}</small></div>
+            ${p.chesscom || p.lichess ? html`<a class="btn sm" href="#games">My games</a><button class="btn sm" data-act="disconnect">Disconnect</button>` : html`<a class="btn sm primary" href="#games">Connect</a>`}
           </div>
           <div class="acct">
             <span class="acct-av pro">${icon('crown', 18)}</span>
@@ -129,7 +129,7 @@ export function preferencesView(root) {
     if (a === 'builder') openBuilder(0);
     if (a === 'install' && window.cbInstall) { window.cbInstall.prompt(); window.cbInstall = null; el.remove(); }
     if (a === 'pvreset') { bd.set(SAMPLE, 'f1c4'); bd.interactive('w'); }
-    if (a === 'disconnect') { store.update(x => { x.profile.chesscom = ''; x.profile.avatar = ''; }); redraw(); }
+    if (a === 'disconnect') { store.update(x => { x.profile.chesscom = x.profile.lichess = x.profile.avatar = ''; x.coach = null; }); redraw(); }
     if (a === 'copy') { box.value = JSON.stringify(store.get()); try { await navigator.clipboard.writeText(box.value); msg('Copied.'); } catch { box.select(); msg('Select the text above and copy it.'); } }
     if (a === 'restore') { try { const v = JSON.parse(box.value); if (!v || typeof v.srs !== 'object') throw 0; store.replace(v); msg('Progress restored.'); } catch { msg('That text is not valid progress data.'); } }
     if (a === 'reset') { if (!confirmReset) { confirmReset = true; el.textContent = 'Click again to erase everything'; return; } store.reset(); msg('All progress was reset.'); redraw(); }

@@ -25,7 +25,7 @@ export function levelLine(s) {
 }
 
 export function renderTopbar(el) {
-  const s = store.get(), streak = store.streak(), today = xpOn(s, store.today()), user = s.profile.chesscom;
+  const s = store.get(), streak = store.streak(), today = xpOn(s, store.today()), user = s.profile.chesscom || s.profile.lichess;
   const done = today >= DAILY_GOAL;
   mount(el, html`
     <a class="brand tb-brand" href="#home" aria-label="ChessDart home">${brand()}</a>
@@ -39,8 +39,8 @@ export function renderTopbar(el) {
           <span class="pname">${user || 'Connect Chess.com'}</span>${icon('down', 15)}
         </button>
         <div class="pmenu" role="menu" hidden id="pmenu">
-          ${user ? html`<div class="pm-head"><b>${user}</b><span>Connected to Chess.com</span></div>` : html`<div class="pm-head"><b>Connect with Chess.com</b><span>Enter your Chess.com username. We read your public games to find where you leave your openings. No password needed.</span></div>`}
-          <form class="pm-form" id="pform"><input id="puser" type="text" placeholder="Chess.com username" value="${user}" autocomplete="off" spellcheck="false" aria-label="Chess.com username"><button class="btn sm primary">${user ? 'Save' : 'Connect'}</button></form>
+          ${user ? html`<div class="pm-head"><b>${user}</b><span>Connected to ${s.profile.chesscom ? 'Chess.com' : 'Lichess'}</span></div>` : html`<div class="pm-head"><b>Connect with Chess.com</b><span>Enter your Chess.com username. We read your public games to find where you leave your openings. No password needed.</span></div>`}
+          <form class="pm-form" id="pform"><input id="puser" type="text" placeholder="Chess.com username" value="${s.profile.chesscom}" autocomplete="off" spellcheck="false" aria-label="Chess.com username"><button class="btn sm primary">${user ? 'Save' : 'Connect'}</button></form>
           <a role="menuitem" href="#games">${icon('chart', 17)} My games</a>
           <a role="menuitem" href="#train">${icon('target', 17)} Train</a>
           <a role="menuitem" href="#pro">${icon('crown', 17)} ${s.pro ? 'Pro is active' : 'Go Pro'}</a>

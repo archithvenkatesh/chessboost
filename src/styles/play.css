@@ -35,13 +35,20 @@
 .twostep .on { background: var(--accent-soft); color: var(--text); } .twostep .on i { background: var(--accent); color: #fff; }
 .twostep .ok { color: var(--good); }
 
-.talk { border-radius: 16px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
-.talk .turn { border: 0; border-radius: 0; border-bottom: 1px solid var(--line); background: none; }
-.talk .coach { border: 0; border-radius: 0; background: none; min-height: 132px; padding: 16px; }
-.talk .coach.good { background: var(--good-soft); } .talk .coach.bad { background: var(--bad-soft); } .talk .coach.warn { background: var(--warn-soft); }
+/* What Dart says: his face, whose turn it is, and his speech bubble. The bubble has colours of its own, so all that is in it follows. */
+.talk { border-radius: 18px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
+.talk-h { position: relative; display: flex; align-items: center; gap: 6px; padding: 9px 16px 0 14px; }
+.talk-h::after { content: ""; position: absolute; left: 29px; bottom: -15px; width: 15px; height: 15px; border-radius: 3px; background: var(--say); transform: rotate(45deg); }
+.talk .turn { flex: 1; min-width: 0; min-height: 44px; padding: 0 0 0 4px; border: 0; background: none; font-size: 14.5px; }
+.talk .coach:not(.win) { --text: var(--say-ink); --muted: var(--say-muted); --good: var(--say-good); --bad: var(--say-bad); --warn: var(--say-warn); --accent-text: var(--say-accent); --line: var(--say-line); --line-2: var(--say-edge); --raise: var(--say-raise); --raise-edge: var(--say-edge); --hover: var(--say-line); --panel: var(--say-raise); --panel-2: var(--say-line); --bg: var(--say-raise);
+  gap: 5px; min-height: 0; margin: 9px 11px 11px; padding: 14px 16px 12px; border: 0; border-bottom: 5px solid var(--say-edge); border-radius: 14px; background: var(--say); color: var(--text); }
+.talk .coach.good { border-bottom-color: var(--good-fill); } .talk .coach.bad { border-bottom-color: var(--arrow-bad); } .talk .coach.warn { border-bottom-color: var(--star); }
+.talk .coach .who { font: 800 16.5px/1.35 var(--font); letter-spacing: -.005em; color: var(--text); } .talk .coach.good .who { color: var(--good); } .talk .coach.bad .who { color: var(--bad); } .talk .coach.warn .who { color: var(--warn); }
+.talk .coach .msg { font-size: 16px; line-height: 1.5; } .talk .coach .reply { padding-top: 8px; margin-top: 3px; }
+.news { margin-bottom: 4px; padding-bottom: 9px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--muted); } .news b { font-weight: 800; color: var(--text); }
 .coach .who:empty { display: none; }
-.coach.good .who { font-size: 16px; font-family: var(--mono); letter-spacing: 0; }
-.talk.looking .coach, .talk.looking .turn { display: none; }
+.talk.looking .coach, .talk.looking .talk-h { display: none; }
+.talk:has(.dd-menu:not([hidden])) { position: relative; z-index: 6; } .talk:has(.dd-menu:not([hidden])), .sess .talk .coach:has(.dd-menu:not([hidden])) { overflow: visible; }
 .look { display: grid; gap: 10px; justify-items: start; min-height: 174px; align-content: start; padding: 16px; }
 .look .who { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; color: var(--warn); }
 .look .msg { font-size: 15.5px; line-height: 1.55; font-weight: 600; }
@@ -51,12 +58,13 @@
 .tools .btn { min-height: 48px; padding: 0 12px; } .tools .btn:disabled { opacity: .38; }
 
 /* ---------- Reward card ---------- */
-.sess.ended .turn, .sess.ended .hint-b { display: none; }
+.sess.ended .talk-h, .sess.ended .hint-b { display: none; }
 .sess.ended .moves { max-height: none; }
 .sess.ended .tools { grid-template-columns: 1fr 1fr auto auto; }
 .talk .coach.win { gap: 14px; padding: 22px 18px 18px; background: radial-gradient(90% 46% at 50% 0, var(--accent-soft), transparent); }
 .coach.win > .who, .coach.win > .msg { display: none; }
 .win-h { display: grid; justify-items: center; text-align: center; }
+.win-h.with { grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; justify-items: start; align-items: center; text-align: left; } .win-h.with .dart { margin-left: 6px; }
 .win-h h2 { margin: 10px 0 2px; font: 700 28px/1.1 var(--display); letter-spacing: -.03em; }
 .win-h p { margin: 0; color: var(--muted); font-weight: 600; }
 .win-stars .stars { gap: 6px; } .win-stars svg { animation: star .5s cubic-bezier(.3, 1.8, .5, 1) backwards; }
@@ -116,7 +124,8 @@
   .sess .boardrow { width: 100%; max-width: max(290px, min(560px, calc(100svh - 400px))); margin: 0 auto; }
   .lp-btn, .lp-plain { min-height: 50px; padding: 6px 12px; } .lp-btn b, .lp-plain b { font-size: 15px; }
   .twostep button { min-height: 34px; font-size: 13.5px; } .twostep i { width: 24px; height: 24px; }
-  .talk .turn { min-height: 38px; } .talk .coach { min-height: 104px; padding: 13px 14px; } .look { min-height: 143px; padding: 13px 14px; }
+  .talk .coach .msg { font-size: 15px; line-height: 1.45; } .talk .coach .news { order: 3; margin: 6px 0 0; padding: 7px 0 0; border: solid var(--line); border-width: 1px 0 0; font-size: 13.5px; }
+  .talk-h { padding: 6px 13px 0 10px; } .talk-h .gl { width: 34px; height: 34px; } .talk-h::after { left: 20px; bottom: -13px; } .talk .turn { min-height: 34px; } .talk .coach:not(.win) { margin: 7px 8px 8px; padding: 10px 13px 9px; } .look { min-height: 143px; padding: 13px 14px; }
   .tools { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); }
   .sess.ended { padding-bottom: 164px; }
   .sess.ended .win-acts .primary { position: fixed; z-index: 31; left: 12px; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); }
@@ -146,9 +155,10 @@ html { scrollbar-gutter: stable; }
 #xnote > p { grid-area: 1 / 1; margin: 0; visibility: hidden; } #xnote > p.on { visibility: visible; }
 .cline { min-height: 44px; }
 
-.sess:not(.ended) .talk { display: flex; flex-direction: column; height: clamp(230px, calc(100svh - 520px), 300px); }
-.sess:not(.ended) .talk > .turn { flex: none; }
-.sess:not(.ended) .talk > :is(.coach, .look) { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.sess:not(.ended) .talk { display: flex; flex-direction: column; height: clamp(236px, calc(100svh - 524px), 372px); }
+.sess:not(.ended) .talk > .talk-h { flex: none; }
+.sess:not(.ended) .talk > .coach { flex: 0 1 auto; } .sess:not(.ended) .talk > .look { flex: 1; }
+.sess:not(.ended) .talk > :is(.coach, .look) { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .sess:not(.ended) .moves { position: relative; height: 98px; max-height: none; align-content: flex-start; }
 .sess .moves .mv-b { padding: 4px 5px; }
 

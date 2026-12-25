@@ -1,6 +1,6 @@
 /**
  * Entry point: loads the catalog, renders the shell and routes between views.
- * Routes use plain hashes: #home, #openings, #opening-<id>, #session, #train, #games, #pro, #preferences.
+ * Routes use plain hashes: #home, #openings, #opening-<id>, #session, #train, #games, #coach, #pro, #preferences.
  */
 import { loadCatalog, unlock } from './core/catalog.js';
 import { track, trackVisit } from './core/track.js';
@@ -16,6 +16,7 @@ import { openingView } from './views/opening.js';
 import { sessionView } from './views/session.js';
 import { trainView } from './views/train.js';
 import { gamesView } from './views/games.js';
+import { coachView } from './views/coach.js';
 import { proView, paywallSheet, bindPeriod, getPro } from './views/pro.js';
 import { preferencesView } from './views/preferences.js';
 import { openAuth, openNewPassword } from './views/auth.js';
@@ -47,7 +48,8 @@ async function checkNewGames() {
   try {
     const games = await fetchNewGames(u, since);
     store.update(x => { x.gamesSeen = Date.now(); });
-    if (games.length) toast({ ic: 'chart', title: 'New games on Chess.com', text: 'See how your openings went.', action: 'Open My games', href: '#games', ms: 12000 });
+    if (games.length) toast(s.coach?.site === 'chesscom' ? { ic: 'chart', title: 'New games on Chess.com', text: 'Shall Dart read them?', action: 'Read them', href: '#coach-again', ms: 12000 }
+      : { ic: 'chart', title: 'New games on Chess.com', text: 'See how your openings went.', action: 'Open My games', href: '#games', ms: 12000 });
   } catch { /* offline or blocked: try again next visit */ }
 }
 
@@ -61,6 +63,7 @@ const ROUTES = [
   [/^session$/, () => sessionView],
   [/^train$/, () => trainView],
   [/^games$/, () => gamesView],
+  [/^coach(?:-([a-z]+))?$/, () => coachView],
   [/^pro(?:-thanks)?$/, () => proView],
   [/^preferences$/, () => preferencesView],
   [/^(account|login|signup)$/, () => homeView],
@@ -68,7 +71,7 @@ const ROUTES = [
   [/^lib-([a-z0-9-]+)$/, () => libEntryView],
   [/^(privacy|terms|credits)$/, () => legalView],
 ];
-const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
+const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', coach: 'coach', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
 
 function route() {
   if (cleanup) { try { cleanup(); } catch { /* view already gone */ } cleanup = null; }
@@ -90,7 +93,7 @@ function route() {
 let topSig = '';
 function chrome() {
   const st = store.get();
-  const sig = [store.streak(), st.xp?.[store.today()] || 0, st.profile.chesscom, st.profile.avatar, st.pro, st.account?.name].join('|');
+  const sig = [store.streak(), st.xp?.[store.today()] || 0, st.profile.chesscom, st.profile.lichess, st.profile.avatar, st.pro, st.account?.name].join('|');
   const tb = $('#topbar');
   // Re-render the top bar only when what it shows changed, and never while the user is typing in it or has its menu open.
   if (sig !== topSig && !tb.contains(document.activeElement) && ($('#pmenu', tb)?.hidden ?? true)) { topSig = sig; renderTopbar(tb); }
@@ -104,7 +107,7 @@ function chrome() {
     <span class="wk-n">${glyph('flame', 30)}<b>${run}</b></span><span class="lb">day streak</span>
     <span class="wk-d" aria-hidden="true">${store.week(s).map(d => html`<i class="${d.done ? 'done' : ''} ${d.today ? 'is-today' : ''}">${d.done ? icon('check2', 11) : ''}<small>${d.day}</small></i>`)}</span></a>`);
   // Who is using the app, with the way to settings. Like the account corner on Chess.com or Lichess.
-  const acct = s.account, u = acct?.name || s.profile.chesscom, av = s.profile.avatar;
+  const acct = s.account, u = acct?.name || s.profile.chesscom || s.profile.lichess, av = s.profile.avatar;
   put('#meRow', html`<a class="merow" href="#preferences" title="Preferences" data-nav="preferences" ${here === 'preferences' ? 'aria-current' : ''}>
     ${av ? html`<img class="me-av" src="${av}" alt="" referrerpolicy="no-referrer">` : html`<span class="me-av">${u ? u.slice(0, 1).toUpperCase() : icon('pawn', 16)}</span>`}
     <span class="me-t"><b>${u || 'Guest'}</b><small>${s.pro ? 'Pro' : 'Free plan'}</small></span>
@@ -130,10 +133,10 @@ function bindSidebar() {
 }
 
 function shell() {
-  const nav = [['home', 'Learn', 'learn'], ['train', 'Train', 'train'], ['games', 'My games', 'games'], ['library', 'Explorer', 'explorer']];
+  const nav = [['home', 'Learn', 'learn'], ['coach', 'Coach', 'coach'], ['train', 'Train', 'train'], ['games', 'My games', 'games'], ['library', 'Explorer', 'explorer']];
   mount($('#side'), html`
     <div class="side-top"><a class="brand" href="#home" aria-label="ChessDart home">${brand()}</a><button class="tile mini" id="railBtn">${icon('fold', 21)}</button></div>
-    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic], i) => html`${i === 1 ? html`<hr>` : ''}<a class="tile" href="#${k}" data-nav="${k}" data-tip="${label}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
+    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic], i) => html`${i === 2 ? html`<hr>` : ''}<a class="tile" href="#${k}" data-nav="${k}" data-tip="${label}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
     <div class="side-foot"><div id="proCard"></div><div id="weekRow"></div><div id="signRow"></div><div class="me-line"><div id="meRow"></div><button class="tile mini" id="themeBtn"></button></div></div>`);
   bindSidebar();
   mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 27)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);

@@ -1,0 +1,50 @@
+# The coach
+
+Dart, a chess knight with his cap on backwards, reads a player's last games, says where they lose points and sets a short plan for each day. He stands at the top of Home and has his own pages (`#coach`).
+
+## What he may say
+
+Everything he says comes from the games and the engine.
+
+- **No predictions.** No "you play like 873", no promised rating, no curve into the future. The rating line on Home is the player's real rating over the games he read; the goal is what the player picked.
+- **The yardstick is the opponent.** Both players of a game are rated about the same, so he counts both sides of the same games. What a player loses more of than the people they meet is worth training.
+- **Only checked positions.** Before anyone is asked to learn from a position it is searched again, deeper, and once more without its best move. A position is only used as a drill when nothing else is nearly as good (`only`).
+- He asks what the player thinks holds them back, and answers it from the games. He is not called an AI, and no email address is needed to see the report.
+
+## How he counts
+
+A game is worth one point. `chance(cp)` turns an engine score into the part of the point a player can expect, on the curve Lichess uses. A move that takes it from 0.6 to 0.4 costs 0.2. Slips (0.05), mistakes (0.1) and blunders (0.15) are Lichess's sizes as well. Each costly move is in one area:
+
+| Area | Shown as | What it is |
+| --- | --- | --- |
+| `opening` | Openings | The first twelve moves |
+| `clock` | The clock | Made with under a tenth of the time left; a loss on time counts what the position was still worth |
+| `gift` | Missed chances | The opponent had just gone wrong, and this lets them off |
+| `ahead` | Winning positions | A won position (0.8 and up) that is no longer won |
+| `blunder` | Blunders | Any other big mistake |
+| `quiet` | Quiet positions | A small slip with nothing special going on |
+
+Moves in positions that were already lost, or that stay won, change nothing and are left out. The area that costs most compared with the opponents comes first. Without clock times in the games there is no clock area.
+
+## Where things are
+
+| File | Job |
+| --- | --- |
+| `src/core/coach.js` | Reading, areas, the report, examples, goals, the daily plan. Pure; the engine is passed in |
+| `src/core/cues.js` | Finds the squares and moves a sentence talks about, so the board can show them |
+| `src/ui/reading.js` | Finds the player, fetches the games, reads them in the background, saves the report (`store.coach`) |
+| `src/ui/today.js` | Today's tasks and how each one starts |
+| `src/ui/coach.js` | His picture, speech bubble, start box, and his words for each area (`AREA`) |
+| `src/views/coach.js` | The pages: questions, reading, report |
+| `src/styles/coach.css` | All of the above |
+| `assets/coach/`, `scripts/build-glyphs.mjs` | His faces `hi`, `look` and `glad`, and the small one `glyph('coach')` |
+
+He fetches 50 games of one time control (their results count for the openings) and reads the newest 20 move by move, at depth 12 or 0.15 s a move. On a slow device he stops after 90 seconds, but not before eight games. Five games is the least he works with.
+
+A task is ticked by doing it: `views/session.js` calls `store.logDone('fix' | 'learn' | 'review' | 'win')`.
+
+## The sample
+
+`content/samples/coach-games.pgn` holds twenty made-up games of a made-up player: two weakened engines played them, one of them weaker in the opening and when winning. `coach-scores.json` holds a Stockfish score for every position (`evals`, by position id) and the deeper searches of the examples (`deep`, by position, and by position plus the move left out), so the demo needs no engine. The pages say that the games are made up. A sample report is never saved.
+
+If you change a move, the scores after it are wrong. `tests/coach.test.mjs` fails when a position has no score. To score the games again, run `readGames`, `examples` and `confirm` from `core/coach.js` over them in the browser with `core/stockfish.js`, and write the results in the same shape.

@@ -9,11 +9,36 @@ export class ChessComError extends Error {
 }
 
 /**
+ * Turns the answers of /player/<name> and /player/<name>/stats into { site, name, avatar, ratings: { blitz: { rating, n, last } } }.
+ * The API writes names in lower case; the profile address has the capitals the player chose.
+ */
+export function readPlayer(j, stats = {}) {
+  const ratings = {};
+  for (const tc of ['bullet', 'blitz', 'rapid']) {
+    const s = stats[`chess_${tc}`], r = s?.record, n = r ? (r.win || 0) + (r.loss || 0) + (r.draw || 0) : 0;
+    if (s?.last?.rating && n) ratings[tc] = { rating: s.last.rating, n, last: s.last.date * 1000 };
+  }
+  return { site: 'chesscom', name: j.url?.split('/').pop() || j.username, avatar: j.avatar || '', ratings };
+}
+
+/** @param {string} username */
+export async function fetchPlayer(username, signal) {
+  const u = encodeURIComponent(username.trim().toLowerCase());
+  let res;
+  try { res = await fetch(`${API}/${u}`, { signal }); } catch { throw new ChessComError('network', 'Could not reach Chess.com.'); }
+  if (res.status === 404) throw new ChessComError('notfound', `Chess.com has no player called ${username}.`);
+  if (!res.ok) throw new ChessComError('http', `Chess.com answered with status ${res.status}.`);
+  const j = await res.json(), stats = await fetch(`${API}/${u}/stats`, { signal }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return readPlayer(j, stats);
+}
+
+/**
  * @param {string} username
- * @param {{ max?: number, onProgress?: (n: number) => void, signal?: AbortSignal }} [opts]
+ * @param {{ max?: number, tc?: string, months?: number, onProgress?: (n: number) => void, signal?: AbortSignal }} [opts]
+ *   tc: only 'bullet', 'blitz' or 'rapid' games. months: how many monthly archives to look through at most.
  * @returns {Promise<string>} Concatenated PGN text of the most recent standard games.
  */
-export async function fetchRecentGames(username, { max = 50, onProgress, signal } = {}) {
+export async function fetchRecentGames(username, { max = 50, tc = '', months = Infinity, onProgress, signal } = {}) {
   const u = encodeURIComponent(username.trim().toLowerCase());
   let res;
   try { res = await fetch(`${API}/${u}/games/archives`, { signal }); }
@@ -22,11 +47,11 @@ export async function fetchRecentGames(username, { max = 50, onProgress, signal 
   if (!res.ok) throw new ChessComError('http', `Chess.com answered with status ${res.status}.`);
   const { archives = [] } = await res.json();
   const pgns = [];
-  for (const url of archives.slice().reverse()) {
+  for (const url of archives.slice().reverse().slice(0, months)) {
     const r = await fetch(url, { signal });
     if (!r.ok) break;
     const { games = [] } = await r.json();
-    for (const g of games.slice().reverse()) if (g.rules === 'chess' && g.pgn) pgns.push(g.pgn);
+    for (const g of games.slice().reverse()) if (g.rules === 'chess' && g.pgn && (!tc || g.time_class === tc)) pgns.push(g.pgn);
     onProgress && onProgress(Math.min(pgns.length, max));
     if (pgns.length >= max) break;
   }
