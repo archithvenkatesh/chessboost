@@ -52,7 +52,8 @@ jobs:
       - name: Move Pro lessons to the database (only when payments are on)
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: if grep -q "BILLING = { on: true" src/config.js; then node scripts/split-pro.mjs _site /tmp/pro.json --upload; fi
+        run: |
+          if grep -q "BILLING = { on: true" src/config.js; then node scripts/split-pro.mjs _site /tmp/pro.json --upload; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
