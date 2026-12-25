@@ -125,6 +125,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   for (const p of list) { fs.mkdirSync(path.join(dir, p.url), { recursive: true }); fs.writeFileSync(path.join(dir, p.url, 'index.html'), p.html); }
   fs.writeFileSync(path.join(dir, 'sitemap.xml'), sitemap(list));
   // These two are written with the first address. SITE_URL in src/config.js is the only place to change it.
-  for (const f of ['index.html', 'robots.txt']) { const p = path.join(dir, f); if (fs.existsSync(p)) fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('https://archithvenkatesh.github.io/chessboost/', SITE_URL)); }
+  for (const f of ['index.html', 'robots.txt']) { const p = path.join(dir, f); if (fs.existsSync(p)) fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('https://chessdart.com/', SITE_URL)); }
   console.log(`${list.length} pages written`);
 }

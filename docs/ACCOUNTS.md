@@ -9,7 +9,7 @@ sign-up sheet says that accounts are a preview.
 1. Create a free project at supabase.com. Pick a region near most users and save the database password in a
    password manager (the app never needs it).
 2. **SQL Editor > New query**, paste all of `supabase/setup.sql` and run it. Run it again whenever that file changes.
-3. **Authentication > URL Configuration**: set *Site URL* to `https://archithvenkatesh.github.io/chessboost/` and add
+3. **Authentication > URL Configuration**: set *Site URL* to `https://chessdart.com/` and add
    `http://localhost:5173/` under *Redirect URLs* for local work.
 4. **Authentication > Providers > Email**: leave it on. Supabase's built-in mail only reaches the project's own team
    and only a few times an hour, so switch "Confirm email" **off** until an own mail service is set under
