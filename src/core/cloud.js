@@ -80,8 +80,10 @@ let google_ = null;
 /** Whether Google sign-in is switched on in the Supabase project. Asked once per visit; false when offline. */
 export function googleOn() {
   if (!enabled()) return Promise.resolve(false);
-  return google_ ||= api('/auth/v1/settings', { auth: false }).then(j => !!j?.external?.google, () => { google_ = null; return false; });
+  return google_ ||= api('/auth/v1/settings', { auth: false }).then(j => { const on = !!j?.external?.google; try { localStorage.setItem('chessboost:google', on ? '1' : '0'); } catch { /* private mode */ } return on; }, () => { google_ = null; return googleLast(); });
 }
+/** The last known answer, so the button is there from the start instead of pushing the form down later. */
+export function googleLast() { try { return enabled() && localStorage.getItem('chessboost:google') !== '0'; } catch { return enabled(); } }
 /** Leaves for Google and comes back through captureRedirect(). */
 export function google() { location.href = `${SUPABASE.url.replace(/\/$/, '')}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(SITE_URL)}`; }
 

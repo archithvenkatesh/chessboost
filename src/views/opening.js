@@ -48,7 +48,7 @@ export function openingView(root, id) {
           <div class="cline-nav">${[['first', 'first', 'Start of the line'], ['prev', 'left', 'Previous move'], ['next', 'right', 'Next move'], ['last', 'last', 'End of the line']].map(([k, ic, t]) => html`<button class="iconbtn" data-step="${k}" aria-label="${t}" title="${t}">${icon(ic, 20)}</button>`)}</div>
         </div>
         <div class="cmoves mono" id="xmoves"></div>
-        <p class="cnote" id="xnote"></p>
+        <div class="cnote" id="xnote"></div><div class="cnote" id="xnext"></div>
       </section>
 
       <aside class="cpanel">
@@ -85,19 +85,25 @@ export function openingView(root, id) {
     plies.slice(0, n).forEach((m, k) => { if (k % 2 === 0) h += `<span class="n">${k / 2 + 1}.</span>`; h += `<button class="mv-b ${k === S.ply - 1 ? 'cur' : ''} ${t && k === t.at ? 'blunder' : ''} ${m.by === o.side ? 'me' : ''}" data-ply="${k + 1}">${m.san}</button>`; });
     if (n < plies.length) h += `<span class="locked-t">${icon('lock', 13)} ${plies.length - n} more moves with Pro</span>`;
     $('#xmoves', root).innerHTML = h;
-    const cur = S.ply ? plies[S.ply - 1] : null;
     const atEnd = S.ply === plies.length && n === plies.length;
     const wn = atEnd ? whatNext(src.plan, l.finalFen, o.side) : null;
     if (wn && wn.arrows.length && !(t && S.ply === t.at + 1)) board.arrows(wn.arrows);
-    $('#xnote', root).innerHTML = cur ? String(html`<b class="mono">${cur.san}</b> ${cur.edge.note || ''}${wn ? wn.block : ''}`) : String(html`<span class="muted">${src.idea}</span>`);
+    // Every note of the line sits in the same grid cell and only one is visible: the cell is always as tall
+    // as the longest note, so nothing below moves while stepping through the line.
+    const nb = $('#xnote', root);
+    if (nb.dataset.li !== String(S.li)) { nb.dataset.li = S.li; mount(nb, html`<p>${src.idea}</p>${plies.slice(0, n).map(m => html`<p><b class="mono">${m.san}</b> ${m.edge.note || ''}</p>`)}`); }
+    [...nb.children].forEach((x, k) => x.classList.toggle('on', k === S.ply));
+    mount($('#xnext', root), wn ? wn.block : '');
     $$('.lrow2', root).forEach(r => r.classList.toggle('sel', +r.dataset.li === S.li));
     $$('[data-step]', root).forEach(x => { x.disabled = /first|prev/.test(x.dataset.step) ? !S.ply : S.ply >= n; });
   }
-  function select(i) {
-    S.li = (i + o.lines.length) % o.lines.length;
+  function select(i, byKey = false) {
+    const at = k => $(`#learnList .lrow2[data-li="${k}"]`, root), to = (i + o.lines.length) % o.lines.length, y = at(to)?.getBoundingClientRect().top;
+    S.li = to;
     S.ply = Math.min(shown(), o.intro || 4);
     drawBoard();
-    $(`#learnList .lrow2[data-li="${S.li}"]`, root)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // The row that was pressed stays under the pointer while the one above it folds in.
+    if (byKey) at(to)?.scrollIntoView({ block: 'nearest' }); else if (scrollY > 0 && y !== undefined) scrollBy(0, at(to).getBoundingClientRect().top - y);
   }
   function run(mode, idx = S.li) {
     const l = o.lines[idx];
@@ -118,6 +124,8 @@ export function openingView(root, id) {
   }
   function tab(k) {
     S.tab = k;
+    // The page keeps its length, so a shorter list does not pull the page up.
+    const g = $('.cgrid', root); if (scrollY > 0) g.style.minHeight = `${g.offsetHeight}px`;
     $$('[data-tab]', root).forEach(x => x.setAttribute('aria-pressed', x.dataset.tab === k));
     $('#learnList', root).hidden = k !== 'learn'; $('#pracList', root).hidden = k !== 'practise';
     if (k === 'practise') { if (!S.pick.size) S.pick = new Set(learnedIdx()); drawPractise(); }
@@ -158,7 +166,7 @@ export function openingView(root, id) {
     clearInterval(t);
     if (e.key === 'ArrowRight') { S.ply++; drawBoard(); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { S.ply = Math.max(0, S.ply - 1); drawBoard(); e.preventDefault(); }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { select(S.li + (e.key === 'ArrowDown' ? 1 : -1)); e.preventDefault(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { select(S.li + (e.key === 'ArrowDown' ? 1 : -1), true); e.preventDefault(); }
   };
   addEventListener('keydown', keys);
   // Enter or space on a focused row selects it, like a click.

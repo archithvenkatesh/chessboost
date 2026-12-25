@@ -79,6 +79,8 @@ function route() {
   main.scrollTop = 0; window.scrollTo(0, 0);
   main.dataset.view = name;
   cleanup = view(main, ...args) || null;
+  // Only a fade, and only on a new page. Content never slides, and redrawing a page does not replay it.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) main.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: 'ease-out' });
   chrome();
   if (/^(account|login|signup)$/.test(h)) openAuth(h === 'login' ? 'login' : 'signup');
 }
@@ -118,7 +120,6 @@ function shell() {
     mount(pw, paywallSheet(reason)); pw.hidden = false;
     $('[data-act="trial"]', pw).focus();
   });
-  addEventListener('cb:search', e => { ctx.openingsView.q = e.detail || ''; ctx.openingsView.filter = 'all'; if (main.dataset.view === 'home') dispatchEvent(new Event('cb:filter')); else if (e.detail) go('#home'); });
   const u = store.get().profile;
   if (u.chesscom && !u.avatar) fetchAvatar(u.chesscom);
   bindPeriod(pw);

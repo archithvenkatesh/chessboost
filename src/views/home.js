@@ -26,16 +26,14 @@ const FILTERS = [
 /** The unfiltered catalog is split into shelves, so it stays easy to scan as courses are added. */
 const SHELVES = [['w', 'Play as White', 'w'], ['vs-e4', 'Black against 1.e4', 'b'], ['vs-d4', 'Black against 1.d4', 'b']];
 const SHELF_SIZE = 8;
-const match = (b, f, q, starred) => {
+const match = (b, f, starred) => {
   const o = b.opening;
   if (f === 'level') { const L = LEVELS.find(l => l.id === store.get().profile.level); if (L && !L.fits.includes(o.level)) return false; }
   else if (f === 'w' || f === 'b') { if (o.side !== f) return false; }
   else if (f === 'traps') { if (!o.lines.some(l => l.trap)) return false; }
   else if (f === 'mine') { if (!starred.has(o.id)) return false; }
   else if (f !== 'all' && o.group !== f) return false;
-  if (!q) return true;
-  const hay = [o.name, o.family, o.eco, o.summary, ...o.lines.map(l => l.name)].join(' ').toLowerCase().replaceAll('’', "'");
-  return q.split(/\s+/).every(w => hay.includes(w));
+  return true;
 };
 
 function learn(b, li) {
@@ -96,31 +94,23 @@ export function homeView(root) {
       <div class="fchips" role="group" aria-label="Filter openings">${FILTERS.map(([k, l, ic]) => (k === 'mine' && !starred.size) || (k === 'level' && !s.profile.level) ? '' : html`<button data-f="${k}" aria-pressed="false">${ic()}<span>${l}</span></button>`)}</div>
       <button class="btn sm" data-act="build">${icon('sliders', 15)} ${starred.size ? 'Edit my set' : 'Help me choose'}</button>
     </div>
-    <div class="qbar" id="qbar"></div>
     <div class="cat" id="cat"></div>
-    <div id="libhits"></div>
     <a class="xpromo2" href="#library">${glyph('explorer', 34)}<b>Look up any other opening</b>${icon('right', 20)}</a>
   </div>`);
 
   if (!started.length) stopDemo = playableDemo($('#demo', root), ctx.catalog.byId.get('italian'), () => learn(ctx.catalog.byId.get('italian'), 0));
 
   const draw = () => {
-    const q = (v.q || '').trim().toLowerCase().replaceAll('’', "'");
-    const list = all.filter(b => (!b.opening.generated || v.filter === 'mine' || q) && match(b, v.filter, q, starred));
+    const list = all.filter(b => (!b.opening.generated || v.filter === 'mine') && match(b, v.filter, starred));
     $$('.catbar [data-f]', root).forEach(x => x.setAttribute('aria-pressed', x.dataset.f === v.filter));
-    $('#top', root).hidden = !!q; // results sit right under the search box
-    mount($('#qbar', root), q ? html`<button class="qchip" data-act="clear" aria-label="Clear search">${icon('search', 15)} ${v.q.trim()} ${icon('x', 15)}</button>` : '');
     const cards = l => l.map(b => openingCard(b, starred.has(b.opening.id)));
-    const shelved = v.filter === 'all' && !q;
+    const shelved = v.filter === 'all';
     $('#cat', root).classList.toggle('ogrid', !shelved);
     mount($('#cat', root), shelved ? html`${SHELVES.map(([k, title, side]) => {
-      const l = list.filter(b => match(b, k, '', starred));
+      const l = list.filter(b => match(b, k, starred));
       return html`<section class="shelf"><div class="shead"><h2>${king(side)} ${title}</h2>${l.length > SHELF_SIZE ? html`<button class="more" data-f="${k}" data-jump>See all ${icon('right', 16)}</button>` : ''}</div>
         <div class="ogrid cat">${cards(l.slice(0, SHELF_SIZE))}</div></section>`;
     })}` : list.length ? html`${cards(list)}` : html`<div class="nores">${icon('search', 30)}<b>No course found</b><button class="btn sm" data-act="clear">Show all</button></div>`);
-    const hits = q.length >= 3 && ctx.names ? ctx.names.list.filter(e => e.name.toLowerCase().includes(q)).sort((a, b) => a.moves.length - b.moves.length).slice(0, 8) : [];
-    mount($('#libhits', root), hits.length ? html`<section class="libhits"><div class="shead"><h2>${glyph('explorer', 24)} In the Explorer</h2></div>
-      <div class="lh-row">${hits.map(e => html`<a class="lh" href="#lib-${e.slug}"><span class="tag">${e.eco}</span><b>${e.name}</b></a>`)}</div></section>` : '');
   };
   on(root, 'click', '[data-f]', (e, el) => {
     const jump = 'jump' in el.dataset;
@@ -130,16 +120,15 @@ export function homeView(root) {
   });
   on(root, 'click', '[data-act]', (e, el) => {
     const a = el.dataset.act;
-    if (a === 'clear') { v.filter = 'all'; v.q = ''; const box = $('#tbq'); if (box) box.value = ''; draw(); }
+    if (a === 'clear') { v.filter = 'all'; draw(); }
     if (a === 'learn') learn(ctx.catalog.byId.get(el.dataset.id), +el.dataset.li);
     if (a === 'try') learn(ctx.catalog.byId.get('italian'), 0);
     if (a === 'build') openBuilder(0);
     if (a === 'browse') $('#catbar', root).scrollIntoView({ block: 'start', behavior: 'smooth' });
     if (a === 'review') startSession({ title: 'Review', back: '#train', rounds: due.map(d => ({ built: d.built, lines: [d.index], mode: 'drill' })) });
   });
-  addEventListener('cb:filter', draw); // typing in the top bar while Home is open
   draw();
-  return () => { removeEventListener('cb:filter', draw); stopDemo?.(); };
+  return () => stopDemo?.();
 }
 
 /** A plain pawn mark for the Chess.com button. (Not Chess.com's own logo: see docs/DESIGN.md.) */

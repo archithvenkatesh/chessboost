@@ -12,7 +12,7 @@ export const ctx = {
   names: null,       // every named opening (core/names.js), loaded after boot
   session: null,     // plan handed from a view to #session
   analysis: null,    // last game analysis (in memory)
-  openingsView: { filter: 'all', q: '' },
+  openingsView: { filter: 'all' },
 };
 
 export const cardKey = (openingId, lineId) => `${openingId}/${lineId}`;

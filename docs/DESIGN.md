@@ -100,3 +100,15 @@ Our own: cool dark slate surfaces (`--bg #202829`, `--panel #182021`) and a jade
 - The sidebar is a flat, darker rail: four areas, then Go Pro, the account row and Sign up. Streak and goal live in the top bar only; do not repeat them.
 - Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`.
 - "Connect with Chess.com" uses a plain pawn mark, not Chess.com's logo. Their logo is their trademark: only use it with their brand assets and permission, and put the file in `assets/`.
+
+## Nothing moves on its own
+
+The page must hold still while someone types or plays. Rules, checked in part by `tests/e2e/smoke.py`:
+
+- Room for the scrollbar is always kept (`scrollbar-gutter: stable`).
+- Text that changes with every move has a fixed height: the coach box and move list in a lesson scroll inside; on the course page all notes of a line share one grid cell as tall as the longest.
+- Search results open in a list over the page. Typing never changes the page underneath.
+- Errors, late buttons (Google) and similar have their space reserved.
+- New pages fade in; content never slides, and a redraw does not replay an entrance.
+- Text boxes are at least 16px on phones, or iPhones zoom the page. Do not focus a text box by itself on touch screens.
+- Heights on phones use `svh`, so the board does not resize when the browser bar hides.

@@ -268,9 +268,9 @@ textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: var(--r
 .board .pc.gone { opacity: 0; transition: opacity .05s .1s; }
 .board .pc.drag { transition: none; z-index: 20; }
 .board.dragging { cursor: grabbing !important; }
-.board .bdg { position: absolute; z-index: 8; width: 5.4%; height: 5.4%; margin: -1.9% 0 0 -3.5%; border-radius: 50%; background: var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); pointer-events: none; animation: pop .28s cubic-bezier(.3, 1.7, .5, 1); }
+.board .bdg { position: absolute; z-index: 8; width: 5.4%; height: 5.4%; margin: -1.9% 0 0 -3.5%; border-radius: 50%; background: var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); pointer-events: none; animation: badge-pop .28s cubic-bezier(.3, 1.7, .5, 1); }
 .board .bdg.bad { background: var(--bad); } .board .bdg svg { display: block; width: 100%; } .board .bdg path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-@keyframes pop { from { transform: scale(0); } }
+@keyframes badge-pop { from { transform: scale(0); } }
 .board.live { cursor: grab; }
 .board svg.arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
 .board .flash { position: absolute; inset: 0; pointer-events: none; z-index: 7; border-radius: 12px; box-shadow: inset 0 0 0 0 transparent; transition: box-shadow .25s; }
@@ -586,8 +586,7 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 @media (max-width: 520px) { .tb-stat.goal { display: none; } }
 
 /* ---------- Page motion ---------- */
-.main > .page, .main > .sess { animation: enter .32s cubic-bezier(.2, .8, .2, 1); }
-@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes enter { from { opacity: 0; } }
 .ogrid > *, .ggrid > *, .trapgrid > *, .starts > * { animation: enter .4s cubic-bezier(.2, .8, .2, 1) backwards; }
 .ogrid > :nth-child(2), .ggrid > :nth-child(2), .trapgrid > :nth-child(2), .starts > :nth-child(2) { animation-delay: .04s; }
 .ogrid > :nth-child(3), .ggrid > :nth-child(3), .trapgrid > :nth-child(3), .starts > :nth-child(3) { animation-delay: .08s; }

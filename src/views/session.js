@@ -53,7 +53,7 @@ export function sessionView(root) {
         <div class="coach" id="coach" aria-live="polite"></div>
         <div class="look" id="look" hidden></div>
       </div>
-      <div class="moves mono" id="moves"></div>
+      <div class="moves mono" id="moves" aria-label="Moves"></div>
       <div class="tools">
         <button class="btn nav-b" data-act="prev" aria-label="Previous move" title="Previous move (left arrow)">${icon('left', 22)}</button>
         <button class="btn nav-b" data-act="fwd" aria-label="Next move" title="Next move (right arrow)">${icon('right', 22)}</button>
@@ -98,7 +98,7 @@ export function sessionView(root) {
     renderMoves();
   }
   const step1 = d => browse((live.look ?? S.round?.history.length ?? 0) + d);
-  const coach = (kind, who, msg, extra = '') => { const el = $('#coach', root); el.className = 'coach' + (kind ? ' ' + kind : ''); $('.sess', root)?.classList.remove('ended'); mount(el, html`<div class="who">${who}</div><div class="msg">${msg}</div>${extra}`); return el; };
+  const coach = (kind, who, msg, extra = '') => { const el = $('#coach', root); el.className = 'coach' + (kind ? ' ' + kind : ''); $('.sess', root)?.classList.remove('ended'); mount(el, html`<div class="who">${who}</div><div class="msg">${msg}</div>${extra}`); el.scrollTop = 0; return el; };
   const noteFor = h => h.note || describeMove(h.fenBefore, h.san, null);
 
   /** The bar on top fills with every move; in longer sessions each round is one part of it. */
@@ -116,8 +116,8 @@ export function sessionView(root) {
     const r = S.round, hs = r.history, at = live.look ?? hs.length;
     let h = '';
     hs.forEach((m, k) => { const ply = r.startPly + k; if (ply % 2 === 0 || k === 0) h += `<span class="n">${Math.floor(ply / 2) + 1}${ply % 2 ? '...' : '.'}</span>`; h += `<button class="mv-b ${k === at - 1 ? 'cur' : ''} ${m.by === r.side ? 'me' : ''}" data-ply="${k + 1}">${m.san}</button>`; });
-    const el = $('#moves', root); el.innerHTML = h; el.hidden = !hs.length;
-    if (live.look === null) el.scrollTop = 1e6;
+    const el = $('#moves', root); el.innerHTML = h; const now = el.querySelector('.cur');
+    if (now) { el.scrollTop = now.offsetTop - el.clientHeight / 2; el.scrollLeft = now.offsetLeft - el.clientWidth + 90; }
     $('[data-act=prev]', root).disabled = !at; $('[data-act=fwd]', root).disabled = at >= hs.length;
   }
   const turn = (who, text) => { const el = $('#turn', root); el.className = 'turn ' + who; el.innerHTML = String(html`<span class="piece-dot ${who === 'you' ? S.round.side : who === 'opp' ? (S.round.side === 'w' ? 'b' : 'w') : S.round.side}"></span>${text}`); };

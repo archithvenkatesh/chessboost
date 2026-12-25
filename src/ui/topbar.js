@@ -6,6 +6,8 @@ import * as store from '../core/store.js';
 import { html, mount, on, $ } from './dom.js';
 import { icon } from './icons.js';
 import { brand } from './logo.js';
+import { openingBadge } from './badge.js';
+import { ctx, allBuilt } from '../app.js';
 import { pieceSrc } from './pieces.js';
 import { DAILY_XP, xpOn, levelOf, totalXp } from '../core/xp.js';
 
@@ -27,7 +29,7 @@ export function renderTopbar(el) {
   const done = today >= DAILY_GOAL;
   mount(el, html`
     <a class="brand tb-brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
-    <form class="tb-search" role="search" id="tbsearch"><span>${icon('search', 17)}</span><input id="tbq" type="search" placeholder="Search openings" aria-label="Search openings" autocomplete="off"></form>
+    <form class="tb-search" role="search" id="tbsearch"><span>${icon('search', 17)}</span><input id="tbq" type="search" placeholder="Search openings" aria-label="Search openings" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tbhits"><div class="tb-hits" id="tbhits" hidden></div></form>
     <div class="tb-right">
       <a class="tb-stat streak ${streak ? 'on' : ''}" href="#train" title="${streak ? `${streak}-day streak` : 'Train today to start a streak'}">${icon('flame', 18)}<b>${streak}</b></a>
       <a class="tb-stat goal ${done ? 'done' : ''}" href="#train" title="Today: ${today} of ${DAILY_GOAL} XP">${ring(today, DAILY_GOAL)}<b>${Math.min(today, DAILY_GOAL)}</b></a>
@@ -60,15 +62,7 @@ export function renderTopbar(el) {
     store.update(x => { x.profile.chesscom = u; x.profile.avatar = ''; });
     if (u) fetchAvatar(u);
   };
-  $('#tbsearch', el).onsubmit = e => {
-    e.preventDefault();
-    const q = $('#tbq', el).value.trim();
-    clearTimeout(wait);
-    window.dispatchEvent(new CustomEvent('cb:search', { detail: q }));
-  };
-  // Results appear while typing.
-  let wait = 0;
-  $('#tbq', el).oninput = () => { clearTimeout(wait); wait = setTimeout(() => $('#tbsearch', el).requestSubmit(), 180); };
+  bindSearch(el);
 }
 
 /** Loads the Chess.com avatar once. Fails quietly (sandboxed previews block the request). */
@@ -79,4 +73,38 @@ export async function fetchAvatar(user) {
     const j = await r.json();
     if (j.avatar && store.get().profile.chesscom === user) store.update(x => { x.profile.avatar = j.avatar; });
   } catch { /* offline or blocked: keep the initial */ }
+}
+
+/** Courses first (name before line names), then named openings from the Explorer. */
+function find(text) {
+  const q = text.trim().toLowerCase().replaceAll('’', "'"), words = q.split(/\s+/), norm = s => s.toLowerCase().replaceAll('’', "'"), has = s => words.every(w => norm(s).includes(w));
+  if (!q) return null;
+  const all = allBuilt(), byName = all.filter(b => has([b.opening.name, b.opening.family, b.opening.eco].join(' ')));
+  const byLine = all.filter(b => !byName.includes(b) && b.opening.lines.some(l => has(`${b.opening.name} ${l.name}`)));
+  const names = q.length >= 3 && ctx.names ? ctx.names.list.filter(e => norm(e.name).includes(q)).sort((a, b) => norm(b.name).startsWith(q) - norm(a.name).startsWith(q) || a.moves.length - b.moves.length)
+    .filter((e, i, l) => l.findIndex(x => x.name === e.name) === i).slice(0, 5) : [];
+  return { courses: [...byName, ...byLine].slice(0, 5), names };
+}
+/** The result list opens over the page while typing, so the page itself never changes or moves. */
+function bindSearch(el) {
+  const box = $('#tbq', el), hits = $('#tbhits', el), items = () => [...hits.querySelectorAll('a')];
+  const show = on1 => { hits.hidden = !on1; box.setAttribute('aria-expanded', on1); };
+  const draw = () => {
+    const r = find(box.value); if (!r) return show(false);
+    mount(hits, r.courses.length + r.names.length ? html`${r.courses.map(b => html`<a href="#opening-${b.opening.id}">${openingBadge(b, 'sm')}<b>${b.opening.name}</b><small>Course</small></a>`)}${r.names.map(e => html`<a href="#lib-${e.slug}"><span class="tag">${e.eco}</span><b>${e.name}</b><small>Explorer</small></a>`)}`
+      : html`<p>No opening found</p>`);
+    show(true);
+  };
+  box.oninput = draw; box.onfocus = draw;
+  $('#tbsearch', el).onsubmit = e => { e.preventDefault(); items()[0]?.click(); };
+  $('#tbsearch', el).onkeydown = e => {
+    if (e.key === 'Escape') { show(false); return box.focus(); }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const l = items(), i = l.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
+    if (!l.length) return;
+    e.preventDefault(); (l[i] || box).focus();
+  };
+  $('#tbsearch', el).addEventListener('focusout', e => { if (!e.currentTarget.contains(e.relatedTarget)) show(false); });
+  hits.onpointerdown = e => e.preventDefault(); // keep the focus, so the list stays open until the click
+  hits.onclick = e => { if (e.target.closest('a')) { show(false); box.value = ''; box.blur(); } };
 }

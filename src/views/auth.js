@@ -23,11 +23,11 @@ export function authSheet(mode = 'signup', reason = '') {
       <div class="seg" role="tablist"><button type="button" data-auth="signup" aria-pressed="${up}">Create account</button><button type="button" data-auth="login" aria-pressed="${!up}">Log in</button></div>
       <h2 class="h2" id="autht">${up ? 'Save your progress' : 'Welcome back'}</h2>
       <p class="muted small">${reason || (up ? 'Free, and it takes ten seconds. Your lines and streak come with you.' : 'Log in to carry on where you left off.')}</p>
-      <div class="gbox" id="gbox" hidden><button type="button" class="btn full gbtn" data-act="google">${googleMark()} Continue with Google</button>
+      <div class="gbox" id="gbox" ${cloud.googleLast() ? '' : 'hidden'}><button type="button" class="btn full gbtn" data-act="google">${googleMark()} Continue with Google</button>
       <div class="or"><span>or</span></div></div>
-      ${up ? html`<label class="fld"><span>Name</span><input name="name" autocomplete="name" placeholder="Your name"></label>` : ''}
       <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
       <label class="fld"><span>Password</span><input name="password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${up ? 'At least 8 characters' : 'Your password'}" required minlength="8"></label>
+      ${up ? html`<label class="fld"><span>Name</span><input name="name" autocomplete="name" placeholder="Your name"></label>` : ''}
       <p class="auth-err small" id="autherr" aria-live="polite"></p>
       <button class="btn primary lg full" type="submit">${up ? 'Create free account' : 'Log in'}</button>
       ${!up && cloud.enabled() ? html`<button type="button" class="linkbtn" data-act="forgot">Forgot your password?</button>` : ''}
@@ -72,7 +72,8 @@ export function openAuth(mode = 'signup', reason = '') {
     } else store.update(s => { s.account = { name, email, since: s.account?.since || Date.now() }; });
     pw.hidden = true; pw.onclick = null;
   });
-  setTimeout(() => $(mode === 'signup' ? '[name=name]' : '[name=email]', pw)?.focus(), 50);
+  // On touch screens the keyboard would push everything up before anyone has read the sheet.
+  if (matchMedia('(hover: hover)').matches) $('[name=email]', pw).focus({ preventScroll: true });
 }
 
 /** Supabase's messages in our own words. */

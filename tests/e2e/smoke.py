@@ -29,6 +29,13 @@ def main():
                     page.wait_for_selector(sel, timeout=8000)
                 except Exception:
                     errors.append(f'{width}px {hash_}: {sel} did not appear')
+            # The page holds still while stepping through a line (docs/DESIGN.md, "Nothing moves on its own").
+            page.goto(BASE + 'index.html#opening-italian'); page.wait_for_selector('.cline-nav'); page.wait_for_timeout(1500)
+            where = lambda: page.evaluate("['#xb', '.cline-nav', '.ptabs'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x, r.y, r.width].map(Math.round) + '' }).join(' ')")
+            before = where()
+            for _ in range(8):
+                page.keyboard.press('ArrowRight'); page.wait_for_timeout(60)
+                if where() != before: errors.append(f'{width}px: the course page moved while stepping: {before} to {where()}'); break
             # Learn the first line of a course: the first move is accepted.
             page.goto(BASE + 'index.html#opening-italian'); page.wait_for_selector('[data-act="learnnext"]')
             page.click('[data-act="learnnext"]'); page.wait_for_selector('#board .sq, #board svg, #board', timeout=8000)

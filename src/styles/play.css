@@ -5,7 +5,6 @@
 .confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
 
 /* ---------- Lesson panel ---------- */
-.main > .sess { animation: none; }
 .sess-panel { gap: 12px; }
 .sp-top { gap: 12px; }
 .sp-x { flex: none; width: 40px; height: 40px; color: var(--muted); } .sp-x:hover { color: var(--text); }
@@ -63,14 +62,14 @@
 .win-stars .stars { gap: 6px; } .win-stars svg { animation: star .5s cubic-bezier(.3, 1.8, .5, 1) backwards; }
 .win-stars svg:nth-child(2) { width: 50px; height: 50px; margin-top: -8px; animation-delay: .14s; } .win-stars svg:nth-child(3) { animation-delay: .28s; }
 @keyframes star { from { transform: scale(0) rotate(-50deg); } }
-.win-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; animation: pop .35s cubic-bezier(.3, 1.7, .5, 1); } .slips .win-ic { background: var(--warn); }
+.win-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; animation: badge-pop .35s cubic-bezier(.3, 1.7, .5, 1); } .slips .win-ic { background: var(--warn); }
 .win-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .win-row span { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--raise); font-weight: 800; font-size: 14px; }
 .win-row .wxp { background: var(--warn-soft); color: var(--warn); } .win-row .cb .ic { color: var(--warn); fill: currentColor; } .win-row .fl .ic { color: #ff8a3d; fill: currentColor; }
 .goalb { display: grid; gap: 6px; } .goalb .bar { height: 10px; border-radius: 5px; } .goalb .bar i { border-radius: 5px; background: var(--star); animation: grow .9s .25s cubic-bezier(.2, .8, .2, 1) backwards; }
 @keyframes grow { from { width: var(--from); } }
 .goalb small { display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--muted); } .goalb.full small { color: var(--good); }
-.lvup { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px; border-radius: 14px; background: var(--warn-soft); animation: pop .45s .35s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.lvup { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px; border-radius: 14px; background: var(--warn-soft); animation: badge-pop .45s .35s cubic-bezier(.3, 1.5, .5, 1) backwards; }
 .lvup img { width: 46px; height: 46px; } .lvup b { display: block; font: 700 19px/1.1 var(--display); } .lvup small { color: var(--warn); font-weight: 800; }
 .win-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .win-acts .primary, .win-acts > :nth-child(2):last-child { grid-column: 1 / -1; }
 .win-acts .btn:not(.primary) { min-height: 42px; padding: 0 8px; font-size: 13.5px; }
@@ -79,7 +78,7 @@
 .lvline { display: flex; align-items: center; gap: 10px; width: 100%; }
 .lvline img { width: 34px; height: 34px; padding: 3px; border-radius: 9px; background: #5a9a8c; }
 .lvline > span { flex: 1; display: grid; gap: 6px; } .lvline b { font-size: 13.5px; white-space: nowrap; } .lvline .bar { flex: 1; height: 8px; border-radius: 4px; } .lvline .bar i { background: var(--star); } .lvline small { color: var(--muted); font-weight: 700; }
-.sum-h { display: flex; align-items: center; gap: 16px; } .sum-h img { width: 68px; height: 68px; padding: 6px; border-radius: 16px; background: #5a9a8c; animation: pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+.sum-h { display: flex; align-items: center; gap: 16px; } .sum-h img { width: 68px; height: 68px; padding: 6px; border-radius: 16px; background: #5a9a8c; animation: badge-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
 .sum-k { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 6px 0; } .sum-k .kpi { border: 0; background: var(--raise); } .sum-k .wxp b { color: var(--warn); } .sum-k .fl b { color: #ff8a3d; }
 .sum-l { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; font-weight: 700; color: var(--muted); } .sum-l li { display: flex; align-items: center; gap: 8px; } .sum-l .ic { color: var(--good); }
 
@@ -114,7 +113,7 @@
   .sess { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 12px 92px; }
   .sess-panel { display: contents; }
   .sp-top { order: 0; } .lp, .lp-plain { order: 1; } .twostep { order: 2; } .sess-board { order: 3; } .talk { order: 4; } .sess .moves { order: 5; } .tools { order: 6; }
-  .sess .boardrow { width: 100%; max-width: max(290px, min(560px, calc(100dvh - 400px))); margin: 0 auto; }
+  .sess .boardrow { width: 100%; max-width: max(290px, min(560px, calc(100svh - 400px))); margin: 0 auto; }
   .lp-btn, .lp-plain { min-height: 50px; padding: 6px 12px; } .lp-btn b, .lp-plain b { font-size: 15px; }
   .twostep button { min-height: 34px; font-size: 13.5px; } .twostep i { width: 24px; height: 24px; }
   .talk .turn { min-height: 38px; } .talk .coach { min-height: 104px; padding: 13px 14px; } .look { min-height: 143px; padding: 13px 14px; }
@@ -137,3 +136,44 @@
 :root[data-theme=light] :is(.twostep hr, .sp-bar), :root[data-theme=light] .path .lrow2:not(.done) + .lrow2::before { background: var(--line-2); }
 .gbox { display: grid; gap: inherit; }
 .or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; font-weight: 700; }
+
+/* ---------- Nothing moves on its own (v1.3) ----------
+   Room for the scrollbar is always kept, text that changes has a fixed height, and lists open over the page. */
+html { scrollbar-gutter: stable; }
+@supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
+.cpage { overflow-anchor: none; }
+.cnote { min-height: 0; display: grid; } .cnote:empty { display: none; }
+#xnote > p { grid-area: 1 / 1; margin: 0; visibility: hidden; } #xnote > p.on { visibility: visible; }
+.cline { min-height: 44px; }
+
+.sess:not(.ended) .talk { display: flex; flex-direction: column; height: clamp(230px, calc(100svh - 520px), 300px); }
+.sess:not(.ended) .talk > .turn { flex: none; }
+.sess:not(.ended) .talk > :is(.coach, .look) { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.sess:not(.ended) .moves { position: relative; height: 98px; max-height: none; align-content: flex-start; }
+.sess .moves .mv-b { padding: 4px 5px; }
+
+.tb-search { position: relative; }
+.tb-hits { position: absolute; z-index: 60; top: calc(100% + 8px); left: -1px; right: -1px; max-height: min(70svh, 520px); overflow: auto; padding: 6px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line-2); box-shadow: var(--shadow); color: var(--text); }
+.tb-hits a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 46px; padding: 6px 8px; border-radius: 10px; }
+.tb-hits a:hover, .tb-hits a:focus { background: var(--raise); outline: 0; }
+.tb-hits b { font-size: 14px; font-weight: 700; } .tb-hits small { color: var(--muted); font-size: 12px; font-weight: 700; } .tb-hits .tag { justify-content: center; padding: 0; font-size: 11px; } .tb-hits p { margin: 0; padding: 14px; color: var(--muted); }
+
+/* The sign-up sheet hangs from a fixed line, so it grows downwards instead of re-centring. */
+.sheet.auth { align-self: start; margin-top: max(0px, calc(50svh - 420px)); }
+.auth-err { min-height: 2.8em; line-height: 1.4; }
+
+@media (max-width: 900px) {
+  .sess:not(.ended) .talk { height: 196px; }
+  .sess:not(.ended) .moves { height: 46px; flex: none; flex-wrap: nowrap; align-items: center; overflow: auto hidden; scrollbar-width: none; }
+  .sess:not(.ended) .moves > * { flex: none; }
+  .cline { min-height: 52px; } .cline-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .tb-hits { position: fixed; top: 56px; left: 12px; right: 12px; }
+}
+/* iPhones zoom the whole page when a text box under 16px gets the focus. */
+@media (max-width: 900px), (pointer: coarse) { input:not([type=checkbox], [type=radio], [type=range]), textarea, select { font-size: 16px !important; } }
+.cline-nav { flex: none; } .cline-name { min-height: 2.5em; display: flex; align-items: center; }
+@media (max-width: 900px) { .cline-name { display: -webkit-box; align-content: center; } }
+.auth-f .h2 + p { min-height: 3.2em; margin: 0; }
+.sheet.auth { overflow-y: auto; }
+@media (max-width: 900px) { .cline-nav { gap: 4px; } .cline-nav .iconbtn { width: 38px; height: 40px; } .cline-name { font-size: 15px; } }
+.tabbar { min-height: 68px; }
