@@ -97,10 +97,10 @@ function chrome() {
   const n = dueLines().length;
   $$('[data-due]').forEach(el => { el.textContent = n; el.hidden = !n; });
   const s = store.get(), here = NAV_OF[(location.hash || '#home').slice(1).split('-')[0]];
-  put('#proCard', html`<a class="tile" href="#pro" data-nav="pro" ${here === 'pro' ? 'aria-current' : ''}>${glyph('pro', 34)}<span class="lb">${s.pro ? 'Pro' : 'Go Pro'}</span>${s.pro || BILLING.on ? '' : html`<em class="tile-tag">Free now</em>`}</a>`);
+  put('#proCard', html`<a class="tile" href="#pro" data-nav="pro" data-tip="${s.pro ? 'Pro' : 'Go Pro'}" ${here === 'pro' ? 'aria-current' : ''}>${glyph('pro', 34)}<span class="lb">${s.pro ? 'Pro' : 'Go Pro'}</span>${s.pro || BILLING.on ? '' : html`<em class="tile-tag">Free now</em>`}</a>`);
   // The week as seven boxes: a missed day is visible, and so is the way back.
   const run = store.streak();
-  put('#weekRow', html`<a class="week ${run ? 'on' : ''}" href="#train" aria-label="${run}-day streak">
+  put('#weekRow', html`<a class="week ${run ? 'on' : ''}" href="#train" data-tip="Day streak" aria-label="${run}-day streak">
     <span class="wk-n">${glyph('flame', 30)}<b>${run}</b></span><span class="lb">day streak</span>
     <span class="wk-d" aria-hidden="true">${store.week(s).map(d => html`<i class="${d.done ? 'done' : ''} ${d.today ? 'is-today' : ''}">${d.done ? icon('check2', 11) : ''}<small>${d.day}</small></i>`)}</span></a>`);
   // Who is using the app, with the way to settings. Like the account corner on Chess.com or Lichess.
@@ -109,7 +109,7 @@ function chrome() {
     ${av ? html`<img class="me-av" src="${av}" alt="" referrerpolicy="no-referrer">` : html`<span class="me-av">${u ? u.slice(0, 1).toUpperCase() : icon('pawn', 16)}</span>`}
     <span class="me-t"><b>${u || 'Guest'}</b><small>${s.pro ? 'Pro' : 'Free plan'}</small></span>
     <span class="me-gear">${icon('sliders', 17)}</span></a>`);
-  put('#signRow', acct ? '' : html`<button class="tile join" data-signup>${icon('user', 18)}<span class="lb">Sign up</span><em class="tile-corner">Free</em></button>`);
+  put('#signRow', acct ? '' : html`<button class="tile join" data-signup data-tip="Sign up">${icon('user', 18)}<span class="lb">Sign up</span><em class="tile-corner">Free</em></button>`);
 }
 /** Fills a part of the sidebar, but only when it changed: a move in a lesson must not redraw pictures or drop the focus. */
 const drawn = {};
@@ -133,7 +133,7 @@ function shell() {
   const nav = [['home', 'Learn', 'learn'], ['train', 'Train', 'train'], ['games', 'My games', 'games'], ['library', 'Explorer', 'explorer']];
   mount($('#side'), html`
     <div class="side-top"><a class="brand" href="#home" aria-label="ChessBoost home">${brand()}</a><button class="tile mini" id="railBtn">${icon('fold', 21)}</button></div>
-    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic], i) => html`${i === 1 ? html`<hr>` : ''}<a class="tile" href="#${k}" data-nav="${k}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
+    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic], i) => html`${i === 1 ? html`<hr>` : ''}<a class="tile" href="#${k}" data-nav="${k}" data-tip="${label}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
     <div class="side-foot"><div id="proCard"></div><div id="weekRow"></div><div id="signRow"></div><div class="me-line"><div id="meRow"></div><button class="tile mini" id="themeBtn"></button></div></div>`);
   bindSidebar();
   mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 27)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);

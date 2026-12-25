@@ -22,7 +22,7 @@ button { cursor: pointer; }
 .mt { margin-top: 36px; }
 
 /* ---------- Shell ---------- */
-.app { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100vh; }
+.app { display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 100vh; }
 .side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 22px; padding: 22px 14px; border-right: 1px solid var(--line); background: var(--bg); }
 .brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px; font: 700 19px/1 var(--display); letter-spacing: -.04em; }
 .brand .logo { width: 34px; height: 34px; flex: none; }
