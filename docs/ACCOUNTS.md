@@ -1,6 +1,6 @@
 # Accounts and sync
 
-ChessBoost uses [Supabase](https://supabase.com) for sign-in and for saving progress, connected since v1.2 and called with plain `fetch`
+ChessDart uses [Supabase](https://supabase.com) for sign-in and for saving progress, connected since v1.2 and called with plain `fetch`
 from `src/core/cloud.js` (no SDK, no build step). Without a project configured, the app runs locally and the
 sign-up sheet says that accounts are a preview.
 
@@ -55,7 +55,7 @@ The code is finished but switched off, and it has only been tested with a simula
 `src/config.js`, Pro is free for everyone. To switch it on:
 
 1. Run `supabase/setup.sql`.
-2. In Stripe (start in test mode) create one product "ChessBoost Pro" with a yearly and a monthly price, and switch on
+2. In Stripe (start in test mode) create one product "ChessDart Pro" with a yearly and a monthly price, and switch on
    the customer portal under **Settings > Billing > Customer portal**.
 3. In Supabase under **Edge Functions**, create `billing` and `stripe-webhook` from the files in `supabase/functions/`.
    Switch *Verify JWT* **off** for `stripe-webhook` only: Stripe signs its requests instead.

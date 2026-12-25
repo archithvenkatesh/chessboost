@@ -1,5 +1,5 @@
 /**
- * ChessBoost rules engine: legal move generation, SAN, FEN and PGN parsing.
+ * ChessDart rules engine: legal move generation, SAN, FEN and PGN parsing.
  * Pure module with no DOM access, so it runs in the browser and in Node tests.
  *
  * Squares are integers 0..63 with a1 = 0, h1 = 7, a8 = 56.

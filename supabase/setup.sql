@@ -1,4 +1,4 @@
--- ChessBoost database. Paste into Supabase > SQL Editor and run. Safe to run again: it never deletes data.
+-- ChessDart database. Paste into Supabase > SQL Editor and run. Safe to run again: it never deletes data.
 
 -- Saved progress, one row per user.
 create table if not exists public.progress (

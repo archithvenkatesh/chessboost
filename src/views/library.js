@@ -20,7 +20,7 @@ import { createEvalBar, fmt } from '../ui/evalbar.js';
 import { toast } from '../ui/toast.js';
 
 const LV = { q: '', first: 'all', shown: 36 };
-const FIRST = [['all', 'All'], ['e4', '1.e4'], ['d4', '1.d4'], ['c4', '1.c4'], ['Nf3', '1.Nf3'], ['other', 'Other']];
+const FIRST = [['all', 'All openings'], ['e4', '1.e4'], ['d4', '1.d4'], ['c4', '1.c4'], ['Nf3', '1.Nf3'], ['other', 'Other moves']];
 const fenOf = moves => { const c = new Chess(); for (const m of moves) c.move(m); return c.fen(); };
 const k1000 = n => n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${Math.round(n / 1e3)}k` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}k` : String(n);
 
@@ -42,7 +42,7 @@ export function libraryView(root) {
         <div><h1 class="h1">Look up any opening</h1>${M ? html`<p class="muted"><span class="src-note">Statistics from rated Lichess games</span></p>` : ''}</div>
         <label class="lib-search">${icon('search', 18)}<input id="lq" type="search" placeholder="Name, code or moves" value="${LV.q}" autocomplete="off"></label>
       </header>
-      <div class="chips" role="group" aria-label="First move" id="lfirst">${FIRST.map(([k, l]) => html`<button class="chip" data-first="${k}" aria-pressed="${LV.first === k}">${l}</button>`)}</div>
+      <div class="ftabs" role="group" aria-label="First move" id="lfirst">${FIRST.map(([k, l]) => html`<button data-first="${k}" aria-pressed="${LV.first === k}">${l}</button>`)}</div>
       <div id="lres"></div>
     </div>`);
     const firstOk = e => LV.first === 'all' || (LV.first === 'other' ? !['e4', 'd4', 'c4', 'Nf3'].includes(e.moves[0]) : e.moves[0] === LV.first);

@@ -32,7 +32,6 @@ export function trainView(root) {
   mount(root, html`<div class="page train2">
     <section class="tr-hero">
       <div class="tr-today">
-        <span class="eyebrow">${icon('target', 15)} Today</span>
         <h1 class="h1">${todayN >= DAILY_GOAL ? 'Goal done for today' : todayN ? 'Keep going' : 'Ready to train?'}</h1>
         <div class="tr-stats">
           <div class="tr-ring">${ring(todayN, DAILY_GOAL)}<span><b>${todayN}</b>XP</span></div>
@@ -60,10 +59,10 @@ export function trainView(root) {
     </section>
 
     <section class="tr-duo">
-      <article class="tr-card spar"><div><span class="eyebrow">${icon('bolt', 15)} Spar</span><h2 class="h3">Spar your whole repertoire</h2><p class="muted">Your opponent picks from every line you know.</p>
+      <article class="tr-card spar"><div><h2 class="h3">Spar your whole repertoire</h2><p class="muted">Your opponent picks from every line you know.</p>
         <div class="row">${['w', 'b'].map(side => html`<button class="btn ${side === 'w' ? 'primary' : ''}" data-act="sparall" data-side="${side}" ${bySide(side).length ? '' : 'disabled'}>As ${side === 'w' ? 'White' : 'Black'}</button>`)}</div></div>
         <div class="tr-card-art">${staticBoard('r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', 'w', 'thumb', [arrowFor('f3g5', 'g'), arrowFor('d7d5', 'r')])}</div></article>
-      <article class="tr-card games"><div><span class="eyebrow">${icon('chart', 15)} From your games</span><h2 class="h3">Fix your real mistakes</h2>
+      <article class="tr-card games"><div><h2 class="h3">Fix your real mistakes</h2>
         <p class="muted">${fixes.length ? 'Replay the moves that cost you the most.' : 'Turn mistakes from your own games into a drill.'}</p>
         ${fixes.length ? html`<button class="btn primary" data-act="games">${icon('target', 16)} Drill them</button>` : html`<a class="btn primary" href="#games">${icon('chart', 16)} Open My games</a>`}</div>
         <div class="tr-card-art">${fixes.length ? staticBoard(fixes[0].fen, fixes[0].color, 'thumb', []) : staticBoard('rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4', 'b', 'thumb', [arrowFor('g8e7', 'r'), arrowFor('b8c6', 'g')])}</div></article>

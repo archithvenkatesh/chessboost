@@ -1,31 +1,35 @@
-/* ChessBoost design tokens. Dark is the default; [data-theme=light] switches. See docs/DESIGN.md. */
+/* ChessDart design tokens. Dark is the default; [data-theme=light] and [data-theme=green] switch. See docs/DESIGN.md. */
 :root {
   color-scheme: dark;
-  --bg: #202829;
-  --panel: #182021;
-  --panel-2: #131a1b;
-  --raise: #2b3637;
-  --raise-edge: #101617;
-  --hover: #354243;
-  --line: #2a3435;
-  --line-2: #3b494a;
-  --text: #f3f5f7;
-  --muted: #a6b2b2;
-  --faint: #728080;
+  --bg: #181b21;
+  --panel: #21252d;
+  --panel-2: #121419;
+  --raise: #2e333d;
+  --raise-edge: #0d0f13;
+  --hover: #3a404c;
+  --line: #2c313a;
+  --line-2: #424956;
+  --text: #f6f7f9;
+  --muted: #adb3bf;
+  --faint: #7d8594;
 
-  --accent: #1fa67e;
-  --accent-hover: #27bb8f;
-  --accent-edge: #12694f;
+  --accent: #2f63f5;        /* fills: buttons, bars, the current tab */
+  --accent-hover: #4676ff;
+  --accent-edge: #1a3fae;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(31, 166, 126, .16);
-  --good: #35c497;
-  --good-soft: rgba(31, 166, 126, .14);
-  --bad: #fa5a45;
+  --accent-text: #8fb0ff;   /* the accent as text or a line icon */
+  --accent-soft: rgba(70, 118, 255, .18);
+  --good: #3ecf97;
+  --good-fill: #1c9c6e;     /* solid green behind white ticks */
+  --good-soft: rgba(62, 207, 151, .13);
+  --bad: #ff6a55;
   --bad-soft: rgba(255, 106, 85, .12);
-  --warn: #f5b546;
-  --star: #f5b546;
-  --warn-soft: rgba(245, 181, 70, .12);
-  --pro: #f5b546;
+  --warn: #ffc933;
+  --star: #ffc933;
+  --warn-soft: rgba(255, 201, 51, .12);
+  --pro: #ffc933;
+  --tile-l: #eaeef7;        /* small board squares behind piece pictures */
+  --tile-d: #6484c8;
 
   /* Board highlights: warm amber for the last move and the selected piece, soft dots for legal moves. */
   --hl-last: rgba(255, 196, 61, .46);
@@ -38,36 +42,60 @@
   --radius: 16px;
   --radius-sm: 11px;
   --shadow: 0 24px 60px rgba(0, 0, 0, .45);
-  --display: "Sora", "Sora Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font: "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Archivo Wide", "Display Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font: "Archivo", "Text Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", "Mono Fallback", ui-monospace, "SF Mono", Menlo, monospace;
   --side-w: 248px;
 }
 :root[data-theme=light] {
   color-scheme: light;
-  --bg: #f3f4f6;
+  --bg: #f4f5f7;
   --panel: #ffffff;
-  --panel-2: #f1f3f5;
+  --panel-2: #eef0f4;
   --raise: #ffffff;
-  --raise-edge: #d3d7dd;
-  --hover: #eef0f3;
-  --line: #e3e6ea;
-  --line-2: #d3d7dd;
-  --text: #0f1216;
-  --muted: #5d6570;
-  --faint: #8c939c;
-  --accent: #16946e;
-  --accent-hover: #1aa57b;
-  --accent-edge: #0d6249;
-  --accent-ink: #ffffff;
+  --raise-edge: #cfd4dd;
+  --hover: #eceff4;
+  --line: #e1e4ea;
+  --line-2: #cfd4dd;
+  --text: #11141a;
+  --muted: #565e6c;
+  --faint: #868e9b;
+  --accent: #2458f5;
+  --accent-hover: #3a6bff;
+  --accent-edge: #163bb0;
+  --accent-text: #1f4fe0;
+  --accent-soft: rgba(36, 88, 245, .1);
   --good: #0f7f5d;
+  --good-fill: #168a64;
   --bad: #d13b23;
-  --warn: #a96500;
-  --star: #eda51c;
+  --warn: #8f5a00;
+  --star: #f0ab00;
+  --pro: #8f5a00;
   --shadow: 0 24px 60px rgba(20, 24, 30, .18);
+}
+/* "Classic green": the colours the app had before it was called ChessDart. */
+:root[data-theme=green] {
+  --bg: #202829;
+  --panel: #182021;
+  --panel-2: #131a1b;
+  --raise: #2b3637;
+  --raise-edge: #101617;
+  --hover: #354243;
+  --line: #2a3435;
+  --line-2: #3b494a;
+  --muted: #a6b2b2;
+  --faint: #728080;
+  --accent: #1a8f6c;
+  --accent-hover: #1fa67e;
+  --accent-edge: #0f5c44;
+  --accent-text: #35c497;
+  --accent-soft: rgba(31, 166, 126, .16);
+  --tile-l: #e6eee6;
+  --tile-d: #5a9a8c;
 }
 
 /* Board themes: light square, dark square. */
+[data-board=blue] { --sq-l: #eaeef7; --sq-d: #6785c2; --hl-last: rgba(255, 201, 51, .58); --hl-sel: rgba(255, 193, 30, .74); --arrow-hint: #ff9d00; --arrow-good: #0a7a55; }
 [data-board=steel] { --sq-l: #e6ebf2; --sq-d: #7590b1; }
 [data-board=slate] { --sq-l: #dee3e6; --sq-d: #8ca2ad; }
 [data-board=green] { --sq-l: #e6eee6; --sq-d: #5a9a8c; }
@@ -75,7 +103,11 @@
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-/* Local fonts stretched to the size of ours, so text does not re-flow when the web fonts arrive. */
-@font-face { font-family: "Sora Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 500 800; size-adjust: 106.5%; ascent-override: 91%; descent-override: 27.2%; line-gap-override: 0%; }
-@font-face { font-family: "Manrope Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 104%; ascent-override: 103%; descent-override: 29%; line-gap-override: 0%; }
+/* One variable font file, used at two widths: wide for headings, normal for everything else. Licences are next to the files. */
+@font-face { font-family: "Archivo Wide"; src: url("../../assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 112%; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 100%; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../assets/fonts/mono.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
+/* Local fonts stretched to the size of ours, so text does not re-flow when ours arrive. */
+@font-face { font-family: "Display Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 500 900; size-adjust: 106%; }
+@font-face { font-family: "Text Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 98%; }
 @font-face { font-family: "Mono Fallback"; src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"); size-adjust: 100%; ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; }

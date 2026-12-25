@@ -2,7 +2,7 @@
 
 Instructions for anyone, human or AI agent, who changes this repository. Read this file fully before you start. If an instruction here conflicts with a habit of yours, this file wins.
 
-## What ChessBoost is
+## What ChessDart is
 
 A chess opening trainer. The product promise is **accuracy and clarity**: every line is sound mainstream theory, every explanation is true, and the interface never overwhelms the player. When in doubt, choose fewer features done properly over more features done loosely.
 

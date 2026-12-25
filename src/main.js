@@ -112,7 +112,7 @@ function chrome() {
 function shell() {
   const nav = [['home', 'Learn', 'learn'], ['train', 'Train', 'train'], ['games', 'My games', 'games'], ['library', 'Explorer', 'explorer']];
   mount($('#side'), html`
-    <a class="brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
+    <a class="brand" href="#home" aria-label="ChessDart home">${brand()}</a>
     <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 26)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
     <div class="side-foot"><div id="proCard"></div><div id="meRow"></div></div>`);
   mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 24)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);

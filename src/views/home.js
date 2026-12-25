@@ -19,9 +19,9 @@ import { maybeAskToSignUp } from './auth.js';
 
 const king = side => html`<img class="kg ${side}" src="${pieceSrc(side === 'w' ? 'K' : 'k')}" alt="">`;
 const FILTERS = [
-  ['all', 'All', () => icon('grid', 16)], ['w', 'White', () => king('w')], ['b', 'Black', () => king('b')],
-  ['vs-e4', 'vs 1.e4', () => king('b')], ['vs-d4', 'vs 1.d4', () => king('b')],
-  ['traps', 'Traps', () => icon('flag', 16)], ['level', 'My level', () => icon('chart', 16)], ['mine', 'Saved', () => icon('star', 16)],
+  ['all', 'All openings', null], ['w', 'White', () => king('w')], ['b', 'Black', () => king('b')],
+  ['vs-e4', 'Against 1.e4', null], ['vs-d4', 'Against 1.d4', null],
+  ['traps', 'Traps', null], ['level', 'My level', null], ['mine', 'Saved', null],
 ];
 /** The unfiltered catalog is split into shelves, so it stays easy to scan as courses are added. */
 const SHELVES = [['w', 'Play as White', 'w'], ['vs-e4', 'Black against 1.e4', 'b'], ['vs-d4', 'Black against 1.d4', 'b']];
@@ -91,7 +91,7 @@ export function homeView(root) {
   mount(root, html`<div class="page home">
     <div id="top">${started.length ? backHero(started, due, s) : newHero(s)}</div>
     <div class="catbar" id="catbar">
-      <div class="fchips" role="group" aria-label="Filter openings">${FILTERS.map(([k, l, ic]) => (k === 'mine' && !starred.size) || (k === 'level' && !s.profile.level) ? '' : html`<button data-f="${k}" aria-pressed="false">${ic()}<span>${l}</span></button>`)}</div>
+      <div class="ftabs" role="group" aria-label="Filter openings">${FILTERS.map(([k, l, ic]) => (k === 'mine' && !starred.size) || (k === 'level' && !s.profile.level) ? '' : html`<button data-f="${k}" aria-pressed="false">${ic ? ic() : ''}<span>${l}</span></button>`)}</div>
       <button class="btn sm" data-act="build">${icon('sliders', 15)} ${starred.size ? 'Edit my set' : 'Help me choose'}</button>
     </div>
     <div class="cat" id="cat"></div>

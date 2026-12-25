@@ -17,7 +17,7 @@ import { fetchAvatar } from '../ui/topbar.js';
 import { openAuth } from './auth.js';
 import { openBuilder, LEVELS as PLAYER_LEVELS } from './onboard.js';
 
-const BOARDS = [['green', 'Jade'], ['walnut', 'Walnut'], ['steel', 'Steel'], ['slate', 'Slate']];
+const BOARDS = [['blue', 'Blue'], ['green', 'Jade'], ['walnut', 'Walnut'], ['steel', 'Steel'], ['slate', 'Slate']];
 const SPEEDS = [['fast', 'Fast'], ['normal', 'Normal'], ['slow', 'Slow']];
 const SAMPLE = 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
 
@@ -51,7 +51,7 @@ export function preferencesView(root) {
             <div class="seg" role="group" aria-label="Your level">${PLAYER_LEVELS.map(l => html`<button data-plevel="${l.id}" aria-pressed="${p.level === l.id}">${l.name}</button>`)}</div></div>
           <div class="pf-row"><span><b>Repertoire builder</b><small>Pick your openings for White, against 1.e4 and against 1.d4</small></span><button class="btn sm" data-act="builder">${icon('layers', 14)} Open</button></div>
           <div class="pf-row"><span><b>Theme</b><small>Dark is easier on the eyes for long sessions</small></span>
-            <div class="seg" role="group" aria-label="Theme">${[['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => html`<button data-theme-set="${k}" aria-pressed="${(s.theme || 'dark') === k}">${l}</button>`)}</div></div>
+            <div class="seg" role="group" aria-label="Theme">${[['dark', 'Dark'], ['light', 'Light'], ['green', 'Classic green']].map(([k, l]) => html`<button data-theme-set="${k}" aria-pressed="${(s.theme || 'dark') === k}">${l}</button>`)}</div></div>
         </section>
         <section class="card prefs">
           <h2 class="h3">Account</h2>
@@ -82,7 +82,7 @@ export function preferencesView(root) {
           <h2 class="h3">About</h2>
           <div class="about-links"><a href="openings/">${icon('book', 15)} Read the openings</a><a href="#credits">${icon('heart', 15)} Credits and licences</a><a href="#privacy">${icon('shield', 15)} Privacy</a><a href="#terms">${icon('file', 15)} Terms</a><a href="https://github.com/archithvenkatesh/chessboost" target="_blank" rel="noopener">${icon('link', 15)} Source code</a></div>
           <p class="muted small">Engine: <span id="engname">checking…</span>. Opening names and statistics: Lichess (CC0).</p>
-          ${window.cbInstall ? html`<button class="btn sm primary" data-act="install">${icon('download', 14)} Install ChessBoost as an app</button>` : ''}
+          ${window.cbInstall ? html`<button class="btn sm primary" data-act="install">${icon('download', 14)} Install ChessDart as an app</button>` : ''}
         </section>
       </div>
       <aside class="pf-preview">
@@ -110,7 +110,7 @@ export function preferencesView(root) {
   let confirmReset = false;
   on(root, 'click', '[data-board-set]', (e, el) => { store.update(x => { x.settings.board = el.dataset.boardSet; }); redraw(); });
   on(root, 'click', '[data-pieces]', (e, el) => { store.update(x => { x.settings.pieces = el.dataset.pieces; }); redraw(); });
-  on(root, 'click', '[data-theme-set]', (e, el) => { store.update(x => { x.settings.theme = el.dataset.themeSet; }); document.documentElement.dataset.theme = el.dataset.themeSet; redraw(); });
+  on(root, 'click', '[data-theme-set]', (e, el) => { const t = el.dataset.themeSet; store.update(x => { x.settings.theme = t; if (t === 'green' ? x.settings.board === 'blue' : x.settings.board === 'green') x.settings.board = t === 'green' ? 'green' : 'blue'; }); document.documentElement.dataset.theme = el.dataset.themeSet; redraw(); });
   on(root, 'click', '[data-speed]', (e, el) => { store.update(x => { x.settings.speed = el.dataset.speed; }); redraw(); });
   on(root, 'click', '[data-plevel]', (e, el) => { store.update(x => { x.profile.level = el.dataset.plevel; }); redraw(); });
   on(root, 'click', '[data-bot]', (e, el) => { store.update(x => { x.bot = +el.dataset.bot; }); redraw(); });
@@ -131,7 +131,7 @@ export function preferencesView(root) {
     if (a === 'pvreset') { bd.set(SAMPLE, 'f1c4'); bd.interactive('w'); }
     if (a === 'disconnect') { store.update(x => { x.profile.chesscom = ''; x.profile.avatar = ''; }); redraw(); }
     if (a === 'copy') { box.value = JSON.stringify(store.get()); try { await navigator.clipboard.writeText(box.value); msg('Copied.'); } catch { box.select(); msg('Select the text above and copy it.'); } }
-    if (a === 'restore') { try { const v = JSON.parse(box.value); if (!v || typeof v.srs !== 'object') throw 0; store.update(x => Object.assign(x, v)); msg('Progress restored.'); } catch { msg('That text is not valid progress data.'); } }
+    if (a === 'restore') { try { const v = JSON.parse(box.value); if (!v || typeof v.srs !== 'object') throw 0; store.replace(v); msg('Progress restored.'); } catch { msg('That text is not valid progress data.'); } }
     if (a === 'reset') { if (!confirmReset) { confirmReset = true; el.textContent = 'Click again to erase everything'; return; } store.reset(); msg('All progress was reset.'); redraw(); }
   });
   if (p.chesscom && !p.avatar) fetchAvatar(p.chesscom);

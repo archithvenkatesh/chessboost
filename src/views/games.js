@@ -70,7 +70,6 @@ export function gamesView(root) {
   function connectScreen() {
     mount($('#gtop', root), html`<section class="gx-hero">
       <div class="gx-copy">
-        <span class="eyebrow">${icon('chart', 15)} My games</span>
         <h1 class="h1">See your openings in your own games</h1>
         <p class="lede">Find the opening moves that cost you games, then fix them.</p>
         <form id="uform" class="gx-form">
@@ -301,7 +300,7 @@ function results(root) {
       ${s.band !== 'unknown' ? html`<span class="bandp ${BAND[s.band][1]}">${BAND[s.band][0]}</span>` : ''}</button>`;
     const learn = rep.filter(o => o.course && !startedOpenings().includes(o.course)).sort((a, b) => b.n * (110 - (b.score ?? 50)) - a.n * (110 - (a.score ?? 50))).filter((o, i, a) => a.findIndex(x => x.course === o.course) === i).slice(0, 3);
     return html`
-      <section class="vd ${v.tone}"><div class="vd-t"><span class="eyebrow">${icon('chart', 15)} Your openings</span><h2 class="h1">${v.title}</h2><p class="lede">${v.text}</p>
+      <section class="vd ${v.tone}"><div class="vd-t"><h2 class="h1">${v.title}</h2><p class="lede">${v.text}</p>
         ${top.length ? html`<button class="btn primary lg" data-act="practise">${icon('target', 17)} Practise my mistakes</button>` : html`<button class="btn lg" data-tab="tree">${icon('compass', 17)} Browse your moves</button>`}</div>
         <div class="vd-sides">${side(v.w)}${side(v.b)}</div></section>
       ${top.length ? html`<section class="section"><div class="shead"><h2 class="h2">Fix these first</h2><button class="linkbtn" data-tab="fix">See all ${icon('right', 13)}</button></div><div class="fx-grid">${top.map(f => fixCard(f, fixes.indexOf(f)))}</div></section>` : ''}

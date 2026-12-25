@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://chessboost.app/schema/opening.json",
-  "title": "ChessBoost opening course",
+  "$id": "https://chessdart.com/schema/opening.json",
+  "title": "ChessDart opening course",
   "type": "object",
   "required": [
     "id",
