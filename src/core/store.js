@@ -9,7 +9,7 @@ const DEFAULTS = () => ({
   version: 1,
   pro: false,
   srs: {},                 // { "italian/giuoco-pianissimo-main-line": Card }
-  settings: { board: 'green', pieces: 'cburnett', coords: true, dests: true, lastmove: true, speed: 'normal', sounds: true, evalbar: true, theme: 'dark' },
+  settings: { board: 'green', pieces: 'cburnett', coords: true, dests: true, lastmove: true, speed: 'normal', sounds: true, evalbar: true, theme: 'dark', rail: false },
   profile: { chesscom: '', avatar: '', level: '' },
   built: false,            // repertoire builder shown
   account: null,           // { name, email, since } once signed up (prototype: kept in this browser only)
@@ -74,6 +74,15 @@ export function streak(s = state) {
   if (!s.activity[today(d)]) d.setDate(d.getDate() - 1);
   while (s.activity[today(d)]) { n++; d.setDate(d.getDate() - 1); }
   return n;
+}
+
+/** Monday to Sunday of the current week: [{ day: 'M', done, today, future }] */
+export function week(s = state, now = new Date()) {
+  const at = (now.getDay() + 6) % 7;
+  return [...'MTWTFSS'].map((day, i) => {
+    const d = new Date(now); d.setDate(d.getDate() - at + i);
+    return { day, done: !!s.activity[today(d)], today: i === at, future: i > at };
+  });
 }
 
 export function touchRecent(id) {

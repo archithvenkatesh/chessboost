@@ -99,22 +99,41 @@ function chrome() {
   $('#proCard').innerHTML = String(s.pro
     ? html`<a class="procard" href="#pro">${icon('crown', 18)}<b>Pro</b></a>`
     : html`<a class="procard" href="#pro">${icon('crown', 18)}<b>Go Pro</b></a>`);
+  // The week as seven boxes: a missed day is visible, and so is the way back.
+  const run = store.streak();
+  $('#weekRow').innerHTML = String(html`<a class="week ${run ? 'on' : ''}" href="#train" title="${run ? `${run}-day streak` : 'Train today to start a streak'}">
+    <span class="wk-n">${icon('flame', 20)}<b>${run}</b><small>day streak</small></span>
+    <span class="wk-d" aria-hidden="true">${store.week(s).map(d => html`<i class="${d.done ? 'done' : ''} ${d.today ? 'is-today' : ''}">${d.done ? icon('check2', 11) : ''}<small>${d.day}</small></i>`)}</span></a>`);
   // Who is using the app, with the way to settings. Like the account corner on Chess.com or Lichess.
   const acct = s.account, u = acct?.name || s.profile.chesscom, av = s.profile.avatar;
   $('#meRow').innerHTML = String(html`<a class="merow" href="#preferences" data-nav="preferences" ${NAV_OF[(location.hash || '#home').slice(1).split('-')[0]] === 'preferences' ? 'aria-current' : ''}>
     ${av ? html`<img class="me-av" src="${av}" alt="" referrerpolicy="no-referrer">` : html`<span class="me-av">${u ? u.slice(0, 1).toUpperCase() : icon('pawn', 16)}</span>`}
     <span class="me-t"><b>${u || 'Guest'}</b><small>${s.pro ? 'Pro' : 'Free plan'}</small></span>
-    <span class="me-gear" title="Preferences">${icon('sliders', 17)}</span></a>
-    ${acct ? '' : html`<button class="btn sm full me-sign" data-signup>${icon('user', 14)} Sign up free</button>`}`);
-  $('[data-signup]', $('#meRow'))?.addEventListener('click', () => openAuth('signup'));
+    <span class="me-gear" title="Preferences">${icon('sliders', 17)}</span></a>`);
+  $('#signRow').innerHTML = String(html`${acct ? '' : html`<button class="btn sm full me-sign" data-signup>${icon('user', 14)} Sign up free</button>`}`);
+  $('[data-signup]', $('#signRow'))?.addEventListener('click', () => openAuth('signup'));
+}
+
+/** The two switches of the sidebar: hide the labels (more room for the board) and dark or light. */
+function bindSidebar() {
+  const el = document.documentElement, rail = $('#railBtn'), theme = $('#themeBtn');
+  const draw = () => {
+    const slim = 'rail' in el.dataset, light = el.dataset.theme === 'light';
+    rail.setAttribute('aria-expanded', String(!slim)); rail.title = slim ? 'Show the menu labels' : 'Hide the menu labels'; rail.setAttribute('aria-label', rail.title);
+    theme.innerHTML = String(icon(light ? 'moon' : 'sun', 18)); theme.title = light ? 'Dark theme' : 'Light theme'; theme.setAttribute('aria-label', theme.title);
+  };
+  rail.onclick = () => { const slim = !('rail' in el.dataset); el.toggleAttribute('data-rail', slim); store.update(x => { x.settings.rail = slim; }); draw(); };
+  theme.onclick = () => { const t = el.dataset.theme === 'light' ? 'dark' : 'light'; el.dataset.theme = t; store.update(x => { x.settings.theme = t; }); draw(); if (main.dataset.view === 'preferences') route(); };
+  store.subscribe(draw); draw();
 }
 
 function shell() {
   const nav = [['home', 'Learn', 'learn'], ['train', 'Train', 'train'], ['games', 'My games', 'games'], ['library', 'Explorer', 'explorer']];
   mount($('#side'), html`
-    <a class="brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
-    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 26)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
-    <div class="side-foot"><div id="proCard"></div><div id="meRow"></div></div>`);
+    <div class="side-top"><a class="brand" href="#home" aria-label="ChessBoost home">${brand()}</a><button class="iconbtn" id="railBtn">${icon('panel', 19)}</button></div>
+    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}" title="${label}">${glyph(ic, 26)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
+    <div class="side-foot"><div id="weekRow"></div><div id="proCard"></div><div class="me-line"><div id="meRow"></div><button class="iconbtn" id="themeBtn"></button></div><div id="signRow"></div></div>`);
+  bindSidebar();
   mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 24)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
   const pw = $('#paywall');
   setPaywall(reason => {

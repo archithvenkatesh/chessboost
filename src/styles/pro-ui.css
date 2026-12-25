@@ -168,3 +168,33 @@
   .tb-brand { padding: 0 2px; }
   .hh-b:has(#demoGo) + .hh-a [data-act="try"] { display: none; }
 }
+
+/* ---------- Sidebar: week, theme switch and the slim rail (desktop) ---------- */
+.side-top { display: flex; align-items: center; justify-content: space-between; padding-right: 12px; }
+.side .iconbtn { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: var(--radius-sm); background: none; color: var(--muted); }
+.side .iconbtn:hover { background: var(--panel-2); color: var(--text); }
+.me-line { display: flex; align-items: center; gap: 2px; } #meRow { flex: 1; }
+.week { display: grid; gap: 12px; padding: 13px 14px; border-radius: var(--radius-sm); background: var(--panel-2); }
+.week:hover { background: var(--hover); }
+.wk-n { display: flex; align-items: center; gap: 7px; color: var(--faint); } .week.on .wk-n .ic { color: #ff8a3d; }
+.wk-n b { font: 700 19px/1 var(--display); color: var(--text); } .wk-n small { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--muted); }
+.wk-d { display: grid; grid-template-columns: repeat(7, 1fr); }
+.wk-d i { position: relative; display: grid; justify-items: center; gap: 5px; font-style: normal; }
+.wk-d i::before { content: ""; width: 18px; height: 18px; border-radius: 6px; background: var(--line-2); }
+.wk-d i.is-today::before { box-shadow: 0 0 0 2px var(--accent); }
+.wk-d i.done::before { background: var(--accent); }
+.wk-d .ic { position: absolute; top: 3.5px; color: var(--accent-ink); stroke-width: 3; }
+.wk-d small { font-size: 11px; font-weight: 700; color: var(--muted); } .wk-d i.is-today small { color: var(--text); }
+@media (max-height: 640px) { .wk-d { display: none; } }
+@media (min-width: 901px) {
+  .tb-stat.streak, .now-s .st { display: none; } /* the week shows it */
+  :root[data-rail] { --side-w: 76px; }
+  [data-rail] .side-top { flex-direction: column; gap: 10px; padding: 0; }
+  [data-rail] .brand { padding: 2px 0; }
+  [data-rail] .side .brand > :not(.logo), [data-rail] .nav a > span, [data-rail] .wk-n small, [data-rail] .wk-d, [data-rail] .procard b, [data-rail] .me-t, [data-rail] .me-gear, [data-rail] #signRow { display: none; }
+  [data-rail] .nav a { justify-content: center; padding: 0; }
+  [data-rail] .nav .count { position: absolute; top: 5px; right: 12px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 10.5px; }
+  [data-rail] .side-foot { padding: 0 10px; }
+  [data-rail] .week { padding: 10px 0; justify-content: center; } [data-rail] .wk-n b { font-size: 16px; }
+  [data-rail] .procard, [data-rail] .merow { justify-content: center; } [data-rail] .me-line { flex-direction: column; }
+}
