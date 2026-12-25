@@ -17,7 +17,7 @@ import { icon } from '../ui/icons.js';
 import { glyph } from '../ui/glyphs.js';
 import { staticBoard, createBoard, arrowFor } from '../ui/board.js';
 import { F, report, meet, startReading, onReading, progress, answer } from '../ui/reading.js';
-import { AREA, TIME, SITE, areaPic, says, startBox, startWith, bindStartBox, aboutMove, fromGame, pointed, versus, label } from '../ui/coach.js';
+import { AREA, TIME, SITE, areaPic, tipFor, says, startBox, startWith, bindStartBox, exampleMoves, bindExample, fromGame, versus } from '../ui/coach.js';
 import { work, learnLine, fixPosition, winAgain } from '../ui/today.js';
 
 const swap = hash => { location.replace(hash); }; // like go(), without a step to come back to
@@ -176,6 +176,7 @@ function readPage(root) {
     $('#rdc', root).textContent = over ? `${plural(fin, 'game')} read` : R.state === 'check' ? 'Checking the key moments again' : `Game ${Math.min(n, R.k + 1)} of ${n}`;
     $('#rdbar', root).style.width = `${progress(R) * 100}%`;
     tiles(R);
+    if (over) [...$('#rdg', root).children].forEach((el, k) => { el.hidden = !R.finished.includes(k); }); // a slow device: he stopped early
     if (over && now >= hold) { clearInterval(timer); pic.src = 'assets/coach/glad.webp'; talk('Done. I know what to work on.'); const b = $('[data-show]', root); if (b.disabled) { b.disabled = false; if (innerWidth > 900) b.focus({ preventScroll: true }); } return; }
     if (now < hold) return;
     // One remark per game, the latest one. The board stops at the move it is about; the reading does not wait.
@@ -223,30 +224,42 @@ let openArea = '';
 function pointsPage(root, r) {
   const most = Math.max(1, ...r.areas.flatMap(a => [a.you, a.them]));
   if (!r.areas.some(a => a.k === openArea)) openArea = r.areas[0].k;
-  const row = (a, i) => html`<div class="pt" data-area="${a.k}"><button class="pt-b" aria-expanded="${a.k === openArea}" aria-controls="ld-${a.k}">${areaPic(a.k, 42)}<span class="pt-n"><b>${AREA[a.k].name}</b>${versus(a, most)}</span><span class="pt-v"><b>${a.you.toFixed(1)}</b>${i === 0 ? html`<em class="first">Start here</em>` : a.tone === 'better' ? html`<em class="ok">${icon('check2', 12)} Better than them</em>` : ''}</span></button>
-    <div class="pt-d" id="ld-${a.k}" ${a.k === openArea ? '' : 'hidden'}>${detail(r, a)}</div></div>`;
+  const tag = (a, i) => i === 0 ? html`<em class="first">Start here</em>` : a.tone === 'worse' ? html`<em class="no">Worse than them</em>` : a.tone === 'better' ? html`<em>${icon('check2', 12)} Better than them</em>` : '';
+  const row = (a, i) => html`<div class="pt" data-area="${a.k}"><button class="pt-b" aria-expanded="${a.k === openArea}" aria-controls="ld-${a.k}">${areaPic(a.k, 42)}<span class="pt-n"><b>${AREA[a.k].name}</b>${versus(a, most)}</span><span class="pt-v"><b>${a.you.toFixed(1)}</b>${tag(a, i)}</span></button>
+    <div class="pt-d" id="ld-${a.k}" ${a.k === openArea ? '' : 'hidden'}></div></div>`;
   reportPage(root, r, 'report', verdict(r), html`
     <div class="pts" style="--n:${r.areas.length}"><p class="pts-key"><span>Points you gave away in ${plural(r.games, 'game')}</span><span class="kk me">You</span><span class="kk op">Players you met${r.vs ? `, ${r.vs} on average` : ''}</span></p>${r.areas.map(row)}
       <details class="how"><summary>How I count ${icon('down', 14)}</summary><p>A win is worth one point. Stockfish says how much of it you can expect in every position. A move that takes you from 60 to 40 in a hundred costs 0.2. The players you met are counted the same way, in the same games.</p></details></div>`,
     html`<a class="btn primary xl" href="#coach-openings">Show me my openings ${icon('right', 18)}</a>`);
+  // The open area is drawn when it is first looked at: it has a board of its own.
+  const draw = k => {
+    const el = k && $(`#ld-${k}`, root); if (!el || el.firstChild) return;
+    const a = r.areas.find(x => x.k === k), m = exampleOf(r, a);
+    mount(el, detail(r, a, m)); if (m) bindExample(el, $('.ex-b', el), m);
+  };
+  draw(openArea);
   on(root, 'click', '.pt-b', (e, el) => {
     const k = el.parentElement.dataset.area, shut = openArea === k && innerWidth <= 1180;
-    openArea = shut ? '' : k;
+    openArea = shut ? '' : k; draw(openArea);
     $$('.pt', root).forEach(l => { const o = l.dataset.area === openArea; $('.pt-b', l).setAttribute('aria-expanded', o); $('.pt-d', l).hidden = !o; });
   });
   // Positions that are still being checked while the page is open come in where there was none, never under the player's eyes.
-  const off = onReading(() => { const now = report(); if (!now || now.at !== r.at) return; r = now; for (const a of r.areas) { const d = $(`#ld-${a.k}`, root); if (d && !$('.ld-ex', d)) mount(d, detail(r, a)); } });
+  const off = onReading(() => { const now = report(); if (!now || now.at !== r.at) return; r = now; for (const a of r.areas) { const d = $(`#ld-${a.k}`, root); if (d && !$('.ex', d)) { mount(d, ''); if (a.k === openArea) draw(a.k); } } });
   on(root, 'click', '[data-do]', (e, el) => { const m = r.moments.find(x => x.id === el.dataset.id); if (el.dataset.do === 'win') winAgain(m, '#coach'); else work([m], '#coach'); });
   return off;
 }
-function detail(r, a) {
-  const mine = r.moments.filter(x => x.area === a.k && x.id !== r.fix?.id), m = (a.k === 'ahead' && r.moments.find(slipped)) || mine[0], t = m ? aboutMove(m) : null;
+/** The position that shows what an area is about. Winning positions: a game that slipped, and none when all of them were won. */
+function exampleOf(r, a) {
+  const mine = r.moments.filter(x => x.area === a.k && x.id !== r.fix?.id);
+  return a.k !== 'ahead' ? mine[0] : a.kept < a.had ? mine.find(slipped) || r.moments.find(slipped) || mine[0] : null;
+}
+function detail(r, a, m) {
   const was = r.prev?.you[a.k];
   return html`<h2>${AREA[a.k].name}</h2><p class="ld-f">${AREA[a.k].fact(a, r)}${was !== undefined && was !== a.you ? html` <b class="${was > a.you ? 'ok' : ''}">Last time you gave away ${was.toFixed(1)} points here, now ${a.you.toFixed(1)}.</b>` : ''}</p>
-    ${m ? html`<div class="ld-ex">${staticBoard(m.fen, m.color, 'thumb', [arrowFor(m.uci, 'r'), arrowFor(m.best, 'g')])}
-      <div><b class="ld-vs">${fromGame(m)}</b><p><span class="mv bad">${label(m)}</span> ${t.bad}</p><p><span class="mv good">${moveLabel(m.bestSan, m.ply)}</span> ${t.good}</p>
+    ${m ? html`<div class="ex ld-ex"><div><div class="ex-b"></div></div>
+      <div class="ex-t"><b class="ex-vs">${fromGame(m)}</b>${exampleMoves(m)}
         <div class="row">${slipped(m) ? html`<button class="btn primary" data-do="win" data-id="${m.id}">${icon('play', 15)} Win it this time</button>` : ''}<button class="btn ${slipped(m) ? '' : 'primary'}" data-do="fix" data-id="${m.id}">${icon('target', 15)} Play the better move</button></div></div></div>` : ''}
-    <p class="ld-tip">${icon('bulb', 17)} ${AREA[a.k].tip}</p>`;
+    <p class="ld-tip">${icon('bulb', 17)} ${tipFor(a)}</p>`;
 }
 
 /* ---------- Openings ---------- */
@@ -254,11 +267,14 @@ function detail(r, a) {
 const as = c => c === 'w' ? 'White' : 'Black';
 const short = n => n.split(':')[0];
 function openingsPage(root, r) {
-  const known = r.openings.filter(o => o.after !== null && o.n >= 2), best = known.slice().sort((a, b) => b.after - a.after)[0], worst = known.slice().sort((a, b) => a.after - b.after)[0];
-  const say = !worst ? 'These are the openings you play most.' : worst.after < .46 ? `${best !== worst && best.after >= .5 ? `The ${short(best.name)} works for you. ` : ''}You come out of the ${short(worst.name)} worse.` : 'You come out of your openings well. The points go later.';
+  // What he says about an opening needs three games of which he has seen how the opening went.
+  const known = r.openings.filter(o => o.after !== null && (o.seen ?? o.n) >= 3), by = f => known.slice().sort(f)[0];
+  const best = by((a, b) => b.after - a.after), worst = by((a, b) => a.after - b.after), works = best && best !== worst && best.after >= .5 && best.score >= 50;
+  const say = !worst ? 'These are the openings you play most.' : worst.after < .45 ? `${works ? `The ${short(best.name)} works for you. ` : ''}You come out of the ${short(worst.name)} worse.` : 'You come out of your openings well. The points go later.';
+  const tone = o => o.after < .45 ? ['bad', 'Worse'] : o.after > .55 ? ['ok', 'Better'] : ['', 'Level'];
   const card = o => html`<article class="opn">${staticBoard(o.fen, o.color)}<div class="opn-t"><b>${o.name}</b>
       <span class="wdl-bar"><i class="W" style="flex:${o.W || .001}"></i><i class="D" style="flex:${o.D || .001}"></i><i class="L" style="flex:${o.L || .001}"></i></span><small>${[o.W && `${o.W} won`, o.D && `${o.D} drawn`, o.L && `${o.L} lost`].filter(Boolean).join(', ')}</small></div>
-    <div class="opn-e">${o.after === null ? '' : html`<span class="scale" role="img" aria-label="${Math.round(o.after * 100)} percent after 12 moves"><i style="left:${Math.max(4, Math.min(96, o.after * 100))}%" class="${o.after < .45 ? 'bad' : o.after > .55 ? 'ok' : ''}"></i></span><small>${o.after < .45 ? 'Worse after 12 moves' : o.after > .55 ? 'Better after 12 moves' : 'Level after 12 moves'}</small>`}</div>
+    <div class="opn-e">${o.after === null ? '' : html`<span class="scale" role="img" aria-label="${Math.round(o.after * 100)} percent by move 12"><i style="left:${Math.max(4, Math.min(96, o.after * 100))}%" class="${tone(o)[0]}"></i></span><small>${tone(o)[1]} by move 12</small>`}</div>
     ${o.course ? html`<a class="btn sm" href="#opening-${o.course}">${icon('book', 14)} Course</a>` : ''}</article>`;
   reportPage(root, r, 'openings', say, html`<div class="opns">${['w', 'b'].map(c => { const l = r.openings.filter(o => o.color === c); return l.length ? html`<section><h2><span class="side-dot ${c}"></span> As ${as(c)}</h2>${l.map(card)}</section>` : ''; })}</div>`,
     r.fix || r.moments.length ? html`<a class="btn primary xl" href="#coach-fix">Show me the fix ${icon('right', 18)}</a>` : html`<a class="btn primary xl" href="#home">Go to my plan ${icon('right', 18)}</a>`);
@@ -268,31 +284,20 @@ function openingsPage(root, r) {
 
 function fixPage(root, r) {
   const f = r.fix, more = r.moments.filter(m => m.id !== f?.id).slice(0, 6), b = f?.course ? ctx.catalog.byId.get(f.course) : null;
-  const line = b?.opening.lines[f.line];
+  const line = b?.opening.lines[f.courseLine];
   const played = f ? `${f.vs ? `Against ${f.vs} you` : 'You'} played ${moveLabel(f.played, f.ply)} here${f.n > 2 ? ', and it keeps happening' : f.n === 2 ? ', and once more in another game' : ''}.` : '';
-  const why = f ? pointed(f.why, f.after || f.fen, 2) : null, good = f ? pointed(f.good, f.fen, 2) : null;
+  const t = f && { bad: f.why, good: f.good, reply: f.falls || f.reply };
   reportPage(root, r, 'fix', f ? 'This is the position I would fix first.' : 'Your openings hold up. Practise these positions from your games.', html`
-    ${f ? html`<div class="fxp"><div class="fxp-b"><div id="fxb"></div></div>
-      <div class="fxp-t"><p class="fxp-w">${played}</p>
-        <button class="fxp-m" data-show="bad" aria-pressed="false"><span class="mv bad">${moveLabel(f.played, f.ply)}</span><span>${why.text}</span></button>
-        <button class="fxp-m" data-show="good" aria-pressed="true"><span class="mv good">${moveLabel(f.bestSan, f.ply)}</span><span>${good.text}</span></button>
+    ${f ? html`<div class="ex fxp"><div class="fxp-b"><div class="ex-b"></div></div>
+      <div class="ex-t"><p class="fxp-w">${played}</p>${exampleMoves(f, t)}
         ${line ? html`<div class="fxp-l">${areaPic('opening', 38)}<span><b>${line.name}</b><small>${b.opening.name}</small></span></div>` : ''}
         <div class="fxp-a">${line ? html`<button class="btn primary xl" data-act="learn">${icon('play', 18)} Learn this line</button><button class="btn" data-act="try">Try the position first</button>` : html`<button class="btn primary xl" data-act="try">${icon('target', 18)} Play the better move</button>`}</div></div></div>` : ''}
     ${more.length ? html`<section class="fxm"><div class="shead"><h2>More from your games</h2><button class="btn sm" data-act="all">${icon('target', 14)} Practise them in a row</button></div>
       <div class="fxm-g">${more.map(m => html`<button class="fxm-c" data-m="${m.id}">${staticBoard(m.fen, m.color)}<span>${areaPic(m.area, 26)}<b>${AREA[m.area].name}</b></span></button>`)}</div></section>` : ''}`,
     html`<a class="btn xl" href="#home">Go to my plan ${icon('right', 18)}</a>`);
-  if (f) {
-    const bd = createBoard($('#fxb', root), { orient: f.color, fen: f.fen, sound: false });
-    const show = k => {
-      $$('[data-show]', root).forEach(x => x.setAttribute('aria-pressed', x.dataset.show === k));
-      if (k === 'bad') { bd.set(f.after || f.fen, f.uci); bd.arrows([...(f.reply ? [arrowFor(f.reply, 'r')] : []), ...why.marks]); }
-      else { bd.set(f.fen, null); bd.arrows([arrowFor(f.uci, 'r'), arrowFor(f.best, 'g'), ...good.marks.filter(m => m.ring)]); }
-    };
-    show('good');
-    on(root, 'click', '[data-show]', (e, el) => show(el.dataset.show));
-  }
+  if (f) bindExample($('.fxp', root), $('.ex-b', root), f, t);
   on(root, 'click', '[data-act]', (e, el) => {
-    if (el.dataset.act === 'learn') learnLine(b, f.line, '#home');
+    if (el.dataset.act === 'learn') learnLine(b, f.courseLine, '#home');
     if (el.dataset.act === 'try') fixPosition(f, '#coach-fix');
     if (el.dataset.act === 'all') work(more, '#coach-fix');
   });

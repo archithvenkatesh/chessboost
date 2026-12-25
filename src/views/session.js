@@ -161,7 +161,7 @@ export function sessionView(root) {
     S.intro = S.trap ? (S.trap.type === 'avoid' ? 'Your opponent will set a trap here. Play the safe moves and do not take the bait.' : 'We set a trap. Play the normal moves and wait for one natural-looking mistake.') : single?.idea || '';
     if (S.trap && !spec.fromGame) coach('warn', S.trap.type === 'avoid' ? 'Trap ahead' : 'Set the trap', S.trap.type === 'avoid' ? 'Your opponent is setting a trap. Play the safe moves and do not take the bait.' : 'Play the normal moves and wait. Your opponent will make one natural-looking mistake.');
     else coach('', spec.fromGame ? 'From your game' : '',
-      spec.fromGame ? `This position is from your own games. You played ${spec.fromGame.played}. ${spec.fromGame.engine ? 'What is the better move?' : 'What does your course play?'}` : single ? single.idea : 'Your opponent picks from the lines you chose. Answer every move.');
+      spec.fromGame ? `${spec.fromGame.vs ? `You had this position against ${spec.fromGame.vs}` : 'This position is from your own games'}, and played ${moveLabel(spec.fromGame.played, S.round.ply)}. ${spec.fromGame.engine ? 'What is the better move?' : 'What does your course play?'}` : single ? single.idea : 'Your opponent picks from the lines you chose. Answer every move.');
     progressBar(); renderMoves();
     await step(my);
   }
@@ -191,7 +191,7 @@ export function sessionView(root) {
     const e = S.round.next().edge;
     board.interactive(S.round.side);
     const afterTrap = S.trap && S.round.ply > S.trap.at && S.trap.type === 'set';
-    turn('you', afterTrap ? 'Punish the mistake' : S.round.mode === 'learn' ? 'Your move: follow the arrow' : 'Your move, from memory');
+    turn('you', afterTrap ? 'Punish the mistake' : S.round.mode === 'learn' ? 'Your move: follow the arrow' : plan.rounds[S.i].fromGame ? 'Your move' : 'Your move, from memory');
     board.mark([]);
     if (S.round.mode === 'learn') teach(e); else board.arrows([]);
   }
@@ -318,7 +318,7 @@ export function sessionView(root) {
     const one = !spec.fromGame && lines.length === 1 ? o.lines[lines[0]] : null, wn = whatNext(one?.plan, r.c.fen(), r.side);
     S.wnArrows = wn.arrows; board.arrows(wn.arrows);
     const nx = plan.course && !learn ? nextLine() : null, lastIdx = S.i === plan.rounds.length - 1;
-    const title = S.trap && !learn ? (S.trap.type === 'avoid' ? 'Trap avoided' : 'Trap complete') : learn ? 'Line learned' : clean ? 'Perfect' : 'Line complete';
+    const title = S.trap && !learn ? (S.trap.type === 'avoid' ? 'Trap avoided' : 'Trap complete') : learn ? 'Line learned' : clean ? 'Perfect' : spec.fromGame ? 'Found it' : 'Line complete';
     const sub = learn ? 'Now play it without the arrows.' : clean ? (spec.fromGame ? 'You found the better move.' : 'No mistakes.') : `${plural(r.slips, 'slip')}. ${spec.fromGame ? 'Play it once more to lock it in.' : 'This line comes back soon.'}`;
     const B = (act, ic, text, main) => html`<button class="btn ${main ? 'primary xl' : ''}" data-act="${act}">${ic && main ? icon(ic, 18) : ''}<span>${text}</span></button>`;
     const acts = plan.course
@@ -327,10 +327,13 @@ export function sessionView(root) {
         : [B('again1', 'refresh', 'Try again', true), nx ? B('nextline', '', 'Next line') : '', B('playon', '', 'Play on vs computer')]
       : spec.fromGame && plan.rounds.length === 1 ? [B('again1', 'refresh', 'Play again', true), html`<a class="btn" href="${plan.back || '#games'}">Done</a>`, B('playon', '', 'Play on vs computer')]
       : [B('next', lastIdx ? 'trophy' : 'right', lastIdx ? 'See results' : 'Next', true)];
+    // A position from the player's own game: say once more why the move is good, or a puzzle of one move ends without a reason.
+    const why = spec.fromGame ? r.history.flatMap((h, k) => h.by === r.side && h.note ? [[moveLabel(h.san, r.startPly + k), h.note]] : []).slice(0, 2) : [];
     const el = coach(`win ${clean ? '' : 'slips'}`, '', '', '');
     $('.sess', root).classList.add('ended');
     mount(el, html`<div class="win-h with">${dart(clean || learn ? 'glad' : 'hi', 118)}<div>${got.stars ? html`<div class="win-stars">${starRow(got.stars, 34)}</div>` : ''}
         <h2>${title}</h2><p>${sub}</p></div></div>
+      ${why.length ? html`<div class="win-why">${why.map(([mv, note]) => html`<p><span class="mv good">${mv}</span> ${note}</p>`)}</div>` : ''}
       <div class="win-row"><span class="wxp">+${got.xp} XP</span>${!learn && S.best >= 5 ? html`<span class="cb">${icon('bolt', 15)} ${S.best} in a row</span>` : ''}<span class="fl">${icon('flame', 15)} ${plural(store.streak(), 'day')}</span></div>
       ${got.levelUp ? html`<div class="lvup"><img src="${pieceSrc(got.level.piece)}" alt=""><span><b>Level ${got.level.level}</b><small>${got.level.rank}</small></span></div>` : ''}
       ${goalBar(got)}

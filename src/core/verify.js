@@ -56,6 +56,12 @@ export function settle(fen, side, depth = 2) {
   return c.turn === side ? v : -v;
 }
 
+/** Material for `side` in the position of `c` once every capture has been played out; the side to move may also stop. Much faster than settle. */
+export function exchange(c, side) {
+  const v = quiesce(c, -Infinity, Infinity, 6);
+  return c.turn === side ? v : -v;
+}
+
 export const isMate = fen => new Chess(fen).isCheckmate();
 
 /**

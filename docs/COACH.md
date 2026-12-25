@@ -9,6 +9,7 @@ Everything he says comes from the games and the engine.
 - **No predictions.** No "you play like 873", no promised rating, no curve into the future. The rating line on Home is the player's real rating over the games he read; the goal is what the player picked.
 - **The yardstick is the opponent.** Both players of a game are rated about the same, so he counts both sides of the same games. What a player loses more of than the people they meet is worth training.
 - **Only checked positions.** Before anyone is asked to learn from a position it is searched again, deeper, and once more without its best move. A position is only used as a drill when nothing else is nearly as good (`only`).
+- **A reason, or none.** Every example says what falls, what the reply is after ("Now Ra5 attacks your knight on c5") and what the better move wins, attacks or saves. `core/point.js` only claims what a search of captures can prove: a defended piece is not "attacked", and a piece that can be taken itself attacks nothing. When the board does not show it, the engine is asked for the next threat and for the capture that looks strong but fails ("If exf4, then Qe1#"). When there is still nothing, he says how the player stands and leaves it at that.
 - He asks what the player thinks holds them back, and answers it from the games. He is not called an AI, and no email address is needed to see the report.
 
 ## How he counts
@@ -31,17 +32,20 @@ Moves in positions that were already lost, or that stay won, change nothing and 
 | File | Job |
 | --- | --- |
 | `src/core/coach.js` | Reading, areas, the report, examples, goals, the daily plan. Pure; the engine is passed in |
+| `src/core/point.js` | The reason behind a move: what it wins, attacks, stops or saves, and what a reply is after |
 | `src/core/cues.js` | Finds the squares and moves a sentence talks about, so the board can show them |
 | `src/ui/reading.js` | Finds the player, fetches the games, reads them in the background, saves the report (`store.coach`) |
 | `src/ui/today.js` | Today's tasks and how each one starts |
-| `src/ui/coach.js` | His picture, speech bubble, start box, and his words for each area (`AREA`) |
+| `src/ui/coach.js` | His picture, speech bubble, start box, his words for each area (`AREA`) and for a pair of moves (`aboutMove`), and the board that follows them (`exampleMoves`, `bindExample`) |
 | `src/views/coach.js` | The pages: questions, reading, report |
 | `src/styles/coach.css` | All of the above |
 | `assets/coach/`, `scripts/build-glyphs.mjs` | His faces `hi`, `look` and `glad`, and the small one `glyph('coach')` |
 
-He fetches 50 games of one time control (their results count for the openings) and reads the newest 20 move by move, at depth 12 or 0.15 s a move. On a slow device he stops after 90 seconds, but not before eight games. Five games is the least he works with.
+He fetches 50 games of one time control and reads the newest 20 move by move, at depth 12 or 0.15 s a move. Of the others he only scores the position after twelve moves, so the openings page rests on all of them; he says something about an opening from three games on. On a slow device he stops after 90 seconds, but not before eight games. Five games is the least he works with.
 
-A task is ticked by doing it: `views/session.js` calls `store.logDone('fix' | 'learn' | 'review' | 'win')`.
+A task is ticked by doing it: `views/session.js` calls `store.logDone('fix' | 'learn' | 'review' | 'win')`. In a lesson on one of the player's positions their old move is a known mistake with its reason, and the end card repeats why the better move is good.
+
+Fields the deeper check adds to an example (`confirm`): `only` (no other move is nearly as good), `line` (what to play), `next` and `goal` (what the reply and the better move threaten), `trick` and `bait` (a capture that fails, and the answer to it).
 
 ## The sample
 

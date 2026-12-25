@@ -10,7 +10,7 @@ import * as chesscom from '../core/chesscom.js';
 import * as lichess from '../core/lichess.js';
 import { Chess, parsePGN } from '../core/engine.js';
 import { analyseGames, timeClass } from '../core/insights.js';
-import { fixList, openingReport, dateKey } from '../core/report.js';
+import { fixList, openingReport, outcome, dateKey, OPENING_PLIES } from '../core/report.js';
 import { readGames, assess, examples, confirm, chance, chanceOf, slipped, wholeGame } from '../core/coach.js';
 import { available, analyse } from '../core/stockfish.js';
 import { lookup } from '../core/explorer.js';
@@ -23,7 +23,7 @@ import { toast } from './toast.js';
 import { evals, linesFor, whyGood } from './fixes.js';
 import { aboutMove } from './coach.js';
 
-/** Games fetched (their results count), games read move by move, the fewest that say anything, and when to stop on a slow device. */
+/** Games fetched (their results and openings count), games read move by move, the fewest that say anything, and when to stop on a slow device. */
 const FETCH = 50, READ = 20, FEWEST = 5, PATIENCE = 90e3, CHECKING = 8e3;
 const SAMPLE = 'content/samples/coach-';
 
@@ -119,11 +119,18 @@ export async function startReading() {
     });
     if (!mine()) return;
     if (read.length < FEWEST) return stop('noengine');
-    if (!p.scores) store.saveEvals(R.evals);
     R.state = 'check'; tell();
+    // The games he does not read: how the opening went, one position each.
+    if (!p.scores) for (const g of played) {
+      const at = read.includes(g) ? null : wholeGame(g)[OPENING_PLIES]; if (!at || R.evals.has(at.id)) continue;
+      const e = Date.now() - t0 < PATIENCE ? await quick(at.fen) : null; if (!mine()) return; if (!e) break;
+      R.evals.set(at.id, e);
+    }
+    if (!p.scores) store.saveEvals(R.evals);
     const r = R.report = build(R, read), list = examples(read, R.evals), sure = [];
     const known2 = async (fen, not) => p.scores.deep[fen.split(' ').slice(0, 4).join(' ') + (not ? ' ' + not : '')] || null, tried = new Set(), t1 = Date.now();
     const check = async (m, engine) => { tried.add(m.id); const c = await confirm(m, p.scores ? known2 : engine); if (c) sure.push(c); return c; }, soon = look(15, 350), slow = look(18, 1000);
+    r.fix = await firstFix(A, R.evals, m => confirm(m, p.scores ? known2 : soon)); if (!mine()) return;
     // One good example per area, best with a single right move, then the report can be shown. The rest is checked while the player reads it.
     for (const a of r.areas) for (const m of list.filter(x => x.area === a.k).slice(0, 4)) { if (!mine()) return; if (Date.now() - t1 > CHECKING || (await check(m, soon))?.only) break; }
     const rank = () => r.areas.flatMap(a => sure.filter(m => m.area === a.k).sort((x, y) => y.only - x.only).slice(0, 5));
@@ -165,22 +172,29 @@ function build(R, read) {
   const openings = openingReport(families, E, courseOf).map(o => {
     const e = ctx.names?.bySlug.get(slugify(o.name)), c = new Chess(), moves = e?.moves.length ? e.moves : o.games[0].moves.slice(0, 6);
     for (const m of moves) if (!c.move(m)) break;
-    return { name: o.name, color: o.color, n: o.n, W: o.W, D: o.D, L: o.L, score: o.score, after: o.out === null ? null : Math.round(chance(o.out) * 100) / 100, fen: c.fen(), course: o.course?.opening.id || '' };
+    return { name: o.name, color: o.color, n: o.n, W: o.W, D: o.D, L: o.L, score: o.score, after: o.out === null ? null : Math.round(chance(o.out) * 100) / 100, seen: o.games.filter(g => outcome(g, E) !== null).length, fen: c.fen(), course: o.course?.opening.id || '' };
   });
-  return { at: Date.now(), newest: dateKey(R.games[0]), site: p.site, name: p.name, avatar: p.avatar, tc: R.tc, ...assess(read, E), rating: p.ratings[R.tc]?.rating || null, openings: ['w', 'b'].flatMap(c => openings.filter(o => o.color === c).slice(0, 3)), fix: firstFix(A, E), moments: [] };
+  return { at: Date.now(), newest: dateKey(R.games[0]), site: p.site, name: p.name, avatar: p.avatar, tc: R.tc, ...assess(read, E), rating: p.ratings[R.tc]?.rating || null, openings: ['w', 'b'].flatMap(c => openings.filter(o => o.color === c).slice(0, 3)), fix: null, moments: [] };
 }
 
-/** The opening position to fix first: where the player left a course they can open, else the most costly opening move. */
-function firstFix(A, E) {
-  const all = fixList(A, E, {}), open = f => f.kind === 'course' ? linesFor(f).lines : [];
-  const f = all.find(x => x.kind === 'course' && x.loss >= 40 && open(x).length) || all.find(x => x.kind === 'engine' && x.loss >= 100) || all.find(x => x.kind === 'course' && open(x).length);
-  if (!f) return null;
-  const g = f.games[0], lines = open(f), b = lines.length ? linesFor(f).b : null;
-  const line = b ? lines.find(i => lineStatus(b.opening.id, b.opening.lines[i]) === 'new' && canAccess(b.opening.lines[i])) ?? lines[0] : -1;
-  const a = E.get(f.id), cost = (f.loss || 0) / 1000, was = a ? chanceOf(a.cp, f.color) : .5, next = E.get(posHash(new Chess(f.after).key()));
-  const m = { kind: f.kind, id: f.id, fen: f.fen, color: f.color, played: f.played, uci: f.uci, ply: f.ply, best: f.best, bestSan: f.bestSan, after: f.after, reply: f.reply || '', loss: f.loss, was, cost: next && a ? was - chanceOf(next.cp, f.color) : cost, sans: f.sans,
-    n: f.games.length, name: g?.named?.name || g?.opening || '', vs: g?.opponent || '', res: g?.res || '', course: b?.opening.id || '', lines, line };
-  // The course's own words about this mistake when it has them.
-  const known = f.kind === 'course' ? f.d.expected[0].node.mistakes.get(f.played) : null;
-  return { ...m, why: known ? known.why : aboutMove(m).bad, good: whyGood(f) };
+/**
+ * The opening position to fix first: where the player left a course they can open, else the most costly opening move that
+ * the engine still calls a mistake after a longer look (`sure`). `why` and `good` say what was wrong and what is better.
+ */
+async function firstFix(A, E, sure) {
+  const all = fixList(A, E, {}), open = f => f.kind === 'course' ? linesFor(f).lines : [], course = f => f.kind === 'course' && open(f).length;
+  const list = [...new Set([...all.filter(f => course(f) && f.loss >= 40).slice(0, 1), ...all.filter(f => f.kind === 'engine' && f.loss >= 100).slice(0, 4), ...all.filter(course).slice(0, 1)])];
+  for (const f of list) {
+    const g = f.games[0], lines = open(f), b = lines.length ? linesFor(f).b : null, a = E.get(f.id), next = E.get(posHash(new Chess(f.after).key()));
+    const was = a ? chanceOf(a.cp, f.color) : .5, cost = next && a ? was - chanceOf(next.cp, f.color) : (f.loss || 0) / 1000;
+    let m = { kind: f.kind, id: f.id, fen: f.fen, color: f.color, played: f.played, uci: f.uci, ply: f.ply, best: f.best, bestSan: f.bestSan, after: f.after, reply: f.reply || '', loss: f.loss, was, cost, sans: f.sans,
+      n: f.games.length, name: g?.named?.name || g?.opening || '', vs: g?.opponent || '', res: g?.res || '' };
+    if (f.kind === 'engine') { m = await sure(m); if (!m) continue; }
+    // `lines` and `courseLine` are line numbers in the course; `line` (from confirm) are the moves to play.
+    if (b) Object.assign(m, { course: b.opening.id, lines, courseLine: lines.find(i => lineStatus(b.opening.id, b.opening.lines[i]) === 'new' && canAccess(b.opening.lines[i])) ?? lines[0] });
+    // The course's own words about this mistake when it has them.
+    const known = f.kind === 'course' ? f.d.expected[0].node.mistakes.get(f.played) : null, t = aboutMove(m);
+    return { ...m, why: known ? known.why : t.bad, good: f.kind === 'course' ? whyGood(f) : t.good, falls: known ? '' : t.reply };
+  }
+  return null;
 }

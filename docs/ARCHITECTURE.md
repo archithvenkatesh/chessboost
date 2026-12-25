@@ -14,6 +14,7 @@ views/*.js  <── app.js (ctx, helpers) <───┘
    └─ ui/icons.js    ├─ core/session.js (rounds)
                      ├─ core/insights.js (games vs repertoire)
                      ├─ core/coach.js (whole games: where points go)
+                     ├─ core/point.js (the reason behind a move)
                      └─ core/chesscom.js, core/lichess.js (APIs)
 ```
 

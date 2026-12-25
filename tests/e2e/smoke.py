@@ -50,9 +50,13 @@ def main():
             page.goto(BASE + 'index.html#coach'); page.wait_for_selector('[data-sb=sample]'); page.click('[data-sb=sample]')
             for sel in ('[data-go=why]', '[data-pick=opening]', '[data-go=time]', '[data-go=goal]', '[data-go=read]', '[data-show]:not([disabled])'):
                 page.wait_for_selector(sel, timeout=30000); page.click(sel)
-            page.wait_for_selector('.pt-b'); page.wait_for_selector('.pt-d .thumb')
+            page.wait_for_selector('.pt-b'); page.wait_for_selector('.pt-d .ex-b .sq')
+            # The two moves of an example steer its board: after the one played, a different position is on it.
+            pieces = "() => [...document.querySelectorAll('.pt-d:not([hidden]) .ex-b .pc')].map(p => p.style.transform).sort().join()"
+            was = page.evaluate(pieces); page.click('.pt-d:not([hidden]) [data-show=bad]')
+            if page.evaluate(pieces) == was: errors.append(f'{width}px: the board of an example does not follow the text')
             if 'You were right' not in page.inner_text('.bub'): errors.append(f'{width}px: the coach did not answer the guess')
-            for hash_, sel in (('#coach-openings', '.opn'), ('#coach-fix', '#fxb .sq'), ('#home', '.opt-task')):
+            for hash_, sel in (('#coach-openings', '.opn'), ('#coach-fix', '.fxp .ex-b .sq'), ('#home', '.opt-task')):
                 page.click(f'a[href="{hash_}"] >> visible=true') if hash_ != '#home' else page.evaluate("location.hash = '#home'")
                 page.wait_for_selector(sel, timeout=8000)
             page.click('.opt-task[data-task=fix]'); page.wait_for_selector('#board .sqs'); page.wait_for_selector('.talk .coach .msg')

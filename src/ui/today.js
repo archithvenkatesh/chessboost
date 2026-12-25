@@ -9,9 +9,10 @@ import { buildOpening } from '../core/repertoire.js';
 import { ctx, canAccess, dueLines, lineStatus, startSession, startedOpenings } from '../app.js';
 import { practise } from './fixes.js';
 import { report } from './reading.js';
+import { aboutMove } from './coach.js';
 
-/** A position from a game in the shape the drills expect (ui/fixes.js). */
-const asFix = m => ({ ...m, kind: 'engine', severity: m.loss >= 200 ? 'blunder' : 'mistake', chance: m.gift, state: 'open', games: [{ named: { name: m.name }, opening: m.name }] });
+/** A position from a game in the shape the drills expect (ui/fixes.js). `tell`: what to say about the move played and the better one. */
+const asFix = m => ({ ...m, tell: aboutMove(m), kind: 'engine', severity: m.loss >= 200 ? 'blunder' : 'mistake', chance: m.gift, state: 'open', games: [{ named: { name: m.name }, opening: m.name }] });
 /** Positions from the player's games, one after another: find the better move, then play on. */
 export const work = (moments, back = '#home') => practise(moments.map(asFix), back);
 
@@ -19,7 +20,7 @@ export const work = (moments, back = '#home') => practise(moments.map(asFix), ba
 export function fixPosition(f, back = '#home') {
   const b = f.course && ctx.catalog.byId.get(f.course), lines = b ? f.lines.filter(i => b.opening.lines[i] && canAccess(b.opening.lines[i])) : [];
   if (!lines.length) return work([f], back);
-  startSession({ title: 'A position from your games', back, rounds: [{ built: b, lines, mode: 'drill', startFen: f.fen, fromGame: { id: f.id, played: f.played } }] });
+  startSession({ title: 'A position from your games', back, rounds: [{ built: b, lines, mode: 'drill', startFen: f.fen, fromGame: { id: f.id, played: f.played, vs: f.vs } }] });
 }
 export function learnLine(b, i, back = '#home') {
   const mode = lineStatus(b.opening.id, b.opening.lines[i]) === 'new' ? 'learn' : 'drill';
@@ -36,7 +37,7 @@ export function nextLine(r = report()) {
   const s = store.get(), ids = [r?.fix?.course, ...(s.recent || []), ...startedOpenings().map(b => b.opening.id), ...(s.starred || []), ...(r?.openings || []).slice().sort((a, b) => (a.after ?? 1) - (b.after ?? 1)).map(o => o.course), 'italian'];
   for (const id of new Set(ids.filter(Boolean))) {
     const b = ctx.catalog.byId.get(id); if (!b) continue;
-    const at = id === r?.fix?.course ? r.fix.line : 0, n = b.opening.lines.length;
+    const at = id === r?.fix?.course ? r.fix.courseLine : 0, n = b.opening.lines.length;
     for (let k = 0; k < n; k++) { const i = (at + k) % n, l = b.opening.lines[i]; if (canAccess(l) && lineStatus(id, l) === 'new') return { built: b, i, line: l }; }
   }
   return null;

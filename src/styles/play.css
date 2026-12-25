@@ -71,6 +71,7 @@
 .win-stars svg:nth-child(2) { width: 50px; height: 50px; margin-top: -8px; animation-delay: .14s; } .win-stars svg:nth-child(3) { animation-delay: .28s; }
 @keyframes star { from { transform: scale(0) rotate(-50deg); } }
 .win-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--good-fill); color: #fff; animation: badge-pop .35s cubic-bezier(.3, 1.7, .5, 1); } .slips .win-ic { background: var(--warn); }
+.win-why { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--panel-2); font-size: 15px; line-height: 1.45; } .win-why p { margin: 0; } .win-why .mv { margin-right: 4px; }
 .win-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .win-row span { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--raise); font-weight: 800; font-size: 14px; }
 .win-row .wxp { background: var(--warn-soft); color: var(--warn); } .win-row .cb .ic { color: var(--warn); fill: currentColor; } .win-row .fl .ic { color: #ff8a3d; fill: currentColor; }
@@ -173,7 +174,7 @@ html { scrollbar-gutter: stable; }
 .auth-err { min-height: 2.8em; line-height: 1.4; }
 
 @media (max-width: 900px) {
-  .sess:not(.ended) .talk { height: 196px; }
+  .sess:not(.ended) .talk { height: 196px; } .sess:not(.ended) .talk:has(.coach.bad) { height: auto; min-height: 196px; } /* why a move failed is never cut off */
   .sess:not(.ended) .moves { height: 46px; flex: none; flex-wrap: nowrap; align-items: center; overflow: auto hidden; scrollbar-width: none; }
   .sess:not(.ended) .moves > * { flex: none; }
   .cline { min-height: 52px; } .cline-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

@@ -19,6 +19,9 @@ import { Chess } from './engine.js';
 import { posHash } from './poskey.js';
 import { uci } from './repertoire.js';
 import { OPENING_PLIES, dateKey } from './report.js';
+import { material, settle } from './verify.js';
+import { explainWrong } from './why.js';
+import { pass, pointOf, replyAims } from './point.js';
 
 export const SLIP = .05, MISTAKE = .1, BLUNDER = .15;
 /** From here a position counts as won, and below LOST there is little left to lose. */
@@ -221,20 +224,52 @@ async function onlyMove(fen, color, engine, first) {
 const after = (fen, u) => { const c = new Chess(fen), m = c.moves().find(x => uci(x) === u); if (!m) return null; c.move({ from: m.from, to: m.to, promo: m.promo }); return c.gameOver() ? null : c.fen(); };
 
 /**
+ * What the side that has just moved (`color`) is up to: its next move if the other side did nothing, when that is worth a
+ * mistake or more. For threats that a search of captures does not see. `cp` is the score of the position at `fen`.
+ */
+async function upTo(fen, color, cp, engine) {
+  const idle = fen && pass(fen), t = idle && await engine(idle); if (!t?.best) return '';
+  return chanceOf(t.cp, color) - chanceOf(cp, color) >= MISTAKE || (t.cp - cp) * (color === 'w' ? 1 : -1) >= 300 ? sanOf(idle, t.best) : '';
+}
+const SIZE = 'pnbrqk';
+/** A better move that seems to give something away: the capture that looks strong against it, and the answer. ['exf4', 'Qe1#'] or null. */
+async function baitOf(fen, san, color, was, engine) {
+  const c = new Chess(fen), now = material(c, color), m = c.move(san); if (!m) return null;
+  const legal = c.moves(), take = legal.filter(x => x.captured && x.to === m.to).sort((x, y) => SIZE.indexOf(x.piece.toLowerCase()) - SIZE.indexOf(y.piece.toLowerCase()))[0];
+  if (!take || settle(c.fen(), color, 1) > now - 1) return null;
+  const s = c.san(take, legal); c.move(s);
+  const r = c.gameOver() ? null : await engine(c.fen()), answer = r?.best ? sanOf(c.fen(), r.best) : '';
+  return /[x+#]/.test(answer) && chanceOf(r.cp, color) >= was - SLIP ? [s, answer] : null;
+}
+
+/**
  * Looks at one example again, deeper, and at the best move without its first choice. Returns the corrected example, or
  * null when the move was not so bad after all. `only` is true when nothing else is nearly as good, so it makes a fair
  * drill. `line` is what to play: the move, and the reply and next move as well when that one is the only good move too.
+ *
+ * It also finds out what to say when the board alone does not explain it (core/point.js): `next` is what the reply to the
+ * bad move threatens, `goal` what the better move threatens; `trick` and `bait` are the captures that those two seem to
+ * allow, with the answer to them.
  * @param {(fen: string, not?: string) => Promise<{cp:number, best:string}|null>} engine  `not`: a move to leave out.
  */
 export async function confirm(m, engine) {
   const a = await engine(m.fen), b = await engine(m.after);
   if (!a?.best || !b || a.best === m.uci) return null;
-  const cost = chanceOf(a.cp, m.color) - chanceOf(b.cp, m.color);
+  const was = chanceOf(a.cp, m.color), cost = was - chanceOf(b.cp, m.color);
   if (cost < SLIP) return null;
-  const { only } = await onlyMove(m.fen, m.color, engine, a), line = [a.best], next = only && after(m.fen, a.best);
-  const answer = next && await engine(next), then = answer?.best && after(next, answer.best), more = then && await onlyMove(then, m.color, engine);
+  const { only } = await onlyMove(m.fen, m.color, engine, a), line = [a.best], good = after(m.fen, a.best);
+  const answer = only && good && await engine(good), then = answer?.best && after(good, answer.best), more = then && await onlyMove(then, m.color, engine);
   if (more?.only) line.push(answer.best, more.best);
-  return { ...m, best: a.best, bestSan: sanOf(m.fen, a.best), reply: b.best || m.reply, cost: Math.round(cost * 100) / 100, was: Math.round(chanceOf(a.cp, m.color) * 100) / 100, loss: Math.round(Math.abs(Math.max(-1000, Math.min(1000, a.cp)) - Math.max(-1000, Math.min(1000, b.cp)))), only, line };
+  const bestSan = sanOf(m.fen, a.best), reply = b.best || m.reply, them = other(m.color), words = {};
+  if (!/^(mate|loses)$/.test(explainWrong(m.fen, m.played, bestSan)?.kind)) {
+    words.trick = await baitOf(m.after, sanOf(m.after, reply), them, chanceOf(b.cp, them), engine);
+    const then = after(m.after, reply), taken = then && new Chess(then).moves().some(x => x.captured && uci(x).slice(2, 4) === reply.slice(2, 4));
+    if (!words.trick && !taken && replyAims(m.after, sanOf(m.after, reply)).weak) words.next = await upTo(then, them, b.cp, engine);
+  }
+  words.bait = await baitOf(m.fen, bestSan, m.color, was, engine);
+  if (!words.bait && !pointOf(m.fen, bestSan)) words.goal = await upTo(good, m.color, a.cp, engine);
+  for (const k in words) if (!words[k]) delete words[k];
+  return { ...m, best: a.best, bestSan, reply, cost: Math.round(cost * 100) / 100, was: Math.round(was * 100) / 100, loss: Math.round(Math.abs(Math.max(-1000, Math.min(1000, a.cp)) - Math.max(-1000, Math.min(1000, b.cp)))), only, line, ...words };
 }
 
 /** The next three round ratings to aim for: at least 20 points away, a hundred apart. */

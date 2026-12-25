@@ -12,6 +12,31 @@ const NAME = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'k
 const VALUE = { p: 1, n: 3, b: 3, r: 5, q: 9 };
 
 /**
+ * A costly capture that can be taken back: a big piece for a small one ("takes your queen on d1 for a bishop"), or a
+ * trade and what falls after it ("trades queens, and then Bxg4 takes your bishop"), with the moves that show it.
+ * Null when it is neither.
+ */
+function playedOut(c, { m, lead }, s, side) {
+  const by = m.piece.toLowerCase(), victim = m.captured.toLowerCase(), at = squareName(m.to);
+  c._make(m);
+  try {
+    let back = null;
+    for (const x of c.moves()) if (x.captured && x.to === m.to) { c._make(x); const v = settle(c.fen(), side, 1); c.undo(); if (!back || v > back.v) back = { x, v }; }
+    if (!back || back.v < lead) return null;
+    const line = [{ san: c.san(back.x, c.moves()), uci: uci(back.x) }];
+    if (VALUE[victim] > VALUE[by]) return { text: `${s} takes your ${NAME[victim]} on ${at} for a ${NAME[by]}.`, line };
+    c._make(back.x);
+    try {
+      const legal = c.moves(); let next = null;
+      for (const x of legal) if (x.captured) { c._make(x); const v = settle(c.fen(), side, 1); c.undo(); if (v <= lead && (!next || VALUE[x.captured.toLowerCase()] > VALUE[next.captured.toLowerCase()])) next = x; }
+      if (!next) return null;
+      const then = c.san(next, legal); line.push({ san: then, uci: uci(next) });
+      return { text: `${s} ${by === victim ? `trades ${NAME[by]}s` : `takes your ${NAME[victim]} on ${at}, you take back`}, and then ${then} takes your ${NAME[next.captured.toLowerCase()]}.`, line };
+    } finally { c.undo(); }
+  } finally { c.undo(); }
+}
+
+/**
  * @param {string} fen     Position before the move.
  * @param {string} san     The move the student played.
  * @param {string} course  The course move, used to leave out problems it has as well. Never named in the text.
@@ -40,14 +65,16 @@ export function explainWrong(fen, san, course) {
   }
   if (worst) {
     const lost = Math.min(now, courseLead) - worst.lead, victim = worst.m.captured.toLowerCase(), v = VALUE[victim];
+    let out;
     if (lost >= 1 && lost < 100) {
       const s = c.san(worst.m, replies), at = squareName(worst.m.to);
       const text = lost === 1 && victim === 'p' ? `This leaves your pawn on ${at} without enough defence: ${s} takes it.`
         : lost === v ? `This leaves your ${NAME[victim]} on ${at} hanging: ${s} wins it.`
         : lost > v ? `${s} takes your ${NAME[victim]} on ${at}, and more material falls after it.`
+        : (out = playedOut(c, worst, s, side)) ? out.text
         : lost > 1 ? `${s} takes your ${NAME[victim]} on ${at}, and you do not get enough back for it.`
         : null;
-      if (text) return { kind: 'loses', text, punish: [{ san: s, uci: uci(worst.m) }] };
+      if (text) return { kind: 'loses', text, punish: [{ san: s, uci: uci(worst.m) }, ...(out?.line || [])] };
     }
   }
 
