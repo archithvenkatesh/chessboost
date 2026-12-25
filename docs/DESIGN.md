@@ -98,7 +98,7 @@ Our own: cool dark slate surfaces (`--bg #202829`, `--panel #182021`) and a jade
 - Achievements (`src/core/achievements.js`) are worked out from progress and shown on Train; new ones and new Chess.com games show as toasts (`src/ui/toast.js`).
 - My games: a mistake only counts once the player has played two moves of a course; before that the game is "an opening your courses do not cover yet". Mistakes are judged against the course the game was following.
 - The sidebar is a flat, darker rail: four areas, then the week, Go Pro, the account row with the dark/light switch, and Sign up. The week shows the streak and a box per day, Monday to Sunday. On desktop the streak lives there only, and the goal in the top bar only; phones have no sidebar, so there the streak stays in the top bar. The button by the logo folds the sidebar to a 76px rail (`settings.rail`), which gives the board more room. On short windows the day boxes are left out.
-- Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`.
+- Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`, where N covers everything above the board plus 16px below it (108px in a lesson).
 - "Connect with Chess.com" uses a plain pawn mark, not Chess.com's logo. Their logo is their trademark: only use it with their brand assets and permission, and put the file in `assets/`.
 
 ## Nothing moves on its own

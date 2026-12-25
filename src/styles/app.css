@@ -1191,7 +1191,7 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 .evn { display: inline-block; padding: 2px 7px; border-radius: 6px; background: var(--panel-2); color: var(--text); font-weight: 800; }
 .evn.bad { background: var(--bad-soft); color: var(--bad); }
 @media (max-width: 640px) { .evalbar { width: 14px; } .evalbar .eb-n { display: none; } }
-.boardrow .boardwrap { width: min(calc(100% - 32px), calc(100vh - 72px)); }
+.boardrow .boardwrap { width: min(calc(100% - 32px), calc(100vh - 108px)); }
 .boardrow .boardwrap.cvw { width: min(calc(100% - 32px), calc(100vh - 210px)); }
 .cboard .boardrow { justify-content: flex-start; }
 
