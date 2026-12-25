@@ -7,17 +7,18 @@
 /* ---------- Sidebar: raised tiles with clay pictograms ----------
    Open and folded are one layout that differs only in sizes, offsets and opacity. So the button makes everything
    slide, the page beside it moves along, and a second press halfway turns the slide around. */
-.side { --sink: inset 0 3px 8px rgba(0, 0, 0, .3); --slide: .28s cubic-bezier(.3, .7, .2, 1); z-index: 30; width: var(--side-w); padding: 16px 13px 12px; gap: 14px; background: var(--panel); border-right: 1px solid var(--line); transition: width var(--slide), padding var(--slide); }
+.side { --rail: var(--panel-2); --face: var(--panel); --sunk: var(--raise-edge); --sink: inset 0 3px 8px rgba(0, 0, 0, .3); --slide: .28s cubic-bezier(.3, .7, .2, 1); z-index: 30; width: var(--side-w); padding: 16px 13px 12px; gap: 14px; background: var(--rail); border-right: 1px solid var(--line); transition: width var(--slide), padding var(--slide); }
+:root:is([data-theme=light], [data-theme=green]) .side { --rail: var(--panel); --face: var(--bg); --sunk: var(--panel-2); }
 :root[data-theme=light] .side { --sink: inset 0 2px 5px rgba(20, 24, 30, .07); }
 .side :is(.brand, .lb, .tile-tag, .tile-corner, .me-t, .me-gear) { transition: opacity .2s .07s; }
 .side-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .brand { min-width: 0; padding: 2px 4px; overflow: hidden; white-space: nowrap; }
 .nav { gap: 6px; }
 .nav hr { flex: none; width: 100%; height: 1px; margin: 8px 0; border: 0; background: var(--line); }
-.tile { position: relative; display: flex; align-items: center; gap: 13px; width: 100%; min-height: 54px; padding: 0 13px; border: 1px solid var(--line); border-bottom: 5px solid var(--raise-edge); border-radius: 13px; background: var(--bg); color: var(--text); font: 700 15.5px/1.2 var(--font); text-align: left; white-space: nowrap; transition: padding var(--slide), gap var(--slide), margin var(--slide); }
+.tile { position: relative; display: flex; align-items: center; gap: 13px; width: 100%; min-height: 54px; padding: 0 13px; border: 1px solid var(--line); border-bottom: 5px solid var(--raise-edge); border-radius: 13px; background: var(--face); color: var(--text); font: 700 15.5px/1.2 var(--font); text-align: left; white-space: nowrap; transition: padding var(--slide), gap var(--slide), margin var(--slide); }
 .tile:hover { background: var(--raise); }
 .tile:active { transform: translateY(3px); border-bottom-width: 2px; }
-.tile[aria-current] { padding: 0 12px; border: 2px solid var(--accent-hover); border-bottom: 6px solid var(--accent); background: var(--panel-2); box-shadow: var(--sink); }
+.tile[aria-current] { padding: 0 12px; border: 2px solid var(--accent-hover); border-bottom: 6px solid var(--accent); background: var(--sunk); box-shadow: var(--sink); }
 .tile[aria-current]:active { transform: none; }
 .tile .lb { flex: 1 1 0; min-width: 0; overflow-x: clip; }
 .tile .count { position: absolute; top: 50%; right: 13px; margin: 0; transform: translateY(-50%); transition: top var(--slide), right var(--slide), transform var(--slide); }
@@ -28,8 +29,8 @@
 .tile.join { justify-content: center; gap: 9px; min-height: 48px; margin-top: 8px; border-color: var(--accent); border-bottom-color: var(--accent-edge); background: var(--accent); color: var(--accent-ink); font-weight: 800; }
 .tile.join:hover { background: var(--accent-hover); } .tile.join .ic { flex: none; fill: currentColor; }
 .tile.join .lb { flex: 0 1 auto; max-width: 90px; transition: max-width var(--slide), opacity .2s .07s; }
-.tile-corner { position: absolute; top: -12px; right: 12px; padding: 3px 9px 4px; border: 1px solid var(--accent); border-radius: 8px; background: var(--panel-2); color: var(--text); font: 800 12px/1.2 var(--font); }
-.tile-tag { position: absolute; top: 50%; right: 12px; padding: 5px 8px 6px; border-radius: 7px; background: var(--pro); color: #4a2f00; font: 800 11.5px/1 var(--font); transform: translateY(-50%); }
+.tile-corner { position: absolute; top: -12px; right: 12px; padding: 3px 9px 4px; border: 1px solid var(--accent); border-radius: 8px; background: var(--sunk); color: var(--text); font: 800 12px/1.2 var(--font); }
+.tile-tag { position: absolute; top: 50%; right: 12px; padding: 5px 8px 6px; border-radius: 7px; background: var(--star); color: #1c1500; font: 800 11.5px/1 var(--font); transform: translateY(-50%); }
 .side .tile-tag { transition: opacity .15s .15s; } /* after the label has room */
 .me-line { position: relative; height: 42px; transition: height var(--slide); }
 #meRow { position: absolute; top: 0; left: 0; right: 46px; } #themeBtn { position: absolute; bottom: 2px; right: 0; } :is(#meRow, #themeBtn) { transition: right var(--slide); }
@@ -37,7 +38,7 @@
 .me-gear { display: grid; color: var(--muted); } .merow:hover .me-gear { color: var(--text); }
 
 /* The streak, with a box for each day of this week */
-.week { position: relative; display: block; padding: 12px 14px 11px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel-2); box-shadow: var(--sink); transition: padding var(--slide); }
+.week { position: relative; display: block; padding: 12px 14px 11px; border: 1px solid var(--line); border-radius: 13px; background: var(--sunk); box-shadow: var(--sink); transition: padding var(--slide); }
 .week:hover { border-color: var(--line-2); }
 .wk-n { position: relative; display: block; height: 30px; transition: height var(--slide); }
 .wk-n .gl { position: absolute; top: 0; left: 0; transition: left var(--slide); }
@@ -66,7 +67,7 @@
   [data-rail] #railBtn { margin-right: 6.5px; } [data-rail] #railBtn .ic { transform: rotate(180deg); }
   [data-rail] .tile:not(.mini) { gap: 0; padding: 0 7.5px; } [data-rail] .tile[aria-current] { padding: 0 6.5px; }
   [data-rail] .tile.join { margin-top: 0; } [data-rail] .side .tile.join .lb { max-width: 0; transition: max-width var(--slide), opacity .1s; }
-  [data-rail] .tile .count { top: -7px; right: -7px; transform: none; min-width: 20px; height: 20px; padding: 0 5px; font-size: 11px; box-shadow: 0 0 0 2px var(--panel); }
+  [data-rail] .tile .count { top: -7px; right: -7px; transform: none; min-width: 20px; height: 20px; padding: 0 5px; font-size: 11px; box-shadow: 0 0 0 2px var(--rail); }
   [data-rail] .week { padding: 7px 0; } [data-rail] .wk-n { height: 49px; } [data-rail] .wk-n .gl { left: calc(50% - 15px); }
   [data-rail] .wk-n b { top: 24px; left: 50%; font-size: 17px; transform: translateX(-50%); }
   [data-rail] .wk-d { height: 0; margin-top: 0; opacity: 0; transition: height var(--slide), margin var(--slide), opacity .1s; }

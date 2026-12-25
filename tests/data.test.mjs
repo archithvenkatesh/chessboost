@@ -116,3 +116,14 @@ test('progress saved before the rename keeps everything and moves to the new boa
   store.replace({ ...old, version: 2 });
   assert.equal(store.get().settings.board, 'green', 'Jade can be chosen after the rename');
 });
+
+test('the light and dark button comes back to the theme and the board it left', async () => {
+  const store = await import('../src/core/store.js'), now = () => { const s = store.get().settings; return `${s.theme} ${s.board}`; };
+  store.replace({ version: 2, srs: {}, settings: { theme: 'dark', board: 'green' } });
+  store.setTheme('light'); assert.equal(now(), 'light green', 'a Jade board someone chose stays');
+  store.setTheme(store.get().settings.night); assert.equal(now(), 'dark green');
+  store.replace({ version: 2, srs: {}, settings: { theme: 'dark', board: 'blue' } });
+  store.setTheme('green'); assert.equal(now(), 'green green');
+  store.setTheme('light'); assert.equal(now(), 'light blue');
+  store.setTheme(store.get().settings.night); assert.equal(now(), 'green green');
+});

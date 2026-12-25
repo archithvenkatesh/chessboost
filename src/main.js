@@ -124,7 +124,7 @@ function bindSidebar() {
     theme.innerHTML = String(icon(light ? 'moon' : 'sun', 18)); theme.title = light ? 'Dark theme' : 'Light theme'; theme.setAttribute('aria-label', theme.title);
   };
   rail.onclick = () => { const slim = !('rail' in el.dataset); el.toggleAttribute('data-rail', slim); store.update(x => { x.settings.rail = slim; }); draw(); };
-  theme.onclick = () => { const t = el.dataset.theme === 'light' ? 'dark' : 'light'; el.dataset.theme = t; store.update(x => { x.settings.theme = t; }); draw(); if (main.dataset.view === 'preferences') route(); };
+  theme.onclick = () => { const t = el.dataset.theme === 'light' ? store.get().settings.night || 'dark' : 'light'; el.dataset.theme = t; store.setTheme(t); if (main.dataset.view === 'preferences') route(); };
   $('#signRow').onclick = e => { if (e.target.closest('[data-signup]')) openAuth('signup'); };
   store.subscribe(draw); draw();
 }

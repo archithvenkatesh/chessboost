@@ -54,16 +54,16 @@ function pawn(x, y, z) {
 }
 
 /* ---------- Models: d = distance, m = colour ---------- */
-const C = { jade: '#1fa67e', jade2: '#0f7a5b', cream: '#f6ecd8', coral: '#e4563f', gold: '#f4b13e', gold2: '#e2952a', blue: '#4a8be0', sky: '#cfe2fb', navy: '#27497f', teal: '#2a9f93', ink: '#214a47', wood: '#8d5a36', orange: '#f2752c', sun: '#ffcf52' };
+const C = { cobalt: '#2f63f5', yellow: '#ffc21f', amber: '#e39a12', cream: '#f6ecd8', coral: '#e4563f', gold: '#f4b13e', blue: '#4a8be0', sky: '#cfe2fb', navy: '#27497f', teal: '#2a9f93', ink: '#214a47', wood: '#8d5a36', orange: '#f2752c', sun: '#ffcf52' };
 let m = '';
 const pick = (d, a, c) => { if (a < d) { m = c; return a; } return d; };
 const MODELS = {
   // An open book with a pawn on it.
   learn(x, y, z) {
-    let d = 9; const s = x < 0 ? -1 : 1, a = .3, ux = abs(x) * cos(a) + (z + .1) * sin(a), uz = (z + .1) * cos(a) - abs(x) * sin(a);
-    d = pick(d, box(ux - .47, y + .02, uz, .5, .7, .075, .07), C.jade2);
+    let d = 9; const a = .3, ux = abs(x) * cos(a) + (z + .1) * sin(a), uz = (z + .1) * cos(a) - abs(x) * sin(a);
+    d = pick(d, box(ux - .47, y + .02, uz, .5, .7, .075, .07), C.yellow);
     d = pick(d, box(ux - .44, y - .01, uz - .12, .43, .61, .09, .08), C.cream);
-    return pick(d, pawn(x / 1.32, (y + .86) / 1.32, (z - .5) / 1.32) * 1.32, s && C.jade);
+    return pick(d, pawn(x / 1.32, (y + .86) / 1.32, (z - .5) / 1.32) * 1.32, C.cobalt);
   },
   // A target with a dart in the middle.
   train(x, y, z) {
@@ -100,10 +100,10 @@ const MODELS = {
   // A crown, for Pro.
   pro(x, y, z) {
     const Z = z + .32 * x * x - .1; let d = 9;
-    d = pick(d, slab(poly(x, y, [[-.7, -.5], [-.8, .32], [-.36, -.06], [0, .54], [.36, -.06], [.8, .32], [.7, -.5]]) - .06, Z, .13, .1) * .85, C.gold);
-    d = pick(d, box(x, y + .52, Z - .03, .76, .15, .17, .12) * .85, C.gold2);
-    for (const [bx, by, r] of [[-.82, .42, .14], [0, .66, .16], [.82, .42, .14]]) d = pick(d, ball(x - bx, y - by, Z, r) * .85, C.gold);
-    for (const [bx, c] of [[-.42, C.jade], [0, C.coral], [.42, C.jade]]) d = pick(d, (ball((x - bx) / 1.15, (y + .52) / .9, Z - .17, .085)) * .8, c);
+    d = pick(d, slab(poly(x, y, [[-.7, -.5], [-.8, .32], [-.36, -.06], [0, .54], [.36, -.06], [.8, .32], [.7, -.5]]) - .06, Z, .13, .1) * .85, C.yellow);
+    d = pick(d, box(x, y + .52, Z - .03, .76, .15, .17, .12) * .85, C.amber);
+    for (const [bx, by, r] of [[-.82, .42, .14], [0, .66, .16], [.82, .42, .14]]) d = pick(d, ball(x - bx, y - by, Z, r) * .85, C.yellow);
+    for (const [bx, c] of [[-.42, C.cobalt], [0, C.coral], [.42, C.cobalt]]) d = pick(d, (ball((x - bx) / 1.15, (y + .52) / .9, Z - .17, .085)) * .8, c);
     return d;
   },
   // A flame, for the streak.

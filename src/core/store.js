@@ -64,6 +64,16 @@ export function replace(s) {
   const d = DEFAULTS();
   update(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, d, s, { settings: { ...d.settings, ...(s.settings || {}) }, profile: { ...d.profile, ...(s.profile || {}) } }); }, { keepTime: true });
 }
+/** Dark, light or Classic green. `night` is the dark one to come back to. The green theme brings the Jade board, and takes it along when it goes. */
+export function setTheme(t) {
+  update(x => {
+    const s = x.settings, was = s.theme;
+    if (t === 'light' && was !== 'light') s.night = was;
+    if (t === 'green' && s.board === 'blue') s.board = 'green';
+    if (was === 'green' && t !== 'green' && s.board === 'green') s.board = 'blue';
+    s.theme = t;
+  });
+}
 export function reset() { update(s => Object.assign(s, DEFAULTS(), { account: s.account || null })); }
 
 /** Local calendar date, never UTC. */
