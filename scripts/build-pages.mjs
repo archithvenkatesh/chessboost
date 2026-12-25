@@ -28,7 +28,7 @@ function board(sans, side, up, label) {
     s += `<rect x="${x}" y="${y}" width="1" height="1" class="${(f + r) % 2 ? 'l' : 'd'}"/>`;
     if (p) s += `<image href="${up}assets/pieces/cburnett/${p === p.toUpperCase() ? 'w' : 'b'}${p.toUpperCase()}.svg" x="${x}" y="${y}" width="1" height="1"/>`;
   }
-  return `<svg class="bd" data-board="green" viewBox="0 0 8 8" role="img" aria-label="${esc(label)}">${s}</svg>`;
+  return `<svg class="bd" data-board="blue" viewBox="0 0 8 8" role="img" aria-label="${esc(label)}">${s}</svg>`;
 }
 const moveText = sans => sans.map((s, i) => `${num(i)}${i % 2 ? '' : '\u00a0'}${fig(s)}`).join(' ').replace(/\u00a0/g, '&nbsp;');
 
@@ -42,25 +42,23 @@ function shell({ title, description, url, up, body, data }) {
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE_URL}${url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="ChessBoost">
+<meta property="og:site_name" content="ChessDart">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE_URL}${url}">
 <meta property="og:image" content="${SITE_URL}assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#182021">
+<meta name="theme-color" content="#121419">
 <link rel="icon" href="${up}assets/icon.svg">
 <link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png">
-<script>try{var t=JSON.parse(localStorage.getItem("chessboost:v1")||"{}").settings;if(t&&t.theme==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>try{var t=JSON.parse(localStorage.getItem("chessboost:v1")||"{}").settings;if(t&&(t.theme==="light"||t.theme==="green")&&!document.documentElement.dataset.theme)document.documentElement.dataset.theme=t.theme}catch(e){}</script>
+<link rel="preload" href="${up}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}src/styles/tokens.css">
 <link rel="stylesheet" href="${up}src/styles/article.css">
 <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<header class="top"><a class="brand" href="${up}"><img src="${up}assets/icon.svg" alt="" width="34" height="34">chessboost</a><nav><a href="${up}openings/">Openings</a><a class="btn sm" href="${up}">Start learning</a></nav></header>
+<header class="top"><a class="brand" href="${up}"><img src="${up}assets/icon.svg" alt="" width="34" height="34">ChessDart</a><nav><a href="${up}openings/">Openings</a><a class="btn sm" href="${up}">Start learning</a></nav></header>
 <main>${body}</main>
 <footer><a href="${up}openings/">All openings</a><a href="${up}#privacy">Privacy</a><a href="${up}#terms">Terms</a><a href="${up}#credits">Credits</a></footer>
 </body>
@@ -101,7 +99,7 @@ ${slips.length ? `<section><h2>Common mistakes</h2><ul class="slips">${slips.map
 ${names.length ? `<section><h2>Other replies you will meet</h2><p>These sidelines are part of the course, with the same explanations.</p><ul class="cols">${names.map(n => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}
 <section class="end"><h2>Learn it by playing it</h2><p>Reading helps, but playing the moves makes them stick. Practise the ${esc(o.name)} on the board, then from memory.</p><a class="btn primary" href="${up}#opening-${esc(o.id)}">Practise it on the board</a></section>
 <section><h2>Related openings</h2><ul class="cols">${near.map(x => `<li><a href="../${slug(x)}/">${esc(x.name)}</a></li>`).join('')}</ul></section>`;
-  return { url, html: shell({ title, description, url, up, body, data: [crumbs([['Openings', 'openings/'], [o.name, url]]), { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, image: SITE_URL + 'assets/share.png', author: { '@type': 'Organization', name: 'ChessBoost', url: SITE_URL }, mainEntityOfPage: SITE_URL + url }] }) };
+  return { url, html: shell({ title, description, url, up, body, data: [crumbs([['Openings', 'openings/'], [o.name, url]]), { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, image: SITE_URL + 'assets/share.png', author: { '@type': 'Organization', name: 'ChessDart', url: SITE_URL }, mainEntityOfPage: SITE_URL + url }] }) };
 }
 
 export function indexPage(all) {
@@ -126,5 +124,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const list = pages();
   for (const p of list) { fs.mkdirSync(path.join(dir, p.url), { recursive: true }); fs.writeFileSync(path.join(dir, p.url, 'index.html'), p.html); }
   fs.writeFileSync(path.join(dir, 'sitemap.xml'), sitemap(list));
+  // These two are written with the first address. SITE_URL in src/config.js is the only place to change it.
+  for (const f of ['index.html', 'robots.txt']) { const p = path.join(dir, f); if (fs.existsSync(p)) fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('https://archithvenkatesh.github.io/chessboost/', SITE_URL)); }
   console.log(`${list.length} pages written`);
 }

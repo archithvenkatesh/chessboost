@@ -1,12 +1,12 @@
 {
-  "name": "ChessBoost: chess openings trainer",
-  "short_name": "ChessBoost",
+  "name": "ChessDart: chess openings trainer",
+  "short_name": "ChessDart",
   "description": "Learn chess openings by playing them, with every move explained.",
   "start_url": "./#home",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#202829",
-  "theme_color": "#182021",
+  "background_color": "#181b21",
+  "theme_color": "#121419",
   "icons": [
     { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },

@@ -1,6 +1,6 @@
 # Architecture
 
-ChessBoost is a static single-page app written in plain ES modules. There is no build step: the browser loads `index.html`, which imports `src/main.js`. Content is JSON fetched at startup.
+ChessDart is a static single-page app written in plain ES modules. There is no build step: the browser loads `index.html`, which imports `src/main.js`. Content is JSON fetched at startup.
 
 ## Layers
 

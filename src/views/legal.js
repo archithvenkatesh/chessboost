@@ -29,9 +29,9 @@ export function legalView(root, page) {
 }
 
 const credits = () => html`<h1 class="h1">Credits and licences</h1>
-  <p class="muted">ChessBoost is built on open data and open source software. Thank you to everyone below.</p>
+  <p class="muted">ChessDart is built on open data and open source software. Thank you to everyone below.</p>
   <div class="credit-list">${CREDITS.map(([what, who, lic, url]) => html`<a class="credit" href="${url}" target="_blank" rel="noopener"><span><b>${what}</b><small>${who}</small></span><span class="tag">${lic}</span>${icon('link', 14)}</a>`)}</div>
-  <p class="muted small">Course explanations are written for ChessBoost and checked with Stockfish. Database courses are generated from the statistics above and say so on their page.</p>`;
+  <p class="muted small">Course explanations are written for ChessDart and checked with Stockfish. Database courses are generated from the statistics above and say so on their page.</p>`;
 
 const privacy = () => html`<h1 class="h1">Privacy</h1><p class="muted small">Last updated ${UPDATED}</p>
   <h2 class="h3">What stays in your browser</h2>
@@ -44,11 +44,11 @@ const privacy = () => html`<h1 class="h1">Privacy</h1><p class="muted small">Las
   <p>Explorer statistics and the Stockfish engine are files served with the app; looking up a position does not send it to anyone.</p>
   ${BILLING.on ? html`<h2 class="h3">Payments</h2><p>Stripe handles payments and receives your email address and card details. We store which plan you have and when it renews.</p>` : ''}
   <h2 class="h3">Cookies and tracking</h2>
-  <p>ChessBoost uses no advertising and no tracking cookies. We count daily totals, such as visits and finished lines. These totals hold no names, accounts or addresses, and browsers that ask not to be tracked are left out. Fonts load from Google Fonts. Errors are kept on your device until you choose to send them from Preferences.</p>
+  <p>ChessDart uses no advertising and no tracking cookies. We count daily totals, such as visits and finished lines. These totals hold no names, accounts or addresses, and browsers that ask not to be tracked are left out. Errors are kept on your device until you choose to send them from Preferences.</p>
   <h2 class="h3">Contact</h2><p>Questions: ${CONTACT ? html`<a href="mailto:${CONTACT}">${CONTACT}</a>` : html`open an issue at <a href="https://github.com/archithvenkatesh/chessboost/issues" target="_blank" rel="noopener">github.com/archithvenkatesh/chessboost</a>. Issues are public, so leave out personal details`}.</p>`;
 
 const terms = () => html`<h1 class="h1">Terms of use</h1><p class="muted small">Last updated ${UPDATED}</p>
-  <p>ChessBoost is a chess training app. By using it you agree to these terms.</p>
+  <p>ChessDart is a chess training app. By using it you agree to these terms.</p>
   <h2 class="h3">Using the app</h2>
   <p>You may use the free courses for personal training. Do not copy course content in bulk, resell it or use the app to cheat in games that are in progress.</p>
   <h2 class="h3">Pro</h2>

@@ -23,4 +23,4 @@ http.createServer((req, res) => {
     if (err) { res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found'); return; }
     res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(data);
   });
-}).listen(port, () => console.log(`ChessBoost running at http://localhost:${port}`));
+}).listen(port, () => console.log(`ChessDart running at http://localhost:${port}`));

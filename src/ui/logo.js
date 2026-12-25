@@ -1,8 +1,8 @@
-/** ChessBoost mark: a knight with speed lines, on the accent squircle. Uses currentColor-free fills so it reads on any background. */
+/** ChessDart mark: a knight whose mane is a paper dart. The same drawing is in assets/icon.svg and the app icons. */
 import { raw } from './dom.js';
 
-const KNIGHT = 'M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.04-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.99-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.99 2.5-3c1 0 1 3 1 3';
+const MARK = '<rect width="48" height="48" rx="11.5" fill="#2458f5"/><g stroke-width=".7" stroke-linejoin="round"><path fill="#fff" stroke="#fff" d="M28.5 6 31.5 12.3C35.2 14.2 37.9 17.2 39.7 21L42.8 27c.5 1 .3 2-.5 2.8l-2.6 2.3c-.9.8-2.1 1-3.2.5L30.8 30.1c-1.1 2.2-.4 4.4 1.3 6.3 1.5 1.7 2.4 3.4 2.6 5.6H14.5L22.3 24.5z"/><path fill="#ffc933" stroke="#ffc933" d="M28.5 6 5.5 21.8 22.3 24.5z"/><path fill="#a9c1ff" stroke="#a9c1ff" d="M5.5 21.8 22.3 24.5 11.8 34z"/></g><path d="M31 18.7l3.8 2.1" stroke="#2458f5" stroke-width="2.6" stroke-linecap="round"/>';
 
-export const logo = (cls = 'logo') => raw(`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1fa67e"/><path d="${KNIGHT}" transform="translate(1 4) scale(.84)" fill="#ffffff"/><g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"><path d="M37 17h5"/><path d="M38.5 24h4.5"/><path d="M37 31h5"/></g></svg>`);
+export const logo = (cls = 'logo') => raw(`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true">${MARK}</svg>`);
 
-export const brand = () => raw(`${logo()}<span>chessboost</span>`);
+export const brand = () => raw(`${logo()}<span>ChessDart</span>`);

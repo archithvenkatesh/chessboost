@@ -102,3 +102,17 @@ test('sync merge keeps the most recent work from both copies', () => {
   assert.equal(m.pro, false, 'Pro never comes from synced data');
   assert.equal(m.dbCourses.x, 1);
 });
+
+test('progress saved before the rename keeps everything and moves to the new board', async () => {
+  const store = await import('../src/core/store.js');
+  const old = { version: 1, srs: { 'italian/x': { reps: 2 } }, settings: { board: 'green', theme: 'dark', coords: false }, xp: {} };
+  store.replace(old);
+  assert.equal(store.get().version, 2);
+  assert.equal(store.get().settings.board, 'blue');
+  assert.equal(store.get().settings.coords, false);
+  assert.equal(store.get().srs['italian/x'].reps, 2);
+  store.replace({ ...old, settings: { board: 'walnut' } });
+  assert.equal(store.get().settings.board, 'walnut', 'a board someone chose stays');
+  store.replace({ ...old, version: 2 });
+  assert.equal(store.get().settings.board, 'green', 'Jade can be chosen after the rename');
+});

@@ -1,33 +1,34 @@
 # Design system
 
-The look: dark charcoal surfaces, one green accent, chunky tactile controls and big boards. References: Chessigma (raised buttons, geometric display type, dark UI) and ChessReps (large board on every course card, most popular first). Short copy; the board does the talking.
+The look: near-black surfaces, one cobalt accent with dart yellow for Pro and rewards, wide heavy headings, chunky tactile controls and big boards. References: Chessigma (raised buttons, geometric display type, dark UI) and ChessReps (large board on every course card, most popular first). Short copy; the board does the talking.
 
 ## Tokens
 
-All colours, radii and fonts are CSS custom properties in `src/styles/tokens.css`. Dark is the default; `[data-theme=light]` on `<html>` switches to light (Preferences > Theme, stored in `settings.theme`).
+All colours, radii and fonts are CSS custom properties in `src/styles/tokens.css`. Dark is the default; `[data-theme=light]` and `[data-theme=green]` ("Classic green", the colours from before the rename) on `<html>` switch (Preferences > Theme, stored in `settings.theme`). Choosing Classic green also moves a Blue board to Jade, and back.
 
 | Token | Use |
 | --- | --- |
 | `--bg`, `--panel`, `--panel-2`, `--hover` | Page, cards, inset areas, hover |
 | `--line`, `--line-2` | Hairlines and control borders |
 | `--text`, `--muted`, `--faint` | Primary, secondary and tertiary text |
-| `--accent` (#34d27b), `--accent-edge`, `--accent-ink` | Primary actions, focus, the current item. One accent only. `-edge` is the 3px bottom border of raised controls, `-ink` the text on accent. |
+| `--accent` (#2f63f5), `--accent-edge`, `--accent-ink` | Primary actions, focus, the current item. One accent only. `-edge` is the 3px bottom border of raised controls, `-ink` the text on accent. As text or a line icon use `--accent-text`, which is readable on every surface. |
+| `--tile-l`, `--tile-d` | Small board squares behind piece pictures |
 | `--raise`, `--raise-edge` | Raised controls (nav items, buttons, tiles) and their bottom edge |
 | `--good`, `--bad`, `--warn` and their `-soft` versions | Correct move, mistake, dubious move or due |
 | `--pro` | The Pro crown and upsells, nowhere else |
-| `--sq-l`, `--sq-d` | Board squares, set by `[data-board]` themes: green (jade, default), walnut, steel, slate |
+| `--sq-l`, `--sq-d` | Board squares, set by `[data-board]` themes: blue (default), green (jade), walnut, steel, slate |
 
 Radius: 16–20px for cards, 11px for controls. Controls are tactile: a 3px darker bottom border that collapses on press (`translateY(2px)`); on the sidebar tiles it is 5px. Shadows only on overlays, the hero board and boards in play.
 
 ## Logo
 
-`src/ui/logo.js`: a green rounded square with the knight and three speed lines ("boost"). Wordmark: lowercase "chessboost" in Sora 700. The favicon in `index.html` is the same SVG. Do not redraw it per page; import `logo()` or `brand()`.
+`src/ui/logo.js`: a cobalt rounded square with a white knight whose mane is a folded paper dart in yellow and pale blue. Wordmark: "ChessDart" in Archivo Wide 700. `assets/icon.svg` is the same drawing and is the favicon; `icon-maskable.svg` is the full-bleed version. Do not redraw it per page; import `logo()` or `brand()`. Keep the three colours: `#2458f5`, `#ffc933`, `#a9c1ff`.
 
 ## Type
 
-- Sora (`--display`) for headings and numbers, Manrope (`--font`) for UI and body, JetBrains Mono (`--mono`) for chess notation.
-- Sizes: hero 36–58px/700, page title 30–42px/700, section 21px/600, card title 21px/600, body 15px/500, small 13px. Never below 11px.
-- Tight letter-spacing on display type (`-0.03em` to `-0.04em`), normal on body. Labels are bold (700–800), not uppercase, except chapter labels.
+- Archivo at 112% width (`--display`) for headings and numbers, Archivo at normal width (`--font`) for UI and body, JetBrains Mono (`--mono`) for chess notation. The files are in `assets/fonts`; nothing loads from another site.
+- Sizes: hero 36–58px/800, page title 30–42px/800, section 21px/700, card title 21px/700, body 15px/500, small 13px. Never below 11px.
+- Tight letter-spacing on display type (`-0.03em` to `-0.04em`), normal on body. Labels are bold (700–800), never uppercase, and there are no small captions above headings.
 
 ## Components
 
@@ -66,14 +67,19 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 
 ## Palette
 
-Our own: cool dark slate surfaces (`--bg #202829`, `--panel #182021`) and a jade accent (`--accent #1fa67e`, edge `#12694f`, white text on jade buttons), with amber for rewards (`--star`). It must feel as solid as the big chess sites but not share their colours: no Chess.com green (`#81b64c`), no cream and grass-green board, no yellow highlights. Buttons are chunky with a darker bottom edge. Light theme overrides live in `tokens.css`.
+Our own: cool near-black surfaces (`--bg #181b21`, `--panel #21252d`), a cobalt accent (`#2f63f5`, edge `#1a3fae`, white text) and dart yellow (`#ffc933`) for Pro and rewards. Green and red only ever mean right and wrong. Flat panels: no glows or gradients behind cards. No Chess.com green (`#81b64c`). Theme overrides live in `tokens.css`.
+
+## Filters
+
+- Page filters (`.ftabs`: Home, Explorer) are large text tabs on one line with a thick underline under the current one. No pills.
+- Smaller sets of choices (`.fchips`, the time controls in My games) sit together in one frame, and the current one is filled.
 
 ## Board
 
 - Highlights: soft amber on the last move (`--hl-last`) and the selected piece (`--hl-sel`), light grey dots for legal moves and a grey ring on capturable pieces (`--hl-dot`). Never use the accent or anything dark for these: on a light square it reads as a hole in the board.
 - Dragging: the piece jumps under the pointer on press (larger on touch, so the finger does not hide it), follows it without delay and stays where it is dropped. It never flies back and slides again; only a move that is not allowed glides back. Clicked and opponent moves slide in 0.18 s, and a captured piece stays until the other one arrives. A small check or cross on the square marks a right or wrong move. Clicking the selected piece again puts it down.
 - Pieces: "Classic" is cburnett (the Wikipedia and Lichess set, inlined), plus Shaded (Celtic), Paper (Papercut) and Ornate (Fantasy), loaded from `assets/pieces/` when chosen. Credits and licences are in `assets/pieces/README.md`; only add sets that allow commercial use, then run `node scripts/build-pieces.mjs`.
-- Boards: Jade (default, stored as `green`), Walnut, Steel, Slate. Preferences shows a live board to try them on.
+- Boards: Blue (default; hint arrows are orange on it), Jade (stored as `green`), Walnut, Steel, Slate. Preferences shows a live board to try them on.
 
 ## Screens (v0.6)
 

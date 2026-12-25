@@ -20,6 +20,6 @@ export function installErrorLog() {
 /** Plain text for a bug report: browser, app state summary and the recent errors. */
 export function errorReport() {
   const list = read();
-  return [`ChessBoost report ${new Date().toISOString()}`, `Page: ${location.href}`, `Browser: ${navigator.userAgent}`, `Screen: ${innerWidth}x${innerHeight}`,
+  return [`ChessDart report ${new Date().toISOString()}`, `Page: ${location.href}`, `Browser: ${navigator.userAgent}`, `Screen: ${innerWidth}x${innerHeight}`,
     `Errors (${list.length}):`, ...list.map(x => `- ${x.t} [${x.kind}] ${x.at} ${x.message}${x.stack ? '\n  ' + x.stack.replace(/\n/g, '\n  ') : ''}`)].join('\n');
 }

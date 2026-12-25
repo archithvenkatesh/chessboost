@@ -132,7 +132,7 @@ function bindSidebar() {
 function shell() {
   const nav = [['home', 'Learn', 'learn'], ['train', 'Train', 'train'], ['games', 'My games', 'games'], ['library', 'Explorer', 'explorer']];
   mount($('#side'), html`
-    <div class="side-top"><a class="brand" href="#home" aria-label="ChessBoost home">${brand()}</a><button class="tile mini" id="railBtn">${icon('fold', 21)}</button></div>
+    <div class="side-top"><a class="brand" href="#home" aria-label="ChessDart home">${brand()}</a><button class="tile mini" id="railBtn">${icon('fold', 21)}</button></div>
     <nav class="nav" aria-label="Main">${nav.map(([k, label, ic], i) => html`${i === 1 ? html`<hr>` : ''}<a class="tile" href="#${k}" data-nav="${k}" data-tip="${label}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
     <div class="side-foot"><div id="proCard"></div><div id="weekRow"></div><div id="signRow"></div><div class="me-line"><div id="meRow"></div><button class="tile mini" id="themeBtn"></button></div></div>`);
   bindSidebar();

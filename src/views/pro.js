@@ -49,7 +49,7 @@ function compare() {
 }
 
 const BUTTON = BILLING.on ? 'Start 7-day free trial' : 'Unlock Pro for free';
-const SMALL = BILLING.on ? 'Free for 7 days, then the price above. Cancel any time before then and you pay nothing.' : 'Everything in Pro is free while ChessBoost is new. No card needed.';
+const SMALL = BILLING.on ? 'Free for 7 days, then the price above. Cancel any time before then and you pay nothing.' : 'Everything in Pro is free while ChessDart is new. No card needed.';
 
 /** The one place where Pro starts. Without billing it opens Pro here; with billing it leaves for Stripe. */
 export async function getPro(btn, done) {
@@ -80,7 +80,7 @@ export function paywallSheet(ctxInfo) {
   return html`<div class="sheet pw" role="dialog" aria-modal="true" aria-labelledby="pwt">
     <button class="iconbtn close" data-act="close" aria-label="Close">${icon('x', 18)}</button>
     <div class="pw-head">
-      <span class="pro-badge">${icon('crown', 15)} ChessBoost Pro</span>
+      <span class="pro-badge">${icon('crown', 15)} ChessDart Pro</span>
       <h2 class="h1" id="pwt">Know every line,<br>not just the main one.</h2>
       <p class="muted">${info.reason || 'The main lines stay free. Pro opens every sideline, gambit and trap in every opening.'}</p>
     </div>
@@ -108,7 +108,7 @@ export function proView(root) {
   const freeList = ['The main lines of every opening', 'Every move explained', 'Common mistakes refuted on the board', 'Spaced-repetition review', 'Opening report from your recent Chess.com games', 'Play on against the computer'];
   const proList = ['Every line, sideline and trap', 'Spar your whole repertoire', 'Opening report from far more of your games', 'Every game mistake, playable again', 'New lines as they are added'];
   mount(root, html`<div class="page pro-page">
-    <header class="pro-hero2"><span class="pro-badge">${icon('crown', 15)} ChessBoost Pro</span><h1 class="h1">Know every line, not just the main one.</h1>
+    <header class="pro-hero2"><span class="pro-badge">${icon('crown', 15)} ChessDart Pro</span><h1 class="h1">Know every line, not just the main one.</h1>
       <p class="lede">Start free with the main lines. Go Pro when you want the whole repertoire.</p></header>
     <section class="plans2">
       <article class="plan2">

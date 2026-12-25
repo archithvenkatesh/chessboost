@@ -28,7 +28,7 @@ export function renderTopbar(el) {
   const s = store.get(), streak = store.streak(), today = xpOn(s, store.today()), user = s.profile.chesscom;
   const done = today >= DAILY_GOAL;
   mount(el, html`
-    <a class="brand tb-brand" href="#home" aria-label="ChessBoost home">${brand()}</a>
+    <a class="brand tb-brand" href="#home" aria-label="ChessDart home">${brand()}</a>
     <form class="tb-search" role="search" id="tbsearch"><span>${icon('search', 17)}</span><input id="tbq" type="search" placeholder="Search openings" aria-label="Search openings" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tbhits"><div class="tb-hits" id="tbhits" hidden></div></form>
     <div class="tb-right">
       <a class="tb-stat streak ${streak ? 'on' : ''}" href="#train" title="${streak ? `${streak}-day streak` : 'Train today to start a streak'}">${icon('flame', 18)}<b>${streak}</b></a>

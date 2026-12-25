@@ -10,4 +10,4 @@
   a link to its source code.
 - Other piece sets (Celtic, Fantasy: MIT, Maurizio Monge; Papercut: CC BY 4.0, Nikolay Anzarov): see `assets/pieces/README.md`.
 
-All other code and course content: © ChessBoost. All rights reserved.
+All other code and course content: © ChessDart. All rights reserved.

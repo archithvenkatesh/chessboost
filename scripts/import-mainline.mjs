@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Imports lines from Sai's Mainline prototype (branch sai-v1, folder data/) into ChessBoost courses.
+ * Imports lines from Sai's Mainline prototype (branch sai-v1, folder data/) into ChessDart courses.
  *
  *   node scripts/import-mainline.mjs /path/to/mainline [--write]
  *
- * - Lines of openings ChessBoost already teaches are added to that course only if they agree with the
+ * - Lines of openings ChessDart already teaches are added to that course only if they agree with the
  *   course in every shared position (one repertoire move per position). Others are reported and skipped.
- * - Openings ChessBoost does not have become new courses.
+ * - Openings ChessDart does not have become new courses.
  * - Notes are converted to British spelling. "[=Nf3,O-O]" alternatives become `alts`.
  * - Imported lines start as Pro lines; `scripts/free-lines.mjs` picks the free ones per course.
  * Without --write it only prints what it would do.

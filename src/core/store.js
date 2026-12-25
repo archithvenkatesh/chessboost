@@ -2,14 +2,14 @@
  * App state persisted in localStorage. One versioned object; every write goes through update().
  * Keys of srs cards are "<openingId>/<lineId>", so they survive content edits that reorder lines.
  */
-const KEY = 'chessboost:v1';
+const KEY = 'chessboost:v1'; // the old name stays: renaming the key would lose everyone's progress
 const listeners = new Set();
 
 const DEFAULTS = () => ({
-  version: 1,
+  version: 2,
   pro: false,
   srs: {},                 // { "italian/giuoco-pianissimo-main-line": Card }
-  settings: { board: 'green', pieces: 'cburnett', coords: true, dests: true, lastmove: true, speed: 'normal', sounds: true, evalbar: true, theme: 'dark', rail: false },
+  settings: { board: 'blue', pieces: 'cburnett', coords: true, dests: true, lastmove: true, speed: 'normal', sounds: true, evalbar: true, theme: 'dark', rail: false },
   profile: { chesscom: '', avatar: '', level: '' },
   built: false,            // repertoire builder shown
   account: null,           // { name, email, since } once signed up (prototype: kept in this browser only)
@@ -26,11 +26,19 @@ const DEFAULTS = () => ({
   updatedAt: 0,            // last local change (ms), for sync
 });
 
+/** Version 2 (ChessDart) has a new default look: people who never picked another board get the new one too. */
+function upgrade(s) {
+  if ((s.version || 1) >= 2) return s;
+  const settings = { ...(s.settings || {}) };
+  if (settings.board === 'green') settings.board = 'blue';
+  return { ...s, version: 2, settings };
+}
+
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return DEFAULTS();
-    const s = JSON.parse(raw);
+    const s = upgrade(JSON.parse(raw));
     const d = DEFAULTS();
     if (!s.xp) s.xp = { ...(s.activity || {}) }; // progress from before points existed: one point per move played
     return { ...d, ...s, settings: { ...d.settings, ...(s.settings || {}) }, profile: { ...d.profile, ...(s.profile || {}) } };
@@ -51,6 +59,7 @@ export function update(fn, opts = {}) {
 export const subscribe = fn => { listeners.add(fn); return () => listeners.delete(fn); };
 /** Replaces the whole state (sync download). Missing keys get their defaults. */
 export function replace(s) {
+  s = upgrade(s);
   if (!s.xp) s = { ...s, xp: { ...(s.activity || {}) } };
   const d = DEFAULTS();
   update(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, d, s, { settings: { ...d.settings, ...(s.settings || {}) }, profile: { ...d.profile, ...(s.profile || {}) } }); }, { keepTime: true });

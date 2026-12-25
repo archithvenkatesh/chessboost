@@ -20,7 +20,7 @@ Short notes to guide product decisions. Paraphrased from the competitors' public
 - Repertoire builder with spaced repetition and Lichess statistics by rating.
 - Imports Chess.com and Lichess games and quizzes you on where you left your repertoire. A reviewer wanted counts of repeated mistakes, which we show.
 
-## What ChessBoost does differently
+## What ChessDart does differently
 
 1. Explanations on every move and concrete, replayable refutations for common mistakes.
 2. A tree model: transpositions merge, and Spar mixes chosen lines like a real opponent would.

@@ -1,4 +1,4 @@
-# ChessBoost
+# ChessDart
 
 Learn chess openings by playing them. Every move comes with the idea behind it, common mistakes are explained and refuted on the board, and your own Chess.com games show exactly where you leave your preparation.
 
