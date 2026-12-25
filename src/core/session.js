@@ -16,6 +16,7 @@ export class Round {
    * @param {'learn'|'drill'} o.mode
    * @param {string} [o.startFen]  Start from this position instead of the initial one.
    * @param {Set<number>} [o.uncovered] Lines not yet reached in this session (spar prefers them).
+   * @param {(key: string, san: string) => (object|null)} [o.elsewhere] The other course that plays this move here, if any.
    * @param {() => number} [o.rand]
    */
   constructor(o) {
@@ -25,6 +26,7 @@ export class Round {
     this.allowed = new Set(o.lines);
     this.uncovered = o.uncovered || new Set(this.allowed);
     this.rand = o.rand || Math.random;
+    this.elsewhere = o.elsewhere || (() => null);
     this.c = new Chess(o.startFen);
     this.startPly = o.startFen ? (this.c.full - 1) * 2 + (this.c.turn === 'b' ? 1 : 0) : 0;
     this.history = [];      // [{ san, uci, by, note, fenBefore }]
@@ -65,7 +67,7 @@ export class Round {
 
   /**
    * The student tried a move. Returns:
-   *   { result: 'correct', edge } | { result: 'mistake', mistake, edge } | { result: 'wrong', san, edge } | { result: 'illegal' }
+   *   { result: 'correct', edge } | { result: 'alt', course?, edge } | { result: 'mistake', mistake, edge } | { result: 'wrong', san, edge } | { result: 'illegal' }
    */
   attempt(from, to, promo = 'q') {
     const step = this.next();
@@ -78,8 +80,11 @@ export class Round {
     // A listed alternative is a good move: no slip, but the course still wants its own move.
     const alt = this.node && this.node.alts && this.node.alts.get(san);
     if (alt) return { result: 'alt', alt, edge: step.edge, san, uci: uci(m) };
-    this.fails++; this.slips++;
+    // A written mistake wins over another course: it was marked here on purpose.
     const mistake = this.node && this.node.mistakes.get(san);
+    const course = mistake ? null : this.elsewhere(this.key, san);
+    if (course) return { result: 'alt', course, edge: step.edge, san, uci: uci(m) };
+    this.fails++; this.slips++;
     return mistake ? { result: 'mistake', mistake, edge: step.edge, san, uci: uci(m) } : { result: 'wrong', san, uci: uci(m), edge: step.edge };
   }
 

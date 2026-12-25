@@ -22,22 +22,13 @@ button { cursor: pointer; }
 .mt { margin-top: 36px; }
 
 /* ---------- Shell ---------- */
-.app { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100vh; }
+.app { display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 100vh; }
 .side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 22px; padding: 22px 14px; border-right: 1px solid var(--line); background: var(--bg); }
 .brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px; font: 700 19px/1 var(--display); letter-spacing: -.04em; }
 .brand .logo { width: 34px; height: 34px; flex: none; }
 .nav { display: flex; flex-direction: column; gap: 8px; }
-.nav a, .navlink { position: relative; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: var(--radius-sm); background: var(--raise); border: 1px solid var(--line); border-bottom: 3px solid var(--raise-edge); color: var(--muted); font-weight: 700; font-size: 14.5px; transition: background .12s, color .12s, transform .08s; }
-.nav a:hover, .navlink:hover { background: var(--hover); color: var(--text); }
-.nav a:active, .navlink:active { transform: translateY(2px); border-bottom-width: 1px; }
-.nav a[aria-current], .navlink[aria-current] { color: var(--text); border-color: var(--accent); border-bottom-color: var(--accent-edge); }
-.nav a[aria-current] .ic { color: var(--accent-text); }
 .count { margin-left: auto; font-style: normal; font-size: 11.5px; font-weight: 800; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
 .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
-.procard { display: flex; gap: 10px; align-items: center; padding: 13px 14px; border-radius: var(--radius-sm); background: #ffc933; border: 0; border-bottom: 3px solid #c08f00; color: #1c1500; }
-.procard .ic { color: inherit; }
-.procard b { display: block; font-size: 13.5px; font-weight: 800; }
-.procard span { font-size: 12px; opacity: .8; }
 .topbar, .tabbar { display: none; }
 .main { min-width: 0; }
 .page { max-width: 1200px; margin: 0 auto; padding: 36px 36px 72px; }
@@ -935,8 +926,6 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 .me-t { flex: 1; min-width: 0; display: grid; }
 .me-t b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .me-t small { font-size: 11.5px; color: var(--muted); }
-.me-gear { color: var(--muted); display: grid; }
-.merow:hover .me-gear { color: var(--text); }
 
 .pf-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
 .pf-main { display: grid; gap: 16px; }
@@ -1157,7 +1146,6 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 @media (max-height: 760px) { .side-mid { display: none; } }
 
 /* ---------- v7: sign up and log in ---------- */
-.me-sign { margin-top: 8px; min-height: 36px; }
 .sheet.auth { max-width: 860px; padding: 0; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); overflow: hidden; }
 .auth-art { display: grid; gap: 18px; align-content: center; padding: 30px; background: var(--panel-2); }
 .auth-art .thumb { border-radius: 14px; box-shadow: 0 20px 40px rgba(0, 0, 0, .35); transform: rotate(-3deg); }
@@ -1191,7 +1179,7 @@ input.switch:checked::after { transform: translateX(18px); background: var(--acc
 .evn { display: inline-block; padding: 2px 7px; border-radius: 6px; background: var(--panel-2); color: var(--text); font-weight: 800; }
 .evn.bad { background: var(--bad-soft); color: var(--bad); }
 @media (max-width: 640px) { .evalbar { width: 14px; } .evalbar .eb-n { display: none; } }
-.boardrow .boardwrap { width: min(calc(100% - 32px), calc(100vh - 72px)); }
+.boardrow .boardwrap { width: min(calc(100% - 32px), calc(100vh - 108px)); }
 .boardrow .boardwrap.cvw { width: min(calc(100% - 32px), calc(100vh - 210px)); }
 .cboard .boardrow { justify-content: flex-start; }
 

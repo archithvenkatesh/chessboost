@@ -18,7 +18,7 @@ All colours, radii and fonts are CSS custom properties in `src/styles/tokens.css
 | `--pro` | The Pro crown and upsells, nowhere else |
 | `--sq-l`, `--sq-d` | Board squares, set by `[data-board]` themes: blue (default), green (jade), walnut, steel, slate |
 
-Radius: 16–20px for cards, 11px for controls. Controls are tactile: a 3px darker bottom border that collapses on press (`translateY(2px)`). Shadows only on overlays, the hero board and boards in play.
+Radius: 16–20px for cards, 11px for controls. Controls are tactile: a 3px darker bottom border that collapses on press (`translateY(2px)`); on the sidebar tiles it is 5px. Shadows only on overlays, the hero board and boards in play.
 
 ## Logo
 
@@ -45,7 +45,7 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 
 ## Pictures before words
 
-- Each area has one colour pictogram (`glyph()` in `src/ui/glyphs.js`), used in the sidebar, the tab bar, Home and My games. These are the only multi-colour icons.
+- Each area has one clay pictogram (`glyph()` in `src/ui/glyphs.js`), used in the sidebar, the tab bar, Home and My games; Pro and the streak have one too. These are the only multi-colour icons. They are our own small 3D models with chess in them (a pawn on a book, a board under a magnifying glass) in the ChessDart colours, drawn into `assets/glyphs/` by `scripts/build-glyphs.mjs`. For a new one, add a model there so it shares the light and the clay; do not trace or paste in icons from other sites.
 - Level is `levelBars()`, a line's status is `statusIcon()`. Both carry the word in the tooltip and for screen readers. Do not add text pills for them.
 - Before adding a sentence, ask whether the button, picture or board already says it. No helper text under section titles.
 - Say a thing once per screen: no repeated counters, searches or connect buttons.
@@ -98,13 +98,13 @@ Our own: cool near-black surfaces (`--bg #181b21`, `--panel #21252d`), a cobalt 
   - Your moves: the player's own opening tree on a playable board. Frequency is a word (always, often, sometimes, rarely), never a count.
   - Games: every game as a board with a result badge. A game opens beside a graph of how it went; the move that mattered is one button away.
 - Never print how many games, lines or courses there are. Percentages, bars and words such as "often" are fine.
-- Trainer: a close button and progress bar, the line picker, then the two steps, 1 Learn and 2 From memory. Back and forward buttons, the left and right arrow keys and the move list look back through the line without losing the position (`browse` in `views/session.js`). On phones the lesson hides the app bars and keeps the controls at the bottom. An engine bar sits left of the board (`src/ui/evalbar.js`); after a wrong move the coach shows the engine score of that move against the course move.
+- Trainer: a close button and progress bar, the line picker, then the two steps, 1 Learn and 2 From memory. Back and forward buttons, the left and right arrow keys and the move list look back through the line without losing the position (`browse` in `views/session.js`). On phones the lesson hides the app bars and keeps the controls at the bottom. An engine bar sits left of the board (`src/ui/evalbar.js`); after a wrong move the coach shows the engine score of that move against the course move. Any wrong move gets a sentence on what it loses or misses (`src/core/why.js`), with "Show why on the board" when there is something to play out. When nothing is certain it says so rather than guess. A move that another course for the same side plays is not an error: the coach names that course and links to it.
 - Rewards (`src/core/xp.js`): points per finished line (most for a clean run from memory), a daily goal in points, levels with a piece as rank (Pawn to King), three stars per line (learned, remembered, strong), a counter for correct moves in a row, short sounds and confetti (`src/ui/confetti.js`, off with reduced motion). Points are never taken away. Keep the words plain: no exclamation marks, no emoji.
 - Repertoire builder (`src/views/onboard.js`): level (pawn, knight, queen tiles), then White, against 1.e4 and against 1.d4, best for the level first. It opens on Home after the first finished line; the sign-up sheet comes later, also on Home.
 - Achievements (`src/core/achievements.js`) are worked out from progress and shown on Train; new ones and new Chess.com games show as toasts (`src/ui/toast.js`).
 - My games: a mistake only counts once the player has played two moves of a course; before that the game is "an opening your courses do not cover yet". Mistakes are judged against the course the game was following.
-- The sidebar is a flat, darker rail: four areas, then Go Pro, the account row and Sign up. Streak and goal live in the top bar only; do not repeat them.
-- Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`.
+- The sidebar is a column of raised tiles (`.tile` in `pro-ui.css`), each with a clay pictogram: Learn, a line, then Train, My games and Explorer; at the bottom Go Pro, the week, Sign up and the account row with the dark/light button, which comes back to the dark theme it left (Dark or Classic green, `setTheme()` in `core/store.js`). The tile you are on is sunk, with an accent outline and a thick accent edge. Go Pro carries a "Free now" tag while `BILLING.on` is false, because that is true; no invented discounts, visitor counts or seasonal items. The week shows the streak and a box per day, Monday to Sunday. On desktop the streak lives there only, and the goal in the top bar only; phones have no sidebar, so there the streak stays in the top bar. The arrows beside the logo fold the sidebar to square tiles, 72px wide (`settings.rail`), which gives the board more room; the label of a tile then shows beside it on hover and keyboard focus. It slides between the two in 0.28 s, and the page moves along: open and folded share one layout, so give anything new in the sidebar a size or offset for both states rather than `display: none`. On short windows the day boxes are left out and the tiles get lower.
+- Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`, where N covers everything above the board plus 16px below it (108px in a lesson).
 - "Connect with Chess.com" uses a plain pawn mark, not Chess.com's logo. Their logo is their trademark: only use it with their brand assets and permission, and put the file in `assets/`.
 
 ## Nothing moves on its own
@@ -115,6 +115,6 @@ The page must hold still while someone types or plays. Rules, checked in part by
 - Text that changes with every move has a fixed height: the coach box and move list in a lesson scroll inside; on the course page all notes of a line share one grid cell as tall as the longest.
 - Search results open in a list over the page. Typing never changes the page underneath.
 - Errors, late buttons (Google) and similar have their space reserved.
-- New pages fade in; content never slides, and a redraw does not replay an entrance.
+- New pages fade in; content never slides, and a redraw does not replay an entrance. The one exception is the sidebar, when someone presses its button.
 - Text boxes are at least 16px on phones, or iPhones zoom the page. Do not focus a text box by itself on touch screens.
 - Heights on phones use `svh`, so the board does not resize when the browser bar hides.

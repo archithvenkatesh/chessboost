@@ -9,7 +9,7 @@ const DEFAULTS = () => ({
   version: 2,
   pro: false,
   srs: {},                 // { "italian/giuoco-pianissimo-main-line": Card }
-  settings: { board: 'blue', pieces: 'cburnett', coords: true, dests: true, lastmove: true, speed: 'normal', sounds: true, evalbar: true, theme: 'dark' },
+  settings: { board: 'blue', pieces: 'cburnett', coords: true, dests: true, lastmove: true, speed: 'normal', sounds: true, evalbar: true, theme: 'dark', rail: false },
   profile: { chesscom: '', avatar: '', level: '' },
   built: false,            // repertoire builder shown
   account: null,           // { name, email, since } once signed up (prototype: kept in this browser only)
@@ -64,6 +64,16 @@ export function replace(s) {
   const d = DEFAULTS();
   update(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, d, s, { settings: { ...d.settings, ...(s.settings || {}) }, profile: { ...d.profile, ...(s.profile || {}) } }); }, { keepTime: true });
 }
+/** Dark, light or Classic green. `night` is the dark one to come back to. The green theme brings the Jade board, and takes it along when it goes. */
+export function setTheme(t) {
+  update(x => {
+    const s = x.settings, was = s.theme;
+    if (t === 'light' && was !== 'light') s.night = was;
+    if (t === 'green' && s.board === 'blue') s.board = 'green';
+    if (was === 'green' && t !== 'green' && s.board === 'green') s.board = 'blue';
+    s.theme = t;
+  });
+}
 export function reset() { update(s => Object.assign(s, DEFAULTS(), { account: s.account || null })); }
 
 /** Local calendar date, never UTC. */
@@ -83,6 +93,15 @@ export function streak(s = state) {
   if (!s.activity[today(d)]) d.setDate(d.getDate() - 1);
   while (s.activity[today(d)]) { n++; d.setDate(d.getDate() - 1); }
   return n;
+}
+
+/** Monday to Sunday of the current week: [{ day: 'M', done, today, future }] */
+export function week(s = state, now = new Date()) {
+  const at = (now.getDay() + 6) % 7;
+  return [...'MTWTFSS'].map((day, i) => {
+    const d = new Date(now); d.setDate(d.getDate() - at + i);
+    return { day, done: !!s.activity[today(d)], today: i === at, future: i > at };
+  });
 }
 
 export function touchRecent(id) {

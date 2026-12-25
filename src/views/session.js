@@ -10,6 +10,7 @@ import * as store from '../core/store.js';
 import { review, newCard } from '../core/srs.js';
 import { Round, planSession } from '../core/session.js';
 import { describeMove } from '../core/describe.js';
+import { explainWrong, otherCourse } from '../core/why.js';
 import { moveLabel, numbered } from '../core/repertoire.js';
 import { levelOf, lineXp, stars, totalXp, xpOn, DAILY_XP } from '../core/xp.js';
 import { ctx, cardKey, startSession, paywall, lastCourse } from '../app.js';
@@ -128,7 +129,8 @@ export function sessionView(root) {
     S.playon = false;
     const spec = plan.rounds[S.i], my = ++S.token;
     const b = spec.built, o = b.opening;
-    S.round = new Round({ built: b, lines: spec.lines, mode: spec.mode, startFen: spec.startFen, uncovered: spec.spar ? uncovered.get(o.id) : undefined });
+    S.round = new Round({ built: b, lines: spec.lines, mode: spec.mode, startFen: spec.startFen, uncovered: spec.spar ? uncovered.get(o.id) : undefined,
+      elsewhere: spec.fromGame ? undefined : (k, san) => otherCourse(ctx.catalog.books[o.side].get(k), san, o.id) });
     S.hints = 0; S.hintedHere = false;
     board.orient(o.side); board.arrows([]); board.mark([]); board.interactive(null);
     board.set(S.round.c.fen(), null);
@@ -198,41 +200,49 @@ export function sessionView(root) {
       await sleep(600);
       if (tok !== S.token) return;
       board.set(S.round.c.fen(), lastUci()); S.busy = false;
-      coach('warn', `${moveLabel(res.san, plyNo)} is also a good move`, `This course plays ${moveLabel(res.edge.san, plyNo)} here, so the lines that follow are built on it. Play the course move to continue.`);
+      const text = `This course plays ${moveLabel(res.edge.san, plyNo)} here, so the lines that follow are built on it. Play the course move to continue.`;
+      if (res.course) coach('warn', `${moveLabel(res.san, plyNo)} is from another course`, `${res.course.name} plays it here. ${text}`, html`<div class="row"><a class="btn sm" href="#opening-${res.course.id}">Open ${res.course.name}</a></div>`);
+      else coach('warn', `${moveLabel(res.san, plyNo)} is also a good move`, text);
       board.arrows([arrowFor(res.edge.uci, 'g')]);
       return;
     }
     // Wrong: show the move, then take it back.
     S.busy = true; if (S.round.mode !== 'learn') combo(0);
     const t = new (S.round.c.constructor)(S.round.c.fen()); t.move(res.san); board.set(t.fen(), res.uci); board.interactive(null); board.flash('bad', to);
-    if (!S.missed.some(m => m.key === S.round.key)) S.missed.push({ key: S.round.key, opening: S.round.built.opening.name, played: moveLabel(res.san, plyNo), expected: moveLabel(res.edge.san, plyNo), why: res.mistake?.why || res.edge.note || '' });
     const tok = S.token;
-    await sleep(650);
+    await sleep(330); // let the move land on the board before the search below
+    if (tok !== S.token) return;
+    const why = res.mistake ? null : explainWrong(S.round.c.fen(), res.san, res.edge.san);
+    S.punish = res.mistake?.punish.length ? res.mistake : why?.punish.length ? { san: res.san, uci: res.uci, why: why.text, punish: why.punish } : null;
+    if (!S.missed.some(m => m.key === S.round.key)) S.missed.push({ key: S.round.key, opening: S.round.built.opening.name, played: moveLabel(res.san, plyNo), expected: moveLabel(res.edge.san, plyNo), why: res.mistake?.why || (why && why.kind !== 'calm' ? why.text : '') || res.edge.note || '' });
+    await sleep(320);
     if (tok !== S.token) return;
     board.set(S.round.c.fen(), lastUci()); board.interactive(S.round.side); S.busy = false;
     const reveal = S.round.mode === 'learn' || S.round.fails >= 2;
     if (res.result === 'mistake') {
       const m = res.mistake;
-      const el = coach(m.kind === 'dubious' ? 'warn' : 'bad', `${m.kind === 'dubious' ? 'Dubious' : 'Mistake'} · ${moveLabel(m.san, plyNo)}`, m.why,
-        m.punish.length ? html`<div class="row"><button class="btn sm" data-act="punish">${icon('play', 14)} Show why on the board</button></div>` : '');
-      el.dataset.mistake = m.san;
+      coach(m.kind === 'dubious' ? 'warn' : 'bad', `${m.kind === 'dubious' ? 'Dubious' : 'Mistake'} · ${moveLabel(m.san, plyNo)}`, m.why,
+        S.punish ? showWhy() : '');
     } else if (reveal) {
-      coach('bad', `The move is ${moveLabel(res.edge.san, plyNo)}`, res.edge.note || describeMove(S.round.c.fen(), res.edge.san));
+      coach('bad', `The move is ${moveLabel(res.edge.san, plyNo)}`, res.edge.note || describeMove(S.round.c.fen(), res.edge.san), html`${why ? html`<div class="reply why-t"><b>${moveLabel(res.san, plyNo)}</b> <span>${why.text}</span></div>` : ''}${S.punish ? showWhy() : ''}`);
     } else {
-      coach('bad', `${moveLabel(res.san, plyNo)} is not the move`, 'Think about what the position needs and try again. Press Hint if you are stuck.');
+      coach('bad', `${moveLabel(res.san, plyNo)} is not the move`, html`<span class="why-t"><span>${why ? why.text : 'Think about what the position needs.'}</span></span> Try again, or press Hint.`, S.punish ? showWhy() : '');
     }
     if (reveal) board.arrows([arrowFor(res.edge.uci, 'g')]);
     // Show what the engine thinks of the wrong move next to the right one.
-    const cEl = $('#coach', root), myTok = S.token;
+    const cEl = $('#coach', root), card = cEl.firstElementChild, myTok = S.token;
     Promise.all([evaluate(t.fen()), evaluate(S.round.c.fen())]).then(([a, b]) => {
-      if (!a || !b || myTok !== S.token || !cEl.isConnected) return;
+      if (!a || !b || myTok !== S.token || !card.isConnected) return; // the card has changed since
       const side = S.round.side === 'w' ? 1 : -1, loss = (b.cp - a.cp) * side;
+      // The engine sees further than the short search: never call a move harmless when it is not.
+      const calm = why?.kind === 'calm' && loss > 120 && $('.why-t span', cEl); if (calm) calm.textContent = 'Nothing falls at once, but it gives your opponent a strong reply.';
       cEl.insertAdjacentHTML('beforeend', `<div class="evtag"><span class="evn ${loss > 80 ? 'bad' : ''}">${fmt(a.cp)}</span> after ${escapeText(res.san)} · <span class="evn">${fmt(b.cp)}</span> with the better move</div>`);
     });
   }
 
+  const showWhy = () => html`<div class="row"><button class="btn sm" data-act="punish">${icon('play', 14)} Show why on the board</button></div>`;
   async function showPunish() {
-    const node = S.round.node, san = $('#coach', root).dataset.mistake, m = node && node.mistakes.get(san);
+    const m = S.punish;
     if (!m || S.busy) return;
     S.busy = true; board.interactive(null); board.arrows([]);
     const my = S.token, C = S.round.c.constructor, t = new C(S.round.c.fen()), plyNo = S.round.ply;

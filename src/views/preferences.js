@@ -110,7 +110,7 @@ export function preferencesView(root) {
   let confirmReset = false;
   on(root, 'click', '[data-board-set]', (e, el) => { store.update(x => { x.settings.board = el.dataset.boardSet; }); redraw(); });
   on(root, 'click', '[data-pieces]', (e, el) => { store.update(x => { x.settings.pieces = el.dataset.pieces; }); redraw(); });
-  on(root, 'click', '[data-theme-set]', (e, el) => { const t = el.dataset.themeSet; store.update(x => { x.settings.theme = t; if (t === 'green' ? x.settings.board === 'blue' : x.settings.board === 'green') x.settings.board = t === 'green' ? 'green' : 'blue'; }); document.documentElement.dataset.theme = el.dataset.themeSet; redraw(); });
+  on(root, 'click', '[data-theme-set]', (e, el) => { store.setTheme(el.dataset.themeSet); document.documentElement.dataset.theme = el.dataset.themeSet; redraw(); });
   on(root, 'click', '[data-speed]', (e, el) => { store.update(x => { x.settings.speed = el.dataset.speed; }); redraw(); });
   on(root, 'click', '[data-plevel]', (e, el) => { store.update(x => { x.profile.level = el.dataset.plevel; }); redraw(); });
   on(root, 'click', '[data-bot]', (e, el) => { store.update(x => { x.bot = +el.dataset.bot; }); redraw(); });

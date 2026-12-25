@@ -45,7 +45,8 @@ Because nodes are keyed by position, transpositions merge, and notes and mistake
 `core/session.js` defines `Round`: a walk through the tree restricted to a set of allowed line indices.
 
 - At the opponent's turn, `next()` picks an edge among allowed lines, weighted towards lines not yet covered in the session (`pickOpponentEdge`).
-- At the student's turn, `next()` returns the one repertoire edge, and `attempt(from, to)` classifies the student's move as correct, a known mistake, or simply wrong.
+- At the student's turn, `next()` returns the one repertoire edge, and `attempt(from, to)` classifies the student's move as correct, an accepted alternative, a known mistake, a move from another course (`elsewhere`, no slip), or simply wrong.
+- For a move nobody wrote about, `explainWrong(fen, san, courseMove)` in `core/why.js` works out a sentence from forced mates and captures, using the search in `verify.js`. It returns nothing when it cannot be sure.
 - `play(edge)` applies a move and narrows the allowed lines to those that contain it.
 - A round ends when no allowed line continues. `reached()` returns the lines that end at the final position, which is what the SRS records.
 

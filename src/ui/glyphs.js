@@ -1,17 +1,13 @@
 /**
- * Colour pictograms for the four areas of the app (sidebar, tab bar, Home) and for levels.
- * Each area has one glyph and one colour everywhere, so people recognise it at a glance.
- * Solid shapes on a 32px grid. For small control icons use icons.js instead.
+ * Clay pictograms for the four areas of the app (sidebar, tab bar, Home), Pro and the streak, and small signs for levels.
+ * Each area has one picture and one colour everywhere, so people recognise it at a glance.
+ * The pictures are assets/glyphs/<name>.webp, our own models, drawn by scripts/build-glyphs.mjs.
+ * For small control icons use icons.js instead.
  */
 import { raw } from './dom.js';
 
-const G = {
-  learn: '<path fill="#ffc933" d="M2.5 7.2C6.8 5 11.4 5.3 15.2 7.9V27.3C11.4 24.9 6.8 24.7 2.5 26.3z"/><path fill="#ffdf85" d="M29.5 7.2C25.2 5 20.6 5.3 16.8 7.9V27.3C20.6 24.9 25.2 24.7 29.5 26.3z"/><path fill="#7a5200" d="M23.15 10.3a2.3 2.3 0 0 0-1.35 4.15c-.8.4-1.3 1.05-1.3 1.95h1.45c-.1 1.7-.85 2.8-1.75 3.6h5.9c-.9-.8-1.65-1.9-1.75-3.6h1.45c0-.9-.5-1.55-1.3-1.95a2.3 2.3 0 0 0-1.35-4.15z"/>',
-  train: '<circle cx="14.5" cy="17.5" r="12" fill="#e5533d"/><circle cx="14.5" cy="17.5" r="8.2" fill="#fbeee9"/><circle cx="14.5" cy="17.5" r="4.4" fill="#e5533d"/><path d="M14.5 17.5 24.5 7.5" stroke="#5a3a1c" stroke-width="2" stroke-linecap="round"/><path fill="#f7c04a" d="M23.2 8.8 23.6 4.8 27.2 1.7 27.7 4.3 30.3 4.8 27.2 8.4z"/>',
-  games: '<rect x="3" y="17" width="6" height="11" rx="1.6" fill="#4b8fe0"/><rect x="11" y="11" width="6" height="17" rx="1.6" fill="#6aa8f0"/><rect x="19" y="20" width="6" height="8" rx="1.6" fill="#4b8fe0"/><circle cx="21.5" cy="10" r="6" fill="#dcebfd" stroke="#f3f7fd" stroke-width="2.4"/><circle cx="21.5" cy="10" r="6.1" fill="none" stroke="#2f69b3" stroke-width="2.2"/><path d="m26 14.5 4 4" stroke="#2f69b3" stroke-width="3" stroke-linecap="round"/>',
-  explorer: '<circle cx="16" cy="16" r="13" fill="#2fa79b"/><circle cx="16" cy="16" r="9.8" fill="#e3f6f3"/><path fill="#e5533d" d="m22.2 9.8-3.9 8.5-4.6-4.6z"/><path fill="#2b5f59" d="m9.8 22.2 3.9-8.5 4.6 4.6z"/><circle cx="16" cy="16" r="1.5" fill="#fff"/>',
-};
-export const glyph = (name, size = 24) => raw(`<svg class="gl" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">${G[name]}</svg>`);
+/** @param {'learn'|'train'|'games'|'explorer'|'pro'|'flame'} name */
+export const glyph = (name, size = 24) => raw(`<img class="gl" src="assets/glyphs/${name}.webp" width="${size}" height="${size}" alt="" decoding="sync" draggable="false">`);
 
 const LV = { Beginner: 1, Intermediate: 2, Advanced: 3 };
 /** Difficulty as three bars, like a signal meter. The word is in the tooltip and for screen readers. */

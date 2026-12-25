@@ -67,7 +67,7 @@ function backHero(started, due, s) {
     </article>
     <article class="now-d">
       <div class="now-ring">${ring(today, DAILY_GOAL)}<span><b>${today}</b><small>of ${DAILY_GOAL} XP</small></span></div>
-      <div class="now-s"><span class="${streak ? 'on' : ''}" title="Days in a row">${icon('flame', 22)}<b>${streak}</b></span><span class="${due.length ? 'due' : ''}" title="Lines due for review">${icon('clock', 22)}<b>${due.length}</b></span></div>
+      <div class="now-s"><span class="st ${streak ? 'on' : ''}" title="Days in a row">${icon('flame', 22)}<b>${streak}</b></span><span class="${due.length ? 'due' : ''}" title="Lines due for review">${icon('clock', 22)}<b>${due.length}</b></span></div>
       ${levelLine(s)}
       ${due.length ? html`<button class="btn primary lg full" data-act="review">${icon('clock', 17)} Review ${plural(due.length, 'line')}</button>` : html`<a class="btn lg full" href="#train">${icon('target', 17)} Train</a>`}
     </article>

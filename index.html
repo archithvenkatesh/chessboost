@@ -19,13 +19,17 @@
 <meta name="theme-color" content="#121419">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script>try{var t=JSON.parse(localStorage.getItem("chessboost:v1")||"{}").settings;if(t&&(t.theme==="light"||t.theme==="green")&&!document.documentElement.dataset.theme)document.documentElement.dataset.theme=t.theme}catch(e){}</script>
+<script>try{var t=JSON.parse(localStorage.getItem("chessboost:v1")||"{}").settings;if(t&&(t.theme==="light"||t.theme==="green")&&!document.documentElement.dataset.theme)document.documentElement.dataset.theme=t.theme;if(t&&t.rail)document.documentElement.dataset.rail=""}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/styles/tokens.css">
 <link rel="stylesheet" href="src/styles/app.css">
 <link rel="stylesheet" href="src/styles/pro-ui.css">
 <link rel="stylesheet" href="src/styles/play.css">
+<link rel="preload" as="image" type="image/webp" href="assets/glyphs/learn.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/glyphs/train.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/glyphs/games.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/glyphs/explorer.webp">
 </head>
 <body>
 <div class="app">
