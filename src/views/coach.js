@@ -230,7 +230,7 @@ function pointsPage(root, r) {
       <details class="how"><summary>How I count ${icon('down', 14)}</summary><p>A win is worth one point. Stockfish says how much of it you can expect in every position. A move that takes you from 60 to 40 in a hundred costs 0.2. The players you met are counted the same way, in the same games.</p></details></div>`,
     html`<a class="btn primary xl" href="#coach-openings">Show me my openings ${icon('right', 18)}</a>`);
   on(root, 'click', '.pt-b', (e, el) => {
-    const k = el.parentElement.dataset.area, shut = openArea === k && innerWidth <= 1000;
+    const k = el.parentElement.dataset.area, shut = openArea === k && innerWidth <= 1180;
     openArea = shut ? '' : k;
     $$('.pt', root).forEach(l => { const o = l.dataset.area === openArea; $('.pt-b', l).setAttribute('aria-expanded', o); $('.pt-d', l).hidden = !o; });
   });
