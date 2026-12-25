@@ -268,9 +268,9 @@ const as = c => c === 'w' ? 'White' : 'Black';
 const short = n => n.split(':')[0];
 function openingsPage(root, r) {
   // What he says about an opening needs three games of which he has seen how the opening went.
-  const known = r.openings.filter(o => o.after !== null && (o.seen ?? o.n) >= 3), by = f => known.slice().sort(f)[0];
-  const best = by((a, b) => b.after - a.after), worst = by((a, b) => a.after - b.after), works = best && best !== worst && best.after >= .5 && best.score >= 50;
-  const say = !worst ? 'These are the openings you play most.' : worst.after < .45 ? `${works ? `The ${short(best.name)} works for you. ` : ''}You come out of the ${short(worst.name)} worse.` : 'You come out of your openings well. The points go later.';
+  const known = r.openings.filter(o => o.after !== null && (o.seen ?? o.n) >= 3), worst = known.slice().sort((a, b) => a.after - b.after)[0];
+  const works = known.filter(o => o !== worst && o.after >= .5 && o.score > 50).sort((a, b) => b.n - a.n)[0], praise = works ? `The ${short(works.name)} works for you. ` : '';
+  const say = !worst ? 'These are the openings you play most.' : worst.after < .45 ? `${praise}You come out of the ${short(worst.name)} worse.` : `${praise}You come out of your openings well. The points go later.`;
   const tone = o => o.after < .45 ? ['bad', 'Worse'] : o.after > .55 ? ['ok', 'Better'] : ['', 'Level'];
   const card = o => html`<article class="opn">${staticBoard(o.fen, o.color)}<div class="opn-t"><b>${o.name}</b>
       <span class="wdl-bar"><i class="W" style="flex:${o.W || .001}"></i><i class="D" style="flex:${o.D || .001}"></i><i class="L" style="flex:${o.L || .001}"></i></span><small>${[o.W && `${o.W} won`, o.D && `${o.D} drawn`, o.L && `${o.L} lost`].filter(Boolean).join(', ')}</small></div>

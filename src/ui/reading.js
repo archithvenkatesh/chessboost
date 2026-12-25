@@ -178,12 +178,21 @@ function build(R, read) {
 }
 
 /**
- * The opening position to fix first: where the player left a course they can open, else the most costly opening move that
- * the engine still calls a mistake after a longer look (`sure`). `why` and `good` say what was wrong and what is better.
+ * How much there is to learn from an opening mistake: what it cost, more when it keeps happening, less when the position
+ * was bad already or the opening nearly over. A queen left hanging in a lost position teaches nothing.
+ */
+function teaches(f, E) {
+  const a = E.get(f.id), b = E.get(posHash(new Chess(f.after).key())); if (!a || !b) return 0;
+  const was = chanceOf(a.cp, f.color);
+  return Math.min(was - chanceOf(b.cp, f.color), .35) * Math.sqrt(f.games.length) - (was < .42 ? .15 : 0) - f.ply * .005;
+}
+/**
+ * The opening position to fix first: where the player left a course they can open, else the opening mistake that teaches
+ * most and that the engine still calls one after a longer look (`sure`). `why` and `good` say what was wrong and what is better.
  */
 async function firstFix(A, E, sure) {
   const all = fixList(A, E, {}), open = f => f.kind === 'course' ? linesFor(f).lines : [], course = f => f.kind === 'course' && open(f).length;
-  const list = [...new Set([...all.filter(f => course(f) && f.loss >= 40).slice(0, 1), ...all.filter(f => f.kind === 'engine' && f.loss >= 100).slice(0, 4), ...all.filter(course).slice(0, 1)])];
+  const list = [...new Set([...all.filter(f => course(f) && f.loss >= 40).slice(0, 1), ...all.filter(f => f.kind === 'engine' && f.loss >= 100).sort((x, y) => teaches(y, E) - teaches(x, E)).slice(0, 4), ...all.filter(course).slice(0, 1)])];
   for (const f of list) {
     const g = f.games[0], lines = open(f), b = lines.length ? linesFor(f).b : null, a = E.get(f.id), next = E.get(posHash(new Chess(f.after).key()));
     const was = a ? chanceOf(a.cp, f.color) : .5, cost = next && a ? was - chanceOf(next.cp, f.color) : (f.loss || 0) / 1000;

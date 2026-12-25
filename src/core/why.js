@@ -43,8 +43,8 @@ function playedOut(c, { m, lead }, s, side) {
  * @returns {{ kind: 'mate'|'loses'|'misses'|'calm', text: string, punish: {san: string, uci: string}[] } | null}
  */
 export function explainWrong(fen, san, course) {
-  const c = new Chess(fen), side = c.turn, them = side === 'w' ? 'Black' : 'White';
-  if (!c.move(san)) return null;
+  const c = new Chess(fen), side = c.turn, them = side === 'w' ? 'Black' : 'White', own = c.move(san);
+  if (!own) return null;
   const good = new Chess(fen);
   if (!good.move(course)) return null;
   if (c.gameOver()) return null;
@@ -65,12 +65,14 @@ export function explainWrong(fen, san, course) {
   }
   if (worst) {
     const lost = Math.min(now, courseLead) - worst.lead, victim = worst.m.captured.toLowerCase(), v = VALUE[victim];
+    const got = own.captured && own.to === worst.m.to ? own.captured.toLowerCase() : null; // the piece was given up for this
     let out;
     if (lost >= 1 && lost < 100) {
       const s = c.san(worst.m, replies), at = squareName(worst.m.to);
       const text = lost === 1 && victim === 'p' ? `This leaves your pawn on ${at} without enough defence: ${s} takes it.`
         : lost === v ? `This leaves your ${NAME[victim]} on ${at} hanging: ${s} wins it.`
         : lost > v ? `${s} takes your ${NAME[victim]} on ${at}, and more material falls after it.`
+        : got && lost === v - VALUE[got] ? `${s} takes your ${NAME[victim]} on ${at}, and all you got for it is a ${NAME[got]}.`
         : (out = playedOut(c, worst, s, side)) ? out.text
         : lost > 1 ? `${s} takes your ${NAME[victim]} on ${at}, and you do not get enough back for it.`
         : null;

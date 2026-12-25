@@ -59,6 +59,11 @@ test('a trade is told to its end, and can be played out', () => {
   assert.equal(explainWrong('rn1qkbnr/p1pppppp/1p6/8/2B5/3P1b2/PPP2PPP/RNBQK2R w KQkq - 0 5', 'O-O', 'Qxf3').text, 'Bxd1 takes your queen on d1 for a bishop.');
 });
 
+test('a piece given up for a smaller one', () => {
+  // The queen takes a pawn that the other queen guards.
+  assert.equal(explainWrong('2kr1b1r/nppq1ppp/p3pn2/3p1b2/PP1P1P2/N1P1PN2/4B1PP/R1BQ1RK1 b - - 0 10', 'Qxa4', 'Ne4').text, 'Qxa4 takes your queen on a4, and all you got for it is a pawn.');
+});
+
 test('the engine adds what the board does not show: the bait, and the next threat', async () => {
   // 7.Nxf7 gives a knight; Kxf7 runs into Qf3+. A stand-in engine that knows this one position.
   const fen = 'r1bqkb1r/ppp2pp1/2n4p/3np1N1/2B5/3P4/PPP2PPP/RNBQK2R w KQkq - 0 7', c = new Chess(fen); c.move('Nh3');
