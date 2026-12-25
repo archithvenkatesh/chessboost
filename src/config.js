@@ -9,7 +9,7 @@ export const SUPABASE = {
 };
 
 /** Where Supabase sends people back after they confirm their email or reset their password. */
-export const SITE_URL = 'https://archithvenkatesh.github.io/chessboost/';
+export const SITE_URL = 'https://chessdart.com/';
 
 /**
  * Payments (docs/ACCOUNTS.md, Billing). While off, Pro is free for everyone and nothing is charged.
