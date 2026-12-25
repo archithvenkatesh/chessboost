@@ -2449,19 +2449,27 @@
           "note": "Gains space and time on the bishop."
         },
         {
-          "san": "Bb3",
-          "note": "Keep the bishop on the a2–g8 diagonal."
+          "san": "dxc5",
+          "note": "Opens the d-file. If Black takes the bishop, the rook takes the queen."
         },
         {
-          "san": "c4",
-          "note": "Pushes the bishop again but releases the pressure on d4."
+          "san": "Qc7",
+          "note": "Steps out of the d-file."
         },
         {
-          "san": "Bc2",
-          "note": "Keep the bishop aimed at h7."
+          "san": "Bd3",
+          "note": "Now the bishop moves to safety and aims at h7."
+        },
+        {
+          "san": "Bxc5",
+          "note": "Takes the pawn back."
+        },
+        {
+          "san": "a4",
+          "note": "Attacks b5 before Black has castled."
         }
       ],
-      "plan": "Play Nc3, e4 and d5 to open the centre while Black's king is in the middle. The c2-bishop aims at h7."
+      "plan": "White has the easier development. Break up the queenside with axb5, develop with Bd2 and Nc3, and use the open d-file."
     },
     {
       "id": "slav-4-a6",

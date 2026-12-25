@@ -658,11 +658,11 @@
           "note": "Black takes back and gets a piece out at last, but the king is still on e6."
         },
         {
-          "san": "O-O-O",
-          "note": "Castle long: the rook joins the attack on the d-file at once."
+          "san": "dxe5",
+          "note": "Takes a pawn and opens the d-file, where the d5 knight stands in front of the black queen."
         }
       ],
-      "plan": "White has a lasting attack. Castle long with O-O-O, put a rook on e1, and take on e5 when it opens more lines toward Black's king.",
+      "plan": "White has a lasting attack. Take on d5 with Bxd5, castle long with O-O-O, and keep checking the king on e6.",
       "reviewed": {
         "Nxf7": "The Fried Liver sacrifice. A short search sees only the lost knight; the attack on the king in the centre is the point, and it is well established in theory.",
         "Bg5": "10.Bg5 keeps a clear edge and follows the classic plan. An engine prefers 10.dxe5 at once."

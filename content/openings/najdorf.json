@@ -398,7 +398,10 @@
           "note": "The key move. Black opens lines at the white king before White can take on e6."
         }
       ],
-      "plan": "Both attacks have arrived at once. Open the white king with ...bxa2 or ...bxc2 as soon as it gains time. White will win the piece back on e6, so think about activity, not material."
+      "plan": "Both attacks have arrived at once. Open the white king with ...bxa2 or ...bxc2 as soon as it gains time. White will win the piece back on e6, so think about activity, not material.",
+      "reviewed": {
+        "exd4": "The book move. At greater depth Stockfish rates it best."
+      }
     },
     {
       "id": "english-attack-13-nd5",
