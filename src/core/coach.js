@@ -275,11 +275,14 @@ export async function confirm(m, engine) {
 /** The next three round ratings to aim for: at least 20 points away, a hundred apart. */
 export function goals(rating) { const first = Math.ceil((rating + 20) / 100) * 100; return [first, first + 100, first + 200]; }
 
+/** Are the first two areas so close that naming one of them would say too much? Twenty games do not settle a small gap. */
+export const level = areas => areas.length > 1 && areas[0].rank > 0 && areas[1].rank >= areas[0].rank * .88;
+
 /** How the player's own guess compares with the games: 'right', 'second', 'wrong' or '' without a guess. */
 export function guess(picks, areas) {
   if (!picks?.length) return '';
   if (picks.includes(areas[0]?.k)) return 'right';
-  return picks.includes(areas[1]?.k) ? 'second' : 'wrong';
+  return picks.includes(areas[1]?.k) ? level(areas) ? 'right' : 'second' : 'wrong';
 }
 
 export const MINUTES = [5, 15, 30];

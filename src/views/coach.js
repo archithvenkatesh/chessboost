@@ -9,7 +9,7 @@
  * Reading and the answers live in ui/reading.js, the analysis in core/coach.js, the daily plan in ui/today.js.
  */
 import * as store from '../core/store.js';
-import { MINUTES, goals, guess, costly, slipped, wholeGame, chanceOf } from '../core/coach.js';
+import { MINUTES, goals, guess, level, costly, slipped, wholeGame, chanceOf } from '../core/coach.js';
 import { moveLabel } from '../core/repertoire.js';
 import { ctx, go } from '../app.js';
 import { html, mount, on, plural, $, $$ } from '../ui/dom.js';
@@ -208,15 +208,15 @@ function reportPage(root, r, page, say, body, next) {
     ${body}${next ? html`<div class="rp-next">${next}</div>` : ''}</div>`);
 }
 
-/** One sentence: what costs most, and whether the player guessed it. */
+/** One sentence: what costs most (two areas when they are close), and whether the player guessed it. */
 function verdict(r) {
   const S = { opening: ['the opening', 'costs'], blunder: ['big mistakes', 'cost'], gift: ['missed chances', 'cost'], ahead: ['won positions that slip', 'cost'], quiet: ['quiet positions', 'cost'], clock: ['the clock', 'costs'] };
   const top = r.areas[0], [name, verb] = S[top.k], most = Math.max(...r.areas.map(a => a.you)) === top.you, cap = t => t[0].toUpperCase() + t.slice(1);
-  const main = most ? `${cap(name)} ${verb} you the most points.` : `${cap(name)} ${verb} you more points than the players you meet.`;
+  const both = level(r.areas), main = both ? `${cap(name)} and ${S[r.areas[1].k][0]} cost you the most points.` : most ? `${cap(name)} ${verb} you the most points.` : `${cap(name)} ${verb} you more points than the players you meet.`;
   const said = (r.picks || []).filter(k => S[k]), g = guess(said, r.areas);
   if (g === 'right') return `You were right. ${main}`;
   if (g === 'second') return `${cap(S[r.areas[1].k][0])} ${S[r.areas[1].k][1]} you points, as you said. ${cap(name)} ${verb} you more.`;
-  if (g === 'wrong') return `You said ${S[said[0]][0]}. Your games say ${name}.`;
+  if (g === 'wrong') return `You said ${S[said[0]][0]}. Your games say ${name}${both ? ` and ${S[r.areas[1].k][0]}` : ''}.`;
   return main;
 }
 

@@ -25,7 +25,7 @@ A game is worth one point. `chance(cp)` turns an engine score into the part of t
 | `blunder` | Blunders | Any other big mistake |
 | `quiet` | Quiet positions | A small slip with nothing special going on |
 
-Moves in positions that were already lost, or that stay won, change nothing and are left out. The area that costs most compared with the opponents comes first. Without clock times in the games there is no clock area.
+Moves in positions that were already lost, or that stay won, change nothing and are left out. The area that costs most compared with the opponents comes first; when the second is close behind (`level`), he names both, because twenty games do not settle a small gap. Without clock times in the games there is no clock area.
 
 ## Where things are
 

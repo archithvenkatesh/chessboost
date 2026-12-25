@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { catalog } from './helpers.mjs';
 import { Chess, parsePGN } from '../src/core/engine.js';
 import { analyseGames } from '../src/core/insights.js';
-import { AREAS, assess, baseTime, chance, chanceOf, confirm, costly, examples, flagged, goals, guess, lowTime, planToday, readGames, slipped, wholeGame } from '../src/core/coach.js';
+import { AREAS, assess, baseTime, chance, chanceOf, confirm, costly, examples, flagged, goals, guess, level, lowTime, planToday, readGames, slipped, wholeGame } from '../src/core/coach.js';
 import { readPlayer as chesscomPlayer } from '../src/core/chesscom.js';
 import { readPlayer as lichessPlayer } from '../src/core/lichess.js';
 import { merge } from '../src/core/cloud.js';
@@ -89,6 +89,9 @@ test('reading stops early in decided games, reports every position, and stops wh
 test('the guess, the goals and the plan of the day', () => {
   const areas = [{ k: 'opening' }, { k: 'blunder' }, { k: 'clock' }];
   assert.deepEqual([['opening'], ['blunder', 'quiet'], ['clock'], []].map(p => guess(p, areas)), ['right', 'second', 'wrong', '']);
+  const close = [{ k: 'gift', rank: 4 }, { k: 'blunder', rank: 3.8 }, { k: 'quiet', rank: 1 }], clear = [{ k: 'gift', rank: 7 }, { k: 'blunder', rank: 5.4 }];
+  assert.deepEqual([level(close), level(clear), level([{ k: 'gift', rank: 1 }])], [true, false, false]);
+  assert.deepEqual([guess(['blunder'], close), guess(['blunder'], clear)], ['right', 'second']);
   assert.deepEqual(goals(1175), [1200, 1300, 1400]); assert.deepEqual(goals(1190), [1300, 1400, 1500]);
   const moments = [1, 2, 3].map(id => ({ id, only: true, was: .5, res: 'L' })).concat({ id: 4, was: .9, res: 'L', area: 'ahead' });
   const plan = o => planToday({ minutes: 15, moments, fresh: 5, ...o }).map(t => `${t.k} ${t.done}/${t.n}${t.ok ? ' ok' : ''}`);
