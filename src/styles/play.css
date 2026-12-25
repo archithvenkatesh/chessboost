@@ -95,12 +95,12 @@
 .path .lrow2.done + .lrow2.done::before { background: var(--good-fill); }
 .path .ln, .path .lrow2.sel .ln { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--raise); color: var(--muted); font: 700 13px/1 var(--display); }
 .path .lrow2.done .ln { background: var(--good-fill); color: #fff; }
-.path .lrow2.next .ln { background: var(--panel); color: var(--good); box-shadow: inset 0 0 0 3px var(--accent); }
+.path .lrow2.next .ln { background: var(--panel); color: var(--accent-text); box-shadow: inset 0 0 0 3px var(--accent); }
 .path .lrow2.locked .ln { color: var(--warn); background: var(--warn-soft); }
 .path .lr2-main > b { line-height: 34px; font-size: 14.5px; } .path .lrow2.sel .lr2-main > b { line-height: 1.3; padding-top: 7px; }
 .path .lr2-meta { display: block; margin: -4px 0 4px; } .path .lr2-open .btn { min-height: 42px; }
 .lr2-s { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; }
-.prac { display: grid; gap: 4px; margin-top: 4px; } .prac .fchips { margin: 6px 0; } 
+.prac { display: grid; gap: 4px; margin-top: 4px; } .prac .fchips { margin: 6px 0; }
 .prow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 10px; border: 0; border-radius: 12px; background: none; color: var(--text); text-align: left; cursor: pointer; }
 .prow:hover { background: var(--panel-2); } .prow b { flex: 1; font: 700 14.5px/1.3 var(--display); }
 .tick { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--line-2); color: transparent; flex: none; } .prow.on .tick { background: var(--accent); border-color: var(--accent); color: #fff; }

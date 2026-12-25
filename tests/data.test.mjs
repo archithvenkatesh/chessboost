@@ -23,15 +23,15 @@ test('every named opening has a unique position and slug', () => {
   assert.ok(names.list.length > 3800);
   assert.equal(names.byHash.size, names.list.length);
   assert.equal(names.bySlug.size, names.list.length);
-  assert.ok(names.families.get('Sicilian Defense').length > 100);
+  assert.ok(names.families.get('Sicilian Defence').length > 100);
 });
 
 test('names follow the position, so transpositions get the same name', () => {
   const a = nameMoves(names, 'd4 Nf6 c4 e6 Nc3 Bb4'.split(' '));
   const b = nameMoves(names, 'c4 e6 Nc3 Nf6 d4 Bb4'.split(' '));
-  assert.equal(a.entry.name, 'Nimzo-Indian Defense');
+  assert.equal(a.entry.name, 'Nimzo-Indian Defence');
   assert.equal(b.entry.name, a.entry.name);
-  assert.equal(nameMoves(names, 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3'.split(' ')).entry.name, 'Sicilian Defense: Najdorf Variation, English Attack');
+  assert.equal(nameMoves(names, 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3'.split(' ')).entry.name, 'Sicilian Defence: Najdorf Variation, English Attack');
   assert.equal(nameAt(names, new Chess().fen()), null);
 });
 
@@ -85,8 +85,8 @@ test('database courses are valid courses that follow the common replies', async 
 
 test('an opening your courses do not cover is named, not counted as a mistake', () => {
   const A = analyseGames(parsePGN('[Event "x"]\n[White "you"]\n[Black "me"]\n[Result "0-1"]\n\n1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 0-1'), 'me', { w: new Map(), b: new Map() }, names);
-  assert.equal(A.games[0].named.name, 'Nimzo-Indian Defense');
-  assert.equal(A.games[0].opening, 'Nimzo-Indian Defense');
+  assert.equal(A.games[0].named.name, 'Nimzo-Indian Defence');
+  assert.equal(A.games[0].opening, 'Nimzo-Indian Defence');
 });
 
 test('sync merge keeps the most recent work from both copies', () => {

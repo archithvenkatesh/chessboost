@@ -1,13 +1,13 @@
 /**
- * Loads the opening catalog in the browser: content/index.json, then every opening file in parallel.
+ * Loads the opening catalog in the browser: content/all.json, one file with every opening (made by scripts/build-site.mjs).
  * The Node validator and tests read the same JSON files from disk.
  */
 import { buildOpening, buildBook } from './repertoire.js';
 
 export async function loadCatalog(base = 'content') {
-  const index = await (await fetch(`${base}/index.json`)).json();
-  const openings = await Promise.all(index.openings.map(async id => (await fetch(`${base}/openings/${id}.json`)).json()));
-  return makeCatalog(openings);
+  const r = await fetch(`${base}/all.json`);
+  if (!r.ok) throw new Error('all.json ' + r.status);
+  return makeCatalog(await r.json());
 }
 
 export function makeCatalog(openings) {

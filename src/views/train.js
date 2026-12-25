@@ -41,7 +41,7 @@ export function trainView(root) {
         ${levelLine(s)}
         <button class="tr-go" data-act="${next.act}">${icon(next.ic, 22)}<span><b>${next.label}</b><small>${next.sub}</small></span>${icon('right', 20)}</button>
       </div>
-      <div class="tr-heat"><div class="row between"><b>Last 12 weeks</b></div>${heatmap(s.activity)}</div>
+      ${Object.keys(s.activity || {}).length ? html`<div class="tr-heat"><div class="row between"><b>Last 12 weeks</b></div>${heatmap(s.activity)}</div>` : ''}
     </section>
 
     ${due.length ? html`<section class="section"><div class="shead"><h2 class="h2">Due for review</h2><button class="btn primary" data-act="review">${icon('clock', 16)} Review all</button></div>

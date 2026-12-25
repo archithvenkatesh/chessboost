@@ -44,7 +44,7 @@ const ROWS = [
 const cell = v => (v === true ? html`<span class="yes">${icon('check', 16)}</span>` : v === false ? html`<span class="no">\u2013</span>` : html`<b>${v}</b>`);
 
 function compare() {
-  return html`<table class="compare"><thead><tr><th></th><th>Free</th><th class="pro-col">Pro</th></tr></thead>
+  return html`<table class="compare"><thead><tr><th><span class="sr">Feature</span></th><th>Free</th><th class="pro-col">Pro</th></tr></thead>
     <tbody>${ROWS.map(([l, f, p]) => html`<tr><td>${l}</td><td>${cell(f)}</td><td class="pro-col">${cell(p)}</td></tr>`)}</tbody></table>`;
 }
 

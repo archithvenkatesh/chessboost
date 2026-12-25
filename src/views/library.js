@@ -17,6 +17,7 @@ import { html, mount, on, $, $$, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { staticBoard, createBoard, arrowFor } from '../ui/board.js';
 import { createEvalBar, fmt } from '../ui/evalbar.js';
+import { skeleton } from '../ui/skeleton.js';
 import { toast } from '../ui/toast.js';
 
 const LV = { q: '', first: 'all', shown: 36 };
@@ -28,7 +29,7 @@ const k1000 = n => n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${Math.ro
 const baseOf = list => list.find(e => !e.variation) || list.slice().sort((a, b) => a.moves.length - b.moves.length)[0];
 
 export function libraryView(root) {
-  mount(root, html`<div class="page lib"><div class="loading-state">${icon('compass', 22)} Loading every opening…</div></div>`);
+  mount(root, html`${skeleton('page')}`);
   let alive = true;
   Promise.all([loadNames(), meta(), namedGames()]).then(([names, M, popular]) => {
     if (!alive) return;
@@ -40,14 +41,14 @@ export function libraryView(root) {
     mount(root, html`<div class="page lib">
       <header class="lib-head">
         <div><h1 class="h1">Look up any opening</h1>${M ? html`<p class="muted"><span class="src-note">Statistics from rated Lichess games</span></p>` : ''}</div>
-        <label class="lib-search">${icon('search', 18)}<input id="lq" type="search" placeholder="Name, code or moves" value="${LV.q}" autocomplete="off"></label>
+        <label class="lib-search">${icon('search', 18)}<input id="lq" type="search" placeholder="Name or moves" value="${LV.q}" autocomplete="off"></label>
       </header>
       <div class="ftabs" role="group" aria-label="First move" id="lfirst">${FIRST.map(([k, l]) => html`<button data-first="${k}" aria-pressed="${LV.first === k}">${l}</button>`)}</div>
       <div id="lres"></div>
     </div>`);
     const firstOk = e => LV.first === 'all' || (LV.first === 'other' ? !['e4', 'd4', 'c4', 'Nf3'].includes(e.moves[0]) : e.moves[0] === LV.first);
     const draw = () => {
-      const q = LV.q.trim().toLowerCase();
+      const q = LV.q.trim().toLowerCase().replaceAll('defense', 'defence');
       if (q) {
         const qm = q.replace(/\d+\.(\.\.)?/g, ' ').trim().split(/\s+/).join(' ');
         const hits = names.list.filter(e => firstOk(e) && (e.name.toLowerCase().includes(q) || e.eco.toLowerCase() === q || e.moves.join(' ').toLowerCase().startsWith(qm)))
@@ -59,8 +60,7 @@ export function libraryView(root) {
       const list = fams.filter(f => firstOk(f.base));
       mount($('#lres', root), html`<div class="lib-grid">${list.slice(0, LV.shown).map(f => html`<a class="fam" href="#lib-${f.base.slug}">
           ${staticBoard(fenOf(f.base.moves), f.base.moves.length % 2 === 0 ? 'b' : 'w', 'thumb')}
-          <span class="fam-t"><b>${f.name}</b><small class="mono">${numbered(f.base.moves)}</small>
-          <small class="muted">${f.base.eco}</small></span></a>`)}</div>
+          <span class="fam-t"><b>${f.name}</b><small class="mono">${numbered(f.base.moves)}</small></span></a>`)}</div>
         ${list.length > LV.shown ? html`<div class="center"><button class="btn" data-act="more">Show more openings</button></div>` : ''}`);
     };
     draw();
@@ -73,11 +73,11 @@ export function libraryView(root) {
 }
 
 const row = (e, popular) => html`<a class="lib-row" href="#lib-${e.slug}">${staticBoard(fenOf(e.moves), 'w', 'thumb')}
-  <span><b>${e.name}</b><small class="mono muted">${numbered(e.moves)}</small></span><span class="tag">${e.eco}</span></a>`;
+  <span><b>${e.name}</b><small class="mono muted">${numbered(e.moves)}</small></span>${icon('right', 16)}</a>`;
 
 /** One opening, with the explorer for whatever position is on the board. */
 export function libEntryView(root, slug) {
-  mount(root, html`<div class="page lib"><div class="loading-state">${icon('compass', 22)} Loading…</div></div>`);
+  mount(root, html`${skeleton('board')}`);
   let alive = true, cleanupBoard = null;
   Promise.all([loadNames(), meta()]).then(([names, M]) => {
     if (!alive) return;
@@ -101,7 +101,6 @@ export function libEntryView(root, slug) {
           <a class="back" href="#library">${icon('left', 16)} Every opening</a>
           ${parents.length ? html`<p class="crumbs small">${parents.map(p => html`<a href="#lib-${p.slug}">${p.variation || p.family}</a> › `)}</p>` : ''}
           <div class="cp-title"><div><h1 class="h1">${e.name}</h1><p class="mono muted small">${numbered(e.moves)}</p></div></div>
-          <div class="tags"><span class="tag">${e.eco}</span></div>
           <div id="lcourse"></div>
           <div class="xp"><div class="cl-head"><h2 class="h3">Moves played here</h2><span class="muted small" id="lxsrc"></span></div><div id="lxt"></div></div>
           ${children.length ? html`<details class="ideas-d" open><summary>Variations ${icon('down', 16)}</summary><div class="lib-vars">${children.slice(0, 24).map(x => html`<a href="#lib-${x.slug}"><b>${(e.variation ? x.variation.replace(e.variation, '').replace(/^[,\s]+/, '') : x.variation) || x.variation || 'Main line'}</b><small class="mono muted">${numbered(x.moves.slice(e.moves.length), e.moves.length)}</small></a>`)}${children.length > 24 ? html`<p class="muted small">More variations are in the Explorer search.</p>` : ''}</div></details>` : ''}

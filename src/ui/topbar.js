@@ -32,9 +32,9 @@ export function renderTopbar(el) {
     <form class="tb-search" role="search" id="tbsearch"><span>${icon('search', 17)}</span><input id="tbq" type="search" placeholder="Search openings" aria-label="Search openings" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tbhits"><div class="tb-hits" id="tbhits" hidden></div></form>
     <div class="tb-right">
       <a class="tb-stat streak ${streak ? 'on' : ''}" href="#train" title="${streak ? `${streak}-day streak` : 'Train today to start a streak'}">${icon('flame', 18)}<b>${streak}</b></a>
-      <a class="tb-stat goal ${done ? 'done' : ''}" href="#train" title="Today: ${today} of ${DAILY_GOAL} XP">${ring(today, DAILY_GOAL)}<b>${Math.min(today, DAILY_GOAL)}</b></a>
+      ${today > 0 ? html`<a class="tb-stat goal ${done ? 'done' : ''}" href="#train" title="Today: ${today} of ${DAILY_GOAL} XP">${ring(today, DAILY_GOAL)}<b>${Math.min(today, DAILY_GOAL)}</b></a>` : ''}
       <div class="tb-profile">
-        <button class="avatar-btn" aria-haspopup="menu" aria-expanded="false" id="pbtn">
+        <button class="avatar-btn" aria-haspopup="menu" aria-expanded="false" id="pbtn" aria-label="${user ? `Chess.com: ${user}` : 'Connect Chess.com'}">
           ${s.profile.avatar ? html`<img src="${s.profile.avatar}" alt="" referrerpolicy="no-referrer">` : user ? html`<span class="avatar">${user.slice(0, 1).toUpperCase()}</span>` : html`<span class="avatar cc">${icon('pawn', 16)}</span>`}
           <span class="pname">${user || 'Connect Chess.com'}</span>${icon('down', 15)}
         </button>
@@ -77,8 +77,8 @@ export async function fetchAvatar(user) {
 
 /** Courses first (name before line names), then named openings from the Explorer. */
 function find(text) {
-  const q = text.trim().toLowerCase().replaceAll('’', "'"), words = q.split(/\s+/), norm = s => s.toLowerCase().replaceAll('’', "'"), has = s => words.every(w => norm(s).includes(w));
-  if (!q) return null;
+  const q = text.trim().toLowerCase().replaceAll('’', "'").replaceAll('defense', 'defence'), words = q.split(/\s+/), norm = s => s.toLowerCase().replaceAll('’', "'").replaceAll('defense', 'defence'), has = s => words.every(w => norm(s).includes(w));
+  if (!q || !ctx.catalog) return null;
   const all = allBuilt(), byName = all.filter(b => has([b.opening.name, b.opening.family, b.opening.eco].join(' ')));
   const byLine = all.filter(b => !byName.includes(b) && b.opening.lines.some(l => has(`${b.opening.name} ${l.name}`)));
   const names = q.length >= 3 && ctx.names ? ctx.names.list.filter(e => norm(e.name).includes(q)).sort((a, b) => norm(b.name).startsWith(q) - norm(a.name).startsWith(q) || a.moves.length - b.moves.length)
@@ -91,7 +91,7 @@ function bindSearch(el) {
   const show = on1 => { hits.hidden = !on1; box.setAttribute('aria-expanded', on1); };
   const draw = () => {
     const r = find(box.value); if (!r) return show(false);
-    mount(hits, r.courses.length + r.names.length ? html`${r.courses.map(b => html`<a href="#opening-${b.opening.id}">${openingBadge(b, 'sm')}<b>${b.opening.name}</b><small>Course</small></a>`)}${r.names.map(e => html`<a href="#lib-${e.slug}"><span class="tag">${e.eco}</span><b>${e.name}</b><small>Explorer</small></a>`)}`
+    mount(hits, r.courses.length + r.names.length ? html`${r.courses.map(b => html`<a href="#opening-${b.opening.id}">${openingBadge(b, 'sm')}<b>${b.opening.name}</b><small>Course</small></a>`)}${r.names.map(e => html`<a href="#lib-${e.slug}"><span class="tb-look">${icon('compass', 18)}</span><b>${e.name}</b><small>Explorer</small></a>`)}`
       : html`<p>No opening found</p>`);
     show(true);
   };

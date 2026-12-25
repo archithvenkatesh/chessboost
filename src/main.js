@@ -94,7 +94,7 @@ function chrome() {
   const tb = $('#topbar');
   // Re-render the top bar only when what it shows changed, and never while the user is typing in it or has its menu open.
   if (sig !== topSig && !tb.contains(document.activeElement) && ($('#pmenu', tb)?.hidden ?? true)) { topSig = sig; renderTopbar(tb); }
-  const n = dueLines().length;
+  const n = ctx.catalog ? dueLines().length : 0;
   $$('[data-due]').forEach(el => { el.textContent = n; el.hidden = !n; });
   const s = store.get(), here = NAV_OF[(location.hash || '#home').slice(1).split('-')[0]];
   put('#proCard', html`<a class="tile" href="#pro" data-nav="pro" data-tip="${s.pro ? 'Pro' : 'Go Pro'}" ${here === 'pro' ? 'aria-current' : ''}>${glyph('pro', 34)}<span class="lb">${s.pro ? 'Pro' : 'Go Pro'}</span>${s.pro || BILLING.on ? '' : html`<em class="tile-tag">Free now</em>`}</a>`);
@@ -130,10 +130,10 @@ function bindSidebar() {
 }
 
 function shell() {
-  const nav = [['home', 'Learn', 'learn'], ['train', 'Train', 'train'], ['games', 'My games', 'games'], ['library', 'Explorer', 'explorer']];
+  const nav = [['home', 'Learn', 'learn'], ['games', 'My games', 'games'], ['train', 'Train', 'train'], ['library', 'Explorer', 'explorer']];
   mount($('#side'), html`
     <div class="side-top"><a class="brand" href="#home" aria-label="ChessDart home">${brand()}</a><button class="tile mini" id="railBtn">${icon('fold', 21)}</button></div>
-    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic], i) => html`${i === 1 ? html`<hr>` : ''}<a class="tile" href="#${k}" data-nav="${k}" data-tip="${label}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
+    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a class="tile" href="#${k}" data-nav="${k}" data-tip="${label}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
     <div class="side-foot"><div id="proCard"></div><div id="weekRow"></div><div id="signRow"></div><div class="me-line"><div id="meRow"></div><button class="tile mini" id="themeBtn"></button></div></div>`);
   bindSidebar();
   mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 27)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
@@ -158,17 +158,18 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.cbInst
 async function boot() {
   installErrorLog();
   cloud.captureRedirect();
+  shell(); chrome(); // the menu works while the openings load
   try {
-    const [catalog, names] = await Promise.all([loadCatalog('content'), loadNames().catch(() => null)]);
-    ctx.catalog = catalog; ctx.names = names;
+    ctx.catalog = await loadCatalog('content');
     // Database courses the user built earlier.
     for (const json of Object.values(store.get().dbCourses || {})) { try { addGenerated(json); } catch (err) { console.warn('database course skipped', json.id, err); } }
   } catch (e) {
-    main.innerHTML = '<div class="page"><h1 class="h1">Could not load the openings</h1><p class="muted">Serve the folder over HTTP (npm start) instead of opening the file directly.</p></div>';
+    window.bootFailed();
     console.error(e);
     return;
   }
-  shell();
+  // The full list of opening names is only needed by the search box, My games and the Explorer: fetch it after the page shows.
+  setTimeout(() => loadNames().then(n => { ctx.names = n; }).catch(() => null), 300);
   store.subscribe(chrome);
   store.subscribe(checkBadges); checkBadges();
   setTimeout(checkNewGames, 2500);

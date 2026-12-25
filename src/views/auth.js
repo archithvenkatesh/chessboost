@@ -21,7 +21,7 @@ export function authSheet(mode = 'signup', reason = '') {
     <div class="auth-art">${staticBoard(ART, 'w', 'thumb', [arrowFor('g5f7', 'g'), arrowFor('d7d5', 'b')])}
       <ul><li>${icon('check', 15)} Keep your streak and review schedule</li><li>${icon('check', 15)} Pick up on any device</li><li>${icon('check', 15)} Your Chess.com games, saved</li></ul></div>
     <form class="auth-f" id="authf" novalidate>
-      <div class="seg" role="tablist"><button type="button" data-auth="signup" aria-pressed="${up}">Create account</button><button type="button" data-auth="login" aria-pressed="${!up}">Log in</button></div>
+      <div class="seg" role="group" aria-label="Create an account or log in"><button type="button" data-auth="signup" aria-pressed="${up}">Create account</button><button type="button" data-auth="login" aria-pressed="${!up}">Log in</button></div>
       <h2 class="h2" id="autht">${up ? 'Save your progress' : 'Welcome back'}</h2>
       <p class="muted small">${reason || (up ? 'Free, and it takes ten seconds. Your lines and streak come with you.' : 'Log in to carry on where you left off.')}</p>
       <div class="gbox" id="gbox" ${cloud.googleLast() ? '' : 'hidden'}><button type="button" class="btn full gbtn" data-act="google">${googleMark()} Continue with Google</button>

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pageAt } from './build-pages.mjs';
+import { allOpenings, withPreloads } from './build-site.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PORT) || 5173;
@@ -19,8 +20,9 @@ http.createServer((req, res) => {
     const p = pageAt(url.slice(1));
     res.writeHead(p ? 200 : 404, { 'content-type': TYPES['.html'], 'cache-control': 'no-store' }).end(p ? p.html : 'Not found'); return;
   }
+  if (url === '/content/all.json') { res.writeHead(200, { 'content-type': TYPES['.json'], 'cache-control': 'no-store' }).end(allOpenings(root)); return; } // made by the deploy (scripts/build-site.mjs)
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found'); return; }
-    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(data);
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(url === '/' || url === '/index.html' ? withPreloads(String(data), root) : data);
   });
 }).listen(port, () => console.log(`ChessDart running at http://localhost:${port}`));

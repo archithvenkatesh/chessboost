@@ -118,3 +118,12 @@ The page must hold still while someone types or plays. Rules, checked in part by
 - New pages fade in; content never slides, and a redraw does not replay an entrance. The one exception is the sidebar, when someone presses its button.
 - Text boxes are at least 16px on phones, or iPhones zoom the page. Do not focus a text box by itself on touch screens.
 - Heights on phones use `svh`, so the board does not resize when the browser bar hides.
+
+## Loading
+
+- `index.html` holds the outline of three pages (home, a board page, a list page). A small script picks one from the address, so the first paint already has the shape of the page. The menu is drawn before the openings arrive and works at once.
+- Inside the app, `src/ui/skeleton.js` draws the same outlines. Never show a lone "Loading" text.
+- After seven seconds the page says the connection is slow. When a file fails, the page says so and offers Try again.
+- The deploy joins all courses into one file and preloads every module (`scripts/build-site.mjs`). `npm start` does the same.
+- Opening codes (ECO, such as B20) are not shown. Searching by code still works in the Explorer.
+- Opening names use British spelling everywhere; their addresses keep the original spelling.

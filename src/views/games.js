@@ -7,6 +7,7 @@
  * Stockfish scores the openings in the background (core/scan.js); scores are saved in this browser.
  */
 import * as store from '../core/store.js';
+import { loadNames } from '../core/names.js';
 import { Chess, parsePGN } from '../core/engine.js';
 import { analyseGames } from '../core/insights.js';
 import { verdict, openingReport, outcome, band, gameLine, dateKey } from '../core/report.js';
@@ -83,14 +84,16 @@ export function gamesView(root) {
       <div class="gx-art" aria-hidden="true">${fan()}</div>
     </section>
     <section class="gx-feats">
-      <div>${glyph('train', 38)}<b>Mistakes you repeat</b></div>
-      <div>${glyph('explorer', 38)}<b>Every move you play</b></div>
-      <div>${glyph('games', 38)}<b>Your results by opening</b></div>
+      <div>${icon('refresh', 22)}<b>Mistakes you repeat</b></div>
+      <div>${icon('layers', 22)}<b>Every move you play</b></div>
+      <div>${icon('chart', 22)}<b>Your results by opening</b></div>
     </section>`);
-    $('#uname', root)?.focus();
+    if (matchMedia('(pointer: fine)').matches) $('#uname', root)?.focus();
   }
 
-  const run = (pgn, user, sample) => {
+  const run = async (pgn, user, sample) => {
+    ctx.names = await loadNames().catch(() => null);
+    if (!root.isConnected) return;
     const raw = parsePGN(pgn);
     const A = runAnalysis({ raw, user, sample });
     if (!A.allCount) return status(html`<div class="notice">${icon('alert', 16)} No games found for <b>${user || 'that player'}</b>. The username must match the White or Black name in the games.</div>`);
@@ -101,9 +104,9 @@ export function gamesView(root) {
     try {
       const max = store.get().pro ? PRO_GAMES : FREE_GAMES;
       const pgn = await fetchRecentGames(u, { max, onProgress: n => { const b = $('.gx-load i', root); if (b) b.style.width = Math.min(100, n / max * 100) + '%'; } });
-      if (!pgn) status(html`<div class="notice">No standard games found for <b>${u}</b>.</div>`); else run(pgn, u, false);
+      if (!pgn) status(html`<div class="notice">No standard games found for <b>${u}</b>.</div>`); else await run(pgn, u, false);
     } catch (err) {
-      status(html`<div class="notice gx-err">${icon('alert', 16)} <span>${err instanceof ChessComError && err.code !== 'network' ? err.message : 'Could not reach Chess.com from this page. In a preview, outside requests are blocked; on the live site this works.'}</span>
+      status(html`<div class="notice gx-err">${icon('alert', 16)} <span>${err instanceof ChessComError && err.code !== 'network' ? err.message : 'Could not reach Chess.com. Check your connection and try again, or use a PGN file.'}</span>
         <span class="row"><button class="btn sm" data-act="retry">Try again</button><button class="btn sm" data-act="pick">${icon('upload', 14)} Use a PGN file</button><button class="btn sm" data-act="sample">Sample games</button></span></div>`);
     }
   }
@@ -218,7 +221,7 @@ function checkLabel() {
 
 function fenAfter(moves, n) { const c = new Chess(); for (let i = 0; i < n && i < moves.length; i++) if (!c.move(moves[i])) break; return c.fen(); }
 const dateOf = g => (g.headers.Date || g.headers.UTCDate || '').replace(/\./g, '-').replace(/-\?\?/g, '');
-const slugOf = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slugOf = n => n.replace(/\bDefence\b/g, 'Defense').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const bar = t => html`<span class="wdl-bar sm"><i class="W" style="flex:${t.W || 0.001}"></i><i class="D" style="flex:${t.D || 0.001}"></i><i class="L" style="flex:${t.L || 0.001}"></i></span>`;
 const BAND = { better: ['Better after the opening', 'ok'], level: ['Level after the opening', ''], worse: ['Worse after the opening', 'bad'], unknown: ['', ''] };
 const courseOf = A => g => g.openingId && g.status !== 'other' ? ctx.catalog.byId.get(g.openingId) : coverOf(A, g);

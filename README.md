@@ -54,7 +54,7 @@ src/core/                Pure logic, no DOM (runs in Node tests)
 src/ui/                  Board, pieces, icons, DOM helpers
 src/views/               One file per page
 src/styles/              tokens.css (design tokens) and app.css
-content/index.json       Course order
+content/index.json       Course order (the deploy joins all courses into content/all.json: scripts/build-site.mjs)
 content/openings/*.json  One file per course (schema in content/schema/)
 content/samples/         Sample PGN for the demo and tests
 scripts/                 Validator, dev server, authoring helper

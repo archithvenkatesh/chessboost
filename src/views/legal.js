@@ -8,7 +8,7 @@ import { html, mount } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import * as cloud from '../core/cloud.js';
 
-const UPDATED = '20 December 2026';
+const UPDATED = '25 December 2026';
 
 const CREDITS = [
   ['Opening names', 'Lichess chess-openings list', 'CC0 1.0', 'https://github.com/lichess-org/chess-openings'],
@@ -23,7 +23,7 @@ const CREDITS = [
 export function legalView(root, page) {
   const body = page === 'credits' ? credits() : page === 'privacy' ? privacy() : terms();
   mount(root, html`<div class="page legal">
-    <nav class="legal-tabs"><a href="#credits" ${page === 'credits' ? 'aria-current' : ''}>Credits</a><a href="#privacy" ${page === 'privacy' ? 'aria-current' : ''}>Privacy</a><a href="#terms" ${page === 'terms' ? 'aria-current' : ''}>Terms</a></nav>
+    <nav class="ftabs" aria-label="About ChessDart"><a href="#credits" ${page === 'credits' ? 'aria-current' : ''}>Credits</a><a href="#privacy" ${page === 'privacy' ? 'aria-current' : ''}>Privacy</a><a href="#terms" ${page === 'terms' ? 'aria-current' : ''}>Terms</a></nav>
     ${body}
   </div>`);
 }
@@ -31,7 +31,7 @@ export function legalView(root, page) {
 const credits = () => html`<h1 class="h1">Credits and licences</h1>
   <p class="muted">ChessDart is built on open data and open source software. Thank you to everyone below.</p>
   <div class="credit-list">${CREDITS.map(([what, who, lic, url]) => html`<a class="credit" href="${url}" target="_blank" rel="noopener"><span><b>${what}</b><small>${who}</small></span><span class="tag">${lic}</span>${icon('link', 14)}</a>`)}</div>
-  <p class="muted small">Course explanations are written for ChessDart and checked with Stockfish. Database courses are generated from the statistics above and say so on their page.</p>`;
+  <p class="muted small">Course explanations are written for ChessDart and checked with Stockfish.</p>`;
 
 const privacy = () => html`<h1 class="h1">Privacy</h1><p class="muted small">Last updated ${UPDATED}</p>
   <h2 class="h3">What stays in your browser</h2>

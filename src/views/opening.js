@@ -82,7 +82,7 @@ export function openingView(root, id) {
     board.arrows(t && S.ply === t.at + 1 ? [arrowFor(plies[t.at].uci, 'r')] : S.ply < n ? [arrowFor(plies[S.ply].uci, plies[S.ply].by === o.side ? 'g' : 'b')] : []);
     $('#lname', root).textContent = src.name;
     let h = '';
-    plies.slice(0, n).forEach((m, k) => { if (k % 2 === 0) h += `<span class="n">${k / 2 + 1}.</span>`; h += `<button class="mv-b ${k === S.ply - 1 ? 'cur' : ''} ${t && k === t.at ? 'blunder' : ''} ${m.by === o.side ? 'me' : ''}" data-ply="${k + 1}">${m.san}</button>`; });
+    plies.slice(0, n).forEach((m, k) => { h += `${k % 2 === 0 ? `<span class="mvn"><span class="n">${k / 2 + 1}.</span>` : ''}<button class="mv-b ${k === S.ply - 1 ? 'cur' : ''} ${t && k === t.at ? 'blunder' : ''} ${m.by === o.side ? 'me' : ''}" data-ply="${k + 1}">${m.san}</button>${k % 2 === 0 ? '</span>' : ''}`; });
     if (n < plies.length) h += `<span class="locked-t">${icon('lock', 13)} ${plies.length - n} more moves with Pro</span>`;
     $('#xmoves', root).innerHTML = h;
     const atEnd = S.ply === plies.length && n === plies.length;

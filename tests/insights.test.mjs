@@ -17,7 +17,7 @@ test('groups the repeated Caro-Kann ...e6 mistake', () => {
   assert.ok(d.expected.some(e => e.edge.san === 'Bf5'));
 });
 test('opening names from Chess.com URLs', () => {
-  assert.equal(openingName({ ECOUrl: 'https://www.chess.com/openings/Caro-Kann-Defense-Advance-Variation' }), 'Caro-Kann Defense');
+  assert.equal(openingName({ ECOUrl: 'https://www.chess.com/openings/Caro-Kann-Defense-Advance-Variation' }), 'Caro-Kann Defence');
   assert.equal(openingName({ ECOUrl: 'https://www.chess.com/openings/Queens-Gambit-Declined-Orthodox' }), 'Queen\u2019s Gambit Declined');
 });
 

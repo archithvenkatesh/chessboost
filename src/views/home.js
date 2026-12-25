@@ -50,8 +50,8 @@ const newHero = s => html`<section class="hh">
   </section>
   <nav class="where" aria-label="What you can do here">
     <button data-act="browse">${glyph('learn', 44)}<b>Learn</b><small>Pick an opening</small></button>
-    <a href="#train">${glyph('train', 44)}<b>Train</b><small>Play from memory</small></a>
     <a href="#games">${glyph('games', 44)}<b>My games</b><small>Find your mistakes</small></a>
+    <a href="#train">${glyph('train', 44)}<b>Train</b><small>Play from memory</small></a>
     <a href="#library">${glyph('explorer', 44)}<b>Explorer</b><small>Look up any opening</small></a>
   </nav>`;
 
