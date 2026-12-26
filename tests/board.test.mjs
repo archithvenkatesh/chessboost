@@ -29,9 +29,9 @@ test('there are seven leagues, as in the database', () => {
   assert.deepEqual([leagueName(FIRST), leagueName(LAST), LAST - FIRST], ['Bronze', 'Diamond', 6]);
   assert.match(sql, /league between 2 and 8/);
 });
-test('bots are always marked, on the way out of the database and on the screen', () => {
+test('bots are marked by the database, and every list with bots says so', () => {
   assert.match(sql, /'bot', bot\)/);
-  assert.match(fs.readFileSync(new URL('../src/ui/league.js', import.meta.url), 'utf8'), /r\.bot \? botTag/);
+  for (const f of ['ui/league.js', 'views/leaderboard.js']) assert.match(fs.readFileSync(new URL('../src/' + f, import.meta.url), 'utf8'), /\$\{.*botNote\([bB]\.rows\)/);
 });
 test('the opening of the week is the same all week and changes every Monday', () => {
   const built = Array.from({ length: 40 }, (_, i) => ({ opening: { id: `o${i}`, popularity: i } }));

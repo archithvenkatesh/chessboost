@@ -1,6 +1,6 @@
 /**
  * #leaderboard: the weekly league (core/board.js), and #leaderboard-achievements: your medals to share, with what other
- * players have posted. Posts are only known achievements, never free text. Practice bots always carry a robot icon.
+ * players have posted. Posts are only known achievements, never free text. A line under the list says that practice bots fill the free places.
  */
 import * as store from '../core/store.js';
 import * as cloud from '../core/cloud.js';
@@ -10,7 +10,7 @@ import { ACHIEVEMENTS, unlocked } from '../core/achievements.js';
 import { html, mount, on, $ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { glyph, leagueBadge } from '../ui/glyphs.js';
-import { face, player } from '../ui/league.js';
+import { botNote, face, player } from '../ui/league.js';
 import { openShare } from '../ui/share.js';
 import { toast } from '../ui/toast.js';
 import { linked } from '../core/sites.js';
@@ -57,7 +57,7 @@ export function leaderboardView(root, tab = 'week') {
     const far = B.place && B.place.place > 50 ? player({ ...me(), place: B.place.place, points: B.place.points, me: true }) : '';
     return html`${shelf(l)}<div class="lg-head"><h2 class="h1">${leagueName(l)} League</h2><p>${up ? `The top ${up} move up to ${leagueName(l + 1)}` : 'The highest league'} · <b>${board.timeLeft(B.ends)}</b></p></div>
     <div class="lb-grid"><section class="lb-main">
-      ${B.rows.length ? html`<ol class="lb-list">${body}${far}</ol>${B.rows.some(r => r.bot) ? html`<p class="lb-note">${icon('bot', 17)} Practice bots. They make room as more people join.</p>` : ''}` : html`<div class="lb-empty">${leagueBadge(l, 84)}<h2 class="h3">A new week has begun</h2><p class="muted">Finish one line and first place is yours.</p><a class="btn primary" href="#home">Learn a line</a></div>`}
+      ${B.rows.length ? html`<ol class="lb-list">${body}${far}</ol>${botNote(B.rows)}` : html`<div class="lb-empty">${leagueBadge(l, 84)}<h2 class="h3">A new week has begun</h2><p class="muted">Finish one line and first place is yours.</p><a class="btn primary" href="#home">Learn a line</a></div>`}
     </section>${side()}</div>`;
   }
   function side() {
