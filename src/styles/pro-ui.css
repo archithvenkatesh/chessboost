@@ -53,7 +53,8 @@
 .wk-d small { font-size: 11px; line-height: 14px; font-weight: 700; color: var(--muted); } .wk-d i.is-today small { color: var(--text); }
 @media (max-height: 774px) { .wk-d { display: none; } }
 @media (max-height: 724px) { .side { padding-top: 12px; gap: 10px; } .side-top { padding-bottom: 10px; } .side-foot { gap: 8px; padding-top: 10px; } .side .tile:not(.mini) { min-height: 47px; } .week { padding-block: 7px; } .week .lb { top: 7px; } }
-@media (max-height: 628px) { .nav { min-height: 0; overflow: hidden auto; scrollbar-width: none; } }
+@media (max-height: 652px) { .nav { gap: 6px; } .side .tile:not(.mini) { min-height: 42px; } }
+@media (max-height: 590px) { .nav { min-height: 0; overflow: hidden auto; scrollbar-width: none; } }
 
 @media (min-width: 901px) {
   .tb-stat.streak { display: none; } /* the week shows it */
@@ -97,7 +98,8 @@
 .hh-b { grid-area: b; } .hh .demo-c { min-height: 98px; } /* three lines, so the page holds still while they play */
 /* By the room there is, not by the window: the sidebar can be folded. */
 @container top (max-width: 1060px) { .hh { grid-template-columns: minmax(0, 1fr) minmax(0, 350px); column-gap: 36px; padding-left: 30px; } }
-@container top (max-width: 904px) { .hh { grid-template-columns: minmax(0, 1fr) minmax(0, 40%); grid-template-areas: "t b" "a b" "c c"; grid-template-rows: auto 1fr auto; column-gap: 30px; } .hh-a { max-width: none; } .hh-c { margin-top: 4px; } }
+@container top (max-width: 904px) { .hh { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); column-gap: 30px; } }
+@container top (max-width: 789px) { .hh { grid-template-columns: minmax(0, 1fr) minmax(0, 40%); grid-template-areas: "t b" "a b" "c c"; grid-template-rows: auto 1fr auto; column-gap: 30px; } .hh-a { max-width: none; } .hh-c { margin-top: 4px; } }
 .btn.xl { min-height: 60px; font-size: 18px; border-bottom-width: 4px; border-radius: 13px; }
 .demo-b { width: 100%; aspect-ratio: 1; border-radius: 10px; }
 .demo-b .arrows line, .demo-b .arrows path { animation: nudge 1.5s ease-in-out infinite; }
