@@ -1,6 +1,6 @@
 /**
  * Entry point: loads the catalog, renders the shell and routes between views.
- * Routes use plain hashes: #home, #openings, #opening-<id>, #session, #train, #games, #pro, #preferences.
+ * Routes use plain hashes: #home, #openings, #opening-<id>, #session, #train, #games, #coach, #pro, #preferences.
  */
 import { loadCatalog, unlock, warmUp } from './core/catalog.js';
 import { track, trackVisit } from './core/track.js';
@@ -16,6 +16,7 @@ import { openingView } from './views/opening.js';
 import { sessionView } from './views/session.js';
 import { trainView } from './views/train.js';
 import { gamesView } from './views/games.js';
+import { coachView } from './views/coach.js';
 import { proView, paywallSheet, bindPeriod, getPro } from './views/pro.js';
 import { preferencesView } from './views/preferences.js';
 import { openAuth, openNewPassword } from './views/auth.js';
@@ -49,7 +50,8 @@ async function checkNewGames() {
   try {
     const games = await p.api.fetchNewGames(p.user, since);
     store.update(x => { x.gamesSeen = Date.now(); });
-    if (games.length) toast({ ic: 'chart', title: `New games on ${p.name}`, text: 'See how your openings went.', action: 'Open My games', href: '#games', ms: 12000 });
+    if (games.length) toast(s.coach?.site === p.site ? { ic: 'chart', title: `New games on ${p.name}`, text: 'Shall Dart read them?', action: 'Read them', href: '#coach-again', ms: 12000 }
+      : { ic: 'chart', title: `New games on ${p.name}`, text: 'See how your openings went.', action: 'Open My games', href: '#games', ms: 12000 });
   } catch { /* offline or blocked: try again next visit */ }
 }
 
@@ -63,6 +65,7 @@ const ROUTES = [
   [/^session$/, () => sessionView],
   [/^train$/, () => trainView],
   [/^games$/, () => gamesView],
+  [/^coach(?:-([a-z]+))?$/, () => coachView],
   [/^leaderboard(?:-(achievements))?$/, () => leaderboardView],
   [/^pro(?:-thanks)?$/, () => proView],
   [/^preferences$/, () => preferencesView],
@@ -71,7 +74,7 @@ const ROUTES = [
   [/^lib-([a-z0-9-]+)$/, () => libEntryView],
   [/^(privacy|terms|credits)$/, () => legalView],
 ];
-const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', leaderboard: 'leaderboard', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
+const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', coach: 'coach', leaderboard: 'leaderboard', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
 
 function route() {
   if (cleanup) { try { cleanup(); } catch { /* view already gone */ } cleanup = null; }
@@ -133,13 +136,14 @@ function bindSidebar() {
 }
 
 function shell() {
-  const nav = [['home', 'Learn', 'learn'], ['games', 'My games', 'games'], ['train', 'Train', 'train'], ['leaderboard', 'Leaderboard', 'leaderboard'], ['library', 'Explorer', 'explorer']];
+  const nav = [['home', 'Learn', 'learn'], ['coach', 'Coach', 'coach'], ['games', 'My games', 'games'], ['train', 'Train', 'train'], ['leaderboard', 'Leaderboard', 'leaderboard'], ['library', 'Explorer', 'explorer']];
   mount($('#side'), html`
     <div class="side-top"><a class="brand" href="#home" aria-label="ChessDart home">${brand()}</a><button class="tile mini" id="railBtn">${icon('fold', 21)}</button></div>
     <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a class="tile" href="#${k}" data-nav="${k}" data-tip="${label}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
     <div class="side-foot"><div id="proCard"></div><div id="weekRow"></div><div id="signRow"></div><div class="me-line"><div id="meRow"></div><button class="tile mini" id="themeBtn"></button></div></div>`);
   bindSidebar();
-  mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 27)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
+  // Five fit on a phone. The Explorer is in the profile menu there, at the end of Home and in the search box.
+  mount($('#tabbar'), html`${nav.filter(([k]) => k !== 'library').map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 27)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
   const pw = $('#paywall');
   setPaywall(reason => {
     mount(pw, paywallSheet(reason)); pw.hidden = false; track('paywall');

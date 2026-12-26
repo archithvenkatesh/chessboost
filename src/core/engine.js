@@ -268,7 +268,10 @@ class Chess {
   clone() { const c = new Chess(this.fen()); return c; }
 }
 
-/** Minimal PGN reader. Returns [{ headers, moves: [san, ...] }] for every game in the text. Comments, NAGs and variations are ignored. */
+/**
+ * Minimal PGN reader. Returns [{ headers, moves: [san, ...] }] for every game in the text. Comments, NAGs and variations are
+ * ignored, except the clock after each move, which Chess.com and Lichess write as [%clk 0:02:58]: `clocks`, in seconds.
+ */
 function parsePGN(text) {
   const games = [];
   const chunks = text.replace(/\r/g, '').split(/\n(?=\[Event )/);
@@ -282,7 +285,8 @@ function parsePGN(text) {
     do { prev = body; body = body.replace(/\([^()]*\)/g, ' '); } while (body !== prev);
     body = body.replace(/\$\d+/g, ' ').replace(/\d+\.(\.\.)?/g, ' ').replace(/(1-0|0-1|1\/2-1\/2|\*)\s*$/, ' ');
     const moves = body.split(/\s+/).filter(t => t && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t));
-    if (moves.length || Object.keys(headers).length) games.push({ headers, moves });
+    const clocks = [...chunk.matchAll(/\[%clk\s+(\d+):(\d+):([\d.]+)\]/g)].map(m => m[1] * 3600 + m[2] * 60 + +m[3]);
+    if (moves.length || Object.keys(headers).length) games.push(clocks.length && clocks.length === moves.length ? { headers, moves, clocks } : { headers, moves });
   }
   return games;
 }

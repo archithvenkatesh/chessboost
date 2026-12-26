@@ -41,7 +41,7 @@
 .sheet.shr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: center; max-width: 780px; } .shr-pic { aspect-ratio: 1; border-radius: 16px; background: var(--panel-2); overflow: hidden; } .shr-pic img { display: block; width: 100%; height: auto; }
 .shr-b { display: grid; gap: 12px; } .sheet .shr-b > * { margin: 0; } .shr-to { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .svc { flex: none; } .shr-to .whatsapp .svc { color: #25d366; } .shr-to .facebook .svc { color: #0866ff; } .shr-to .reddit .svc { color: #ff4500; }
 @media (max-width: 1100px) { .lb-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } .lb-side { display: contents; } .lb-side > .lb-join { order: -1; } }
-@media (max-width: 1240px) { .where { grid-template-columns: repeat(6, minmax(0, 1fr)); } .where > * { grid-column: span 2; } .where > :nth-child(n + 4) { grid-column: span 3; } }
+@media (max-width: 1365px) { .where { grid-template-columns: repeat(6, minmax(0, 1fr)); } .where > * { grid-column: span 2; } .where > :nth-child(n + 4) { grid-column: span 3; } }
 @media (max-width: 1000px) { .tw { grid-template-columns: minmax(0, 1fr); } .tw-o { grid-template-columns: 180px minmax(0, 1fr); } }
 @media (max-width: 760px) { .where { grid-template-columns: repeat(2, minmax(0, 1fr)); } .where > *, .where > :nth-child(n + 4) { grid-column: auto; } .where > :last-child { grid-column: 1 / -1; }
   .lg-row { gap: 0; justify-content: space-between; } .lg-row .lgb { width: 40px; height: 40px; } .lg-head p { font-size: 14.5px; } .lb-list { padding: 6px; } .lb-row { padding: 6px 8px; gap: 10px; }

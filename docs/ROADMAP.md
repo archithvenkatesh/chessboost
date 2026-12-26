@@ -26,8 +26,9 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 
 ## Next
 
-- [ ] **Lichess import** beside Chess.com (`https://lichess.org/api/games/user/<name>` with `Accept: application/x-ndjson` or PGN).
+- [x] **Lichess import** beside Chess.com: the coach, My games and the alerts for new games read both (`src/core/sites.js`).
 - [x] **My games as an opening coach** (v0.10): Stockfish finds costly opening moves in any opening, not only in courses; a ranked fix list with drills; fixed mistakes are recognised in later games; a browsable tree of the player's own moves; a verdict per colour and per opening. *Next:* a trend over time and a weekly summary.
+- [x] **A coach that reads whole games** (`docs/COACH.md`): where points go next to the opponents, a daily plan from the player's own positions, won positions to finish, and lessons that explain a move before it is played. *Next:* reports by email once there is a mail service, and more kinds of tasks (endgames, defending worse positions).
 - [ ] **Remember the analysis.** Store a compact version of the last analysis (deviations only) so Home and Train can show it after a reload.
 - [x] **More courses**: Accelerated Dragon, Sveshnikov, Catalan, Jobava London, Queen's Gambit Accepted, Semi-Slav, Benko and Beating the London added; short lines in the existing courses extended into the middlegame.
 - [ ] **Next courses**, in this order: Classical Dragon, Modern Benoni, Trompowsky (White), Rossolimo (White), Queen's Indian.

@@ -103,7 +103,7 @@ export function analyseGames(games, user, books, names) {
     const res = resultFor(h.Result, color), on = named ? named.family : openingName(h);
     if (!openings.has(on)) openings.set(on, { name: on, W: 0, D: 0, L: 0, n: 0 });
     const o = openings.get(on); o.n++; if (res in o) o[res]++;
-    out.games.push({ headers: h, moves: g.moves, tc: timeClass(h), color, res, status, at, inBook, openingId, opening: on, named, opponent: color === 'w' ? h.Black : h.White });
+    out.games.push({ headers: h, moves: g.moves, clocks: g.clocks || null, tc: timeClass(h), color, res, status, at, inBook, openingId, opening: on, named, opponent: color === 'w' ? h.Black : h.White });
   }
   out.deviations = [...devs.values()].sort((a, b) => b.games.length - a.games.length || a.ply - b.ply);
   out.surprises = [...surprises.values()].sort((a, b) => b.count - a.count);

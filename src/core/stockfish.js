@@ -4,7 +4,8 @@
  * The deploy workflow fetches it (see .github/workflows/engine.yml); when the files are missing, available()
  * resolves false and callers fall back to the built-in engine.
  *
- * analyse(fen, { depth, movetime }) runs searches one at a time, in the order asked.
+ * analyse(fen, { depth, movetime, searchmoves }) runs searches one at a time, in the order asked. `searchmoves` (UCI moves)
+ * limits the search to those moves.
  * Scores come back from White's point of view; mate in n is +-(100000 - (2n - 1)), as in core/search.js.
  */
 const URL_JS = new URL('../../assets/engine/stockfish.js', import.meta.url);
@@ -32,8 +33,8 @@ export function available() {
 const post = s => worker.postMessage(s);
 
 /** @returns {Promise<{cp:number, bestUci:string, depth:number, pv:string[], engine:'stockfish'}|null>} */
-export function analyse(fen, { depth = 16, movetime = 1500 } = {}) {
-  return new Promise(res => { queue.push({ fen, depth, movetime, res }); pump(); });
+export function analyse(fen, { depth = 16, movetime = 1500, searchmoves = null } = {}) {
+  return new Promise(res => { queue.push({ fen, depth, movetime, searchmoves, res }); pump(); });
 }
 async function pump() {
   if (busy || !queue.length) return;
@@ -55,5 +56,5 @@ async function pump() {
     }
   };
   post('position fen ' + job.fen);
-  post(`go depth ${job.depth} movetime ${job.movetime}`);
+  post(`go depth ${job.depth} movetime ${job.movetime}${job.searchmoves?.length ? ` searchmoves ${job.searchmoves.join(' ')}` : ''}`);
 }

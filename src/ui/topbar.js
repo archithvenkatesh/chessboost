@@ -43,9 +43,11 @@ export function renderTopbar(el) {
         <div class="pmenu" role="menu" hidden id="pmenu">
           <div class="pm-head"><div class="pm-link">${logo()}${icon('link', 18)}${user ? siteMark(me.site, 24) : bothMarks(24)}</div>${user ? html`<b>${user}</b><span>Connected to ${me.name}</span>` : html`<b>Connect your games</b><span>We read your public games to find where you leave your openings. No password needed.</span>`}</div>
           <form class="pm-form" id="pform">${sitePick()}<input id="puser" type="text" value="${user || ''}" autocomplete="off" spellcheck="false"><button class="btn sm primary">${user ? 'Save' : 'Connect'}</button></form>
+          <a role="menuitem" href="#coach">${icon('bulb', 17)} Coach</a>
           <a role="menuitem" href="#games">${icon('chart', 17)} My games</a>
           <a role="menuitem" href="#train">${icon('target', 17)} Train</a>
           <a role="menuitem" href="#leaderboard">${icon('trophy', 17)} Leaderboard</a>
+          <a role="menuitem" href="#library">${icon('compass', 17)} Explorer</a>
           <a role="menuitem" href="#pro">${icon('crown', 17)} ${s.pro ? 'Pro is active' : 'Go Pro'}</a>
           <a role="menuitem" href="#preferences">${icon('sliders', 17)} Preferences</a>
         </div>

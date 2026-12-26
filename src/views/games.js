@@ -108,7 +108,7 @@ export function gamesView(root) {
     }
   }
   const connect = ({ site, user: u }) => { if (!u) return; connectSite(site, u); ctx.analysis = null; top(); load(); };
-  const readFile = f => f && f.text().then(t => { const u = linked()?.user || inferUserName(t); run(t, u, false); });
+  const readFile = f => f && f.text().then(t => { const u = linked()?.user; run(t, u && t.includes(`"${u}"`) ? u : inferUserName(t), false); }); // the file may be somebody else's
 
   root.addEventListener('submit', e => { if (e.target.id === 'uform') { e.preventDefault(); connect(picked()); } });
   on(root, 'click', '[data-act]', async (e, el) => {

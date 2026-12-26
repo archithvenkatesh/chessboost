@@ -43,7 +43,7 @@ const privacy = () => html`<h1 class="h1">Privacy</h1><p class="muted small">Las
   ${cloud.enabled() ? html`<h2 class="h3">Leaderboard</h2>
   <p>The leaderboard is optional. If you join, everyone can see the name you choose, your points of the week, your league, level and streak, and the achievements you post. Your email address is never shown. Leaving the leaderboard or deleting your account removes all of it.</p>` : ''}
   <h2 class="h3">Chess.com and Lichess games</h2>
-  <p>When you enter a Chess.com or Lichess username, your browser downloads that player's public games straight from that site and analyses them on your device. The username is saved in this browser so My games can load them again.</p>
+  <p>When you enter a Chess.com or Lichess username, your browser downloads that player's public games straight from that site and analyses them on your device. The username is saved in this browser so the coach and My games can load them again. The coach's last report is saved as well: its numbers and a few positions from those games. ${cloud.enabled() ? 'With an account, both are part of your saved progress.' : ''}</p>
   <h2 class="h3">Explorer and engine</h2>
   <p>Explorer statistics and the Stockfish engine are files served with the app; looking up a position does not send it to anyone.</p>
   ${BILLING.on ? html`<h2 class="h3">Payments</h2><p>Stripe handles payments and receives your email address and card details. We store which plan you have and when it renews.</p>` : ''}

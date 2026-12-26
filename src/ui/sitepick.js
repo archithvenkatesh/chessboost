@@ -5,7 +5,7 @@ import { SITES, linked, readUser } from '../core/sites.js';
 
 let last = null; // stays the same between the menu and My games
 export const chosen = () => last || linked()?.site || 'chesscom';
-export const sitePick = () => html`<div class="sitepick" role="group" aria-label="Where do you play?">${Object.entries(SITES).map(([k, s]) => html`<button type="button" data-site="${k}" aria-pressed="${k === chosen()}">${siteMark(k, 16)}${s.name}</button>`)}</div>`;
+export const sitePick = () => html`<div class="sitepick" role="group" aria-label="Where do you play?">${Object.entries(SITES).map(([k, s]) => html`<button type="button" data-site="${k}" title="${s.name}" aria-pressed="${k === chosen()}">${siteMark(k, 16)}${s.name}</button>`)}</div>`;
 /** @param {Element} box holds the buttons and one text input */
 export function bindSitePick(box) {
   const input = $('input', box), show = () => {

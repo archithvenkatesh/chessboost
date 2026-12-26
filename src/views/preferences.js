@@ -62,7 +62,7 @@ export function preferencesView(root) {
           </div>
           <div class="acct">
             ${p.avatar ? html`<img class="acct-av" src="${p.avatar}" alt="" referrerpolicy="no-referrer">` : html`<span class="acct-av">${me ? me.user.slice(0, 1).toUpperCase() : icon('pawn', 20)}</span>`}
-            <div class="acct-t"><b>${me?.user || 'Not connected'}</b><small>${me ? `${me.name} username, used for My games` : 'Connect Chess.com or Lichess to see your own games'}</small></div>
+            <div class="acct-t"><b>${me?.user || 'Not connected'}</b><small>${me ? `${me.name} username, used by the coach and My games` : 'Connect Chess.com or Lichess to see your own games'}</small></div>
             ${me ? html`<a class="btn sm" href="#games">My games</a><button class="btn sm" data-act="disconnect">Disconnect</button>` : html`<a class="btn sm primary" href="#games">Connect</a>`}
           </div>
           <div class="acct">
@@ -129,7 +129,7 @@ export function preferencesView(root) {
     if (a === 'builder') openBuilder(0);
     if (a === 'install' && window.cbInstall) { window.cbInstall.prompt(); window.cbInstall = null; el.remove(); }
     if (a === 'pvreset') { bd.set(SAMPLE, 'f1c4'); bd.interactive('w'); }
-    if (a === 'disconnect') { disconnect(); redraw(); }
+    if (a === 'disconnect') { disconnect(); store.update(x => { x.coach = null; }); redraw(); } // the coach's report was about those games
     if (a === 'copy') { box.value = JSON.stringify(store.get()); try { await navigator.clipboard.writeText(box.value); msg('Copied.'); } catch { box.select(); msg('Select the text above and copy it.'); } }
     if (a === 'restore') { try { const v = JSON.parse(box.value); if (!v || typeof v.srs !== 'object') throw 0; store.replace(v); msg('Progress restored.'); } catch { msg('That text is not valid progress data.'); } }
     if (a === 'reset') { if (!confirmReset) { confirmReset = true; el.textContent = 'Click again to erase everything'; return; } store.reset(); msg('All progress was reset.'); redraw(); }

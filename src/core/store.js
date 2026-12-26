@@ -24,6 +24,8 @@ const DEFAULTS = () => ({
   board: null,             // { name, league } once on the leaderboard (core/board.js)
   practised: {},           // { positionId: time } game mistakes drilled to a clean finish (core/report.js)
   dbCourses: {},           // { "db-sicilian-defense-b": course JSON } database courses the user created
+  coach: null,             // the coach's last report with the answers to his questions (ui/reading.js)
+  done: null,              // { day, fix, learn, review, win } what was finished today, for the daily plan
   updatedAt: 0,            // last local change (ms), for sync
 });
 
@@ -87,6 +89,11 @@ export function logActivity(moves = 1) {
 export function addXp(n) {
   update(s => { const t = today(); s.xp = { ...(s.xp || {}), [t]: (s.xp?.[t] || 0) + n }; });
 }
+
+/** What was finished today, for the coach's plan. Yesterday's count is gone. */
+export const done = (s = state) => s.done?.day === today() ? s.done : {};
+/** @param {'fix'|'learn'|'review'|'win'} kind */
+export function logDone(kind, n = 1) { update(s => { const d = done(s); s.done = { ...d, day: today(), [kind]: (d[kind] || 0) + n }; }); }
 
 /** Consecutive days with activity, ending today or yesterday. */
 export function streak(s = state) {

@@ -29,6 +29,23 @@
   --star: #ffc933;
   --warn-soft: rgba(255, 201, 51, .12);
   --pro: #ffc933;
+  --say: #f6f7f9;           /* the coach's speech bubble: the opposite of the page, so he is heard */
+  --say-ink: #14171d;
+  --say-edge: #b3bac8;
+  --say-line: #dde1e9;
+  --say-raise: #ffffff;
+  --say-muted: #59616f;
+  --say-good: #0b7a55;
+  --say-bad: #c92f1a;
+  --say-warn: #855600;
+  --say-accent: #2458f5;
+  --coat-0: #f4f7fe;        /* Dart's coat (ui/dart.js), from the lightest fold to the deepest */
+  --coat-1: #ffffff;
+  --coat-2: #dfe7f8;
+  --coat-3: #bccbef;
+  --coat-4: #9db3e6;
+  --cue: rgba(255, 157, 0, .3); /* words he points out, in the colour of the hint arrows */
+  --cue-line: #ff9d00;
   --tile-l: #eaeef7;        /* small board squares behind piece pictures */
   --tile-d: #6484c8;
 
@@ -73,6 +90,21 @@
   --trap: #a84300;
   --star: #f0ab00;
   --pro: #8f5a00;
+  --say: #1a1f2a;
+  --say-ink: #ffffff;
+  --say-edge: #05070b;
+  --say-line: #363e4d;
+  --say-raise: #2c3442;
+  --say-muted: #b4bbc8;
+  --say-good: #4fd6a1;
+  --say-bad: #ff8a78;
+  --say-warn: #ffc933;
+  --say-accent: #8fb0ff;
+  --coat-0: #f1f5ff;
+  --coat-1: #e3ebff;
+  --coat-2: #c9d7ff;
+  --coat-3: #a4bbfb;
+  --coat-4: #86a3f4;
   --shadow: 0 24px 60px rgba(20, 24, 30, .18);
 }
 /* "Classic green": the colours the app had before it was called ChessDart. */
@@ -92,6 +124,7 @@
   --accent-edge: #0f5c44;
   --accent-text: #35c497;
   --accent-soft: rgba(31, 166, 126, .16);
+  --say-accent: #11704f;
   --tile-l: #e6eee6;
   --tile-d: #5a9a8c;
 }

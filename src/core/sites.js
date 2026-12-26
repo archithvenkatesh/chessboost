@@ -23,12 +23,12 @@ export function readUser(v, site = 'chesscom') {
   return { site: cc ? 'chesscom' : li ? 'lichess' : site, user: cc?.[1] || li?.[1] || t.replace(/^@/, '').replace(/[/?#].*$/, '').trim() };
 }
 
-/** Connects a player, or disconnects with an empty name. Returns whether anything changed. */
-export function connect(site, user) {
+/** Connects a player, or disconnects with an empty name. Returns whether anything changed. `avatar`: when it is known already. */
+export function connect(site, user, avatar = '') {
   const now = linked();
   if ((now?.user || '') === user && (!user || now.site === site)) return false;
-  store.update(s => { s.profile.chesscom = site === 'chesscom' ? user : ''; s.profile.lichess = site === 'lichess' ? user : ''; s.profile.avatar = ''; s.gamesSeen = 0; });
-  if (user) fetchAvatar();
+  store.update(s => { s.profile.chesscom = site === 'chesscom' ? user : ''; s.profile.lichess = site === 'lichess' ? user : ''; s.profile.avatar = avatar; s.gamesSeen = 0; });
+  if (user && !avatar) fetchAvatar();
   return true;
 }
 export const disconnect = () => connect('chesscom', '');
