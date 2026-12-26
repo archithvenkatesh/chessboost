@@ -5,7 +5,8 @@
 import * as store from './core/store.js';
 import { isDue, isStrong } from './core/srs.js';
 import { planSession } from './core/session.js';
-import { buildOpening, buildBook } from './core/repertoire.js';
+import { buildOpening, introOf } from './core/repertoire.js';
+import { booksOf } from './core/catalog.js';
 
 export const ctx = {
   catalog: null,     // { built, byId, books, generated } from core/catalog.js; generated = database courses
@@ -47,8 +48,7 @@ export function addGenerated(json) {
   if (b.errors.length) throw new Error(b.errors[0]);
   cat.generated = (cat.generated || []).filter(x => x.opening.id !== json.id).concat(b);
   cat.byId.set(json.id, b);
-  const all = allBuilt();
-  cat.books = { w: buildBook(all, 'w'), b: buildBook(all, 'b') };
+  cat.books = booksOf(allBuilt());
   return b;
 }
 
@@ -69,16 +69,12 @@ export function startedOpenings() {
 
 /** Intro moves of an opening, e.g. "1.e4 e5 2.Nf3 Nc6 3.Bc4". */
 export function introMoves(built) {
-  const n = built.opening.intro || 4;
-  const sans = built.lines[0].plies.slice(0, n).map(p => p.san);
+  const sans = introOf(built.opening).plies.map(p => p.san);
   let out = '';
   sans.forEach((s, i) => { out += (i % 2 === 0 ? `${i / 2 + 1}.` : ' ') + s + (i % 2 === 1 ? ' ' : ''); });
   return out.trim();
 }
-export function introFen(built) {
-  const n = built.opening.intro || 4, p = built.lines[0].plies;
-  return n < p.length ? p[n].fen : built.lines[0].finalFen;
-}
+export const introFen = built => introOf(built.opening).fen;
 
 /** Short result of a trap line for cards: "Mate", "Wins a piece", "Avoid it". */
 export function trapLabel(builtLine) {

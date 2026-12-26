@@ -1,24 +1,24 @@
 /**
- * Dart, the coach: his picture, his speech bubble, the box that starts him off, and what he says about each area of a
+ * Dart, the coach: his speech bubble, the box that starts him off, and what he says about each area of a
  * report (core/coach.js). Shared by Home, the coach pages and lessons.
  *
  * What he says is worked out from the games and the engine. He never guesses, praises for nothing or predicts a rating.
  */
-import * as store from '../core/store.js';
 import { Chess } from '../core/engine.js';
 import { explainWrong } from '../core/why.js';
 import { describeMove } from '../core/describe.js';
 import { pointOf, replyAims, pass } from '../core/point.js';
 import { moveLabel, uci } from '../core/repertoire.js';
 import { cues } from '../core/cues.js';
-import { html, raw, plural } from './dom.js';
+import { linked, SITES } from '../core/sites.js';
+import { html, raw, plural, $ } from './dom.js';
 import { icon } from './icons.js';
 import { glyph } from './glyphs.js';
+import { dart } from './dart.js';
+import { sitePick, bindSitePick } from './sitepick.js';
 import { createBoard, arrowFor, ringOn } from './board.js';
 import { sanOf } from './fixes.js';
 
-/** @param {'hi'|'look'|'glad'} mood  @param {number} size  Height. Below about 60px use glyph('coach', size), which is drawn for small sizes. */
-export const dart = (mood = 'hi', size = 120) => raw(`<img class="dart" src="assets/coach/${mood}.webp" width="${Math.round(size * .72)}" height="${size}" alt="" decoding="sync" draggable="false">`);
 /** Dart with a speech bubble. */
 export const says = (text, { mood = 'hi', size = 120, cls = '', id = '' } = {}) => html`<div class="says ${cls}" ${id ? raw(`id="${id}"`) : ''}>${dart(mood, size)}<div class="bub"><div class="bub-t">${text}</div></div></div>`;
 
@@ -50,7 +50,6 @@ export const areaPic = (k, size = 40) => glyph(AREA[k].pic, size);
 /** The habit for an area, or a word that there is nothing to train there. */
 export const tipFor = a => !a.you || (a.k === 'ahead' && a.had && a.kept === a.had) ? 'Nothing to train here.' : AREA[a.k].tip;
 export const TIME = { bullet: ['bolt', 'Bullet'], blitz: ['flame', 'Blitz'], rapid: ['clock', 'Rapid'] };
-export const SITE = { chesscom: 'Chess.com', lichess: 'Lichess', pgn: 'PGN file', sample: 'Sample games' };
 
 /**
  * What was wrong with a move from a game and what is better, each with its reason: what falls, what the reply is after,
@@ -115,62 +114,34 @@ export function bindExample(root, el, m, t = aboutMove(m)) {
 
 /* ---------- The start box: which site, which player ---------- */
 
-/** Three ways in: a Chess.com name, a Lichess name or a PGN file. `idle` hides the line of links under it. */
-export function startBox(site = 'chesscom', value = '') {
-  const tab = (k, label) => html`<button type="button" role="radio" data-from="${k}" aria-checked="${site === k}">${label}</button>`;
-  return html`<form class="sbox" data-sbox>
-    <div class="sb-from" role="radiogroup" aria-label="Where are your games?">${tab('chesscom', SITE.chesscom)}${tab('lichess', SITE.lichess)}${tab('pgn', SITE.pgn)}</div>
-    <div class="sb-in">${site === 'pgn'
-      ? html`<button type="button" class="sb-drop" data-sb="pick">${icon('upload', 20)} Choose a file, or drop it here</button>`
-      : html`<input name="user" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" value="${value}" placeholder="${SITE[site]} username" aria-label="${SITE[site]} username or profile link"><button class="btn primary" type="submit">Read my games ${icon('right', 17)}</button>`}</div>
-    <p class="sb-note" aria-live="polite"><span data-sb-msg>No password needed.</span> <button type="button" class="linkbtn" data-sb="sample">Try it with sample games</button></p>
-    <input type="file" accept=".pgn,.txt" hidden></form>`;
-}
-
-/** "MagnusCarlsen", "@magnuscarlsen" or a profile link all give the username. */
-export function cleanName(v) {
-  const t = String(v || '').trim();
-  const m = /chess\.com\/(?:member|stats\/[a-z]+(?:\/[a-z]+)?|games\/archive)\/([\w-]+)/i.exec(t) || /lichess\.org\/(?:@\/)?([\w-]+)/i.exec(t);
-  return (m ? m[1] : t.replace(/^@/, '').replace(/[/?#\s].*$/, '')).trim();
-}
+/** Chess.com or Lichess, a name and a button. A PGN file and the sample games are in the small print. */
+export const startBox = (name = linked()?.user || '') => html`<form class="sbox" data-sbox>
+    <div class="sb-in">${sitePick()}<input name="user" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" value="${name}"><button class="btn primary" type="submit">Read my games</button></div>
+    <p class="sb-note" aria-live="polite"><span data-sb-msg>No password needed.</span> <button type="button" class="linkbtn" data-sb="sample">Try it with sample games</button><button type="button" class="linkbtn" data-sb="pick">Use a PGN file</button></p>
+    <input name="file" type="file" accept=".pgn,.txt" hidden></form>`;
 
 /**
- * Wires a start box inside `root`. onStart({ site, name } | { site: 'pgn', text } | { site: 'sample' }) may return a
- * promise; if it fails, the message shows under the box and the button works again. `drops: false` leaves dropped files to the page.
+ * Wires the start box inside `root`. onStart({ site, name } | { site: 'pgn', text } | { site: 'sample' }) may return a
+ * promise; if it fails, the message shows under the box and the button works again. A PGN file can be dropped anywhere on `root`.
  */
-export function bindStartBox(root, onStart, { drops = true } = {}) {
-  const q = sel => root.querySelector(sel);
-  let site = store.get().profile.lichess && !store.get().profile.chesscom ? 'lichess' : 'chesscom', busy = false;
-  const say = (text, bad = false) => { const el = q('[data-sb-msg]'); if (el) { el.textContent = text; el.classList.toggle('err', bad); } };
-  const redraw = (value = '') => { q('[data-sbox]').outerHTML = String(startBox(site, value)); };
+export function bindStartBox(root, onStart) {
+  const box = $('[data-sbox]', root), picked = bindSitePick(box), button = $('[type=submit]', box), msg = $('[data-sb-msg]', box);
+  let busy = false;
+  const say = (text, bad = false) => { msg.textContent = text; msg.classList.toggle('err', bad); };
   const start = async o => {
     if (busy) return;
-    busy = true; const b = q('.sbox [type=submit]'); if (b) b.disabled = true;
-    say(o.site === 'chesscom' || o.site === 'lichess' ? `Looking you up on ${SITE[o.site]}` : 'Opening the games');
+    busy = button.disabled = true;
+    say(SITES[o.site] ? `Looking you up on ${SITES[o.site].name}` : 'Opening the games');
     try { await onStart(o); } catch (e) { say(e.message || 'That did not work. Try again.', true); }
-    busy = false; if (b) b.disabled = false;
+    busy = button.disabled = false;
   };
   const file = f => f && f.text().then(text => start({ site: 'pgn', text }));
-  const click = e => {
-    const t = e.target.closest('[data-from],[data-sb]'); if (!t || !t.closest('.sbox')) return;
-    if (t.dataset.from) { const v = q('.sbox [name=user]')?.value || ''; site = t.dataset.from; redraw(v); q(`[data-from=${site}]`).focus(); }
-    if (t.dataset.sb === 'pick') q('.sbox [type=file]').click();
-    if (t.dataset.sb === 'sample') start({ site: 'sample' });
-  };
-  const keys = e => {
-    const t = e.target.closest('[data-from]'); if (!t || !/^Arrow(Left|Right)$/.test(e.key)) return;
-    const all = [...root.querySelectorAll('.sbox [data-from]')], n = all[(all.indexOf(t) + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
-    e.preventDefault(); n.click();
-  };
-  const submit = e => { if (!e.target.matches('.sbox')) return; e.preventDefault(); const name = cleanName(e.target.user?.value); if (!name) { say('Type your username first.', true); return e.target.user.focus(); } start({ site, name }); };
-  const change = e => { if (e.target.matches('.sbox [type=file]')) file(e.target.files[0]); };
-  const over = e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); };
-  const drop = e => { const f = e.dataTransfer?.files?.[0]; if (f) { e.preventDefault(); file(f); } };
-  root.addEventListener('click', click); root.addEventListener('keydown', keys); root.addEventListener('submit', submit); root.addEventListener('change', change);
-  if (drops) { root.addEventListener('dragover', over); root.addEventListener('drop', drop); }
+  box.addEventListener('submit', e => { e.preventDefault(); const { site, user } = picked(); if (!user) { say('Type your username first.', true); return box.elements.user.focus(); } start({ site, name: user }); });
+  box.addEventListener('click', e => { const a = e.target.closest('[data-sb]')?.dataset.sb; if (a === 'pick') box.elements.file.click(); if (a === 'sample') start({ site: 'sample' }); });
+  box.elements.file.addEventListener('change', e => file(e.target.files[0]));
+  root.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
+  root.addEventListener('drop', e => { const f = e.dataTransfer?.files?.[0]; if (f) { e.preventDefault(); file(f); } });
 }
-/** Which tab the box opens on, and the name to put in it. */
-export const startWith = (s = store.get()) => s.profile.lichess && !s.profile.chesscom ? ['lichess', s.profile.lichess] : ['chesscom', s.profile.chesscom || ''];
 
 /* ---------- Small pictures ---------- */
 

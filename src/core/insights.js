@@ -5,20 +5,20 @@
  */
 import { Chess } from './engine.js';
 import { uci } from './repertoire.js';
-import { nameMoves } from './names.js';
+import { nameMoves, british } from './names.js';
 
 export const resultFor = (res, color) => res === '1/2-1/2' ? 'D' : res === '*' || !res ? '-' : (res === '1-0') === (color === 'w') ? 'W' : 'L';
 
 /** Readable opening family from Chess.com's ECOUrl or Lichess's Opening header. */
 export function openingName(h) {
-  if (h.Opening) return h.Opening.split(':')[0].trim();
+  if (h.Opening) return british(h.Opening.split(':')[0].trim());
   if (h.ECOUrl) {
     const w = decodeURIComponent(h.ECOUrl.split('/').pop()).replace(/\.\.\..*$/, '').split('-'), out = [];
     for (let i = 0; i < w.length; i++) {
       out.push(w[i]);
       if (/^(Defense|Defence|Game|Opening|Gambit|Attack|System)$/i.test(w[i])) { if (/^(Declined|Accepted)$/i.test(w[i + 1] || '')) out.push(w[i + 1]); break; }
     }
-    return out.slice(0, 4).join(' ').replace(/^Caro Kann/, 'Caro-Kann').replace(/^Queens/, 'Queen\u2019s').replace(/^Kings/, 'King\u2019s');
+    return british(out.slice(0, 4).join(' ')).replace(/^Caro Kann/, 'Caro-Kann').replace(/^Queens/, 'Queen\u2019s').replace(/^Kings/, 'King\u2019s');
   }
   return h.ECO || 'Unknown opening';
 }

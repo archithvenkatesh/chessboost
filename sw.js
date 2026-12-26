@@ -3,7 +3,7 @@
  * used only when the network fails. The deploy workflow replaces __BUILD__ with the commit, which clears old caches.
  */
 const CACHE = 'chessdart-__BUILD__';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './src/main.js', './src/styles/app.css', './src/styles/pro-ui.css', './src/styles/play.css', './src/styles/coach.css', './src/styles/tokens.css', './assets/fonts/archivo.woff2', './assets/fonts/mono.woff2', './content/index.json', './data/openings.json'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './src/main.js', './src/styles/app.css', './src/styles/pro-ui.css', './src/styles/play.css', './src/styles/coach.css', './src/styles/board.css', './src/styles/tokens.css', './assets/fonts/archivo.woff2', './assets/fonts/mono.woff2', './content/all.json', './data/openings.json'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

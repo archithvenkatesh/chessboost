@@ -49,6 +49,13 @@ progress and Pro rows go with it. Someone with a running Pro plan has to cancel 
 `src/core/track.js` adds one to a daily total: `visit`, `new_visitor`, `line_finished`, `sign_up`, `paywall`,
 `pro_click`. No ids, accounts or addresses are sent or stored. Read them in Supabase under **Table Editor > daily_totals**.
 
+## Leaderboard
+
+`setup.sql` also creates `players`, `week_points`, `posts` and `cheers`. The app reaches them only through the `lb_` functions.
+`lb_bots` works out the practice bots; they are not stored. To hide a rude name, open
+**Table Editor > players** and set `hidden` to true. Points come from the browser, so the database caps them per day;
+someone determined can still cheat within that ceiling. A fully safe score would need every move checked on a server.
+
 ## Billing
 
 The code is finished but switched off, and it has only been tested with a simulated Stripe. While `BILLING.on` is false in

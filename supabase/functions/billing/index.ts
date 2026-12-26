@@ -37,7 +37,7 @@ Deno.serve(async req => {
       success_url: `${site}#pro-thanks`, cancel_url: `${site}#pro`,
     };
     if (row?.stripe_customer) form.customer = row.stripe_customer; // the free trial is for the first time only
-    else { form.customer_email = user.email; form['subscription_data[trial_period_days]'] = '7'; }
+    else { form.customer_email = user.email; form['subscription_data[trial_period_days]'] = '3'; }
     return reply({ url: (await stripe('checkout/sessions', form)).url });
   } catch (e) { return reply({ message: (e as Error).message }, 500); }
 });

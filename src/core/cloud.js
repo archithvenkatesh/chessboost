@@ -104,6 +104,9 @@ export async function setPassword(password) {
   link.recovery = false;
 }
 
+/** Calls a database function (supabase/setup.sql). With an account it runs as that person. */
+export const rpc = (name, body = {}) => api(`/rest/v1/rpc/${name}`, { method: 'POST', body });
+
 let google_ = null;
 /** Whether Google sign-in is switched on in the Supabase project. Asked once per visit; false when offline. */
 export function googleOn() {
@@ -185,6 +188,7 @@ export function merge(local, remote) {
   out.coach = (local.coach?.at || 0) >= (remote.coach?.at || 0) ? local.coach || null : remote.coach;
   const [a, b] = [local.done, remote.done];
   out.done = !a || !b || a.day !== b.day ? ((a?.day || '') >= (b?.day || '') ? a || null : b) : { ...a, ...b, ...Object.fromEntries(['fix', 'learn', 'review', 'win'].filter(k => a[k] || b[k]).map(k => [k, Math.max(a[k] || 0, b[k] || 0)])) };
+  out.board = newer.board || null;
   out.pro = local.pro; out.account = local.account || remote.account;
   out.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);
   return out;

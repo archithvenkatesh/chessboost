@@ -11,13 +11,15 @@
 import * as store from '../core/store.js';
 import { MINUTES, goals, guess, level, costly, slipped, wholeGame, chanceOf } from '../core/coach.js';
 import { moveLabel } from '../core/repertoire.js';
+import { SITES } from '../core/sites.js';
 import { ctx, go } from '../app.js';
 import { html, mount, on, plural, $, $$ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { glyph } from '../ui/glyphs.js';
 import { staticBoard, createBoard, arrowFor } from '../ui/board.js';
 import { F, report, meet, startReading, onReading, progress, answer } from '../ui/reading.js';
-import { AREA, TIME, SITE, areaPic, tipFor, says, startBox, startWith, bindStartBox, exampleMoves, bindExample, fromGame, versus } from '../ui/coach.js';
+import { AREA, TIME, areaPic, tipFor, says, startBox, bindStartBox, exampleMoves, bindExample, fromGame, versus } from '../ui/coach.js';
+import { feel } from '../ui/dart.js';
 import { work, learnLine, fixPosition, winAgain } from '../ui/today.js';
 
 const swap = hash => { location.replace(hash); }; // like go(), without a step to come back to
@@ -45,7 +47,7 @@ const foot = (next, text, back) => html`<div class="wz-foot"><button class="btn 
 const STEPS = {
   start(root) {
     wasAt = 0;
-    mount(root, html`<div class="page wz"><div class="wz-in first">${says(html`<h1>Show me your games. I will show you where the points go.</h1>`, { size: 150 })}${startBox(...startWith())}
+    mount(root, html`<div class="page wz"><div class="wz-in first">${says(html`<h1>I am Dart, your coach. Show me your games and I will find what costs you most.</h1>`, { size: 150 })}${startBox()}
       <ol class="wz-how"><li>${glyph('games', 44)}<b>He reads your last games</b><span>Every move, checked by Stockfish.</span></li><li>${areaPic('blunder', 44)}<b>You see where you lose points</b><span>Next to the players you met.</span></li><li>${glyph('train', 44)}<b>You get a plan for each day</b><span>Built from your own positions.</span></li></ol></div></div>`);
     bindStartBox(root, async o => { await meet(o); go('#coach-you'); });
   },
@@ -55,7 +57,7 @@ const STEPS = {
     const text = tcs.length > 1 ? `You play ${TIME[F.tc][1].toLowerCase()} most, so I will read those games.` : `I will read your ${TIME[F.tc][1].toLowerCase()} games.`;
     const face = () => p.avatar ? html`<img class="meet-av" src="${p.avatar}" alt="" referrerpolicy="no-referrer">` : html`<span class="meet-av">${p.name.slice(0, 1).toUpperCase()}</span>`;
     stepPage(root, 12, `Is this you? ${text}`, html`
-      <div class="meet">${face()}<b>${p.name}</b><small>${p.site === 'sample' ? 'Made-up games, to show how it works' : SITE[p.site]}</small>
+      <div class="meet">${face()}<b>${p.name}</b><small>${p.site === 'sample' ? 'Made-up games, to show how it works' : SITES[p.site]?.name || 'PGN file'}</small>
         <div class="meet-tc" role="radiogroup" aria-label="Time control">${tcs.map(k => html`<button class="opt opt-mini" role="radio" data-tc="${k}" aria-checked="${k === F.tc}">${icon(TIME[k][0], 18)}<b>${p.ratings[k].rating || '–'}</b><span>${TIME[k][1]}</span></button>`)}</div></div>
       ${foot('why', p.site === 'sample' ? 'Read the games' : 'Yes, read my games')}<a class="wz-alt" href="#coach-new">Use another name</a>`);
     on(root, 'click', '[data-tc]', (e, el) => { F.tc = el.dataset.tc; $$('[data-tc]', root).forEach(b => b.setAttribute('aria-checked', b === el)); $('h1', root).textContent = `Is this you? I will read your ${TIME[F.tc][1].toLowerCase()} games.`; });
@@ -171,13 +173,13 @@ function readPage(root) {
       const [text, act, to] = PROBLEM[R.state](); talk(text); $('.wz', root).classList.add('stuck');
       return void mount($('.rd', root), html`<div class="wz-foot">${to[0] === '#' ? html`<a class="btn primary xl" href="${to}">${act}</a>` : html`<button class="btn primary xl" data-retry="${to}">${act}</button>`}<a class="btn" href="#coach-new">Start over</a></div>`);
     }
-    if (!R.games.length) { talk(`Getting your games${F.player.site in SITE && F.player.site !== 'sample' ? ` from ${SITE[F.player.site]}` : ''}.`); return; }
+    if (!R.games.length) { talk(`Getting your games${SITES[F.player.site] ? ` from ${SITES[F.player.site].name}` : ''}.`); return; }
     const n = R.games.length, fin = R.finished.length, over = R.state === 'done', now = performance.now();
     $('#rdc', root).textContent = over ? `${plural(fin, 'game')} read` : R.state === 'check' ? 'Checking the key moments again' : `Game ${Math.min(n, R.k + 1)} of ${n}`;
     $('#rdbar', root).style.width = `${progress(R) * 100}%`;
     tiles(R);
     if (over) [...$('#rdg', root).children].forEach((el, k) => { el.hidden = !R.finished.includes(k); }); // a slow device: he stopped early
-    if (over && now >= hold) { clearInterval(timer); pic.src = 'assets/coach/glad.webp'; talk('Done. I know what to work on.'); const b = $('[data-show]', root); if (b.disabled) { b.disabled = false; if (innerWidth > 900) b.focus({ preventScroll: true }); } return; }
+    if (over && now >= hold) { clearInterval(timer); feel(pic, 'glad'); talk('Done. I know what to work on.'); const b = $('[data-show]', root); if (b.disabled) { b.disabled = false; if (innerWidth > 900) b.focus({ preventScroll: true }); } return; }
     if (now < hold) return;
     // One remark per game, the latest one. The board stops at the move it is about; the reading does not wait.
     const k = R.finished.at(-1);

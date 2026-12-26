@@ -18,6 +18,7 @@ All colours, radii and fonts are CSS custom properties in `src/styles/tokens.css
 | `--pro` | The Pro crown and upsells, nowhere else |
 | `--say`, `--say-ink`, `--say-edge` and the other `--say-*` | The coach's speech bubble: light on the dark themes, dark on the light one, so he is heard. Inside a bubble in a lesson the normal tokens are set to these, so buttons and tags follow |
 | `--cue`, `--cue-line` | Words the coach points out, in the colour of the hint arrows |
+| `--coat-0` to `--coat-4` | Dart's coat, from the lightest fold to the deepest |
 | `--sq-l`, `--sq-d` | Board squares, set by `[data-board]` themes: blue (default), green (jade), walnut, steel, slate |
 
 Radius: 16–20px for cards, 11px for controls. Controls are tactile: a 3px darker bottom border that collapses on press (`translateY(2px)`); on the sidebar tiles it is 5px. Shadows only on overlays, the hero board and boards in play.
@@ -47,9 +48,9 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 
 ## Pictures before words
 
-- Each area has one clay pictogram (`glyph()` in `src/ui/glyphs.js`), used in the sidebar, the tab bar, Home and My games; Pro and the streak have one too. These are the only multi-colour icons. They are our own small 3D models with chess in them (a pawn on a book, a board under a magnifying glass) in the ChessDart colours, drawn into `assets/glyphs/` by `scripts/build-glyphs.mjs`. For a new one, add a model there so it shares the light and the clay; do not trace or paste in icons from other sites.
+- Each area has one pictogram (`glyph()` in `src/ui/glyphs.js`), used in the sidebar, the tab bar and Home; Pro, the streak and the areas of the coach's report have one too. They are inline SVG, folded from paper like the knight in the logo: flat facets in blue, light blue and yellow. Red is only for the blunder sign and Dart's whistle. These are the only multi-coloured icons.
 - Level is `levelBars()`, a line's status is `statusIcon()`. Both carry the word in the tooltip and for screen readers. Do not add text pills for them.
-- Dart, the coach, is a model of the same clay (`dart()` and `says()` in `src/ui/coach.js`): `hi`, `look` while he reads, `glad` when something is done. Under about 60px use `glyph('coach')`. Do not add other characters. What he may say is in `docs/COACH.md`.
+- Dart, the coach, is the knight of the logo with a cap and a whistle, folded from the same paper (`src/ui/dart.js`): `dart()` is all of him, `dartFace()` his face where there is little room. He has three moods: `hi`, `look` (through his magnifying glass, while he reads or when something went wrong) and `glad`. His coat follows the theme (`--coat-*`), so he stands out on white pages too. Do not add other characters. What he may say is in `docs/COACH.md`.
 - Before adding a sentence, ask whether the button, picture or board already says it. No helper text under section titles.
 - Say a thing once per screen: no repeated counters, searches or connect buttons.
 - New shell and Home styles go in `src/styles/pro-ui.css`.
@@ -86,8 +87,8 @@ Our own: cool near-black surfaces (`--bg #181b21`, `--panel #21252d`), a cobalt 
 
 ## Screens (v0.6)
 
-- Home, first visit: the coach. His speech bubble is the headline, under it one line of text and the start box (Chess.com, Lichess or a PGN file, one field, one button). Beside him a small card with a playable board (`src/ui/demo.js`): the visitor plays the first three moves of the Italian lesson, then "Keep going" opens the full lesson. No other signposts: the sidebar has them.
-- Home, returning without a report: the same, with "Carry on" in the small card (next line, lines due). A course is never the headline of Home.
+- Home, first visit: what the app is, one main button, and a board to play on at once (`src/ui/demo.js`): the visitor plays the first three moves of the Italian lesson while Dart says why, then "Keep going" opens the full lesson. Under the button is the coach with his start box; its button turns blue once there is a name, so the page has one main button at a time. The hero follows its own width (`@container`), because the sidebar can be folded. Below sit five signposts.
+- Home, returning without a report: the coach's speech bubble is the headline, with his start box under it, and a small "Carry on" card beside him (next line, lines due). A course is never the headline of Home.
 - Home with a report: today's work, two to four raised rows that tick themselves, and one main button that starts the next one. Beside it the rating now, the goal and the real rating over the games he read.
 - Coach (`src/views/coach.js`): is this you, three questions with raised answers, then the games go by on a board while a small graph per game fills in. He is already reading during the questions. The report has three pages: points lost (the areas on the left, the open one on the right with a position from a real game), openings, and the first thing to fix, which leads into a lesson. An example is a board and two raised rows, the move played and the better one; pressing a row shows it on the board with the reply and the squares the sentence names. One question per page, Back always there, and on phones no app bars, as in a lesson. No sign-up on the way.
 - Catalog: three shelves (Play as White, Black against 1.e4, Black against 1.d4) with "See all". A card is the board, the name, a flag if it has traps, and three bars for the level. The summary is only in the tooltip and on the course page. There is no separate Openings page (`#openings` shows Home).
@@ -96,7 +97,7 @@ Our own: cool near-black surfaces (`--bg #181b21`, `--panel #21252d`), a cobalt 
 - Course page: one large card with the next step (Start, Continue or Review), then two tabs. Learn is the path of lines: a tick when learned, a ring on the next one, up to three stars, and one main button on the open row. Practise lists only learned lines with check boxes, for a drill in random order or Spar. Under the board, first, back, forward and last step through the moves, as do the arrow keys. On phones the next step comes before the board.
 - The end of every line is a reward card: stars, points, best run, daily goal, and one large button for the next step. After Learn that is always "Play it from memory"; after a clean run, the next line; after slips, "Try again". Other choices are small. "What's next" follows: the line's plan with arrows on the board (green: aim for, red: watch for). No offer or sign-up sheet may cover this card; they wait for Home (`ctx.offer`).
 - On phones the catalog is two cards per row and the hero buttons stack.
-- My games, first visit: the same start box as on Home (a profile link works too, and files can be dropped anywhere on the page) and a picture of three game boards. With a username saved, the page loads the games straight away and shows skeleton boards while it fetches.
+- My games, first visit: one big username box (a Chess.com profile link works too), a PGN drop zone (files can also be dropped anywhere on the page), sample games, and a picture of three game boards. With a username saved, the page loads the games straight away and shows skeleton boards while it fetches.
 - My games, with games loaded: four large tab buttons, Report, Mistakes, Your moves and Games, then the filters (time control, result, colour, compare with). On phones the tabs stay under the top bar.
   - Report: a one-sentence verdict with the main action, a score card per colour, three mistakes to fix first, what later games show as fixed, results opening by opening, and courses that fit. While Stockfish checks the openings, a slim progress panel sits above and results fill in.
   - Mistakes: cards with a board (red arrow for the move played, green for the better one), a severity tag, one sentence on why it is bad, one on the better move, and a Practise button.
@@ -108,9 +109,9 @@ Our own: cool near-black surfaces (`--bg #181b21`, `--panel #21252d`), a cobalt 
 - Repertoire builder (`src/views/onboard.js`): level (pawn, knight, queen tiles), then White, against 1.e4 and against 1.d4, best for the level first. It opens on Home after the first finished line; the sign-up sheet comes later, also on Home.
 - Achievements (`src/core/achievements.js`) are worked out from progress and shown on Train; new ones and new Chess.com games show as toasts (`src/ui/toast.js`).
 - My games: a mistake only counts once the player has played two moves of a course; before that the game is "an opening your courses do not cover yet". Mistakes are judged against the course the game was following.
-- The sidebar is a column of raised tiles (`.tile` in `pro-ui.css`), each with a clay pictogram: Learn and Coach, a line, then Train, My games and Explorer; at the bottom Go Pro, the week, Sign up and the account row with the dark/light button, which comes back to the dark theme it left (Dark or Classic green, `setTheme()` in `core/store.js`). The tile you are on is sunk, with an accent outline and a thick accent edge. Go Pro carries a "Free now" tag while `BILLING.on` is false, because that is true; no invented discounts, visitor counts or seasonal items. The week shows the streak and a box per day, Monday to Sunday. On desktop the streak lives there only, and the goal in the top bar only; phones have no sidebar, so there the streak stays in the top bar. The arrows beside the logo fold the sidebar to square tiles, 72px wide (`settings.rail`), which gives the board more room; the label of a tile then shows beside it on hover and keyboard focus. It slides between the two in 0.28 s, and the page moves along: open and folded share one layout, so give anything new in the sidebar a size or offset for both states rather than `display: none`. On short windows the day boxes are left out and the tiles get lower.
+- The sidebar is a column of raised tiles (`.tile` in `pro-ui.css`), each with a folded-paper pictogram: Learn, Coach, My games, Train, Leaderboard and Explorer (the tab bar on phones has room for five, so there the Explorer is in the profile menu, the search and at the end of Home); at the bottom Go Pro, the week, Sign up and the account row with the dark/light button, which comes back to the dark theme it left (Dark or Classic green, `setTheme()` in `core/store.js`). The tile you are on is sunk, with an accent outline and a thick accent edge. Go Pro carries a "Free now" tag while `BILLING.on` is false, because that is true; no invented discounts, visitor counts or seasonal items. The week shows the streak and a box per day, Monday to Sunday. On desktop the streak lives there only, and the goal in the top bar only; phones have no sidebar, so there the streak stays in the top bar. The arrows beside the logo fold the sidebar to square tiles, 72px wide (`settings.rail`), which gives the board more room; the label of a tile then shows beside it on hover and keyboard focus. It slides between the two in 0.28 s, and the page moves along: open and folded share one layout, so give anything new in the sidebar a size or offset for both states rather than `display: none`. On short windows the day boxes are left out and the tiles get lower.
 - Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`, where N covers everything above the board plus 16px below it (108px in a lesson).
-- Chess.com and Lichess are written out, never shown by their logos. Those are trademarks: only use them with their brand assets and permission, and put the file in `assets/`.
+- Logos of Chess.com, Lichess and other services (`SERVICES` in `src/ui/logo.js`) only mark the buttons that lead to them, always with the name in the text, the tooltip or the hint beside them.
 
 ## Nothing moves on its own
 
@@ -124,3 +125,22 @@ The page must hold still while someone types or plays. Rules, checked in part by
 - New pages fade in; content never slides, and a redraw does not replay an entrance. The one exception is the sidebar, when someone presses its button.
 - Text boxes are at least 16px on phones, or iPhones zoom the page. Do not focus a text box by itself on touch screens.
 - Heights on phones use `svh`, so the board does not resize when the browser bar hides.
+
+## Loading
+
+- `index.html` holds the outline of three pages (home, a board page, a list page). A small script picks one from the address, so the first paint already has the shape of the page. The menu is drawn before the openings arrive and works at once.
+- Inside the app, `src/ui/skeleton.js` draws the same outlines. Never show a lone "Loading" text.
+- After seven seconds the page says the connection is slow. When a file fails, the page says so and offers Try again.
+- The deploy joins all courses into one file and preloads every module (`scripts/build-site.mjs`). `npm start` does the same.
+- Opening codes (ECO, such as B20) are not shown. Searching by code still works in the Explorer.
+- Opening names use British spelling everywhere; their addresses keep the original spelling.
+
+## Leaderboard
+
+- Weekly leagues, Bronze to Diamond (`leagueBadge()` in `src/ui/glyphs.js`). The best three (or the top fifth) move up, the last fifth of a league moves down. The coloured lines in the list show where that happens.
+- A league always has 15 places. Practice bots fill the empty ones and leave as people join. **A bot always carries the "Bot" tag** and the note under the list; never show an invented player as a person, and never invent posts, reviews or visitor numbers.
+- Points are the week's XP (`src/core/xp.js`). The rules live in `supabase/setup.sql`; `src/core/board.js` only reads and saves. Changing the SQL file does nothing until it is run in the database.
+- Joining is a choice. Only the chosen name, league, points, level, streak and posted achievements are public. Posts are known achievements, never free text.
+- "This week" on Home (`src/ui/league.js`) shows the race and the opening of the week, the same one for everybody.
+- Sharing (`src/ui/share.js`) draws a picture in the browser. Logos of other services only mark the buttons that lead there.
+- Chess.com and Lichess stand side by side wherever a player connects (`src/ui/sitepick.js`); one is connected at a time (`src/core/sites.js`).

@@ -1,6 +1,6 @@
 # The coach
 
-Dart, a chess knight with his cap on backwards, reads a player's last games, says where they lose points and sets a short plan for each day. He stands at the top of Home and has his own pages (`#coach`).
+Dart, a chess knight with his cap on backwards, reads a player's last games, says where they lose points and sets a short plan for each day. He is on Home, speaks in every lesson and has his own pages (`#coach`).
 
 ## What he may say
 
@@ -36,10 +36,10 @@ Moves in positions that were already lost, or that stay won, change nothing and 
 | `src/core/cues.js` | Finds the squares and moves a sentence talks about, so the board can show them |
 | `src/ui/reading.js` | Finds the player, fetches the games, reads them in the background, saves the report (`store.coach`) |
 | `src/ui/today.js` | Today's tasks and how each one starts |
-| `src/ui/coach.js` | His picture, speech bubble, start box, his words for each area (`AREA`) and for a pair of moves (`aboutMove`), and the board that follows them (`exampleMoves`, `bindExample`) |
+| `src/ui/dart.js` | The drawing: all of him (`dart`), his face (`dartFace`), and his moods `hi`, `look` and `glad` (`feel` changes them) |
+| `src/ui/coach.js` | His speech bubble, start box, his words for each area (`AREA`) and for a pair of moves (`aboutMove`), and the board that follows them (`exampleMoves`, `bindExample`) |
 | `src/views/coach.js` | The pages: questions, reading, report |
 | `src/styles/coach.css` | All of the above |
-| `assets/coach/`, `scripts/build-glyphs.mjs` | His faces `hi`, `look` and `glad`, and the small one `glyph('coach')` |
 
 He fetches 50 games of one time control and reads the newest 20 move by move, at depth 12 or 0.15 s a move. Of the others he only scores the position after twelve moves, so the openings page rests on all of them; he says something about an opening from three games on. On a slow device he stops after 90 seconds, but not before eight games. Five games is the least he works with.
 

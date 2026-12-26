@@ -26,7 +26,7 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 
 ## Next
 
-- [x] **Lichess import** beside Chess.com: the coach and My games read both. *Next:* alerts for new Lichess games, as for Chess.com.
+- [x] **Lichess import** beside Chess.com: the coach, My games and the alerts for new games read both (`src/core/sites.js`).
 - [x] **My games as an opening coach** (v0.10): Stockfish finds costly opening moves in any opening, not only in courses; a ranked fix list with drills; fixed mistakes are recognised in later games; a browsable tree of the player's own moves; a verdict per colour and per opening. *Next:* a trend over time and a weekly summary.
 - [x] **A coach that reads whole games** (`docs/COACH.md`): where points go next to the opponents, a daily plan from the player's own positions, won positions to finish, and lessons that explain a move before it is played. *Next:* reports by email once there is a mail service, and more kinds of tasks (endgames, defending worse positions).
 - [ ] **Remember the analysis.** Store a compact version of the last analysis (deviations only) so Home and Train can show it after a reload.
@@ -48,7 +48,7 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 
 ## Decisions
 
-- **No framework or build step for now** (v0.1). The app is small enough, and agents can edit plain modules safely. Revisit when there is a backend and more than about 15 views.
+- **No framework, and no build step while developing**. The source is plain modules that agents can edit safely and `npm start` serves as they are. Only the deploy packs them into one script and one stylesheet (`scripts/build-site.mjs`), because sixty small files were slow on phones.
 - **British spelling** in course content and UI.
 - **Content as JSON, one file per course**, validated in CI.
 

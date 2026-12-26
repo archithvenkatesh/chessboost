@@ -2,14 +2,14 @@
  * Entry point: loads the catalog, renders the shell and routes between views.
  * Routes use plain hashes: #home, #openings, #opening-<id>, #session, #train, #games, #coach, #pro, #preferences.
  */
-import { loadCatalog, unlock } from './core/catalog.js';
+import { loadCatalog, unlock, warmUp } from './core/catalog.js';
 import { track, trackVisit } from './core/track.js';
 import * as store from './core/store.js';
 import { ctx, setPaywall, dueLines, go } from './app.js';
 import { html, mount, $, $$ } from './ui/dom.js';
 import { icon } from './ui/icons.js';
 import { brand } from './ui/logo.js';
-import { renderTopbar, fetchAvatar } from './ui/topbar.js';
+import { renderTopbar } from './ui/topbar.js';
 import { glyph } from './ui/glyphs.js';
 import { homeView } from './views/home.js';
 import { openingView } from './views/opening.js';
@@ -22,9 +22,11 @@ import { preferencesView } from './views/preferences.js';
 import { openAuth, openNewPassword } from './views/auth.js';
 import { ACHIEVEMENTS, unlocked } from './core/achievements.js';
 import { toast } from './ui/toast.js';
-import { fetchNewGames } from './core/chesscom.js';
+import { linked, fetchAvatar } from './core/sites.js';
 import { libraryView, libEntryView } from './views/library.js';
 import { legalView } from './views/legal.js';
+import { leaderboardView } from './views/leaderboard.js';
+import * as board from './core/board.js';
 import { loadNames } from './core/names.js';
 import { addGenerated } from './app.js';
 import * as cloud from './core/cloud.js';
@@ -38,18 +40,18 @@ function checkBadges() {
   if (!fresh.length) return;
   store.update(x => { x.badges = [...had, ...fresh]; });
   if (!s.badges) return; // first run: record without a burst of toasts
-  for (const id of fresh) { const a = ACHIEVEMENTS.find(x => x.id === id); toast({ ic: a.icon, title: `Achievement: ${a.name}`, text: a.desc, tone: 'gold', action: 'See all', href: '#train' }); }
+  for (const id of fresh) { const a = ACHIEVEMENTS.find(x => x.id === id); toast({ ic: a.icon, title: `Achievement: ${a.name}`, text: a.desc, tone: 'gold', action: 'Share', href: '#leaderboard-achievements' }); }
 }
-// New-game alerts: games finished on Chess.com since the last visit.
+// New-game alerts: games on Chess.com or Lichess since the last visit.
 async function checkNewGames() {
-  const s = store.get(), u = s.profile.chesscom;
-  if (!u) return;
+  const s = store.get(), p = linked(s);
+  if (!p) return;
   const since = s.gamesSeen || Date.now() - 864e5;
   try {
-    const games = await fetchNewGames(u, since);
+    const games = await p.api.fetchNewGames(p.user, since);
     store.update(x => { x.gamesSeen = Date.now(); });
-    if (games.length) toast(s.coach?.site === 'chesscom' ? { ic: 'chart', title: 'New games on Chess.com', text: 'Shall Dart read them?', action: 'Read them', href: '#coach-again', ms: 12000 }
-      : { ic: 'chart', title: 'New games on Chess.com', text: 'See how your openings went.', action: 'Open My games', href: '#games', ms: 12000 });
+    if (games.length) toast(s.coach?.site === p.site ? { ic: 'chart', title: `New games on ${p.name}`, text: 'Shall Dart read them?', action: 'Read them', href: '#coach-again', ms: 12000 }
+      : { ic: 'chart', title: `New games on ${p.name}`, text: 'See how your openings went.', action: 'Open My games', href: '#games', ms: 12000 });
   } catch { /* offline or blocked: try again next visit */ }
 }
 
@@ -64,6 +66,7 @@ const ROUTES = [
   [/^train$/, () => trainView],
   [/^games$/, () => gamesView],
   [/^coach(?:-([a-z]+))?$/, () => coachView],
+  [/^leaderboard(?:-(achievements))?$/, () => leaderboardView],
   [/^pro(?:-thanks)?$/, () => proView],
   [/^preferences$/, () => preferencesView],
   [/^(account|login|signup)$/, () => homeView],
@@ -71,7 +74,7 @@ const ROUTES = [
   [/^lib-([a-z0-9-]+)$/, () => libEntryView],
   [/^(privacy|terms|credits)$/, () => legalView],
 ];
-const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', coach: 'coach', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
+const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', coach: 'coach', leaderboard: 'leaderboard', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
 
 function route() {
   if (cleanup) { try { cleanup(); } catch { /* view already gone */ } cleanup = null; }
@@ -97,7 +100,7 @@ function chrome() {
   const tb = $('#topbar');
   // Re-render the top bar only when what it shows changed, and never while the user is typing in it or has its menu open.
   if (sig !== topSig && !tb.contains(document.activeElement) && ($('#pmenu', tb)?.hidden ?? true)) { topSig = sig; renderTopbar(tb); }
-  const n = dueLines().length;
+  const n = ctx.catalog ? dueLines().length : 0;
   $$('[data-due]').forEach(el => { el.textContent = n; el.hidden = !n; });
   const s = store.get(), here = NAV_OF[(location.hash || '#home').slice(1).split('-')[0]];
   put('#proCard', html`<a class="tile" href="#pro" data-nav="pro" data-tip="${s.pro ? 'Pro' : 'Go Pro'}" ${here === 'pro' ? 'aria-current' : ''}>${glyph('pro', 34)}<span class="lb">${s.pro ? 'Pro' : 'Go Pro'}</span>${s.pro || BILLING.on ? '' : html`<em class="tile-tag">Free now</em>`}</a>`);
@@ -107,7 +110,7 @@ function chrome() {
     <span class="wk-n">${glyph('flame', 30)}<b>${run}</b></span><span class="lb">day streak</span>
     <span class="wk-d" aria-hidden="true">${store.week(s).map(d => html`<i class="${d.done ? 'done' : ''} ${d.today ? 'is-today' : ''}">${d.done ? icon('check2', 11) : ''}<small>${d.day}</small></i>`)}</span></a>`);
   // Who is using the app, with the way to settings. Like the account corner on Chess.com or Lichess.
-  const acct = s.account, u = acct?.name || s.profile.chesscom || s.profile.lichess, av = s.profile.avatar;
+  const acct = s.account, u = acct?.name || linked(s)?.user, av = s.profile.avatar;
   put('#meRow', html`<a class="merow" href="#preferences" title="Preferences" data-nav="preferences" ${here === 'preferences' ? 'aria-current' : ''}>
     ${av ? html`<img class="me-av" src="${av}" alt="" referrerpolicy="no-referrer">` : html`<span class="me-av">${u ? u.slice(0, 1).toUpperCase() : icon('pawn', 16)}</span>`}
     <span class="me-t"><b>${u || 'Guest'}</b><small>${s.pro ? 'Pro' : 'Free plan'}</small></span>
@@ -133,20 +136,20 @@ function bindSidebar() {
 }
 
 function shell() {
-  const nav = [['home', 'Learn', 'learn'], ['coach', 'Coach', 'coach'], ['train', 'Train', 'train'], ['games', 'My games', 'games'], ['library', 'Explorer', 'explorer']];
+  const nav = [['home', 'Learn', 'learn'], ['coach', 'Coach', 'coach'], ['games', 'My games', 'games'], ['train', 'Train', 'train'], ['leaderboard', 'Leaderboard', 'leaderboard'], ['library', 'Explorer', 'explorer']];
   mount($('#side'), html`
     <div class="side-top"><a class="brand" href="#home" aria-label="ChessDart home">${brand()}</a><button class="tile mini" id="railBtn">${icon('fold', 21)}</button></div>
-    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic], i) => html`${i === 2 ? html`<hr>` : ''}<a class="tile" href="#${k}" data-nav="${k}" data-tip="${label}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
+    <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a class="tile" href="#${k}" data-nav="${k}" data-tip="${label}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
     <div class="side-foot"><div id="proCard"></div><div id="weekRow"></div><div id="signRow"></div><div class="me-line"><div id="meRow"></div><button class="tile mini" id="themeBtn"></button></div></div>`);
   bindSidebar();
-  mount($('#tabbar'), html`${nav.map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 27)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
+  // Five fit on a phone. The Explorer is in the profile menu there, at the end of Home and in the search box.
+  mount($('#tabbar'), html`${nav.filter(([k]) => k !== 'library').map(([k, label, ic]) => html`<a href="#${k}" data-nav="${k}">${glyph(ic, 27)}<span>${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}`);
   const pw = $('#paywall');
   setPaywall(reason => {
     mount(pw, paywallSheet(reason)); pw.hidden = false; track('paywall');
     $('[data-act="trial"]', pw).focus();
   });
-  const u = store.get().profile;
-  if (u.chesscom && !u.avatar) fetchAvatar(u.chesscom);
+  if (!store.get().profile.avatar) fetchAvatar();
   bindPeriod(pw);
   pw.addEventListener('click', e => {
     if (e.target === pw || e.target.closest('[data-act="close"]')) pw.hidden = true;
@@ -161,21 +164,24 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.cbInst
 async function boot() {
   installErrorLog();
   cloud.captureRedirect();
+  shell(); chrome(); // the menu works while the openings load
   try {
-    const [catalog, names] = await Promise.all([loadCatalog('content'), loadNames().catch(() => null)]);
-    ctx.catalog = catalog; ctx.names = names;
+    ctx.catalog = await loadCatalog('content');
     // Database courses the user built earlier.
     for (const json of Object.values(store.get().dbCourses || {})) { try { addGenerated(json); } catch (err) { console.warn('database course skipped', json.id, err); } }
   } catch (e) {
-    main.innerHTML = '<div class="page"><h1 class="h1">Could not load the openings</h1><p class="muted">Serve the folder over HTTP (npm start) instead of opening the file directly.</p></div>';
+    window.bootFailed();
     console.error(e);
     return;
   }
-  shell();
+  // The full list of opening names is only needed by the search box, My games and the Explorer: fetch it after the page shows.
+  setTimeout(() => loadNames().then(n => { ctx.names = n; }).catch(() => null), 300);
   store.subscribe(chrome);
   store.subscribe(checkBadges); checkBadges();
+  board.watch();
   setTimeout(checkNewGames, 2500);
   trackVisit();
+  setTimeout(() => warmUp(ctx.catalog), 1500);
   cloud.setProLines(rows => {
     const old = ctx.catalog.generated;
     ctx.catalog = unlock(ctx.catalog, rows);

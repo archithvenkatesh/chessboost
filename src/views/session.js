@@ -20,7 +20,8 @@ import { html, mount, on, $, sleep, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { createBoard, arrowFor, ringOn } from '../ui/board.js';
 import { glyph, starRow, statusIcon } from '../ui/glyphs.js';
-import { dart, pointed } from '../ui/coach.js';
+import { pointed } from '../ui/coach.js';
+import { dart, feel } from '../ui/dart.js';
 import { pieceSrc } from '../ui/pieces.js';
 import { confetti } from '../ui/confetti.js';
 import { play } from '../ui/sound.js';
@@ -103,7 +104,7 @@ export function sessionView(root) {
     renderMoves();
   }
   const step1 = d => browse((live.look ?? S.round?.history.length ?? 0) + d);
-  const coach = (kind, who, msg, extra = '', first = '') => { const el = $('#coach', root); el.className = 'coach' + (kind ? ' ' + kind : ''); $('.sess', root)?.classList.remove('ended'); mount(el, html`${first}<div class="who">${who}</div><div class="msg">${msg}</div>${extra}`); el.scrollTop = 0; return el; };
+  const coach = (kind, who, msg, extra = '', first = '') => { const el = $('#coach', root); el.className = 'coach' + (kind ? ' ' + kind : ''); $('.sess', root)?.classList.remove('ended'); feel($('.talk-h', root), { good: 'glad', bad: 'look', warn: 'look' }[kind] || 'hi'); mount(el, html`${first}<div class="who">${who}</div><div class="msg">${msg}</div>${extra}`); el.scrollTop = 0; return el; };
   const noteFor = h => h.note || describeMove(h.fenBefore, h.san, null);
   /**
    * Learn: what the opponent just did, then what to play now and why, before the move is made. The squares and moves he

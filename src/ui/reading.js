@@ -6,15 +6,14 @@
  * A report made from the player's own games is saved (store: `coach`). The one made from the sample games is not.
  */
 import * as store from '../core/store.js';
-import * as chesscom from '../core/chesscom.js';
-import * as lichess from '../core/lichess.js';
+import { SITES, connect } from '../core/sites.js';
 import { Chess, parsePGN } from '../core/engine.js';
 import { analyseGames, timeClass } from '../core/insights.js';
 import { fixList, openingReport, outcome, dateKey, OPENING_PLIES } from '../core/report.js';
 import { readGames, assess, examples, confirm, chance, chanceOf, slipped, wholeGame } from '../core/coach.js';
 import { available, analyse } from '../core/stockfish.js';
 import { lookup } from '../core/explorer.js';
-import { slugify } from '../core/names.js';
+import { loadNames } from '../core/names.js';
 import { posHash } from '../core/poskey.js';
 import { uci } from '../core/repertoire.js';
 import { ctx, canAccess, lineStatus } from '../app.js';
@@ -73,7 +72,7 @@ export async function meet({ site, name, text }) {
     p = { ...fromGames(parsePGN(pgn), 'sample', 'sample_player'), scores };
   } else if (site === 'pgn') p = fromGames(parsePGN(text), 'pgn');
   else {
-    try { p = await (site === 'lichess' ? lichess : chesscom).fetchPlayer(name); }
+    try { p = await SITES[site].api.fetchPlayer(name); }
     catch (e) { throw e.code === 'network' ? new Error(`${e.message} Some previews block it; the live site does not. A PGN file works too.`) : e; }
   }
   const tc = favourite(p.ratings);
@@ -97,12 +96,13 @@ export async function startReading() {
   const mine = () => F.read === R, stop = state => { if (mine()) { R.state = state; tell(); } };
   tell();
   try {
-    const ownSite = p.site === 'chesscom' || p.site === 'lichess';
+    const own = SITES[p.site];
     if (!p.scores && !(await available())) return stop('noengine');
-    const raw = p.raw || parsePGN(p.site === 'lichess' ? await lichess.fetchGames(p.name, { max: FETCH, tc: F.tc }) : await chesscom.fetchRecentGames(p.name, { max: FETCH, tc: F.tc, months: 12 }));
+    const raw = p.raw || parsePGN(await own.api.fetchRecentGames(p.name, { max: FETCH, tc: F.tc, months: 12 }));
+    ctx.names = await loadNames().catch(() => null);
     if (!mine()) return;
     const A = analyseGames(raw, p.name, ctx.catalog.books, ctx.names);
-    const played = A.games.filter(g => g.moves.length >= 10 && (ownSite || g.tc === F.tc)).sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
+    const played = A.games.filter(g => g.moves.length >= 10 && (own || g.tc === F.tc)).sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
     if (played.length < FEWEST) { R.have = played.length; return stop('few'); }
     const keep = new Set(played.map(g => g.headers));
     A.games = played; A.deviations = A.deviations.map(d => ({ ...d, games: d.games.filter(h => keep.has(h)) })).filter(d => d.games.length);
@@ -151,12 +151,8 @@ function keepReport(r, p, fresh = true) {
   if (fresh && last && last.at !== r.at && last.name === r.name && last.tc === r.tc) r.prev = last.newest === r.newest ? last.prev || null : { at: last.at, games: last.games, you: Object.fromEntries(last.areas.map(a => [a.k, a.you])) };
   F.report = r;
   if (p.site === 'sample') return;
-  store.update(s => {
-    s.coach = r;
-    if (!fresh) return;
-    if (p.site === 'chesscom' && s.profile.chesscom !== p.name) { s.profile.chesscom = p.name; s.profile.avatar = p.avatar; }
-    if (p.site === 'lichess') s.profile.lichess = p.name;
-  });
+  store.update(s => { s.coach = r; });
+  if (fresh && SITES[p.site]) connect(p.site, p.name, p.avatar);
 }
 /** An answer that comes after the reading is done goes into the report as well. */
 export function answer(part) {
@@ -167,10 +163,10 @@ export function answer(part) {
 /** The report: areas, openings and the opening position to fix first. Plain data, so it can be saved and synced. */
 function build(R, read) {
   const { A, evals: E } = R, p = F.player, courseOf = g => g.openingId && g.status !== 'other' ? ctx.catalog.byId.get(g.openingId) : null;
-  // By family ("Caro-Kann Defense"), not by variation: twenty games are too few for that.
+  // By family ("Caro-Kann Defence"), not by variation: twenty games are too few for that.
   const families = A.games.map(g => g.named ? { ...g, named: { ...g.named, name: g.named.family } } : g);
   const openings = openingReport(families, E, courseOf).map(o => {
-    const e = ctx.names?.bySlug.get(slugify(o.name)), c = new Chess(), moves = e?.moves.length ? e.moves : o.games[0].moves.slice(0, 6);
+    const e = (ctx.names?.families.get(o.name) || []).find(x => !x.variation), c = new Chess(), moves = e?.moves.length ? e.moves : o.games[0].moves.slice(0, 6);
     for (const m of moves) if (!c.move(m)) break;
     return { name: o.name, color: o.color, n: o.n, W: o.W, D: o.D, L: o.L, score: o.score, after: o.out === null ? null : Math.round(chance(o.out) * 100) / 100, seen: o.games.filter(g => outcome(g, E) !== null).length, fen: c.fen(), course: o.course?.opening.id || '' };
   });

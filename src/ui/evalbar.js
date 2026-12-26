@@ -63,7 +63,7 @@ export function createEvalBar(el, orient = 'w') {
   function draw(cp) {
     const p = share(cp);
     fill.style.height = `${p * 100}%`;
-    num.textContent = fmt(cp);
+    num.textContent = fmt(cp).replace(/^[+−]/, ''); // the side it stands on says who is better
     el.classList.toggle('blackwins', cp < 0);
   }
   api.orient(orient);

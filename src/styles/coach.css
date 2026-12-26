@@ -1,32 +1,37 @@
 /* The coach: Dart, his speech bubble, the pages where he reads your games, and his place at the top of Home. */
 
 /* ---------- Dart and his speech bubble ---------- */
-.dart { flex: none; display: block; height: auto; user-select: none; -webkit-user-drag: none; }
+.dart { flex: none; display: block; height: auto; }
 .says { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 22px; }
 .bub { position: relative; justify-self: start; max-width: 100%; padding: 17px 22px 15px; border-bottom: 5px solid var(--say-edge); border-radius: 18px; background: var(--say); color: var(--say-ink); }
 .bub::before { content: ""; position: absolute; left: -7px; top: calc(50% - 8px); width: 19px; height: 19px; border-radius: 4px; background: var(--say); transform: rotate(45deg); }
 .bub-t { position: relative; }
-.bub h1 { margin: 0; font: 700 21px/1.34 var(--font); letter-spacing: -.012em; text-wrap: pretty; }
+.bub :is(h1, h2) { margin: 0; font: 700 21px/1.34 var(--font); letter-spacing: -.012em; text-wrap: pretty; }
 .says.big .bub { padding: 24px 28px 22px; }
 .says.big .bub h1 { font: 800 clamp(26px, calc(4.6vw - 28px), 38px)/1.13 var(--display); letter-spacing: -.035em; text-wrap: balance; }
 /* Squares and moves in his text that are marked on the board as well */
 .cue { padding: 0 3px; border-radius: 4px; background: var(--cue); box-shadow: inset 0 -2px var(--cue-line); color: inherit; font-weight: 800; }
 
-/* ---------- The start box ---------- */
-.sbox { display: grid; gap: 10px; }
-.sb-from { display: flex; gap: 2px; justify-self: start; padding: 4px; border-radius: 12px; background: var(--panel-2); }
-.sb-from button { min-height: 36px; padding: 0 15px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: 700 14px/1 var(--font); }
-.sb-from button:hover { color: var(--text); }
-.sb-from button[aria-checked=true] { background: var(--raise); color: var(--text); box-shadow: inset 0 -2px var(--raise-edge); }
-.sb-in { display: flex; gap: 8px; padding: 7px; border: 1px solid var(--line-2); border-radius: 17px; background: var(--panel-2); }
+/* ---------- The start box: one bar, or a column where it is narrow ---------- */
+.sbox { container: sbox / inline-size; display: grid; gap: 9px; }
+.sb-in { display: flex; align-items: center; gap: 6px; padding: 7px; border: 1px solid var(--line-2); border-radius: 17px; background: var(--panel-2); }
 .sb-in:focus-within { border-color: var(--accent-hover); box-shadow: 0 0 0 3px var(--accent-soft); }
-.sb-in input { flex: 1; min-width: 0; min-height: 54px; padding: 0 15px; border: 0; outline: 0; background: none; color: var(--text); font: 600 17px/1.2 var(--font); }
+.sb-in .sitepick { flex: none; display: flex; gap: 4px; width: auto; }
+.sb-in .sitepick button { min-height: 52px; padding: 0 12px; border-color: transparent; border-radius: 11px; color: var(--muted); } .sb-in .sitepick button:hover { color: var(--text); }
+.sb-in .sitepick [aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.sb-in input { flex: 1; min-width: 0; min-height: 52px; padding: 0 10px; border: 0; outline: 0; background: none; color: var(--text); font: 600 16.5px/1.2 var(--font); text-overflow: ellipsis; }
 .sb-in input::placeholder { color: var(--faint); }
-.sb-in .btn { min-height: 54px; padding: 0 22px; border-bottom-width: 4px; border-radius: 12px; font-size: 16px; }
-.sb-drop { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border: 2px dashed var(--line-2); border-radius: 11px; background: none; color: var(--text); font: 700 15.5px/1.2 var(--font); }
-.sb-drop:hover { border-color: var(--accent-hover); background: var(--accent-soft); }
-.sb-note { margin: 0; min-height: 22px; font-size: 14px; line-height: 22px; color: var(--muted); }
-.sb-note .err { font-weight: 700; color: var(--bad); } .sb-note .linkbtn { min-height: 22px; font-size: 14px; }
+.sb-in .btn { min-height: 52px; padding: 0 20px; border-bottom-width: 4px; border-radius: 12px; font-size: 15.5px; }
+.sb-note { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 14px; line-height: 22px; color: var(--muted); }
+.sb-note .err { width: 100%; font-weight: 700; color: var(--bad); } .sb-note .linkbtn { min-height: 22px; font-size: 14px; font-weight: 700; }
+@container sbox (max-width: 660px) { .sb-in .sitepick button { width: 46px; padding: 0; gap: 0; font-size: 0; } }
+@container sbox (max-width: 460px) {
+  .sb-in { flex-wrap: wrap; gap: 7px; } .sb-in > * { flex: 1 0 100% !important; } .sb-in .sitepick button { flex: 1; gap: 9px; min-height: 46px; font-size: 15px; }
+  .sb-in input { min-height: 48px; padding: 0 12px; border-radius: 11px; background: var(--raise); } .sb-in .btn { min-height: 50px; }
+}
+/* In the hero of a first visit the coach is the second thing to do: his button turns blue once there is a name. */
+.hh-c { display: grid; gap: 14px; } .hh-c .says { gap: 18px; }
+.hh-c .sb-in:has(input:placeholder-shown) .btn { border-color: var(--line-2); border-bottom-color: var(--raise-edge); background: var(--raise); color: var(--text); } .hh-c .sb-in:has(input:placeholder-shown) .btn:hover { background: var(--hover); }
 
 /* ---------- Raised answers ---------- */
 .opts { display: grid; gap: 12px; }
@@ -160,11 +165,10 @@
   .ctop-s #demo { display: none; } .carry { grid-template-columns: 92px minmax(0, 1fr); align-items: center; grid-row: 2 / 4; } .ctop-s .trend { max-width: 380px; height: 104px; }
 }
 @media (max-width: 760px) {
-  .says { gap: 14px; } .says .dart { width: 84px; } .bub { padding: 13px 16px 11px; border-radius: 15px; } .bub h1, .rp-h .bub h1 { font-size: 17px; line-height: 1.32; letter-spacing: -.01em; }
+  .says { gap: 14px; } .says .dart { width: 84px; height: auto; } .bub { padding: 13px 16px 11px; border-radius: 15px; } .bub :is(h1, h2), .rp-h .bub h1 { font-size: 17px; line-height: 1.32; letter-spacing: -.01em; }
   .says.big { gap: 14px; } .says.big .dart { width: 96px; } .says.big .bub { padding: 15px 17px 13px; } .says.big .bub h1 { font-size: 21px; line-height: 1.17; }
   .ctop { gap: 10px; } .ctop-m { gap: 15px; padding: 16px 14px 16px; } .ctop-p { font-size: 15px; } .ctop-s { padding: 16px 14px; }
   .ctop > *, .meet { border-radius: 18px; }
-  .sb-from { justify-self: stretch; } .sb-from button { flex: 1; padding: 0 6px; min-height: 40px; } .sb-in { flex-wrap: wrap; } .sb-in input { flex-basis: 100%; min-height: 48px; } .sb-in .btn { flex: 1; min-height: 50px; }
   .wz { padding-top: 12px; } .wz-in { gap: 20px; margin-top: 18px; } .wz-in > .says { min-height: 84px; } .wz-how { grid-template-columns: minmax(0, 1fr); gap: 8px; } .wz-how li { grid-template-columns: auto minmax(0, 1fr); gap: 1px 14px; padding: 13px; } .wz-how .gl { grid-row: 1 / 3; margin: 0; }
   .opts { gap: 9px; } .opt-area { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 12px 13px; } .opt-area[aria-checked=true] { padding: 11px 12px 12px; } .opt-area .gl { grid-row: 1; width: 38px; height: 38px; } .opt-area b { grid-column: 1 / -1; font-size: 15px; } .opt-area > span { grid-column: 1 / -1; font-size: 13px; } .opt-area .tick { grid-column: 2; grid-row: 1; align-self: start; }
   .meet { padding: 20px 12px; } .meet-tc { grid-auto-columns: minmax(0, 1fr); width: 100%; gap: 8px; }

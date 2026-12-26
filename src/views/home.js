@@ -1,7 +1,8 @@
 /**
- * Home. The coach is at the top: a box to start him, or today's work once he has read the player's games. Beside him is one
- * small card: a board to play on at once for new visitors, "Carry on" for returning ones, the goal once there is a report.
- * Below that sits the catalog: big boards in three shelves, with picture filters. Search lives in the top bar only.
+ * Home. New visitors get a board they can play on at once, the coach for whoever plays already, and signposts to the parts
+ * of the app. Returning players get the coach: today's work once he has read their games, and a box to start him before
+ * that, next to a "Carry on" card. Then this week's league, and the catalog: big boards in three shelves, with picture
+ * filters. Search lives in the top bar only.
  */
 import * as store from '../core/store.js';
 import { ctx, allBuilt, progress, dueLines, startedOpenings, introFen, lineStatus, canAccess, startSession, go } from '../app.js';
@@ -10,8 +11,9 @@ import { icon } from '../ui/icons.js';
 import { glyph, levelBars } from '../ui/glyphs.js';
 import { staticBoard } from '../ui/board.js';
 import { pieceSrc } from '../ui/pieces.js';
+import { thisWeek } from '../ui/league.js';
 import { playableDemo } from '../ui/demo.js';
-import { AREA, TIME, areaPic, says, startBox, startWith, bindStartBox, trend } from '../ui/coach.js';
+import { AREA, TIME, areaPic, says, startBox, bindStartBox, trend } from '../ui/coach.js';
 import { busy, meet, onReading, progress as readSoFar, report } from '../ui/reading.js';
 import { today, startTask } from '../ui/today.js';
 import { planSession } from '../core/session.js';
@@ -41,11 +43,26 @@ function learn(b, li) {
   startSession({ title: b.opening.name, back: `#opening-${b.opening.id}`, mode: 'learn', lines: [li], course: { id: b.opening.id, line: li, mode: 'learn' }, rounds: planSession({ built: b, lineIdx: [li], mode: 'learn' }) });
 }
 
-/** The coach before he has seen any games. What he says is the headline. */
-const askTop = (s, side) => html`<section class="ctop">
-    <div class="ctop-m">${says(html`<h1>Show me your games. I will show you where the points go.</h1>`, { size: 190, cls: 'big' })}
-      <p class="ctop-p">Dart checks every move of your last games with Stockfish, finds what costs you the most and gives you a short plan for each day.</p>
-      ${startBox(...startWith(s))}</div>
+/** New visitors: what this is, a board to play on at once, and the coach. */
+const newTop = () => html`<div class="hhw"><section class="hh">
+    <div class="hh-t"><h1>Learn chess openings by playing them</h1><p>Every move explained, right on the board.</p></div>
+    <div class="hh-b" id="demo"></div>
+    <div class="hh-a"><button class="btn primary xl" data-act="try">${icon('play', 18)} Start learning</button></div>
+    <div class="hh-c">${says(html`<h2>I am Dart, your coach. Show me your games and I will find what costs you most.</h2>`, { size: 128 })}${startBox()}</div>
+  </section></div>
+  <nav class="where" aria-label="What you can do here">
+    <button data-act="browse">${glyph('learn', 44)}<b>Learn</b><small>Pick an opening</small></button>
+    <a href="#games">${glyph('games', 44)}<b>My games</b><small>Find your mistakes</small></a>
+    <a href="#train">${glyph('train', 44)}<b>Train</b><small>Play from memory</small></a>
+    <a href="#leaderboard">${glyph('leaderboard', 44)}<b>Leaderboard</b><small>Climb the leagues</small></a>
+    <a href="#library">${glyph('explorer', 44)}<b>Explorer</b><small>Look up any opening</small></a>
+  </nav>`;
+
+/** Someone who has started a course, before the coach has seen any games. What he says is the headline. */
+const askTop = side => html`<section class="ctop">
+    <div class="ctop-m">${says(html`<h1>Show me your games. I will find what costs you the most.</h1>`, { size: 190, cls: 'big' })}
+      <p class="ctop-p">Dart checks every move of your last games with Stockfish and gives you a short plan for each day.</p>
+      ${startBox()}</div>
     <aside class="ctop-s">${side}</aside>
   </section>`;
 /** He is still reading: the player left the coach's page before he was done. */
@@ -101,8 +118,9 @@ export function homeView(root) {
   let stopDemo = null, stopReading = null;
 
   mount(root, html`<div class="page home">
-    ${r ? planTop(r, t) : (reading ? readTop : side => askTop(s, side))(started.length ? carryOn(started, due) : tryCard())}
+    ${r ? planTop(r, t) : reading ? readTop(started.length ? carryOn(started, due) : tryCard()) : started.length ? askTop(carryOn(started, due)) : newTop()}
     ${strip(r ? started : started.slice(1))}
+    <section id="thisweek" aria-label="This week"></section>
     <div class="catbar" id="catbar">
       <div class="ftabs" role="group" aria-label="Filter openings">${FILTERS.map(([k, l, ic]) => (k === 'mine' && !starred.size) || (k === 'level' && !s.profile.level) ? '' : html`<button data-f="${k}" aria-pressed="false">${ic ? ic() : ''}<span>${l}</span></button>`)}</div>
       <button class="btn sm" data-act="build">${icon('sliders', 15)} ${starred.size ? 'Edit my set' : 'Help me choose'}</button>
@@ -114,6 +132,7 @@ export function homeView(root) {
   if (reading) stopReading = onReading(R => { if (busy()) $('#readbar', root).style.width = `${readSoFar(R) * 100}%`; else if (root.isConnected) go('#home'); });
   else if (!r) bindStartBox(root, async o => { await meet(o); go('#coach-you'); });
   if (!r && !started.length) stopDemo = playableDemo($('#demo', root), ctx.catalog.byId.get('italian'), () => learn(ctx.catalog.byId.get('italian'), 0));
+  thisWeek($('#thisweek', root));
 
   const draw = () => {
     const list = all.filter(b => (!b.opening.generated || v.filter === 'mine') && match(b, v.filter, starred));
@@ -139,6 +158,7 @@ export function homeView(root) {
     if (a === 'learn') learn(ctx.catalog.byId.get(el.dataset.id), +el.dataset.li);
     if (a === 'try') learn(ctx.catalog.byId.get('italian'), 0);
     if (a === 'build') openBuilder(0);
+    if (a === 'browse') $('#catbar', root).scrollIntoView({ block: 'start', behavior: 'smooth' });
     if (a === 'review') startSession({ title: 'Review', back: '#train', rounds: due.map(d => ({ built: d.built, lines: [d.index], mode: 'drill' })) });
   });
   on(root, 'click', '[data-task]', (e, el) => startTask(el.dataset.task, t));

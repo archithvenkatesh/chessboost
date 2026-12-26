@@ -13,7 +13,7 @@ import { staticBoard, createBoard } from '../ui/board.js';
 import { PIECE_SETS } from '../ui/pieces.js';
 import { START, Chess } from '../core/engine.js';
 import { LEVELS } from '../core/search.js';
-import { fetchAvatar } from '../ui/topbar.js';
+import { linked, disconnect, fetchAvatar } from '../core/sites.js';
 import { openAuth } from './auth.js';
 import { openBuilder, LEVELS as PLAYER_LEVELS } from './onboard.js';
 
@@ -22,7 +22,7 @@ const SPEEDS = [['fast', 'Fast'], ['normal', 'Normal'], ['slow', 'Slow']];
 const SAMPLE = 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
 
 export function preferencesView(root) {
-  const st = store.get(), s = st.settings, p = st.profile;
+  const st = store.get(), s = st.settings, p = st.profile, me = linked(st);
   const sw = (k, label, on1, sub) => html`<label class="toggle"><span><b>${label}</b>${sub ? html`<small>${sub}</small>` : ''}</span><input type="checkbox" class="switch" data-set="${k}" role="switch" ${on1 ? 'checked' : ''}></label>`;
   mount(root, html`<div class="page prefs2">
     <header class="phead"><div><h1 class="h1">Preferences</h1><p class="lede">How the board looks and plays. Saved in this browser.</p></div></header>
@@ -61,9 +61,9 @@ export function preferencesView(root) {
             ${st.account ? html`<button class="btn sm" data-act="logout">Log out</button>${cloud.user() ? html`<button class="btn sm ghost danger" data-act="delacct">Delete account</button>` : ''}` : html`<button class="btn sm primary" data-act="signup">Sign up</button><button class="btn sm" data-act="login">Log in</button>`}
           </div>
           <div class="acct">
-            ${p.avatar ? html`<img class="acct-av" src="${p.avatar}" alt="" referrerpolicy="no-referrer">` : html`<span class="acct-av">${p.chesscom || p.lichess ? (p.chesscom || p.lichess).slice(0, 1).toUpperCase() : icon('pawn', 20)}</span>`}
-            <div class="acct-t"><b>${p.chesscom || p.lichess || 'Not connected'}</b><small>${p.chesscom || p.lichess ? `${p.chesscom ? 'Chess.com' : 'Lichess'} username, used by the coach and My games` : 'Add your Chess.com or Lichess username to see your own games'}</small></div>
-            ${p.chesscom || p.lichess ? html`<a class="btn sm" href="#games">My games</a><button class="btn sm" data-act="disconnect">Disconnect</button>` : html`<a class="btn sm primary" href="#games">Connect</a>`}
+            ${p.avatar ? html`<img class="acct-av" src="${p.avatar}" alt="" referrerpolicy="no-referrer">` : html`<span class="acct-av">${me ? me.user.slice(0, 1).toUpperCase() : icon('pawn', 20)}</span>`}
+            <div class="acct-t"><b>${me?.user || 'Not connected'}</b><small>${me ? `${me.name} username, used by the coach and My games` : 'Connect Chess.com or Lichess to see your own games'}</small></div>
+            ${me ? html`<a class="btn sm" href="#games">My games</a><button class="btn sm" data-act="disconnect">Disconnect</button>` : html`<a class="btn sm primary" href="#games">Connect</a>`}
           </div>
           <div class="acct">
             <span class="acct-av pro">${icon('crown', 18)}</span>
@@ -129,11 +129,11 @@ export function preferencesView(root) {
     if (a === 'builder') openBuilder(0);
     if (a === 'install' && window.cbInstall) { window.cbInstall.prompt(); window.cbInstall = null; el.remove(); }
     if (a === 'pvreset') { bd.set(SAMPLE, 'f1c4'); bd.interactive('w'); }
-    if (a === 'disconnect') { store.update(x => { x.profile.chesscom = x.profile.lichess = x.profile.avatar = ''; x.coach = null; }); redraw(); }
+    if (a === 'disconnect') { disconnect(); store.update(x => { x.coach = null; }); redraw(); } // the coach's report was about those games
     if (a === 'copy') { box.value = JSON.stringify(store.get()); try { await navigator.clipboard.writeText(box.value); msg('Copied.'); } catch { box.select(); msg('Select the text above and copy it.'); } }
     if (a === 'restore') { try { const v = JSON.parse(box.value); if (!v || typeof v.srs !== 'object') throw 0; store.replace(v); msg('Progress restored.'); } catch { msg('That text is not valid progress data.'); } }
     if (a === 'reset') { if (!confirmReset) { confirmReset = true; el.textContent = 'Click again to erase everything'; return; } store.reset(); msg('All progress was reset.'); redraw(); }
   });
-  if (p.chesscom && !p.avatar) fetchAvatar(p.chesscom);
+  if (me && !p.avatar) fetchAvatar();
   engineName().then(n => { const el = $('#engname', root); if (el) el.textContent = n; });
 }

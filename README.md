@@ -49,14 +49,14 @@ src/core/                Pure logic, no DOM (runs in Node tests)
   srs.js                 Spaced repetition
   insights.js            Game analysis against the repertoire
   coach.js               Where a player loses points, and the plan of the day
-  chesscom.js, lichess.js  API clients
+  sites.js               Chess.com or Lichess: chesscom.js and lichess.js are the API clients
   describe.js            Factual fallback text for moves without a written note
   store.js               localStorage state
   catalog.js             Loads content in the browser
 src/ui/                  Board, pieces, icons, DOM helpers
 src/views/               One file per page
 src/styles/              tokens.css (design tokens) and app.css
-content/index.json       Course order
+content/index.json       Course order (the deploy joins all courses into content/all.json: scripts/build-site.mjs)
 content/openings/*.json  One file per course (schema in content/schema/)
 content/samples/         Sample PGN for the demo and tests
 scripts/                 Validator, dev server, authoring helper

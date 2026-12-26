@@ -11,7 +11,7 @@
   --line-2: #424956;
   --text: #f6f7f9;
   --muted: #adb3bf;
-  --faint: #7d8594;
+  --faint: #9098a7;
 
   --accent: #2f63f5;        /* fills: buttons, bars, the current tab */
   --accent-hover: #4676ff;
@@ -22,9 +22,10 @@
   --good: #3ecf97;
   --good-fill: #1c9c6e;     /* solid green behind white ticks */
   --good-soft: rgba(62, 207, 151, .13);
-  --bad: #ff6a55;
+  --bad: #ff7a67;
   --bad-soft: rgba(255, 106, 85, .12);
   --warn: #ffc933;
+  --trap: #ff9650;       /* the word "Trap" */
   --star: #ffc933;
   --warn-soft: rgba(255, 201, 51, .12);
   --pro: #ffc933;
@@ -38,6 +39,11 @@
   --say-bad: #c92f1a;
   --say-warn: #855600;
   --say-accent: #2458f5;
+  --coat-0: #f4f7fe;        /* Dart's coat (ui/dart.js), from the lightest fold to the deepest */
+  --coat-1: #ffffff;
+  --coat-2: #dfe7f8;
+  --coat-3: #bccbef;
+  --coat-4: #9db3e6;
   --cue: rgba(255, 157, 0, .3); /* words he points out, in the colour of the hint arrows */
   --cue-line: #ff9d00;
   --tile-l: #eaeef7;        /* small board squares behind piece pictures */
@@ -71,16 +77,17 @@
   --line-2: #cfd4dd;
   --text: #11141a;
   --muted: #565e6c;
-  --faint: #868e9b;
+  --faint: #656d7a;
   --accent: #2458f5;
   --accent-hover: #3a6bff;
   --accent-edge: #163bb0;
   --accent-text: #1f4fe0;
   --accent-soft: rgba(36, 88, 245, .1);
-  --good: #0f7f5d;
+  --good: #0b7453;
   --good-fill: #168a64;
   --bad: #d13b23;
   --warn: #8f5a00;
+  --trap: #a84300;
   --star: #f0ab00;
   --pro: #8f5a00;
   --say: #1a1f2a;
@@ -93,6 +100,11 @@
   --say-bad: #ff8a78;
   --say-warn: #ffc933;
   --say-accent: #8fb0ff;
+  --coat-0: #f1f5ff;
+  --coat-1: #e3ebff;
+  --coat-2: #c9d7ff;
+  --coat-3: #a4bbfb;
+  --coat-4: #86a3f4;
   --shadow: 0 24px 60px rgba(20, 24, 30, .18);
 }
 /* "Classic green": the colours the app had before it was called ChessDart. */
@@ -106,9 +118,9 @@
   --line: #2a3435;
   --line-2: #3b494a;
   --muted: #a6b2b2;
-  --faint: #728080;
-  --accent: #1a8f6c;
-  --accent-hover: #1fa67e;
+  --faint: #8f9c9c;
+  --accent: #17805f;
+  --accent-hover: #1b9370;
   --accent-edge: #0f5c44;
   --accent-text: #35c497;
   --accent-soft: rgba(31, 166, 126, .16);

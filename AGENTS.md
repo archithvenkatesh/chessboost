@@ -24,7 +24,6 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 | Set line plans and see their arrows | `npm run add-plans -- content/drafts/<file>.txt` then `--write` |
 | Put lines in chapter order | `npm run order-lines` |
 | Rebuild the piece sets after changing `assets/pieces/` | `node scripts/build-pieces.mjs` |
-| Redraw the clay pictograms and the coach after changing a model (needs `cwebp`; `--png <folder>` for quick previews without it) | `node scripts/build-glyphs.mjs` |
 | Engine-check only some lines | `node scripts/engine-check.mjs <course> --lines id,id` |
 | Import Sai's Mainline lines | `node scripts/import-mainline.mjs /path/to/mainline --write` |
 | Regenerate the full line list | `npm run index` (writes `docs/LINES.md`; CI fails if it is stale) |
@@ -40,7 +39,7 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 ## Hard rules
 
 1. **No build step and no runtime dependencies.** The app is plain ES modules served as static files. Do not add npm packages, bundlers, frameworks or TypeScript without a ROADMAP decision recorded in `docs/ROADMAP.md`. Dev-only tools need the same approval.
-2. **`src/core/` stays pure.** No `document`, `window`, `localStorage` or `fetch` in core files, except these I/O boundaries: `catalog.js`, `chesscom.js`, `lichess.js`, `store.js`, `names.js` (`loadNames` only), `explorer.js` (through its replaceable loader), `stockfish.js`, `cloud.js`, `track.js` and `errors.js`. Keep their logic in pure functions (`makeNames`, `merge`, `generateCourse`) so it stays testable with `node --test`.
+2. **`src/core/` stays pure.** No `document`, `window`, `localStorage` or `fetch` in core files, except these I/O boundaries: `catalog.js`, `chesscom.js`, `lichess.js`, `sites.js`, `store.js`, `names.js` (`loadNames` only), `explorer.js` (through its replaceable loader), `stockfish.js`, `cloud.js`, `track.js` and `errors.js`. Keep their logic in pure functions (`makeNames`, `merge`, `generateCourse`) so it stays testable with `node --test`.
 3. **Never rename a published line `id` or opening `id`.** Progress is stored as `"<openingId>/<lineId>"`. To retire a line, keep its id and change its content, or write a migration in `store.js`.
 4. **Chess accuracy beats volume.** Do not add a move, note or mistake you are not sure of. If you cannot verify a line against an engine or a reputable source, leave it out and add a note to the ROADMAP instead. Never invent evaluations, game references or player names.
 5. **One repertoire move per position per course.** The validator enforces this. If two lines need different answers to the same position, they belong in different courses.
@@ -57,7 +56,7 @@ A chess opening trainer. The product promise is **accuracy and clarity**: every 
 - Training behaviour: `src/core/session.js` (logic), `src/core/why.js` (explains wrong moves that have no written note) and `src/views/session.js` (rendering).
 - New opening: `content/openings/<id>.json` and its id in `content/index.json`. Follow `docs/CONTENT_GUIDE.md`.
 - Traps: a line with a `trap` field (see `docs/CONTENT_GUIDE.md`). The validator proves each trap with `src/core/verify.js`.
-- Top bar (daily goal, profile, streak on phones): `src/ui/topbar.js`. Sidebar: `shell()` and `chrome()` in `src/main.js`, styles at the top of `src/styles/pro-ui.css`. Pictograms: `src/ui/glyphs.js`. Opening badges: `src/ui/badge.js`. Themed dropdown: `src/ui/controls.js`.
+- Top bar (daily goal, profile, streak on phones): `src/ui/topbar.js`. Sidebar: `shell()` and `chrome()` in `src/main.js`, styles at the top of `src/styles/pro-ui.css`. Pictograms: `src/ui/glyphs.js`. Dart, the coach: `src/ui/dart.js`. Opening badges: `src/ui/badge.js`. Themed dropdown: `src/ui/controls.js`.
 - Opening names, explorer data, database courses and browser Stockfish: `docs/EXPLORER.md`. Accounts and sync: `docs/ACCOUNTS.md`.
 - Routes are plain hashes (`#opening-italian`). `404.html` turns readable paths (`/opening/italian`, `/library/<slug>`) into them. Avoid the reserved names `settings`, `sidebar`, `customize`, `upgrade`, `downloads`.
 

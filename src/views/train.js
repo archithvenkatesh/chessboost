@@ -41,7 +41,7 @@ export function trainView(root) {
         ${levelLine(s)}
         <button class="tr-go" data-act="${next.act}">${icon(next.ic, 22)}<span><b>${next.label}</b><small>${next.sub}</small></span>${icon('right', 20)}</button>
       </div>
-      <div class="tr-heat"><div class="row between"><b>Last 12 weeks</b></div>${heatmap(s.activity)}</div>
+      ${Object.keys(s.activity || {}).length ? html`<div class="tr-heat"><div class="row between"><b>Last 12 weeks</b></div>${heatmap(s.activity)}</div>` : ''}
     </section>
 
     ${due.length ? html`<section class="section"><div class="shead"><h2 class="h2">Due for review</h2><button class="btn primary" data-act="review">${icon('clock', 16)} Review all</button></div>
@@ -74,7 +74,7 @@ export function trainView(root) {
         <div><span class="trap-tag ${l.trap.type}">${l.trap.type === 'avoid' ? 'Avoid it' : 'Set it'}</span><b>${l.name}</b><span class="trap-res">${b.opening.name} · ${trapLabel(bl)}</span></div>
         <span class="trap-go">${canAccess(l) ? html`${icon('play', 14)} Play` : html`${icon('lock', 14)} Pro`}</span></button>`)}</div></section>
 
-    <section class="section"><div class="shead"><h2 class="h2">Achievements</h2></div>
+    <section class="section"><div class="shead"><h2 class="h2">Achievements</h2><a class="btn sm" href="#leaderboard-achievements">${icon('upload', 14)} Share</a></div>
       <div class="badges">${(() => { const on = new Set(unlocked(s, streakN)); return ACHIEVEMENTS.map(a => html`<div class="badge ${on.has(a.id) ? 'on' : ''}"><span class="md">${icon(a.icon, 24)}</span><b>${a.name}</b><small>${a.desc}</small></div>`); })()}</div></section>
 
     <section class="card tr-week"><div class="shead"><h2 class="h3">Coming up</h2></div>

@@ -4,7 +4,8 @@
  */
 const API = 'https://api.chess.com/pub/player';
 
-export class ChessComError extends Error {
+/** A problem with Chess.com or Lichess, with a message for the player. */
+export class SiteError extends Error {
   constructor(code, message) { super(message); this.code = code; }
 }
 
@@ -25,9 +26,9 @@ export function readPlayer(j, stats = {}) {
 export async function fetchPlayer(username, signal) {
   const u = encodeURIComponent(username.trim().toLowerCase());
   let res;
-  try { res = await fetch(`${API}/${u}`, { signal }); } catch { throw new ChessComError('network', 'Could not reach Chess.com.'); }
-  if (res.status === 404) throw new ChessComError('notfound', `Chess.com has no player called ${username}.`);
-  if (!res.ok) throw new ChessComError('http', `Chess.com answered with status ${res.status}.`);
+  try { res = await fetch(`${API}/${u}`, { signal }); } catch { throw new SiteError('network', 'Could not reach Chess.com.'); }
+  if (res.status === 404) throw new SiteError('notfound', `Chess.com has no player called ${username}.`);
+  if (!res.ok) throw new SiteError('http', `Chess.com answered with status ${res.status}.`);
   const j = await res.json(), stats = await fetch(`${API}/${u}/stats`, { signal }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   return readPlayer(j, stats);
 }
@@ -42,9 +43,9 @@ export async function fetchRecentGames(username, { max = 50, tc = '', months = I
   const u = encodeURIComponent(username.trim().toLowerCase());
   let res;
   try { res = await fetch(`${API}/${u}/games/archives`, { signal }); }
-  catch (e) { throw new ChessComError('network', 'Could not reach Chess.com.'); }
-  if (res.status === 404) throw new ChessComError('notfound', `Chess.com has no player called ${username}.`);
-  if (!res.ok) throw new ChessComError('http', `Chess.com answered with status ${res.status}.`);
+  catch (e) { throw new SiteError('network', 'Could not reach Chess.com.'); }
+  if (res.status === 404) throw new SiteError('notfound', `Chess.com has no player called ${username}.`);
+  if (!res.ok) throw new SiteError('http', `Chess.com answered with status ${res.status}.`);
   const { archives = [] } = await res.json();
   const pgns = [];
   for (const url of archives.slice().reverse().slice(0, months)) {

@@ -21,6 +21,7 @@ const DEFAULTS = () => ({
   lastLine: {},            // { openingId: lineIndex } last line opened per course
   bot: 2,                  // "Play on" level (see core/search.js LEVELS)
   gamesCheck: null,        // course ids My games checks against; null = every course
+  board: null,             // { name, league } once on the leaderboard (core/board.js)
   practised: {},           // { positionId: time } game mistakes drilled to a clean finish (core/report.js)
   dbCourses: {},           // { "db-sicilian-defense-b": course JSON } database courses the user created
   coach: null,             // the coach's last report with the answers to his questions (ui/reading.js)

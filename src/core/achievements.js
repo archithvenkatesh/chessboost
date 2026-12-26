@@ -16,7 +16,7 @@ export const ACHIEVEMENTS = [
   { id: 'days-30', name: 'Regular', desc: 'Train on 30 different days', icon: 'calendar', test: s => days(s) >= 30 },
   { id: 'moves-500', name: '500 moves', desc: 'Play 500 training moves', icon: 'bolt', test: s => moves(s) >= 500 },
   { id: 'repertoire', name: 'Builder', desc: 'Build your repertoire', icon: 'star', test: s => (s.starred || []).length >= 2 },
-  { id: 'games', name: 'Self-scout', desc: 'Connect your Chess.com games', icon: 'chart', test: s => !!s.profile.chesscom },
+  { id: 'games', name: 'Self-scout', desc: 'Connect Chess.com or Lichess', icon: 'chart', test: s => !!(s.profile.chesscom || s.profile.lichess) },
   { id: 'account', name: 'Saved', desc: 'Create an account', icon: 'user', test: s => !!s.account },
 ];
 

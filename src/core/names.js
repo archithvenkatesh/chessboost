@@ -8,11 +8,14 @@ import { posHash } from './poskey.js';
 
 export const slugify = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+export const british = s => s.replace(/\bDefense\b/g, 'Defence');
+
 /** @returns {{ list: object[], byHash: Map, bySlug: Map, families: Map }} */
 export function makeNames(json) {
   const seen = new Map(), list = [], byHash = new Map(), bySlug = new Map(), families = new Map();
-  json.list.forEach(([eco, name, moves, hash], idx) => {
-    const base = slugify(name), n = (seen.get(base) || 0) + 1;
+  json.list.forEach(([eco, original, moves, hash], idx) => {
+    // Addresses keep the original spelling; the app shows the British one, like the courses.
+    const base = slugify(original), name = british(original), n = (seen.get(base) || 0) + 1;
     seen.set(base, n);
     const [family, variation = ''] = name.split(/:\s*/, 2);
     const e = { idx, eco, name, family, variation, moves: moves ? moves.split(' ') : [], hash, slug: n > 1 ? `${base}-${n}` : base };
@@ -44,5 +47,6 @@ export const nameAt = (db, fen) => db.byHash.get(posHash(new Chess(fen).key())) 
 let loading = null;
 /** Loads data/openings.json once (browser). */
 export function loadNames(base = 'data') {
-  return loading ||= fetch(`${base}/openings.json`).then(r => { if (!r.ok) throw new Error('openings.json ' + r.status); return r.json(); }).then(makeNames);
+  return loading ||= fetch(`${base}/openings.json`).then(r => { if (!r.ok) throw new Error('openings.json ' + r.status); return r.json(); }).then(makeNames)
+    .catch(e => { loading = null; throw e; }); // so a later visit to the page tries again
 }

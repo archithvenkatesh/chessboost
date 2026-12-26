@@ -55,6 +55,8 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           if grep -q "BILLING = { on: true" src/config.js; then node scripts/split-pro.mjs _site /tmp/pro.json --upload; fi
+      - name: Pack the site: one file each for openings, script and styles
+        run: node scripts/build-site.mjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -40,14 +40,14 @@ def main():
             page.goto(BASE + 'index.html#opening-italian'); page.wait_for_selector('[data-act="learnnext"]')
             page.click('[data-act="learnnext"]'); page.wait_for_selector('#board .sq, #board svg, #board', timeout=8000)
             # My games with the sample games.
-            page.goto(BASE + 'index.html#games'); page.wait_for_selector('[data-sb=sample]'); page.click('[data-sb=sample]')
+            page.goto(BASE + 'index.html#games'); page.wait_for_selector('[data-act=sample]'); page.click('[data-act=sample]')
             page.wait_for_selector('.vd', timeout=10000)
             for tab, sel in (('fix', '.seg'), ('tree', '#gtb .sq'), ('games', '.gcard2')):
                 page.click(f'.gx-tabs [data-tab={tab}]'); page.wait_for_selector(sel, timeout=8000)
             if page.locator('.gcard2').count() < 5: errors.append(f'{width}px: sample games did not load')
             page.click('[data-g="0"]'); page.wait_for_selector('.gv2 #gvb .sq', timeout=8000)
-            # The coach with his sample games: the questions, the reading, the three pages of the report, and today's work on Home.
-            page.goto(BASE + 'index.html#coach'); page.wait_for_selector('[data-sb=sample]'); page.click('[data-sb=sample]')
+            # The coach with his sample games, from the first page: the questions, the reading, the three pages of the report, and today's work on Home.
+            page.goto(BASE + 'index.html#home'); page.wait_for_selector('.hh #demo .sq'); page.wait_for_selector('.hh .sbox .sitepick'); page.wait_for_selector('[data-sb=sample]'); page.click('[data-sb=sample]')
             for sel in ('[data-go=why]', '[data-pick=opening]', '[data-go=time]', '[data-go=goal]', '[data-go=read]', '[data-show]:not([disabled])'):
                 page.wait_for_selector(sel, timeout=30000); page.click(sel)
             page.wait_for_selector('.pt-b'); page.wait_for_selector('.pt-d .ex-b .sq')
