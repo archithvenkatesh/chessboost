@@ -84,7 +84,7 @@ Our own: cool near-black surfaces (`--bg #181b21`, `--panel #21252d`), a cobalt 
 
 ## Screens (v0.6)
 
-- First visit: Home opens on a playable board (`src/ui/demo.js`): the visitor plays the first three moves of the Italian lesson, then "Keep going" opens the full lesson. Next to it are one headline, one line of text and two buttons. Below sit four signposts (Learn, Train, My games, Explorer).
+- First visit: Home opens on six popular openings (`PICKS` in `src/views/home.js`) next to a playable board (`src/ui/demo.js`). The board plays the moves that make the chosen opening, the visitor plays the next three with an arrow and an explanation, then "Keep going" opens the full lesson. The catalog follows at once; nothing on Home repeats the navigation. The league and the opening of the week come last.
 - Returning players see one Continue card with a big board, a card for today (goal ring, streak, due lines, one button) and their other openings.
 - Catalog: three shelves (Play as White, Black against 1.e4, Black against 1.d4) with "See all". A card is the board, the name, a flag if it has traps, and three bars for the level. The summary is only in the tooltip and on the course page. There is no separate Openings page (`#openings` shows Home).
 - Search lives in the top bar only and filters while typing. Never add a second search box to Home.
@@ -134,6 +134,7 @@ The page must hold still while someone types or plays. Rules, checked in part by
 - Weekly leagues, Bronze to Diamond (`leagueBadge()` in `src/ui/glyphs.js`). The best three (or the top fifth) move up, the last fifth of a league moves down. The coloured lines in the list show where that happens.
 - The race is shown as a dartboard (`dartboard()` in `src/ui/glyphs.js`): a dart per player in the colour of their picture, first place in the bullseye, fewer points further out. Your own dart is golden and larger. The league badges are the same target in the colour of the league.
 - A league always has 15 places. Practice bots fill the empty ones and leave as people join. They are not marked in the list (the owner's choice); **the page "How leagues work" (`#leagues`), linked from the leaderboard, and the terms say that they exist**, so keep both. Never claim that a bot is a person, and never invent posts, reviews or visitor numbers.
+- Pointing at a player in the list, or tapping one, lights up their dart. The line beside the board says who leads and how many points you need to pass the next player.
 - Points are the week's XP (`src/core/xp.js`). The rules live in `supabase/setup.sql`; `src/core/board.js` only reads and saves. Changing the SQL file does nothing until it is run in the database.
 - Joining is a choice. Only the chosen name, league, points, level, streak and posted achievements are public. Posts are known achievements, never free text.
 - "This week" on Home (`src/ui/league.js`) shows the race and the opening of the week, the same one for everybody.

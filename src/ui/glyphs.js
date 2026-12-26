@@ -46,7 +46,7 @@ export function dartboard(rows, tint) {
   const darts = rows.map((r, i) => {
     const away = i ? 20 + 60 * (.5 * (1 - r.points / top) + .5 * i / Math.max(1, n - 1)) : 0, t = i * 137.5 * Math.PI / 180;
     const x = 100 + away * Math.cos(t), y = 100 + away * Math.sin(t);
-    return { me: r.me, svg: `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${r.me ? 1.5 : 1})"><g class="dt ${r.me ? 'me' : ''}" style="--i:${i}">${dart(r.me ? GOLD : [`color-mix(in srgb, ${tint(r.name)} 62%, #fff)`, tint(r.name), `color-mix(in srgb, ${tint(r.name)} 62%, #000)`])}</g></g>` };
+    return { me: r.me, svg: `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${r.me ? 1.5 : 1})"><g class="dt ${r.me ? 'me' : ''}" data-dart="${i}" style="--i:${i}">${dart(r.me ? GOLD : [`color-mix(in srgb, ${tint(r.name)} 62%, #fff)`, tint(r.name), `color-mix(in srgb, ${tint(r.name)} 62%, #000)`])}</g></g>` };
   }).reverse().sort((a, b) => !!a.me - !!b.me);
   return raw(`<svg class="dboard" viewBox="0 0 200 200" aria-hidden="true">${face}${darts.map(d => d.svg).join('')}</svg>`);
 }

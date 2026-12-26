@@ -1,7 +1,7 @@
 /**
- * Home. New visitors get a board they can play on at once and four signposts to the parts of the app.
+ * Home. New visitors pick a popular opening and play it on the board at once.
  * Returning players get one "Continue" card and what is due today. Below that sits the catalog:
- * big boards in three shelves, with picture filters. Search lives in the top bar only.
+ * big boards in three shelves, with picture filters, then the league and the opening of the week. Search lives in the top bar only.
  */
 import * as store from '../core/store.js';
 import { bothMarks } from '../ui/logo.js';
@@ -27,7 +27,7 @@ const FILTERS = [
 ];
 /** The unfiltered catalog is split into shelves, so it stays easy to scan as courses are added. */
 const SHELVES = [['w', 'Play as White', 'w'], ['vs-e4', 'Black against 1.e4', 'b'], ['vs-d4', 'Black against 1.d4', 'b']];
-const SHELF_SIZE = 8;
+const SHELF_SIZE = 4;
 const match = (b, f, starred) => {
   const o = b.opening;
   if (f === 'level') { const L = LEVELS.find(l => l.id === store.get().profile.level); if (L && !L.fits.includes(o.level)) return false; }
@@ -42,21 +42,17 @@ function learn(b, li) {
   startSession({ title: b.opening.name, back: `#opening-${b.opening.id}`, mode: 'learn', lines: [li], course: { id: b.opening.id, line: li, mode: 'learn' }, rounds: planSession({ built: b, lineIdx: [li], mode: 'learn' }) });
 }
 
-const newHero = s => html`<section class="hh">
-    <div class="hh-t"><h1>Learn chess openings by playing them</h1><p>Every move explained, right on the board.</p></div>
+/** Popular openings to try on the board at the top, three for each side. */
+const PICKS = ['italian', 'london', 'qgambit', 'caro', 'french', 'najdorf'];
+const newHero = () => html`<section class="hh">
+    <div class="hh-t"><h1>Learn chess openings by playing them</h1><p>Pick one and play it on the board.</p></div>
+    <div class="hh-p" role="group" aria-label="Openings to try">${PICKS.map(id => ctx.catalog.byId.get(id)).filter(Boolean).map((b, i) => html`<button data-pick="${b.opening.id}" aria-pressed="${!i}">${staticBoard(introFen(b), b.opening.side)}<span><b>${b.opening.name}</b><small>${b.opening.side === 'w' ? 'White' : 'Black'}</small></span></button>`)}</div>
     <div class="hh-b" id="demo"></div>
     <div class="hh-a">
       <button class="btn primary xl" data-act="try">${icon('play', 18)} Start learning</button>
       <a class="btn xl" href="#games">${bothMarks()} Check my games</a>
     </div>
-  </section>
-  <nav class="where" aria-label="What you can do here">
-    <button data-act="browse">${glyph('learn', 44)}<b>Learn</b><small>Pick an opening</small></button>
-    <a href="#games">${glyph('games', 44)}<b>My games</b><small>Find your mistakes</small></a>
-    <a href="#train">${glyph('train', 44)}<b>Train</b><small>Play from memory</small></a>
-    <a href="#leaderboard">${glyph('leaderboard', 44)}<b>Leaderboard</b><small>Climb the leagues</small></a>
-    <a href="#library">${glyph('explorer', 44)}<b>Explorer</b><small>Look up any opening</small></a>
-  </nav>`;
+  </section>`;
 
 function backHero(started, due, s) {
   const b = started[0], o = b.opening, p = progress(b), li = o.lines.findIndex(l => lineStatus(o.id, l) === 'new' && canAccess(l));
@@ -92,17 +88,20 @@ export function homeView(root) {
   let stopDemo = null;
 
   mount(root, html`<div class="page home">
-    <div id="top">${started.length ? backHero(started, due, s) : newHero(s)}</div>
-    <section id="thisweek" aria-label="This week"></section>
+    <div id="top">${started.length ? backHero(started, due, s) : newHero()}</div>
     <div class="catbar" id="catbar">
       <div class="ftabs" role="group" aria-label="Filter openings">${FILTERS.map(([k, l, ic]) => (k === 'mine' && !starred.size) || (k === 'level' && !s.profile.level) ? '' : html`<button data-f="${k}" aria-pressed="false">${ic ? ic() : ''}<span>${l}</span></button>`)}</div>
       <button class="btn sm" data-act="build">${icon('sliders', 15)} ${starred.size ? 'Edit my set' : 'Help me choose'}</button>
     </div>
     <div class="cat" id="cat"></div>
     <a class="xpromo2" href="#library">${glyph('explorer', 34)}<b>Look up any other opening</b>${icon('right', 20)}</a>
+    <section id="thisweek" aria-label="This week"></section>
   </div>`);
 
-  if (!started.length) stopDemo = playableDemo($('#demo', root), ctx.catalog.byId.get('italian'), () => learn(ctx.catalog.byId.get('italian'), 0));
+  let pick = null;
+  const show = id => { pick = ctx.catalog.byId.get(id); stopDemo?.(); stopDemo = playableDemo($('#demo', root), pick, () => learn(pick, 0)); $$('[data-pick]', root).forEach(x => x.setAttribute('aria-pressed', x.dataset.pick === id)); };
+  if (!started.length) show(PICKS[0]);
+  on(root, 'click', '[data-pick]', (e, el) => { show(el.dataset.pick); el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
 
   thisWeek($('#thisweek', root));
 
@@ -128,9 +127,8 @@ export function homeView(root) {
     const a = el.dataset.act;
     if (a === 'clear') { v.filter = 'all'; draw(); }
     if (a === 'learn') learn(ctx.catalog.byId.get(el.dataset.id), +el.dataset.li);
-    if (a === 'try') learn(ctx.catalog.byId.get('italian'), 0);
+    if (a === 'try') learn(pick, 0);
     if (a === 'build') openBuilder(0);
-    if (a === 'browse') $('#catbar', root).scrollIntoView({ block: 'start', behavior: 'smooth' });
     if (a === 'review') startSession({ title: 'Review', back: '#train', rounds: due.map(d => ({ built: d.built, lines: [d.index], mode: 'drill' })) });
   });
   draw();
