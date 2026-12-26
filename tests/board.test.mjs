@@ -29,9 +29,10 @@ test('there are seven leagues, as in the database', () => {
   assert.deepEqual([leagueName(FIRST), leagueName(LAST), LAST - FIRST], ['Bronze', 'Diamond', 6]);
   assert.match(sql, /league between 2 and 8/);
 });
-test('bots are marked by the database, and every list with bots says so', () => {
+test('the leaderboard links to the page that tells people about the bots', () => {
+  const src = f => fs.readFileSync(new URL('../src/' + f, import.meta.url), 'utf8');
   assert.match(sql, /'bot', bot\)/);
-  for (const f of ['ui/league.js', 'views/leaderboard.js']) assert.match(fs.readFileSync(new URL('../src/' + f, import.meta.url), 'utf8'), /\$\{.*botNote\([bB]\.rows\)/);
+  assert.match(src('views/leaderboard.js'), /href="#leagues"/); assert.match(src('views/legal.js'), /practice bots run by ChessDart fill/);
 });
 test('the opening of the week is the same all week and changes every Monday', () => {
   const built = Array.from({ length: 40 }, (_, i) => ({ opening: { id: `o${i}`, popularity: i } }));

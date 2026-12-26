@@ -69,7 +69,7 @@ const ROUTES = [
   [/^(account|login|signup)$/, () => homeView],
   [/^library$/, () => libraryView],
   [/^lib-([a-z0-9-]+)$/, () => libEntryView],
-  [/^(privacy|terms|credits)$/, () => legalView],
+  [/^(privacy|terms|credits|leagues)$/, () => legalView],
 ];
 const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', leaderboard: 'leaderboard', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
 

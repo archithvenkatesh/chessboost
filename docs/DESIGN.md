@@ -131,7 +131,7 @@ The page must hold still while someone types or plays. Rules, checked in part by
 ## Leaderboard
 
 - Weekly leagues, Bronze to Diamond (`leagueBadge()` in `src/ui/glyphs.js`). The best three (or the top fifth) move up, the last fifth of a league moves down. The coloured lines in the list show where that happens.
-- A league always has 15 places. Practice bots fill the empty ones and leave as people join. **Every list with bots says so** in a readable line right under it (`botNote`), on the leaderboard and on Home; never claim that a bot is a person, and never invent posts, reviews or visitor numbers.
+- A league always has 15 places. Practice bots fill the empty ones and leave as people join. They are not marked in the list (the owner's choice); **the page "How leagues work" (`#leagues`), linked from the leaderboard, and the terms say that they exist**, so keep both. Never claim that a bot is a person, and never invent posts, reviews or visitor numbers.
 - Points are the week's XP (`src/core/xp.js`). The rules live in `supabase/setup.sql`; `src/core/board.js` only reads and saves. Changing the SQL file does nothing until it is run in the database.
 - Joining is a choice. Only the chosen name, league, points, level, streak and posted achievements are public. Posts are known achievements, never free text.
 - "This week" on Home (`src/ui/league.js`) shows the race and the opening of the week, the same one for everybody.

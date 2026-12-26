@@ -1,5 +1,5 @@
 /**
- * #credits, #privacy and #terms. Plain pages in the app's style.
+ * #credits, #privacy, #terms and #leagues. Plain pages in the app's style.
  * The privacy and terms text is a starting point written for how the app works today; have it reviewed
  * before charging money (docs/ROADMAP.md).
  */
@@ -23,9 +23,9 @@ const CREDITS = [
 ];
 
 export function legalView(root, page) {
-  const body = page === 'credits' ? credits() : page === 'privacy' ? privacy() : terms();
+  const body = page === 'credits' ? credits() : page === 'privacy' ? privacy() : page === 'leagues' ? leagues() : terms();
   mount(root, html`<div class="page legal">
-    <nav class="ftabs" aria-label="About ChessDart"><a href="#credits" ${page === 'credits' ? 'aria-current' : ''}>Credits</a><a href="#privacy" ${page === 'privacy' ? 'aria-current' : ''}>Privacy</a><a href="#terms" ${page === 'terms' ? 'aria-current' : ''}>Terms</a></nav>
+    <nav class="ftabs" aria-label="About ChessDart"><a href="#credits" ${page === 'credits' ? 'aria-current' : ''}>Credits</a><a href="#privacy" ${page === 'privacy' ? 'aria-current' : ''}>Privacy</a><a href="#terms" ${page === 'terms' ? 'aria-current' : ''}>Terms</a><a href="#leagues" ${page === 'leagues' ? 'aria-current' : ''}>Leagues</a></nav>
     ${body}
   </div>`);
 }
@@ -51,6 +51,16 @@ const privacy = () => html`<h1 class="h1">Privacy</h1><p class="muted small">Las
   <p>ChessDart uses no advertising and no tracking cookies. We count daily totals, such as visits and finished lines. These totals hold no names, accounts or addresses, and browsers that ask not to be tracked are left out. Errors are kept on your device until you choose to send them from Preferences.</p>
   <h2 class="h3">Contact</h2><p>Questions: ${CONTACT ? html`<a href="mailto:${CONTACT}">${CONTACT}</a>` : html`open an issue at <a href="https://github.com/archithvenkatesh/chessboost/issues" target="_blank" rel="noopener">github.com/archithvenkatesh/chessboost</a>. Issues are public, so leave out personal details`}.</p>`;
 
+/** The one place that tells visitors about the bots, linked from the leaderboard. Keep it true and easy to find. */
+const leagues = () => html`<h1 class="h1">How leagues work</h1>
+  <h2 class="h3">A new race every week</h2>
+  <p>Each week starts on Monday. You earn points by learning and training lines, and everyone in your league is ranked by the points of that week.</p>
+  <h2 class="h3">Moving up and down</h2>
+  <p>There are seven leagues, from Bronze to Diamond. The best players of the week move up if they have at least 50 points, and the last few move down. A week you do not play never moves you down.</p>
+  <h2 class="h3">Who you play against</h2>
+  <p>A league has at least 15 places. Real players come first, and practice bots run by ChessDart fill the places that are still free, with usernames and points of their own. They are not marked in the list. As more people join, the bots leave.</p>
+  <p><a class="btn primary" href="#leaderboard">Back to the leaderboard</a></p>`;
+
 const terms = () => html`<h1 class="h1">Terms of use</h1><p class="muted small">Last updated ${UPDATED}</p>
   <p>ChessDart is a chess training app. By using it you agree to these terms.</p>
   <h2 class="h3">Using the app</h2>
@@ -58,7 +68,7 @@ const terms = () => html`<h1 class="h1">Terms of use</h1><p class="muted small">
   <h2 class="h3">Pro</h2>
   <p>Pro unlocks every line and sideline. Prices, billing periods and cancellation are shown before you pay. ${BILLING.on ? 'Payments are handled by Stripe; we never see your card number. The plan renews until you cancel it on the Pro page.' : 'Pro is free at the moment. If that changes, nobody is charged without choosing a plan first.'}</p>
   <h2 class="h3">Leaderboard</h2>
-  <p>Choose a name that is fit for everyone and is not somebody else's. We may remove names, points or posts that are rude or were not earned by training.</p>
+  <p>Choose a name that is fit for everyone and is not somebody else's. We may remove names, points or posts that are rude or were not earned by training. Practice bots fill places that are free; see <a href="#leagues">how leagues work</a>.</p>
   <h2 class="h3">Accuracy</h2>
   <p>Courses are written and checked carefully, and database courses come from real game statistics and Stockfish, but chess analysis can contain mistakes. The app is provided as it is, without warranty.</p>
   <h2 class="h3">Open source parts</h2>

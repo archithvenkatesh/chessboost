@@ -12,7 +12,7 @@ PRESS = "a => { const b = [...document.querySelectorAll(`[data-act=${a}]`)].find
 SCREENS = [
     ('#home', '.ogrid'), ('#library', '.lib-grid'), ('#lib-sicilian-defense', '.cpanel'), ('#opening-italian', '.cpanel'),
     ('#train', '.page'), ('#games', '.page'), ('#pro', '.page'), ('#preferences', '.prefs'), ('#credits', '.credit-list'),
-    ('#privacy', '.legal'), ('#terms', '.legal'),
+    ('#privacy', '.legal'), ('#terms', '.legal'), ('#leagues', '.legal'),
 ]
 
 def main():
