@@ -126,9 +126,9 @@ $$ select case when n >= 10 then n - floor(n * 0.2)::integer + 1 end $$;
 create or replace function public.lb_bots(w date, l integer, real_players integer, upto timestamp) returns table (name text, level integer, points integer)
 language sql stable set search_path = '' as $$
   with bots as (
-    select b.name, row_number() over (order by md5(w::text || l || b.name)) as i from unnest(array['Gambit Gus', 'Rookie Rita', 'Captain Castle', 'Zugzwang Zoe', 'Bishop Bea', 'Fork Frankie',
-      'Endgame Ed', 'Skewer Sue', 'Tempo Tim', 'Pin Pete', 'Stalemate Steve', 'Blitz Betty', 'Passed Pawn Paul', 'Luft Lucy', 'Fianchetto Finn', 'Knightmare Nell', 'Queenside Quinn', 'Tactic Tara',
-      'Hanging Hank', 'Outpost Otto', 'Promo Priya', 'Checkmate Chen', 'Sicilian Sal', 'Desperado Dee']) as b(name)),
+    select b.name, row_number() over (order by md5(w::text || l || b.name)) as i from unnest(array['Daniel K', 'maya_r', 'Oliver Brandt', 'sofia.m', 'Lucas84', 'Priya N', 'tomasz_w', 'Hannah Cole',
+      'jorge_v', 'Emily Tran', 'Ben H', 'nikolai77', 'Aisha B', 'marcus_l', 'Chloe Martin', 'Ravi S', 'ellie_j', 'Mateo Cruz',
+      'Kenji T', 'sam.oconnor', 'Ingrid L', 'dylan_p', 'Leila H', 'Noah Fischer']) as b(name)),
   days as (
     select b.name, d, ('x' || substr(md5(w::text || l || b.name || d), 1, 6))::bit(24)::integer as h from bots b, generate_series(0, 6) d where b.i <= greatest(0, 15 - real_players))
   select d.name, 1 + ('x' || substr(md5(d.name || l), 1, 6))::bit(24)::integer % (4 * l),
