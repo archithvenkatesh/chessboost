@@ -73,7 +73,7 @@ export async function meet({ site, name, text }) {
   } else if (site === 'pgn') p = fromGames(parsePGN(text), 'pgn');
   else {
     try { p = await SITES[site].api.fetchPlayer(name); }
-    catch (e) { throw e.code === 'network' ? new Error(`${e.message} Some previews block it; the live site does not. A PGN file works too.`) : e; }
+    catch (e) { throw e.code === 'network' ? new Error(`${e.message} Check your connection and try again, or use a PGN file.`) : e; }
   }
   const tc = favourite(p.ratings);
   if (!tc) throw new Error(site === 'pgn' ? 'No bullet, blitz or rapid games in that file.' : `${p.name} has no bullet, blitz or rapid games yet.`);

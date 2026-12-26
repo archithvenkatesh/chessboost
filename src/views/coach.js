@@ -163,7 +163,7 @@ function readPage(root) {
   };
   const PROBLEM = {
     few: () => [`I found ${plural(F.read.have, `${TIME[F.tc][1].toLowerCase()} game`)}. I need at least five to say something useful.`, 'Pick another time control', '#coach-you'],
-    noengine: () => ['Stockfish cannot start on this page, and I need it to check your moves. It works on the live site.', 'Try the sample games', 'sample'],
+    noengine: () => ['Stockfish cannot start in this browser, and I need it to check your moves. Another browser may work.', 'Try the sample games', 'sample'],
     error: () => [F.read.error || 'Something went wrong while I was reading.', 'Try again', 'again'],
   };
   function draw() {
