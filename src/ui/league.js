@@ -14,7 +14,7 @@ const TINTS = 8;
 const tint = name => [...String(name)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7) % TINTS;
 /** The piece of the player's level on a colour that belongs to the name, so people are easy to tell apart. */
 export const face = ({ name, level }) => { const { piece, rank } = rankOf(level); return html`<span class="lb-face t${tint(name)}" title="Level ${level}, ${rank}"><img src="${pieceSrc(piece)}" alt=""></span>`; };
-export const botTag = html`<span class="bot-tag" title="A practice opponent run by ChessDart, not a person">Bot</span>`;
+export const botTag = html`<span class="bot-tag" role="img" aria-label="Practice bot" title="Practice bot, not a person">${icon('bot', 17)}</span>`;
 export const player = r => html`<li class="lb-row ${r.me ? 'me' : ''}"><span class="lb-n n${r.place}">${r.place}</span>${face(r)}<span class="lb-name"><b>${r.name}</b>${r.bot ? botTag : ''}</span>${r.streak > 1 ? html`<span class="lb-st" title="${r.streak}-day streak">${icon('flame', 15)}${r.streak}</span>` : ''}<span class="lb-p">${r.points}<small>XP</small></span></li>`;
 
 let seen = null; // the last answer, so coming back to Home shows it at once
