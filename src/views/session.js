@@ -100,7 +100,9 @@ export function sessionView(root) {
     renderMoves();
   }
   const step1 = d => browse((live.look ?? S.round?.history.length ?? 0) + d);
-  const coach = (kind, who, msg, extra = '') => { const el = $('#coach', root); el.className = 'coach' + (kind ? ' ' + kind : ''); $('.sess', root)?.classList.remove('ended'); mount(el, html`<div class="who">${who}</div><div class="msg">${msg}</div>${extra}`); el.scrollTop = 0; return el; };
+  const coach = (kind, who, msg, extra = '') => { const el = $('#coach', root); el.className = 'coach' + (kind ? ' ' + kind : ''); $('.sess', root)?.classList.remove('ended'); mount(el, html`<div class="who">${who}</div><div class="msg">${msg}</div>${extra}`); el.scrollTop = 0; requestAnimationFrame(() => more(el)); return el; };
+  const more = el => el.classList.toggle('has-more', el.scrollHeight - el.clientHeight - el.scrollTop > 8);
+  for (const id of ['#coach', '#look']) $(id, root).addEventListener('scroll', e => more(e.target), { passive: true });
   const noteFor = h => h.note || describeMove(h.fenBefore, h.san, null);
 
   /** The bar on top fills with every move; in longer sessions each round is one part of it. */

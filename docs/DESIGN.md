@@ -40,7 +40,8 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 
 - Desktop: 248px sidebar and a content column up to 1200px. Course page: content left, sticky preview board right. Session view: board on the left, a 380px panel on the right.
 - Openings are always ordered by `popularity` (1 = most played) unless the user sorts otherwise.
-- Under 900px: top bar, bottom tab bar, single column. The board stays as large as the viewport allows.
+- Under 900px: top bar, bottom tab bar, single column. The board stays as large as the viewport allows. A lesson fits the screen without scrolling: the coach takes the room that is left and scrolls inside, with a fade when there is more.
+- A swipe that starts on a board scrolls the page. Only a piece the player can move holds the finger (`touchstart` in `src/ui/board.js`); never set `touch-action: none` on a board.
 - Every page leads with its title and one line of context. One primary action per card.
 
 ## Pictures before words
@@ -131,6 +132,7 @@ The page must hold still while someone types or plays. Rules, checked in part by
 ## Leaderboard
 
 - Weekly leagues, Bronze to Diamond (`leagueBadge()` in `src/ui/glyphs.js`). The best three (or the top fifth) move up, the last fifth of a league moves down. The coloured lines in the list show where that happens.
+- The race is shown as a dartboard (`dartboard()` in `src/ui/glyphs.js`): a dart per player in the colour of their picture, first place in the bullseye, fewer points further out. Your own dart is golden and larger. The league badges are the same target in the colour of the league.
 - A league always has 15 places. Practice bots fill the empty ones and leave as people join. They are not marked in the list (the owner's choice); **the page "How leagues work" (`#leagues`), linked from the leaderboard, and the terms say that they exist**, so keep both. Never claim that a bot is a person, and never invent posts, reviews or visitor numbers.
 - Points are the week's XP (`src/core/xp.js`). The rules live in `supabase/setup.sql`; `src/core/board.js` only reads and saves. Changing the SQL file does nothing until it is run in the database.
 - Joining is a choice. Only the chosen name, league, points, level, streak and posted achievements are public. Posts are known achievements, never free text.

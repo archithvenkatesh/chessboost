@@ -9,8 +9,8 @@ import { XP, totalXp, levelOf } from '../core/xp.js';
 import { ACHIEVEMENTS, unlocked } from '../core/achievements.js';
 import { html, mount, on, $ } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
-import { glyph, leagueBadge } from '../ui/glyphs.js';
-import { face, player } from '../ui/league.js';
+import { dartboard, glyph, leagueBadge } from '../ui/glyphs.js';
+import { colourOf, face, player } from '../ui/league.js';
 import { openShare } from '../ui/share.js';
 import { toast } from '../ui/toast.js';
 import { linked } from '../core/sites.js';
@@ -55,7 +55,8 @@ export function leaderboardView(root, tab = 'week') {
       body.push(player(r));
     }
     const far = B.place && B.place.place > 50 ? player({ ...me(), place: B.place.place, points: B.place.points, me: true }) : '';
-    return html`${shelf(l)}<div class="lg-head"><h2 class="h1">${leagueName(l)} League</h2><p>${up ? `The top ${up} move up to ${leagueName(l + 1)}` : 'The highest league'} · <b>${board.timeLeft(B.ends)}</b></p></div>
+    return html`${shelf(l)}<div class="lg-head">${B.rows.length ? dartboard(B.rows.slice(0, 20), colourOf) : ''}<div><h2 class="h1">${leagueName(l)} League</h2><p>${up ? `The top ${up} move up to ${leagueName(l + 1)}` : 'The highest league'} · <b>${board.timeLeft(B.ends)}</b></p>
+      ${B.rows.length ? html`<p class="lg-aim">${icon('target', 18)}<span>${B.rows[0].me ? 'You hold the bullseye. Keep scoring to stay there.' : html`<b>${B.rows[0].name}</b> holds the bullseye. ${B.place ? 'Every line you finish moves your golden dart closer.' : 'Every line you finish moves your dart closer.'}`}</span></p>` : ''}</div></div>
     <div class="lb-grid"><section class="lb-main">
       ${B.rows.length ? html`<ol class="lb-list">${body}${far}</ol>` : html`<div class="lb-empty">${leagueBadge(l, 84)}<h2 class="h3">A new week has begun</h2><p class="muted">Finish one line and first place is yours.</p><a class="btn primary" href="#home">Learn a line</a></div>`}
     </section>${side()}</div>`;
@@ -79,7 +80,8 @@ export function leaderboardView(root, tab = 'week') {
       <aside class="lb-side">${joinBox()}<section class="lb-feed"><h2 class="h3">Latest from players</h2>${feed.length ? html`<ul>${feed.map(p => html`<li>${face(p)}<span><b>${p.name}</b><small>${medal(p.badge).name} · ${ago(p.at)}</small></span>
         <button class="lb-cheer ${p.cheered ? 'on' : ''}" data-cheer="${p.id}" aria-pressed="${p.cheered}" aria-label="Cheer for ${p.name}" ${p.me || !B.player ? 'disabled' : ''}>${icon('heart', 17)}${p.cheers || ''}</button></li>`)}</ul>` : html`<p class="muted">Post a medal and it shows up here for everyone.</p>`}</section></aside></div>`;
   }
-  const draw = () => { mount(out, awards ? achievements() : week()); };
+  let flown = null; // the league whose darts have flown in, so the refresh every minute stays still
+  const draw = () => { mount(out, awards ? achievements() : week()); if (B && !awards && flown !== B.league) { flown = B.league; $('.lg-head', out)?.classList.add('fly'); } };
   async function load() {
     try { B = cloud.enabled() ? await board.load(look) : null; error = B ? null : 'soon'; }
     catch (e) { error = e.status === 404 ? 'soon' : 'offline'; if (error === 'offline') console.warn(e); }

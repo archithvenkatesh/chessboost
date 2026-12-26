@@ -110,15 +110,17 @@
 /* ---------- Phones: the lesson fills the screen, buttons stay under the thumb ---------- */
 @media (max-width: 900px) {
   body:has(.sess) :is(.topbar, .tabbar) { display: none !important; }
-  .sess { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 12px 92px; }
-  .sess-panel { display: contents; }
-  .sp-top { order: 0; } .lp, .lp-plain { order: 1; } .twostep { order: 2; } .sess-board { order: 3; } .talk { order: 4; } .sess .moves { order: 5; } .tools { order: 6; }
-  .sess .boardrow { width: 100%; max-width: max(290px, min(560px, calc(100svh - 400px))); margin: 0 auto; }
+  /* Progress on top, then close and the line, the two steps, the board, the coach (takes the room that is left) and the moves. */
+  .sess { display: grid; grid-template: "p p p" 6px "x l c" auto "s s s" auto "b b b" auto "t t t" minmax(0, 1fr) "m m m" auto / auto minmax(0, 1fr) auto; gap: 8px; padding: calc(8px + env(safe-area-inset-top)) 12px calc(82px + env(safe-area-inset-bottom)); }
+  .sess:not(.ended) { height: max(100svh, 560px); }
+  .sess-panel, .sess .sp-top { display: contents; }
+  .sess .sp-bar { grid-area: p; height: 6px; } .sess .sp-x { grid-area: x; align-self: center; } .sess .combo { grid-area: c; align-self: center; } .lp, .lp-plain { grid-area: l; min-width: 0; } .twostep { grid-area: s; } .sess-board { grid-area: b; } .talk { grid-area: t; align-self: stretch; } .sess .moves { grid-area: m; }
+  .sess .boardrow { width: 100%; max-width: max(270px, min(560px, calc(100svh - 410px))); margin: 0 auto; }
   .lp-btn, .lp-plain { min-height: 50px; padding: 6px 12px; } .lp-btn b, .lp-plain b { font-size: 15px; }
   .twostep button { min-height: 34px; font-size: 13.5px; } .twostep i { width: 24px; height: 24px; }
-  .talk .turn { min-height: 38px; } .talk .coach { min-height: 104px; padding: 13px 14px; } .look { min-height: 143px; padding: 13px 14px; }
+  .talk .turn { min-height: 38px; } .talk .coach { min-height: 0; padding: 11px 14px; } .sess:not(.ended) .talk .msg { line-height: 1.42; } .look { min-height: 0; padding: 11px 14px; }
   .tools { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); }
-  .sess.ended { padding-bottom: 164px; }
+  .sess.ended { padding-bottom: calc(164px + env(safe-area-inset-bottom)); } .sess.ended .tools { padding-top: 76px; }
   .sess.ended .win-acts .primary { position: fixed; z-index: 31; left: 12px; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); }
   .sess.ended .win-acts .primary + .btn:last-child { grid-column: 1 / -1; }
   .sum-k { grid-template-columns: 1fr 1fr; }
@@ -163,8 +165,8 @@ html { scrollbar-gutter: stable; }
 .auth-err { min-height: 2.8em; line-height: 1.4; }
 
 @media (max-width: 900px) {
-  .sess:not(.ended) .talk { height: 196px; }
-  .sess:not(.ended) .moves { height: 46px; flex: none; flex-wrap: nowrap; align-items: center; overflow: auto hidden; scrollbar-width: none; }
+  .sess:not(.ended) .talk { height: auto; min-height: 0; }
+  .sess:not(.ended) .moves { height: 40px; flex: none; flex-wrap: nowrap; align-items: center; overflow: auto hidden; scrollbar-width: none; }
   .sess:not(.ended) .moves > * { flex: none; }
   .cline { min-height: 52px; } .cline-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .tb-hits { position: fixed; top: 56px; left: 12px; right: 12px; }
@@ -176,4 +178,17 @@ html { scrollbar-gutter: stable; }
 .auth-f .h2 + p { min-height: 3.2em; margin: 0; }
 .sheet.auth { overflow-y: auto; }
 @media (max-width: 900px) { .cline-nav { gap: 4px; } .cline-nav .iconbtn { width: 38px; height: 40px; } .cline-name { font-size: 15px; } }
+@media (max-width: 900px) and (max-height: 699px) { /* short phones: the arrows under the board do the job of the move list */
+  .sess:not(.ended) .moves { display: none; } .sess:not(.ended) { padding-bottom: calc(69px + env(safe-area-inset-bottom)); } .sess .boardrow { max-width: max(270px, min(560px, calc(100svh - 362px))); }
+}
+.sess:not(.ended) .talk > .has-more { mask-image: linear-gradient(#000 calc(100% - 34px), rgba(0, 0, 0, .15)); } /* there is more to read below */
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) { /* a phone on its side: board left, everything else right */
+  body:has(.sess) :is(.topbar, .tabbar, .side) { display: none !important; } .app:has(.sess) { display: block; }
+  .sess, .sess:not(.ended) { display: grid; grid-template: "b p p p" 6px "b x l c" auto "b s s s" auto "b t t t" minmax(0, 1fr) "b o o o" auto / auto auto minmax(0, 1fr) auto; gap: 6px 10px; align-items: stretch; height: 100svh; min-height: 300px; padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); }
+  .sess-panel, .sess .sp-top { display: contents; } .sess .sp-bar { grid-area: p; height: 6px; } .sess .sp-x { grid-area: x; align-self: center; } .sess .combo { grid-area: c; align-self: center; } .lp, .lp-plain { grid-area: l; min-width: 0; } .twostep { grid-area: s; } .sess-board { grid-area: b; } .talk { grid-area: t; } .sess:not(.ended) .talk { height: auto; min-height: 0; } .talk .coach, .look { min-height: 0; padding: 9px 14px; }
+  .sess.ended { height: auto; min-height: 100svh; } .sess.ended .sess-board { align-self: start; position: sticky; top: 8px; }
+  .sess .boardrow { width: calc(100svh + 8px); max-width: 52vw; margin: 0; } .sess .boardrow .boardwrap { width: calc(100% - 28px); } .sess .moves { display: none; }
+  .sess .tools, .sess.ended .tools { grid-area: o; position: static; padding: 0; border: 0; background: none; } .sess .tools .btn { min-height: 40px; }
+  .sess.ended .win-acts .primary { position: static; }
+}
 .tabbar { min-height: 68px; }

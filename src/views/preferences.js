@@ -88,7 +88,7 @@ export function preferencesView(root) {
       <aside class="pf-preview">
         <div class="card">
           <div class="row between"><b>Try it</b><button class="btn sm" data-act="pvreset">${icon('refresh', 14)} Reset</button></div>
-          <p class="muted small">Click or drag a white piece. Click it again to put it down.</p>
+          <p class="muted small">Tap or drag a white piece. Tap it again to put it down.</p>
           <div class="boardwrap"><div id="pvb"></div></div>
         </div>
       </aside>

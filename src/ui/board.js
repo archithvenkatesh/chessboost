@@ -3,7 +3,8 @@
  * The board knows the rules (it keeps a Chess instance) but not the training logic:
  * it reports attempted moves through onMove(from, to) and the caller decides what happens.
  * A dragged piece sits centred under the pointer from the first press and stays exactly where it is
- * dropped. If the caller does not call set() for the attempt, the piece glides back.
+ * dropped. A finger that starts on a piece it can move drags that piece; anywhere else it scrolls the page.
+ * If the caller does not call set() for the attempt, the piece glides back.
  */
 import { Chess, parseSquare } from '../core/engine.js';
 import { pieceSrc } from './pieces.js';
@@ -105,7 +106,7 @@ export function createBoard(el, opts = {}) {
   };
   const own = s => { const p = chess.b[s]; return p && (p === p.toUpperCase() ? 'w' : 'b') === interactive; };
   const canGo = (f, t) => chess.moves().some(m => m.from === f && m.to === t);
-  let drag = null, over = -1, sets = 0;
+  let drag = null, over = -1, sets = 0, taken = false; // taken: this press moves a piece, so the page must stay still
   /** Puts the dragged piece's centre under the pointer. On touch it is larger, so the finger does not hide it. */
   function follow(e) {
     const { r } = drag, w = r.width / 8;
@@ -118,9 +119,11 @@ export function createBoard(el, opts = {}) {
     if (n === sets) { drawPieces(); decorate(); }
   }
   el.addEventListener('pointerdown', e => {
+    if (!drag) taken = false;
     if (!interactive || chess.turn !== interactive || e.button > 0 || drag) return;
     const s = sqFromEvent(e); if (s < 0) return;
-    if (selected >= 0 && s !== selected && canGo(selected, s)) { const f = selected; selected = -1; decorate(); report(f, s); return; }
+    if (e.pointerType === 'touch' && selected < 0 && opts.touchFrom && s !== opts.touchFrom()) return; // this board sits in a page people scroll
+    if (selected >= 0 && s !== selected && canGo(selected, s)) { taken = true; const f = selected; selected = -1; decorate(); report(f, s); return; }
     if (own(s)) {
       // Pressing the selected piece again (without dragging it) clears the selection on release.
       const again = s === selected;
@@ -129,7 +132,7 @@ export function createBoard(el, opts = {}) {
       if (pc) {
         drag = { pc, s, moved: false, again, x: e.clientX, y: e.clientY, id: e.pointerId, touch: e.pointerType === 'touch', r: el.getBoundingClientRect() };
         pc.el.classList.add('drag'); pc.el.classList.toggle('touch', drag.touch); el.classList.add('dragging');
-        follow(e);
+        taken = true; follow(e);
         el.setPointerCapture(e.pointerId);
       }
       e.preventDefault();
@@ -143,6 +146,8 @@ export function createBoard(el, opts = {}) {
     const s = sqFromEvent(e), o = s >= 0 && s !== drag.s && canGo(drag.s, s) ? s : -1;
     if (o !== over) { over = o; decorate(); }
   });
+  // Runs right after pointerdown. Without it the browser would take the drag over to scroll the page.
+  el.addEventListener('touchstart', e => { if (taken && e.cancelable) e.preventDefault(); }, { passive: false });
   const letGo = () => { const d = drag; drag = null; over = -1; el.classList.remove('dragging'); return d; };
   el.addEventListener('pointerup', e => {
     if (!drag || e.pointerId !== drag.id) return;

@@ -67,11 +67,11 @@ const ROUTES = [
   [/^pro(?:-thanks)?$/, () => proView],
   [/^preferences$/, () => preferencesView],
   [/^(account|login|signup)$/, () => homeView],
-  [/^library$/, () => libraryView],
+  [/^(?:library|explorer)$/, () => libraryView],
   [/^lib-([a-z0-9-]+)$/, () => libEntryView],
   [/^(privacy|terms|credits|leagues)$/, () => legalView],
 ];
-const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', leaderboard: 'leaderboard', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
+const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', leaderboard: 'leaderboard', pro: 'pro', preferences: 'preferences', library: 'library', explorer: 'library', lib: 'library' };
 
 function route() {
   if (cleanup) { try { cleanup(); } catch { /* view already gone */ } cleanup = null; }

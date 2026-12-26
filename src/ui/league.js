@@ -11,10 +11,13 @@ import { staticBoard } from './board.js';
 import { allBuilt, introFen } from '../app.js';
 
 const TINTS = 8;
+const TINT = ['#5f83c6', '#d9694f', '#3c9a7c', '#8a6fd1', '#d6912c', '#3f9ab8', '#c05f8e', '#7a8d3a']; // .lb-face.t0 to .t7 in board.css
 const tint = name => [...String(name)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7) % TINTS;
 /** The piece of the player's level on a colour that belongs to the name, so people are easy to tell apart. */
 export const face = ({ name, level }) => { const { piece, rank } = rankOf(level); return html`<span class="lb-face t${tint(name)}" title="Level ${level}, ${rank}"><img src="${pieceSrc(piece)}" alt=""></span>`; };
 export const player = r => html`<li class="lb-row ${r.me ? 'me' : ''}"><span class="lb-n n${r.place}">${r.place}</span>${face(r)}<span class="lb-name"><b>${r.name}</b></span>${r.streak > 1 ? html`<span class="lb-st" title="${r.streak}-day streak">${icon('flame', 15)}${r.streak}</span>` : ''}<span class="lb-p">${r.points}<small>XP</small></span></li>`;
+
+export const colourOf = name => TINT[tint(name)];
 
 let seen = null; // the last answer, so coming back to Home shows it at once
 /** "This week" on Home: the league and the opening of the week. The cards keep their size, so nothing moves when the league arrives. */

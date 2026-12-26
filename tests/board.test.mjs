@@ -1,3 +1,4 @@
+import { dartboard } from '../src/ui/glyphs.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -39,4 +40,14 @@ test('the opening of the week is the same all week and changes every Monday', ()
   const at = d => openingOfTheWeek(built, Date.parse(d)).opening.id;
   assert.equal(at('2026-12-21T00:00:00Z'), at('2026-12-27T23:59:00Z')); assert.notEqual(at('2026-12-27T23:59:00Z'), at('2026-12-28T00:00:00Z'));
   assert.equal(new Set(Array.from({ length: 24 }, (_, i) => openingOfTheWeek(built, Date.parse('2026-01-05') + i * 7 * 864e5).opening.id)).size, 24);
+});
+test('the dartboard has a dart for everyone, first place in the bullseye and fewer points further out', () => {
+  const rows = [300, 200, 200, 100, 40].map((points, i) => ({ name: `p${i}`, points, me: i === 3 }));
+  const s = String(dartboard(rows, () => '#123456')), at = [...s.matchAll(/translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)/g)].map(m => [Math.hypot(m[1] - 100, m[2] - 100), +m[3]]);
+  assert.equal(at.length, 5); assert.equal(at.at(-1)[1], 1.5, 'your own dart lies on top');
+  const far = at.map(a => a[0]).sort((a, b) => a - b); assert.equal(far[0], 0); assert.ok(far.at(-1) <= 81); assert.ok(at[0][0] === far.at(-1));
+});
+test('a board never blocks scrolling the page', () => {
+  const css = fs.readFileSync(new URL('../src/styles/app.css', import.meta.url), 'utf8');
+  assert.match(css, /\.board \{[^}]*touch-action: manipulation/);
 });

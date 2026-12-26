@@ -233,6 +233,9 @@
 @media (max-width: 900px) {
   .avatar-btn .avatar .ic { display: block; color: #fff; }
   .tb-brand { padding: 0 2px; }
+  .demo-b { max-width: max(260px, calc(100svh - 372px)); margin: 0 auto; } /* the hint under the board stays in sight */
+  #demoGo { scroll-margin-bottom: 92px; }
+  .linkbtn { padding-block: 10px; } summary { min-height: 44px; align-content: center; } .cpage .mv-b, .gv .mv-b { min-height: 34px; padding-inline: 7px; }
   .hh-b:has(#demoGo) + .hh-a [data-act="try"] { display: none; }
 }
 

@@ -27,9 +27,29 @@ export const GLYPHS = {
 /** @param {keyof GLYPHS} name */
 export const glyph = (name, size = 24) => raw(`<svg class="gl" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${GLYPHS[name]}</svg>`);
 
-/** League badges: one folded shield in the colour of the league (core/board.js), with a pawn that wears the crown in the last one. */
-const SHIELD = { 2: ['#f0b27a', '#c9803f', '#8f5324'], 3: ['#eef2f8', '#b4bfcd', '#7d8a9b'], 4: ['#ffe08a', '#ffc21f', '#d18a06'], 5: ['#8fb4ff', '#2f63f5', '#1b3fae'], 6: ['#ff9a9f', '#e5383f', '#a11a26'], 7: ['#7fe3b4', '#17a866', '#0a6e42'], 8: ['#d9f6ff', '#6fd3f5', '#5a7df0'] };
-export const leagueBadge = (l, size = 48) => { const [a, b, c] = SHIELD[l]; return raw(`<svg class="lgb" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${f(c, 'M24 1.5 43 8v15.500C43 35 35.500 42.500 24 47z') + f(b, 'M24 1.5 5 8v15.500C5 35 12.500 42.500 24 47z') + f(b, 'M24 6.500 38.500 11.400v12c0 8.300-5.400 14-14.500 18z') + f(a, 'M24 6.500 9.500 11.400v12c0 8.300 5.400 14 14.500 18z')}${l < 8 ? f('#fff', 'M24 11.500a5.300 5.300 0 0 0-3.300 9.450L18.500 21v2.600h2.600c-.2 4-1.700 6.600-4.600 8.900V36H24z') + f('#dfe6f3', 'M24 11.500a5.300 5.300 0 0 1 3.300 9.450l2.200.05v2.600h-2.600c.2 4 1.700 6.600 4.600 8.900V36H24z') : f('#fff', 'M13.500 17l5.700 5L24 14v16.500h-8.500zM15.500 32H24v3h-8.500z') + f('#dfe6f3', 'M34.500 17l-5.700 5L24 14v16.500h8.500zM24 32h8.500v3H24z')}</svg>`); };
+/** League badges: the target from the logo family in the colours of the league (core/board.js), with a paper dart in the middle. The last league has a golden dart. */
+const LEAGUE = { 2: ['#f0b27a', '#c9803f', '#8f5324'], 3: ['#eef2f8', '#b4bfcd', '#7d8a9b'], 4: ['#ffe08a', '#ffc21f', '#d18a06'], 5: ['#8fb4ff', '#2f63f5', '#1b3fae'], 6: ['#ff9a9f', '#e5383f', '#a11a26'], 7: ['#7fe3b4', '#17a866', '#0a6e42'], 8: ['#d9f6ff', '#6fd3f5', '#5a7df0'] };
+/** A folded paper dart with its tip at 0,0, flying in from the upper right: light, middle and dark side of the paper. */
+const dart = ([a, b, c]) => f(a, 'M0 0 8.500-23.500 16-15.500z') + f(c, 'M0 0 16-15.500l3-2.500z') + f(b, 'M0 0 16-15.500l7.500 7z');
+const PAPER = ['#fff', '#dfe6f3', '#a8b4c8'], GOLD = ['#ffd75e', '#ffc933', '#d9900f'];
+export const leagueBadge = (l, size = 48) => { const [a, b, c] = LEAGUE[l], o = (r, fill) => `<circle cx="21" cy="27" r="${r}" fill="${fill}"/>`; return raw(`<svg class="lgb" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${o(20, c)}${o(17.5, b)}${o(12.5, a)}${o(7, c)}<g transform="translate(21 27)">${dart(l < 8 ? PAPER : GOLD)}</g></svg>`); };
+
+/**
+ * The race of the week as a dartboard: one dart per player, first place in the bullseye, and the fewer points the
+ * further out. `rows` are the rows of the league in order, `tint(name)` is the colour a player has in the list.
+ */
+export function dartboard(rows, tint) {
+  const at = (r, deg) => { const t = (deg - 90) * Math.PI / 180; return `${(100 + r * Math.cos(t)).toFixed(1)} ${(100 + r * Math.sin(t)).toFixed(1)}`; };
+  const ring = (r1, r2, cols) => Array.from({ length: 20 }, (_, i) => { const s = i * 18 - 9, e = s + 18; return f(cols[i % 2], `M${at(r1, s)}A${r1} ${r1} 0 0 1 ${at(r1, e)}L${at(r2, e)}A${r2} ${r2} 0 0 0 ${at(r2, s)}z`); }).join('');
+  const face = `<circle cx="100" cy="100" r="98" fill="#10141b"/>` + ring(88, 80, [B, Y]) + ring(80, 52, ['#28303d', '#dfe6f3']) + ring(52, 45, [B, Y]) + ring(45, 0, ['#28303d', '#dfe6f3']) + `<circle cx="100" cy="100" r="13" fill="${B}"/><circle cx="100" cy="100" r="6.5" fill="${Y}"/>`;
+  const top = rows[0]?.points || 1, n = rows.length;
+  const darts = rows.map((r, i) => {
+    const away = i ? 20 + 60 * (.5 * (1 - r.points / top) + .5 * i / Math.max(1, n - 1)) : 0, t = i * 137.5 * Math.PI / 180;
+    const x = 100 + away * Math.cos(t), y = 100 + away * Math.sin(t);
+    return { me: r.me, svg: `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${r.me ? 1.5 : 1})"><g class="dt ${r.me ? 'me' : ''}" style="--i:${i}">${dart(r.me ? GOLD : [`color-mix(in srgb, ${tint(r.name)} 62%, #fff)`, tint(r.name), `color-mix(in srgb, ${tint(r.name)} 62%, #000)`])}</g></g>` };
+  }).reverse().sort((a, b) => !!a.me - !!b.me);
+  return raw(`<svg class="dboard" viewBox="0 0 200 200" aria-hidden="true">${face}${darts.map(d => d.svg).join('')}</svg>`);
+}
 
 const LV = { Beginner: 1, Intermediate: 2, Advanced: 3 };
 /** Difficulty as three bars, like a signal meter. The word is in the tooltip and for screen readers. */

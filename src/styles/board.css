@@ -5,7 +5,10 @@
 .lb { max-width: 1080px; } .lb .ftabs { margin-top: 0; }
 .lg-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 2px 0 14px; } .lg-row button { padding: 4px; border: 0; border-radius: 16px; background: none; cursor: pointer; line-height: 0; transition: transform .18s; } .lg-row .lgb { transform: scale(.82); transition: transform .18s; }
 .lg-row .far .lgb { filter: saturate(.55); opacity: .4; } .lg-row button:hover .lgb { transform: scale(.95); } .lg-row [aria-pressed=true] .lgb { transform: scale(1.18); filter: none; opacity: 1; } .lg-row button:focus-visible { outline: 3px solid var(--accent); }
-.lg-head { margin-bottom: 24px; text-align: center; } .lg-head .h1 { margin: 0; } .lg-head p { margin: 6px 0 0; font-size: 16px; color: var(--muted); } .lg-head b { color: var(--warn); }
+.lg-head { display: flex; align-items: center; justify-content: center; gap: 34px; margin-bottom: 24px; padding: 22px; border-radius: 18px; background: var(--panel); } .lg-head > div { max-width: 460px; } .lg-head .h1 { margin: 0; } .lg-head p { margin: 6px 0 0; font-size: 16px; color: var(--muted); } .lg-head b { color: var(--warn); }
+/* The race as a dartboard (ui/glyphs.js): the darts fly in once, the last place first. */
+.dboard { flex: none; width: 250px; height: 250px; overflow: visible; } .dt { filter: drop-shadow(-1px 2px 1px rgba(0, 0, 0, .55)); } .lg-head.fly .dt { animation: dart .32s cubic-bezier(.3, .7, .3, 1) both; animation-delay: calc(var(--i) * 55ms); } @keyframes dart { from { opacity: 0; transform: translate(60px, -70px); } }
+.lg-head .lg-aim { display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; } .lg-aim .ic { flex: none; margin-top: 2px; color: var(--warn); } .lg-aim b { color: var(--text); }
 .lb-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 26px; align-items: start; }
 .lb-main > .sk { height: 58px; margin-bottom: 8px; background: var(--panel); } .lb-side > .sk { height: 210px; background: var(--panel); }
 .lb-side { display: grid; gap: 14px; } .lb-side > section { padding: 20px; border-radius: 18px; background: var(--panel); } .lb-side .h3 { margin: 0 0 10px; }
@@ -42,7 +45,7 @@
 @media (max-width: 1240px) { .where { grid-template-columns: repeat(6, minmax(0, 1fr)); } .where > * { grid-column: span 2; } .where > :nth-child(n + 4) { grid-column: span 3; } }
 @media (max-width: 1000px) { .tw { grid-template-columns: minmax(0, 1fr); } .tw-o { grid-template-columns: 180px minmax(0, 1fr); } }
 @media (max-width: 760px) { .where { grid-template-columns: repeat(2, minmax(0, 1fr)); } .where > *, .where > :nth-child(n + 4) { grid-column: auto; } .where > :last-child { grid-column: 1 / -1; }
-  .lg-row { gap: 0; justify-content: space-between; } .lg-row .lgb { width: 40px; height: 40px; } .lg-head p { font-size: 14.5px; } .lb-list { padding: 6px; } .lb-row { padding: 6px 8px; gap: 10px; }
+  .lg-row { gap: 0; justify-content: space-between; } .lg-row .lgb { width: 40px; height: 40px; } .lg-head { gap: 16px; padding: 16px 14px; } .lg-head .h1 { font-size: 24px; } .lg-head p { font-size: 14px; } .lg-head .lg-aim { margin-top: 10px; padding-top: 10px; font-size: 13.5px; } .lg-aim .ic { display: none; } .dboard { width: 136px; height: 136px; } .lb-list { padding: 6px; } .lb-row { padding: 6px 8px; gap: 10px; }
   .tw-o { grid-template-columns: 44% minmax(0, 1fr); padding: 14px; gap: 14px; } .tw-ot b { font-size: 18px; } .tw-l { padding: 14px; }
   .lb-medals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .lb-acts { flex-wrap: wrap; justify-content: center; }
   .sheet.shr { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px; } .shr-pic { width: min(100%, 38svh); margin: 24px auto 0; } }
