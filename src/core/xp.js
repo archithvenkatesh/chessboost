@@ -17,11 +17,14 @@ export const xpOn = (s, day) => (s.xp || {})[day] || 0;
 export const levelStart = n => 25 * n * (n - 1);
 const RANKS = [[20, 'King', 'K'], [15, 'Queen', 'Q'], [10, 'Rook', 'R'], [6, 'Bishop', 'B'], [3, 'Knight', 'N'], [1, 'Pawn', 'P']];
 
+/** The rank of a level: { rank: 'Knight', piece: 'N' } */
+export const rankOf = level => { const [, rank, piece] = RANKS.find(([from]) => level >= from); return { rank, piece }; };
+
 /** @returns {{ level: number, rank: string, piece: string, pct: number, left: number }} */
 export function levelOf(xp) {
   let level = 1;
   while (xp >= levelStart(level + 1)) level++;
-  const [, rank, piece] = RANKS.find(([from]) => level >= from);
+  const { rank, piece } = rankOf(level);
   const a = levelStart(level), b = levelStart(level + 1);
   return { level, rank, piece, pct: Math.round((xp - a) / (b - a) * 100), left: b - xp };
 }

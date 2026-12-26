@@ -4,7 +4,7 @@
 .bar { display: block; height: 6px; border-radius: 3px; background: var(--hover); overflow: hidden; }
 .bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
 
-/* ---------- Sidebar: raised tiles with clay pictograms ----------
+/* ---------- Sidebar: raised tiles with folded-paper pictograms ----------
    Open and folded are one layout that differs only in sizes, offsets and opacity. So the button makes everything
    slide, the page beside it moves along, and a second press halfway turns the slide around. */
 .side { --rail: var(--panel-2); --face: var(--panel); --sunk: var(--raise-edge); --sink: inset 0 3px 8px rgba(0, 0, 0, .3); --slide: .28s cubic-bezier(.3, .7, .2, 1); z-index: 30; width: var(--side-w); padding: 16px 13px 12px; gap: 14px; background: var(--rail); border-right: 1px solid var(--line); transition: width var(--slide), padding var(--slide); }
@@ -51,9 +51,9 @@
 .wk-d i.is-today::before { border-color: var(--accent-hover); box-shadow: 0 0 0 2px var(--accent-soft); }
 .wk-d .ic { position: absolute; top: 3.5px; color: var(--accent-ink); stroke-width: 3; }
 .wk-d small { font-size: 11px; line-height: 14px; font-weight: 700; color: var(--muted); } .wk-d i.is-today small { color: var(--text); }
-@media (max-height: 679px) { .wk-d { display: none; } }
-@media (max-height: 640px) { .side { padding-top: 12px; gap: 10px; } .side-top { padding-bottom: 10px; } .side-foot { gap: 8px; padding-top: 10px; } .side .tile:not(.mini) { min-height: 47px; } .week { padding-block: 7px; } .week .lb { top: 7px; } }
-@media (max-height: 560px) { .nav { min-height: 0; overflow: hidden auto; scrollbar-width: none; } }
+@media (max-height: 750px) { .wk-d { display: none; } }
+@media (max-height: 700px) { .side { padding-top: 12px; gap: 10px; } .side-top { padding-bottom: 10px; } .side-foot { gap: 8px; padding-top: 10px; } .side .tile:not(.mini) { min-height: 47px; } .week { padding-block: 7px; } .week .lb { top: 7px; } }
+@media (max-height: 620px) { .nav { min-height: 0; overflow: hidden auto; scrollbar-width: none; } }
 
 @media (min-width: 901px) {
   .tb-stat.streak, .now-s .st { display: none; } /* the week shows it */
@@ -105,7 +105,7 @@
 .demo-i.bad { background: var(--bad); color: #fff; }
 
 /* Signposts to the four areas */
-.where { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0 34px; }
+.where { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 14px 0 34px; }
 .where > * { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 16px 18px; text-align: left; border: 0; border-radius: 16px; background: var(--panel); transition: background .12s, transform .12s; }
 .where > *:hover { background: var(--raise); transform: translateY(-2px); }
 .where .gl { grid-row: 1 / 3; }

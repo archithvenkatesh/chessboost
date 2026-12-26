@@ -45,7 +45,7 @@ Form controls: never use a native `<select>`. Use `dropdown()` / `bindDropdown()
 
 ## Pictures before words
 
-- Each area has one clay pictogram (`glyph()` in `src/ui/glyphs.js`), used in the sidebar, the tab bar, Home and My games; Pro and the streak have one too. These are the only multi-colour icons. They are our own small 3D models with chess in them (a pawn on a book, a board under a magnifying glass) in the ChessDart colours, drawn into `assets/glyphs/` by `scripts/build-glyphs.mjs`. For a new one, add a model there so it shares the light and the clay; do not trace or paste in icons from other sites.
+- Each area has one pictogram (`glyph()` in `src/ui/glyphs.js`), used in the sidebar, the tab bar and Home; Pro and the streak have one too. They are inline SVG, folded from paper like the knight in the logo: flat facets in blue, light blue and yellow. These are the only multi-coloured icons.
 - Level is `levelBars()`, a line's status is `statusIcon()`. Both carry the word in the tooltip and for screen readers. Do not add text pills for them.
 - Before adding a sentence, ask whether the button, picture or board already says it. No helper text under section titles.
 - Say a thing once per screen: no repeated counters, searches or connect buttons.
@@ -103,7 +103,7 @@ Our own: cool near-black surfaces (`--bg #181b21`, `--panel #21252d`), a cobalt 
 - Repertoire builder (`src/views/onboard.js`): level (pawn, knight, queen tiles), then White, against 1.e4 and against 1.d4, best for the level first. It opens on Home after the first finished line; the sign-up sheet comes later, also on Home.
 - Achievements (`src/core/achievements.js`) are worked out from progress and shown on Train; new ones and new Chess.com games show as toasts (`src/ui/toast.js`).
 - My games: a mistake only counts once the player has played two moves of a course; before that the game is "an opening your courses do not cover yet". Mistakes are judged against the course the game was following.
-- The sidebar is a column of raised tiles (`.tile` in `pro-ui.css`), each with a clay pictogram: Learn, a line, then Train, My games and Explorer; at the bottom Go Pro, the week, Sign up and the account row with the dark/light button, which comes back to the dark theme it left (Dark or Classic green, `setTheme()` in `core/store.js`). The tile you are on is sunk, with an accent outline and a thick accent edge. Go Pro carries a "Free now" tag while `BILLING.on` is false, because that is true; no invented discounts, visitor counts or seasonal items. The week shows the streak and a box per day, Monday to Sunday. On desktop the streak lives there only, and the goal in the top bar only; phones have no sidebar, so there the streak stays in the top bar. The arrows beside the logo fold the sidebar to square tiles, 72px wide (`settings.rail`), which gives the board more room; the label of a tile then shows beside it on hover and keyboard focus. It slides between the two in 0.28 s, and the page moves along: open and folded share one layout, so give anything new in the sidebar a size or offset for both states rather than `display: none`. On short windows the day boxes are left out and the tiles get lower.
+- The sidebar is a column of raised tiles (`.tile` in `pro-ui.css`), each with a folded-paper pictogram: Learn, My games, Train, Leaderboard and Explorer; at the bottom Go Pro, the week, Sign up and the account row with the dark/light button, which comes back to the dark theme it left (Dark or Classic green, `setTheme()` in `core/store.js`). The tile you are on is sunk, with an accent outline and a thick accent edge. Go Pro carries a "Free now" tag while `BILLING.on` is false, because that is true; no invented discounts, visitor counts or seasonal items. The week shows the streak and a box per day, Monday to Sunday. On desktop the streak lives there only, and the goal in the top bar only; phones have no sidebar, so there the streak stays in the top bar. The arrows beside the logo fold the sidebar to square tiles, 72px wide (`settings.rail`), which gives the board more room; the label of a tile then shows beside it on hover and keyboard focus. It slides between the two in 0.28 s, and the page moves along: open and folded share one layout, so give anything new in the sidebar a size or offset for both states rather than `display: none`. On short windows the day boxes are left out and the tiles get lower.
 - Boards must fit the screen without scrolling: size them with `min(100%, calc(100vh - N))`, where N covers everything above the board plus 16px below it (108px in a lesson).
 - "Connect with Chess.com" uses a plain pawn mark, not Chess.com's logo. Their logo is their trademark: only use it with their brand assets and permission, and put the file in `assets/`.
 
@@ -127,3 +127,11 @@ The page must hold still while someone types or plays. Rules, checked in part by
 - The deploy joins all courses into one file and preloads every module (`scripts/build-site.mjs`). `npm start` does the same.
 - Opening codes (ECO, such as B20) are not shown. Searching by code still works in the Explorer.
 - Opening names use British spelling everywhere; their addresses keep the original spelling.
+
+## Leaderboard
+
+- The idea is a chessboard: everyone starts as a pawn on the 2nd rank, the best of each week move up one rank, and the 8th rank makes a queen. Keep new features inside that picture.
+- Points are the week's XP (`src/core/xp.js`). The rules (who moves, daily ceiling, names) live in `supabase/setup.sql`; `src/core/board.js` only reads and saves.
+- Joining is a choice. Only the chosen name, points, level, streak and posted achievements are public. Posts are known achievements, never free text.
+- Never fill the board with invented players. An empty rank says so and invites people in.
+- Sharing (`src/ui/share.js`) draws a picture in the browser. Logos of other services only mark the buttons that lead there.

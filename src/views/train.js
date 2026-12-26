@@ -74,7 +74,7 @@ export function trainView(root) {
         <div><span class="trap-tag ${l.trap.type}">${l.trap.type === 'avoid' ? 'Avoid it' : 'Set it'}</span><b>${l.name}</b><span class="trap-res">${b.opening.name} · ${trapLabel(bl)}</span></div>
         <span class="trap-go">${canAccess(l) ? html`${icon('play', 14)} Play` : html`${icon('lock', 14)} Pro`}</span></button>`)}</div></section>
 
-    <section class="section"><div class="shead"><h2 class="h2">Achievements</h2></div>
+    <section class="section"><div class="shead"><h2 class="h2">Achievements</h2><a class="btn sm" href="#leaderboard-achievements">${icon('upload', 14)} Share</a></div>
       <div class="badges">${(() => { const on = new Set(unlocked(s, streakN)); return ACHIEVEMENTS.map(a => html`<div class="badge ${on.has(a.id) ? 'on' : ''}"><span class="md">${icon(a.icon, 24)}</span><b>${a.name}</b><small>${a.desc}</small></div>`); })()}</div></section>
 
     <section class="card tr-week"><div class="shead"><h2 class="h3">Coming up</h2></div>

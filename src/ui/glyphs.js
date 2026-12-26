@@ -1,13 +1,31 @@
 /**
- * Clay pictograms for the four areas of the app (sidebar, tab bar, Home), Pro and the streak, and small signs for levels.
- * Each area has one picture and one colour everywhere, so people recognise it at a glance.
- * The pictures are assets/glyphs/<name>.webp, our own models, drawn by scripts/build-glyphs.mjs.
- * For small control icons use icons.js instead.
+ * Pictograms for the areas of the app (sidebar, tab bar, Home), Pro and the streak, and small signs for levels.
+ * They are folded from paper like the knight in the logo: flat facets in the brand's blue, light blue and yellow.
+ * Each area has one picture everywhere, so people recognise it at a glance. For small control icons use icons.js.
  */
 import { raw } from './dom.js';
 
-/** @param {'learn'|'train'|'games'|'explorer'|'pro'|'flame'} name */
-export const glyph = (name, size = 24) => raw(`<img class="gl" src="assets/glyphs/${name}.webp" width="${size}" height="${size}" alt="" decoding="sync" draggable="false">`);
+const B = '#3b6ff8', D = '#2450d0', L = '#a9c1ff', M = '#82a3fb', Y = '#ffc933', O = '#f0a51c';
+const f = (fill, d) => `<path fill="${fill}" d="${d}"/>`;
+export const GLYPHS = {
+  // an open book with a bookmark
+  learn: f(B, 'M24 14 4 8v28l20 6z') + f(D, 'M24 14 4 8l20 13z') + f(L, 'M24 14l20-6v28l-20 6z') + f(M, 'M24 21 44 8v6L24 27z') + f(Y, 'M31 11.9l7-2.1v18.4l-3.5-3-3.5 5z'),
+  // a pawn under the magnifying glass
+  games: `<path d="M32 32l10 10" stroke="${O}" stroke-width="7.5" stroke-linecap="round"/><circle cx="20.5" cy="20.5" r="17" fill="${B}"/>` + f(D, 'M8.5 32.500a17 17 0 0 0 24-24z') + `<circle cx="20.5" cy="20.5" r="12.5" fill="${L}"/>` + f(D, 'M20.5 10.800a4 4 0 0 1 2.6 7l1.9 1.300v1.700h-2c.2 2.7 1.1 4.6 3.8 6.600v2.600H14.200v-2.600c2.7-2 3.6-3.9 3.8-6.600h-2v-1.700l1.9-1.300a4 4 0 0 1 2.6-7z'),
+  // a paper dart in the bull's eye
+  train: `<circle cx="20.5" cy="27.5" r="17" fill="${B}"/><circle cx="20.5" cy="27.5" r="11.4" fill="${L}"/><circle cx="20.5" cy="27.5" r="5.8" fill="${D}"/>` + f(Y, 'M20.5 27.5 29 4l7.5 8z') + f(O, 'M20.5 27.5 36.5 12l3-2.500z') + f(Y, 'M20.5 27.5 36.5 12l7.5 7z'),
+  // a podium with a star
+  leaderboard: f(L, 'M3 29h14v14H3z') + f(M, 'M31 33h14v10H31z') + f(B, 'M16 21h16v22H16z') + f(D, 'M24 21h8v22h-8z') + f(Y, 'M24 2.500l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.700z') + f(O, 'M24 2.500v13.300l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z'),
+  // a folded map with a pin
+  explorer: f(B, 'M4 14l13-5v29L4 43z') + f(L, 'M17 9l14 5v29l-14-5z') + f(B, 'M31 14l13-5v29l-13 5z') + f(D, 'M31 14l13-5v5L31 43z') + f(Y, 'M24 31c-5.6-7-8.5-10.7-8.5-15.200a8.5 8.5 0 0 1 8.5-8.500z') + f(O, 'M24 31c5.6-7 8.5-10.7 8.5-15.200A8.5 8.5 0 0 0 24 7.300z') + `<circle cx="24" cy="15.7" r="3.3" fill="${D}"/>`,
+  // a crown
+  pro: f(Y, 'M4 13l10 9L24 7v28H8z') + f(O, 'M44 13l-10 9L24 7v28h16z') + f(Y, 'M8 38h16v4H8z') + f(O, 'M24 38h16v4H24z'),
+  // a flame
+  flame: f('#ff8a3d', 'M25 3c1 8-13 12.5-13 26a12.5 12.5 0 0 0 12.5 15z') + f('#f2662b', 'M25 3c1 7 12.5 13 12.5 26A12.8 12.8 0 0 1 24.5 44z') + f(Y, 'M24.5 24c.5 4-6 6.5-6 12.200A6.2 6.2 0 0 0 24.5 42c3.4 0 6.2-2.5 6.2-5.8 0-5.2-5.7-8.2-6.2-12.200z'),
+};
+
+/** @param {keyof GLYPHS} name */
+export const glyph = (name, size = 24) => raw(`<svg class="gl" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${GLYPHS[name]}</svg>`);
 
 const LV = { Beginner: 1, Intermediate: 2, Advanced: 3 };
 /** Difficulty as three bars, like a signal meter. The word is in the tooltip and for screen readers. */

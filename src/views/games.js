@@ -26,7 +26,7 @@ import { evals, currentFixes, fixCard, practise, whyBad, whyGood } from '../ui/f
 import { treeTab } from '../ui/gametree.js';
 import { dropdown, bindDropdown } from '../ui/controls.js';
 import { fetchAvatar } from '../ui/topbar.js';
-import { chesscomMark } from './home.js';
+import { chesscomMark } from '../ui/logo.js';
 
 const FREE_GAMES = 50, PRO_GAMES = 300, FREE_MISTAKES = 6;
 const GF = { tc: 'all', color: 'both', res: 'all' }; // game filters

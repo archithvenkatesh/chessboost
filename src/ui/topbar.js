@@ -5,7 +5,7 @@
 import * as store from '../core/store.js';
 import { html, mount, on, $ } from './dom.js';
 import { icon } from './icons.js';
-import { brand } from './logo.js';
+import { brand, logo, chesscomMark } from './logo.js';
 import { openingBadge } from './badge.js';
 import { ctx, allBuilt } from '../app.js';
 import { pieceSrc } from './pieces.js';
@@ -35,14 +35,15 @@ export function renderTopbar(el) {
       ${today > 0 ? html`<a class="tb-stat goal ${done ? 'done' : ''}" href="#train" title="Today: ${today} of ${DAILY_GOAL} XP">${ring(today, DAILY_GOAL)}<b>${Math.min(today, DAILY_GOAL)}</b></a>` : ''}
       <div class="tb-profile">
         <button class="avatar-btn" aria-haspopup="menu" aria-expanded="false" id="pbtn" aria-label="${user ? `Chess.com: ${user}` : 'Connect Chess.com'}">
-          ${s.profile.avatar ? html`<img src="${s.profile.avatar}" alt="" referrerpolicy="no-referrer">` : user ? html`<span class="avatar">${user.slice(0, 1).toUpperCase()}</span>` : html`<span class="avatar cc">${icon('pawn', 16)}</span>`}
+          ${s.profile.avatar ? html`<img src="${s.profile.avatar}" alt="" referrerpolicy="no-referrer">` : user ? html`<span class="avatar">${user.slice(0, 1).toUpperCase()}</span>` : chesscomMark(18)}
           <span class="pname">${user || 'Connect Chess.com'}</span>${icon('down', 15)}
         </button>
         <div class="pmenu" role="menu" hidden id="pmenu">
-          ${user ? html`<div class="pm-head"><b>${user}</b><span>Connected to Chess.com</span></div>` : html`<div class="pm-head"><b>Connect with Chess.com</b><span>Enter your Chess.com username. We read your public games to find where you leave your openings. No password needed.</span></div>`}
+          ${user ? html`<div class="pm-head"><div class="pm-link">${logo()}${icon('link', 18)}${chesscomMark(24)}</div><b>${user}</b><span>Connected to Chess.com</span></div>` : html`<div class="pm-head"><div class="pm-link">${logo()}${icon('link', 18)}${chesscomMark(24)}</div><b>Connect Chess.com</b><span>Enter your Chess.com username. We read your public games to find where you leave your openings. No password needed.</span></div>`}
           <form class="pm-form" id="pform"><input id="puser" type="text" placeholder="Chess.com username" value="${user}" autocomplete="off" spellcheck="false" aria-label="Chess.com username"><button class="btn sm primary">${user ? 'Save' : 'Connect'}</button></form>
           <a role="menuitem" href="#games">${icon('chart', 17)} My games</a>
           <a role="menuitem" href="#train">${icon('target', 17)} Train</a>
+          <a role="menuitem" href="#leaderboard">${icon('trophy', 17)} Leaderboard</a>
           <a role="menuitem" href="#pro">${icon('crown', 17)} ${s.pro ? 'Pro is active' : 'Go Pro'}</a>
           <a role="menuitem" href="#preferences">${icon('sliders', 17)} Preferences</a>
         </div>

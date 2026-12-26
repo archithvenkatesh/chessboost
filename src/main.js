@@ -24,6 +24,8 @@ import { toast } from './ui/toast.js';
 import { fetchNewGames } from './core/chesscom.js';
 import { libraryView, libEntryView } from './views/library.js';
 import { legalView } from './views/legal.js';
+import { leaderboardView } from './views/leaderboard.js';
+import * as board from './core/board.js';
 import { loadNames } from './core/names.js';
 import { addGenerated } from './app.js';
 import * as cloud from './core/cloud.js';
@@ -37,7 +39,7 @@ function checkBadges() {
   if (!fresh.length) return;
   store.update(x => { x.badges = [...had, ...fresh]; });
   if (!s.badges) return; // first run: record without a burst of toasts
-  for (const id of fresh) { const a = ACHIEVEMENTS.find(x => x.id === id); toast({ ic: a.icon, title: `Achievement: ${a.name}`, text: a.desc, tone: 'gold', action: 'See all', href: '#train' }); }
+  for (const id of fresh) { const a = ACHIEVEMENTS.find(x => x.id === id); toast({ ic: a.icon, title: `Achievement: ${a.name}`, text: a.desc, tone: 'gold', action: 'Share', href: '#leaderboard-achievements' }); }
 }
 // New-game alerts: games finished on Chess.com since the last visit.
 async function checkNewGames() {
@@ -61,6 +63,7 @@ const ROUTES = [
   [/^session$/, () => sessionView],
   [/^train$/, () => trainView],
   [/^games$/, () => gamesView],
+  [/^leaderboard(?:-(achievements))?$/, () => leaderboardView],
   [/^pro(?:-thanks)?$/, () => proView],
   [/^preferences$/, () => preferencesView],
   [/^(account|login|signup)$/, () => homeView],
@@ -68,7 +71,7 @@ const ROUTES = [
   [/^lib-([a-z0-9-]+)$/, () => libEntryView],
   [/^(privacy|terms|credits)$/, () => legalView],
 ];
-const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
+const NAV_OF = { home: 'home', openings: 'home', opening: 'home', session: 'train', train: 'train', games: 'games', leaderboard: 'leaderboard', pro: 'pro', preferences: 'preferences', library: 'library', lib: 'library' };
 
 function route() {
   if (cleanup) { try { cleanup(); } catch { /* view already gone */ } cleanup = null; }
@@ -130,7 +133,7 @@ function bindSidebar() {
 }
 
 function shell() {
-  const nav = [['home', 'Learn', 'learn'], ['games', 'My games', 'games'], ['train', 'Train', 'train'], ['library', 'Explorer', 'explorer']];
+  const nav = [['home', 'Learn', 'learn'], ['games', 'My games', 'games'], ['train', 'Train', 'train'], ['leaderboard', 'Leaderboard', 'leaderboard'], ['library', 'Explorer', 'explorer']];
   mount($('#side'), html`
     <div class="side-top"><a class="brand" href="#home" aria-label="ChessDart home">${brand()}</a><button class="tile mini" id="railBtn">${icon('fold', 21)}</button></div>
     <nav class="nav" aria-label="Main">${nav.map(([k, label, ic]) => html`<a class="tile" href="#${k}" data-nav="${k}" data-tip="${label}">${glyph(ic, 34)}<span class="lb">${label}</span>${k === 'train' ? html`<em class="count" data-due hidden></em>` : ''}</a>`)}</nav>
@@ -172,6 +175,7 @@ async function boot() {
   setTimeout(() => loadNames().then(n => { ctx.names = n; }).catch(() => null), 300);
   store.subscribe(chrome);
   store.subscribe(checkBadges); checkBadges();
+  board.watch();
   setTimeout(checkNewGames, 2500);
   trackVisit();
   cloud.setProLines(rows => {

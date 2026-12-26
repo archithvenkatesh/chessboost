@@ -8,7 +8,7 @@ import { html, mount } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import * as cloud from '../core/cloud.js';
 
-const UPDATED = '25 December 2026';
+const UPDATED = '26 December 2026';
 
 const CREDITS = [
   ['Opening names', 'Lichess chess-openings list', 'CC0 1.0', 'https://github.com/lichess-org/chess-openings'],
@@ -17,6 +17,7 @@ const CREDITS = [
   ['Pieces: Classic', 'cburnett, by Colin M.L. Burnett', 'BSD / GPL / GFDL', 'https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces'],
   ['Pieces: Shaded and Ornate', 'Celtic and Fantasy, by Maurizio Monge', 'MIT', 'https://github.com/maurimo/chess-art'],
   ['Pieces: Paper', 'Papercut, by Nikolay Anzarov', 'CC BY 4.0', 'https://github.com/lichess-org/lila/tree/master/public/piece/papercut'],
+  ['Logos of other services', 'Simple Icons. The names and logos belong to their owners; ChessDart is not connected to or endorsed by them', 'CC0 1.0', 'https://github.com/simple-icons/simple-icons'],
   ['Chess.com games', 'Chess.com public API (read only, your public games)', 'Chess.com terms', 'https://www.chess.com/news/view/published-data-api'],
 ];
 
@@ -38,6 +39,8 @@ const privacy = () => html`<h1 class="h1">Privacy</h1><p class="muted small">Las
   <p>Your progress (lines learned, review schedule, streak, settings, starred openings and the courses you build) is saved in this browser's local storage. ${cloud.enabled() ? '' : 'Nothing is sent to us.'}</p>
   ${cloud.enabled() ? html`<h2 class="h3">If you create an account</h2>
   <p>We store your email address, your name and a copy of your progress so it appears on every device you use. Sign-in is handled by Supabase; your password is sent to it over an encrypted connection and is never stored by the app itself. If you continue with Google, we receive your name and email address from Google and nothing else. You can delete your account and everything saved with it at any time in Preferences.</p>` : ''}
+  ${cloud.enabled() ? html`<h2 class="h3">Leaderboard</h2>
+  <p>The leaderboard is optional. If you join, everyone can see the name you choose, your points of the week, your level and streak, and the achievements you post. Your email address is never shown. Leaving the leaderboard or deleting your account removes all of it.</p>` : ''}
   <h2 class="h3">Chess.com games</h2>
   <p>When you enter a Chess.com username, your browser downloads that player's public games straight from Chess.com and analyses them on your device. The username is saved in this browser so My games can load them again.</p>
   <h2 class="h3">Explorer and engine</h2>
@@ -53,6 +56,8 @@ const terms = () => html`<h1 class="h1">Terms of use</h1><p class="muted small">
   <p>You may use the free courses for personal training. Do not copy course content in bulk, resell it or use the app to cheat in games that are in progress.</p>
   <h2 class="h3">Pro</h2>
   <p>Pro unlocks every line and sideline. Prices, billing periods and cancellation are shown before you pay. ${BILLING.on ? 'Payments are handled by Stripe; we never see your card number. The plan renews until you cancel it on the Pro page.' : 'Pro is free at the moment. If that changes, nobody is charged without choosing a plan first.'}</p>
+  <h2 class="h3">Leaderboard</h2>
+  <p>Choose a name that is fit for everyone and is not somebody else's. We may remove names, points or posts that are rude or were not earned by training.</p>
   <h2 class="h3">Accuracy</h2>
   <p>Courses are written and checked carefully, and database courses come from real game statistics and Stockfish, but chess analysis can contain mistakes. The app is provided as it is, without warranty.</p>
   <h2 class="h3">Open source parts</h2>

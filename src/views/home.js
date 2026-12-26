@@ -4,6 +4,7 @@
  * big boards in three shelves, with picture filters. Search lives in the top bar only.
  */
 import * as store from '../core/store.js';
+import { chesscomMark } from '../ui/logo.js';
 import { ctx, allBuilt, progress, dueLines, startedOpenings, introFen, lineStatus, canAccess, startSession } from '../app.js';
 import { html, mount, on, $, $$, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -52,6 +53,7 @@ const newHero = s => html`<section class="hh">
     <button data-act="browse">${glyph('learn', 44)}<b>Learn</b><small>Pick an opening</small></button>
     <a href="#games">${glyph('games', 44)}<b>My games</b><small>Find your mistakes</small></a>
     <a href="#train">${glyph('train', 44)}<b>Train</b><small>Play from memory</small></a>
+    <a href="#leaderboard">${glyph('leaderboard', 44)}<b>Leaderboard</b><small>Climb the ranks</small></a>
     <a href="#library">${glyph('explorer', 44)}<b>Explorer</b><small>Look up any opening</small></a>
   </nav>`;
 
@@ -132,7 +134,6 @@ export function homeView(root) {
 }
 
 /** A plain pawn mark for the Chess.com button. (Not Chess.com's own logo: see docs/DESIGN.md.) */
-export const chesscomMark = () => html`<span class="cc-mark" aria-hidden="true">${icon('pawn', 15)}</span>`;
 
 /** Course card: the board, the name, and small pictures for level, traps and progress. */
 export function openingCard(b, starred = false) {
