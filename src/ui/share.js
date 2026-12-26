@@ -13,7 +13,7 @@ const SIZE = 1080;
 const picture = svg => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg); });
 const sized = (svg, size, extra = '') => String(svg).replace(/<svg[^>]*viewBox/, `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" ${extra} viewBox`);
 
-/** @param {{ kicker: string, title: string, line: string, who?: string, ic?: string, big?: string }} o */
+/** @param {{ kicker: string, title: string, line: string, who?: string, ic?: string, big?: string, art?: string }}  art: a ready drawing (SVG) in place of the medal o */
 export async function drawCard(o) {
   const cv = document.createElement('canvas'); cv.width = cv.height = SIZE;
   const c = cv.getContext('2d'), wide = '"Archivo Wide", Arial, sans-serif', text = 'Archivo, Arial, sans-serif';
@@ -27,11 +27,14 @@ export async function drawCard(o) {
   // The medal: gold for achievements, blue for a place
   const x = 540, y = 385, gold = !o.big, g = c.createLinearGradient(x - 150, y - 150, x + 150, y + 150);
   g.addColorStop(0, gold ? '#ffe08a' : '#6f97ff'); g.addColorStop(.5, gold ? '#ffc933' : '#2f63f5'); g.addColorStop(1, gold ? '#e09a12' : '#1a3fae');
+  if (!o.art) {
   c.beginPath(); c.arc(x, y + 14, 158, 0, 7); c.fillStyle = gold ? '#a86f05' : '#12307f'; c.fill();
   c.beginPath(); c.arc(x, y, 158, 0, 7); c.fillStyle = g; c.fill();
   c.beginPath(); c.arc(x, y, 130, 0, 7); c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 7; c.stroke();
+  }
   c.textAlign = 'center';
   if (o.big) { c.fillStyle = '#fff'; c.font = `800 ${o.big.length > 2 ? 92 : 124}px ${wide}`; c.fillText(o.big, x, y + 8); }
+  else if (o.art) c.drawImage(await picture(sized(o.art, 330)), x - 165, y - 165, 330, 330);
   else c.drawImage(await picture(sized(icon(o.ic || 'star', 150), 150, 'color="#4a2f00"')), x - 75, y - 75, 150, 150);
   const fit = (t, size, font, max) => { do c.font = `800 ${size}px ${font}`; while (c.measureText(t).width > max && (size -= 4) > 30); };
   const band = c.createLinearGradient(0, 560, 0, 1080); band.addColorStop(0, 'rgba(24,27,33,0)'); band.addColorStop(.25, 'rgba(24,27,33,.88)'); band.addColorStop(1, 'rgba(24,27,33,.6)');
@@ -55,7 +58,7 @@ export async function openShare(o) {
   mount(pw, html`<div class="sheet shr" role="dialog" aria-modal="true" aria-labelledby="shrt">
     <button class="iconbtn close" data-act="close" aria-label="Close">${icon('x', 18)}</button>
     <div class="shr-pic" id="shrpic"></div>
-    <div class="shr-b"><h2 class="h2" id="shrt">Share it</h2>
+    <div class="shr-b"><h2 class="h2" id="shrt">${o.heading || 'Share it'}</h2>
       <button class="btn primary lg full" data-act="native" hidden>${icon('upload', 18)} Share picture</button>
       <div class="shr-to">${Object.entries(to).map(([k, [name, href]]) => html`<a class="btn ${k}" href="${href}" target="_blank" rel="noopener">${service(k, 20)} ${name}</a>`)}</div>
       <div class="shr-to"><a class="btn" id="shrsave" download="chessdart.png">${icon('download', 18)} Save picture</a><button class="btn" data-act="copy">${icon('link', 18)} Copy link</button></div>

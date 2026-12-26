@@ -18,6 +18,7 @@ const CREDITS = [
   ['Pieces: Shaded and Ornate', 'Celtic and Fantasy, by Maurizio Monge', 'MIT', 'https://github.com/maurimo/chess-art'],
   ['Pieces: Paper', 'Papercut, by Nikolay Anzarov', 'CC BY 4.0', 'https://github.com/lichess-org/lila/tree/master/public/piece/papercut'],
   ['Logos of other services', 'Simple Icons. The names and logos belong to their owners; ChessDart is not connected to or endorsed by them', 'CC0 1.0', 'https://github.com/simple-icons/simple-icons'],
+  ['Lichess games', 'Lichess API (read only, your public games)', 'Lichess terms', 'https://lichess.org/api'],
   ['Chess.com games', 'Chess.com public API (read only, your public games)', 'Chess.com terms', 'https://www.chess.com/news/view/published-data-api'],
 ];
 
@@ -40,9 +41,9 @@ const privacy = () => html`<h1 class="h1">Privacy</h1><p class="muted small">Las
   ${cloud.enabled() ? html`<h2 class="h3">If you create an account</h2>
   <p>We store your email address, your name and a copy of your progress so it appears on every device you use. Sign-in is handled by Supabase; your password is sent to it over an encrypted connection and is never stored by the app itself. If you continue with Google, we receive your name and email address from Google and nothing else. You can delete your account and everything saved with it at any time in Preferences.</p>` : ''}
   ${cloud.enabled() ? html`<h2 class="h3">Leaderboard</h2>
-  <p>The leaderboard is optional. If you join, everyone can see the name you choose, your points of the week, your level and streak, and the achievements you post. Your email address is never shown. Leaving the leaderboard or deleting your account removes all of it.</p>` : ''}
-  <h2 class="h3">Chess.com games</h2>
-  <p>When you enter a Chess.com username, your browser downloads that player's public games straight from Chess.com and analyses them on your device. The username is saved in this browser so My games can load them again.</p>
+  <p>The leaderboard is optional. If you join, everyone can see the name you choose, your points of the week, your league, level and streak, and the achievements you post. Your email address is never shown. Leaving the leaderboard or deleting your account removes all of it.</p>` : ''}
+  <h2 class="h3">Chess.com and Lichess games</h2>
+  <p>When you enter a Chess.com or Lichess username, your browser downloads that player's public games straight from that site and analyses them on your device. The username is saved in this browser so My games can load them again.</p>
   <h2 class="h3">Explorer and engine</h2>
   <p>Explorer statistics and the Stockfish engine are files served with the app; looking up a position does not send it to anyone.</p>
   ${BILLING.on ? html`<h2 class="h3">Payments</h2><p>Stripe handles payments and receives your email address and card details. We store which plan you have and when it renews.</p>` : ''}

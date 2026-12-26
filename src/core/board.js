@@ -1,14 +1,17 @@
 /**
- * Leaderboard: weekly points against other players. The rules live in the database (supabase/setup.sql, lb_ functions);
- * this file reads the board and saves this person's points.
- * The idea: everyone is a pawn on the 2nd rank of a chessboard. The best of each week move up one rank, and on the 8th
- * rank a pawn becomes a queen. Points are the XP of the week (core/xp.js).
+ * Leaderboard: weekly leagues. The rules live in the database (supabase/setup.sql, lb_ functions); this file reads the
+ * board and saves this person's points.
+ * Everyone starts in the Bronze League. The best of each week move up, and the last few of a full league move down.
+ * Points are the XP of the week (core/xp.js). Practice bots fill a league until enough people play; `bot` marks them.
  */
 import * as store from './store.js';
 import * as cloud from './cloud.js';
 import { totalXp, levelOf } from './xp.js';
 
-export const FIRST_RANK = 2, LAST_RANK = 8;
+/** Leagues are numbered 2 to 8 in the database. */
+export const FIRST = 2, LAST = 8;
+const NAMES = ['Bronze', 'Silver', 'Gold', 'Sapphire', 'Ruby', 'Emerald', 'Diamond'];
+export const leagueName = l => NAMES[l - FIRST];
 export const ordinal = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 
 /** Monday of the week of `now`, as a local calendar date. */
@@ -24,7 +27,18 @@ export function timeLeft(ends, now = Date.now()) {
   return d >= 1 ? say(d, 'day') : h >= 1 ? say(Math.floor(h), 'hour') : 'Ends within the hour';
 }
 
-const remember = name => { if ((store.get().board?.name || null) !== name) store.update(s => { s.board = name ? { name } : null; }); };
+const remember = (name, league) => {
+  const b = store.get().board;
+  if ((b?.name || null) !== (name || null) || (name && league && !b.league)) store.update(s => { s.board = name ? { name, league: b?.league || league } : null; });
+};
+/** The player has been told about the league they are in now. Until then load() keeps reporting the move. */
+export const settle = league => store.update(s => { if (s.board) s.board.league = league; });
+
+/** The opening of the week: the same one for everybody, from the most popular courses. */
+export function openingOfTheWeek(built, now = Date.now()) {
+  const top = built.filter(b => !b.opening.generated).sort((a, b) => a.opening.popularity - b.opening.popularity || (a.opening.id < b.opening.id ? -1 : 1)).slice(0, 24);
+  return top[(Math.floor((now / 864e5 - 4) / 7) * 7) % top.length]; // weeks start on Monday; steps of 7 mix the order
+}
 
 export async function save() {
   const s = store.get();
@@ -36,7 +50,9 @@ export async function save() {
 export async function load(league = null) {
   await save().catch(() => {});
   const b = await cloud.rpc('lb_board', { p_league: league });
-  if (cloud.user()) remember(b.player?.name || null);
+  const was = store.get().board?.league;
+  if (cloud.user()) remember(b.player?.name, b.player?.league);
+  b.moved = b.player && was ? b.player.league - was : 0; // up or down since they were last told
   return b;
 }
 export async function join(name) { await cloud.rpc('lb_join', { p_name: name }); remember(name.trim()); await save(); }

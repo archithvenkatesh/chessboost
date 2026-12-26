@@ -19,7 +19,7 @@ export function authSheet(mode = 'signup', reason = '') {
   return html`<div class="sheet auth" role="dialog" aria-modal="true" aria-labelledby="autht">
     <button class="iconbtn close" data-act="close" aria-label="Close">${icon('x', 18)}</button>
     <div class="auth-art">${staticBoard(ART, 'w', 'thumb', [arrowFor('g5f7', 'g'), arrowFor('d7d5', 'b')])}
-      <ul><li>${icon('check', 15)} Keep your streak and review schedule</li><li>${icon('check', 15)} Pick up on any device</li><li>${icon('check', 15)} Your Chess.com games, saved</li></ul></div>
+      <ul><li>${icon('check', 15)} Keep your streak and review schedule</li><li>${icon('check', 15)} Pick up on any device</li><li>${icon('check', 15)} A place in the weekly league</li></ul></div>
     <form class="auth-f" id="authf" novalidate>
       <div class="seg" role="group" aria-label="Create an account or log in"><button type="button" data-auth="signup" aria-pressed="${up}">Create account</button><button type="button" data-auth="login" aria-pressed="${!up}">Log in</button></div>
       <h2 class="h2" id="autht">${up ? 'Save your progress' : 'Welcome back'}</h2>

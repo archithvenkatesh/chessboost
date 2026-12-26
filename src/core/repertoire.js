@@ -75,6 +75,27 @@ export function buildOpening(opening) {
   return { opening, nodes, lines, errors, warnings };
 }
 
+/**
+ * The same as buildOpening, but the work happens when someone first looks at the lines or positions. Replaying every
+ * course at the start took seconds on a phone, while Home only needs names and one board per course.
+ */
+export function lazyOpening(opening) {
+  let made = null;
+  const get = () => (made ||= buildOpening(opening));
+  return { opening, get nodes() { return get().nodes; }, get lines() { return get().lines; }, get errors() { return get().errors; }, get warnings() { return get().warnings; } };
+}
+
+const intros = new WeakMap();
+/** The first moves of a course (its `intro`), without building the course: { plies: [{ fen, san, uci, by }], fen } */
+export function introOf(opening) {
+  if (!intros.has(opening)) {
+    const c = new Chess(), plies = [];
+    for (const { san } of opening.lines[0].moves.slice(0, opening.intro || 4)) { const fen = c.fen(), by = c.turn, m = c.move(san); if (!m) break; plies.push({ fen, san: m.san, uci: uci(m), by }); }
+    intros.set(opening, { plies, fen: c.fen() });
+  }
+  return intros.get(opening);
+}
+
 /** Merges every opening for one colour into a single lookup: position key -> [{ opening, edge, node }]. */
 export function buildBook(built, color) {
   const book = new Map();

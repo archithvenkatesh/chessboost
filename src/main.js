@@ -2,14 +2,14 @@
  * Entry point: loads the catalog, renders the shell and routes between views.
  * Routes use plain hashes: #home, #openings, #opening-<id>, #session, #train, #games, #pro, #preferences.
  */
-import { loadCatalog, unlock } from './core/catalog.js';
+import { loadCatalog, unlock, warmUp } from './core/catalog.js';
 import { track, trackVisit } from './core/track.js';
 import * as store from './core/store.js';
 import { ctx, setPaywall, dueLines, go } from './app.js';
 import { html, mount, $, $$ } from './ui/dom.js';
 import { icon } from './ui/icons.js';
 import { brand } from './ui/logo.js';
-import { renderTopbar, fetchAvatar } from './ui/topbar.js';
+import { renderTopbar } from './ui/topbar.js';
 import { glyph } from './ui/glyphs.js';
 import { homeView } from './views/home.js';
 import { openingView } from './views/opening.js';
@@ -21,7 +21,7 @@ import { preferencesView } from './views/preferences.js';
 import { openAuth, openNewPassword } from './views/auth.js';
 import { ACHIEVEMENTS, unlocked } from './core/achievements.js';
 import { toast } from './ui/toast.js';
-import { fetchNewGames } from './core/chesscom.js';
+import { linked, fetchAvatar } from './core/sites.js';
 import { libraryView, libEntryView } from './views/library.js';
 import { legalView } from './views/legal.js';
 import { leaderboardView } from './views/leaderboard.js';
@@ -41,15 +41,15 @@ function checkBadges() {
   if (!s.badges) return; // first run: record without a burst of toasts
   for (const id of fresh) { const a = ACHIEVEMENTS.find(x => x.id === id); toast({ ic: a.icon, title: `Achievement: ${a.name}`, text: a.desc, tone: 'gold', action: 'Share', href: '#leaderboard-achievements' }); }
 }
-// New-game alerts: games finished on Chess.com since the last visit.
+// New-game alerts: games on Chess.com or Lichess since the last visit.
 async function checkNewGames() {
-  const s = store.get(), u = s.profile.chesscom;
-  if (!u) return;
+  const s = store.get(), p = linked(s);
+  if (!p) return;
   const since = s.gamesSeen || Date.now() - 864e5;
   try {
-    const games = await fetchNewGames(u, since);
+    const games = await p.api.fetchNewGames(p.user, since);
     store.update(x => { x.gamesSeen = Date.now(); });
-    if (games.length) toast({ ic: 'chart', title: 'New games on Chess.com', text: 'See how your openings went.', action: 'Open My games', href: '#games', ms: 12000 });
+    if (games.length) toast({ ic: 'chart', title: `New games on ${p.name}`, text: 'See how your openings went.', action: 'Open My games', href: '#games', ms: 12000 });
   } catch { /* offline or blocked: try again next visit */ }
 }
 
@@ -93,7 +93,7 @@ function route() {
 let topSig = '';
 function chrome() {
   const st = store.get();
-  const sig = [store.streak(), st.xp?.[store.today()] || 0, st.profile.chesscom, st.profile.avatar, st.pro, st.account?.name].join('|');
+  const sig = [store.streak(), st.xp?.[store.today()] || 0, st.profile.chesscom, st.profile.lichess, st.profile.avatar, st.pro, st.account?.name].join('|');
   const tb = $('#topbar');
   // Re-render the top bar only when what it shows changed, and never while the user is typing in it or has its menu open.
   if (sig !== topSig && !tb.contains(document.activeElement) && ($('#pmenu', tb)?.hidden ?? true)) { topSig = sig; renderTopbar(tb); }
@@ -107,7 +107,7 @@ function chrome() {
     <span class="wk-n">${glyph('flame', 30)}<b>${run}</b></span><span class="lb">day streak</span>
     <span class="wk-d" aria-hidden="true">${store.week(s).map(d => html`<i class="${d.done ? 'done' : ''} ${d.today ? 'is-today' : ''}">${d.done ? icon('check2', 11) : ''}<small>${d.day}</small></i>`)}</span></a>`);
   // Who is using the app, with the way to settings. Like the account corner on Chess.com or Lichess.
-  const acct = s.account, u = acct?.name || s.profile.chesscom, av = s.profile.avatar;
+  const acct = s.account, u = acct?.name || linked(s)?.user, av = s.profile.avatar;
   put('#meRow', html`<a class="merow" href="#preferences" title="Preferences" data-nav="preferences" ${here === 'preferences' ? 'aria-current' : ''}>
     ${av ? html`<img class="me-av" src="${av}" alt="" referrerpolicy="no-referrer">` : html`<span class="me-av">${u ? u.slice(0, 1).toUpperCase() : icon('pawn', 16)}</span>`}
     <span class="me-t"><b>${u || 'Guest'}</b><small>${s.pro ? 'Pro' : 'Free plan'}</small></span>
@@ -145,8 +145,7 @@ function shell() {
     mount(pw, paywallSheet(reason)); pw.hidden = false; track('paywall');
     $('[data-act="trial"]', pw).focus();
   });
-  const u = store.get().profile;
-  if (u.chesscom && !u.avatar) fetchAvatar(u.chesscom);
+  if (!store.get().profile.avatar) fetchAvatar();
   bindPeriod(pw);
   pw.addEventListener('click', e => {
     if (e.target === pw || e.target.closest('[data-act="close"]')) pw.hidden = true;
@@ -178,6 +177,7 @@ async function boot() {
   board.watch();
   setTimeout(checkNewGames, 2500);
   trackVisit();
+  setTimeout(() => warmUp(ctx.catalog), 1500);
   cloud.setProLines(rows => {
     const old = ctx.catalog.generated;
     ctx.catalog = unlock(ctx.catalog, rows);

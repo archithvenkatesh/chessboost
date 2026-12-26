@@ -27,6 +27,10 @@ export const GLYPHS = {
 /** @param {keyof GLYPHS} name */
 export const glyph = (name, size = 24) => raw(`<svg class="gl" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${GLYPHS[name]}</svg>`);
 
+/** League badges: one folded shield in the colour of the league (core/board.js), with a pawn that wears the crown in the last one. */
+const SHIELD = { 2: ['#f0b27a', '#c9803f', '#8f5324'], 3: ['#eef2f8', '#b4bfcd', '#7d8a9b'], 4: ['#ffe08a', '#ffc21f', '#d18a06'], 5: ['#8fb4ff', '#2f63f5', '#1b3fae'], 6: ['#ff9a9f', '#e5383f', '#a11a26'], 7: ['#7fe3b4', '#17a866', '#0a6e42'], 8: ['#d9f6ff', '#6fd3f5', '#5a7df0'] };
+export const leagueBadge = (l, size = 48) => { const [a, b, c] = SHIELD[l]; return raw(`<svg class="lgb" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${f(c, 'M24 1.5 43 8v15.500C43 35 35.500 42.500 24 47z') + f(b, 'M24 1.5 5 8v15.500C5 35 12.500 42.500 24 47z') + f(b, 'M24 6.500 38.500 11.400v12c0 8.300-5.400 14-14.500 18z') + f(a, 'M24 6.500 9.500 11.400v12c0 8.300 5.400 14 14.500 18z')}${l < 8 ? f('#fff', 'M24 11.500a5.300 5.300 0 0 0-3.300 9.450L18.500 21v2.600h2.600c-.2 4-1.700 6.600-4.600 8.900V36H24z') + f('#dfe6f3', 'M24 11.500a5.300 5.300 0 0 1 3.300 9.450l2.200.05v2.600h-2.600c.2 4 1.700 6.600 4.600 8.900V36H24z') : f('#fff', 'M13.500 17l5.700 5L24 14v16.500h-8.500zM15.500 32H24v3h-8.500z') + f('#dfe6f3', 'M34.500 17l-5.700 5L24 14v16.500h8.500zM24 32h8.500v3H24z')}</svg>`); };
+
 const LV = { Beginner: 1, Intermediate: 2, Advanced: 3 };
 /** Difficulty as three bars, like a signal meter. The word is in the tooltip and for screen readers. */
 export const levelBars = level => LV[level] ? raw(`<span class="lvb" role="img" aria-label="${level}" title="${level}">${[1, 2, 3].map(i => `<i class="${i <= LV[level] ? 'on' : ''}"></i>`).join('')}</span>`) : '';

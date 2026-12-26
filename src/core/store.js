@@ -10,7 +10,7 @@ const DEFAULTS = () => ({
   pro: false,
   srs: {},                 // { "italian/giuoco-pianissimo-main-line": Card }
   settings: { board: 'blue', pieces: 'cburnett', coords: true, dests: true, lastmove: true, speed: 'normal', sounds: true, evalbar: true, theme: 'dark', rail: false },
-  profile: { chesscom: '', avatar: '', level: '' },
+  profile: { chesscom: '', lichess: '', avatar: '', level: '' },
   built: false,            // repertoire builder shown
   account: null,           // { name, email, since } once signed up (prototype: kept in this browser only)
   nudge: 0,                // times the sign-up sheet was shown
@@ -21,7 +21,7 @@ const DEFAULTS = () => ({
   lastLine: {},            // { openingId: lineIndex } last line opened per course
   bot: 2,                  // "Play on" level (see core/search.js LEVELS)
   gamesCheck: null,        // course ids My games checks against; null = every course
-  board: null,             // { name } once on the leaderboard (core/board.js)
+  board: null,             // { name, league } once on the leaderboard (core/board.js)
   practised: {},           // { positionId: time } game mistakes drilled to a clean finish (core/report.js)
   dbCourses: {},           // { "db-sicilian-defense-b": course JSON } database courses the user created
   updatedAt: 0,            // last local change (ms), for sync

@@ -4,7 +4,7 @@
  * big boards in three shelves, with picture filters. Search lives in the top bar only.
  */
 import * as store from '../core/store.js';
-import { chesscomMark } from '../ui/logo.js';
+import { bothMarks } from '../ui/logo.js';
 import { ctx, allBuilt, progress, dueLines, startedOpenings, introFen, lineStatus, canAccess, startSession } from '../app.js';
 import { html, mount, on, $, $$, plural } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
@@ -13,6 +13,7 @@ import { staticBoard } from '../ui/board.js';
 import { pieceSrc } from '../ui/pieces.js';
 import { ring, DAILY_GOAL, levelLine } from '../ui/topbar.js';
 import { xpOn } from '../core/xp.js';
+import { thisWeek } from '../ui/league.js';
 import { playableDemo } from '../ui/demo.js';
 import { planSession } from '../core/session.js';
 import { openBuilder, LEVELS, maybeOfferBuilder } from './onboard.js';
@@ -46,14 +47,14 @@ const newHero = s => html`<section class="hh">
     <div class="hh-b" id="demo"></div>
     <div class="hh-a">
       <button class="btn primary xl" data-act="try">${icon('play', 18)} Start learning</button>
-      <a class="btn xl" href="#games">${chesscomMark()} ${s.profile.chesscom ? 'Check my games' : 'Check my Chess.com games'}</a>
+      <a class="btn xl" href="#games">${bothMarks()} Check my games</a>
     </div>
   </section>
   <nav class="where" aria-label="What you can do here">
     <button data-act="browse">${glyph('learn', 44)}<b>Learn</b><small>Pick an opening</small></button>
     <a href="#games">${glyph('games', 44)}<b>My games</b><small>Find your mistakes</small></a>
     <a href="#train">${glyph('train', 44)}<b>Train</b><small>Play from memory</small></a>
-    <a href="#leaderboard">${glyph('leaderboard', 44)}<b>Leaderboard</b><small>Climb the ranks</small></a>
+    <a href="#leaderboard">${glyph('leaderboard', 44)}<b>Leaderboard</b><small>Climb the leagues</small></a>
     <a href="#library">${glyph('explorer', 44)}<b>Explorer</b><small>Look up any opening</small></a>
   </nav>`;
 
@@ -92,6 +93,7 @@ export function homeView(root) {
 
   mount(root, html`<div class="page home">
     <div id="top">${started.length ? backHero(started, due, s) : newHero(s)}</div>
+    <section id="thisweek" aria-label="This week"></section>
     <div class="catbar" id="catbar">
       <div class="ftabs" role="group" aria-label="Filter openings">${FILTERS.map(([k, l, ic]) => (k === 'mine' && !starred.size) || (k === 'level' && !s.profile.level) ? '' : html`<button data-f="${k}" aria-pressed="false">${ic ? ic() : ''}<span>${l}</span></button>`)}</div>
       <button class="btn sm" data-act="build">${icon('sliders', 15)} ${starred.size ? 'Edit my set' : 'Help me choose'}</button>
@@ -101,6 +103,8 @@ export function homeView(root) {
   </div>`);
 
   if (!started.length) stopDemo = playableDemo($('#demo', root), ctx.catalog.byId.get('italian'), () => learn(ctx.catalog.byId.get('italian'), 0));
+
+  thisWeek($('#thisweek', root));
 
   const draw = () => {
     const list = all.filter(b => (!b.opening.generated || v.filter === 'mine') && match(b, v.filter, starred));
@@ -132,8 +136,6 @@ export function homeView(root) {
   draw();
   return () => stopDemo?.();
 }
-
-/** A plain pawn mark for the Chess.com button. (Not Chess.com's own logo: see docs/DESIGN.md.) */
 
 /** Course card: the board, the name, and small pictures for level, traps and progress. */
 export function openingCard(b, starred = false) {

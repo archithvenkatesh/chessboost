@@ -1,5 +1,5 @@
 /**
- * My games: import from Chess.com (or PGN) and turn the games into an opening report.
+ * My games: import from Chess.com, Lichess (or PGN) and turn the games into an opening report.
  *   Report      the verdict, the positions that cost most, every opening with its results, courses that fit
  *   Mistakes    every costly opening move: your courses say so, or Stockfish does (core/report.js)
  *   Your moves  your own opening tree on a board (ui/gametree.js)
@@ -14,7 +14,8 @@ import { verdict, openingReport, outcome, band, gameLine, dateKey } from '../cor
 import { scanGames } from '../core/scan.js';
 import { available, analyse } from '../core/stockfish.js';
 import { lookup } from '../core/explorer.js';
-import { fetchRecentGames, ChessComError } from '../core/chesscom.js';
+import { SiteError } from '../core/chesscom.js';
+import { linked, connect as connectSite, disconnect, SITES } from '../core/sites.js';
 import { moveLabel, buildBook, uci } from '../core/repertoire.js';
 import { ctx, paywall, allBuilt, introFen, startedOpenings } from '../app.js';
 import { html, mount, on, $, $$ } from '../ui/dom.js';
@@ -25,23 +26,15 @@ import { createEvalBar } from '../ui/evalbar.js';
 import { evals, currentFixes, fixCard, practise, whyBad, whyGood } from '../ui/fixes.js';
 import { treeTab } from '../ui/gametree.js';
 import { dropdown, bindDropdown } from '../ui/controls.js';
-import { fetchAvatar } from '../ui/topbar.js';
-import { chesscomMark } from '../ui/logo.js';
+import { sitePick, bindSitePick } from '../ui/sitepick.js';
 
 const FREE_GAMES = 50, PRO_GAMES = 300, FREE_MISTAKES = 6;
 const GF = { tc: 'all', color: 'both', res: 'all' }; // game filters
 const TC = { bullet: ['bolt', 'Bullet'], blitz: ['flame', 'Blitz'], rapid: ['clock', 'Rapid'], daily: ['calendar', 'Daily'] };
 const RES = { W: 'Won', L: 'Lost', D: 'Draw', '-': 'Unfinished' };
 
-/** "MagnusCarlsen", "@magnuscarlsen" or a Chess.com profile link all give the username. */
-export function cleanUsername(v) {
-  const t = String(v || '').trim();
-  const m = /chess\.com\/(?:member|stats\/[a-z]+(?:\/[a-z]+)?|games\/archive)\/([A-Za-z0-9_-]+)/i.exec(t);
-  return (m ? m[1] : t.replace(/^@/, '').replace(/[/?#].*$/, '')).trim();
-}
-
 export function gamesView(root) {
-  const s = store.get(), user = s.profile.chesscom;
+  const user = linked()?.user;
   mount(root, html`<div class="page games2">
     <div id="gtop"></div>
     <div id="ustatus" aria-live="polite"></div>
@@ -49,15 +42,16 @@ export function gamesView(root) {
     <input id="pgnfile" type="file" accept=".pgn,.txt" hidden>
     <div class="dropveil" id="dropveil" hidden><div>${icon('upload', 34)}<b>Drop your PGN file</b><span>Chess.com and Lichess exports both work</span></div></div>
   </div>`);
+  let picked = null;
   const status = v => mount($('#ustatus', root), v || '');
 
   function top() {
-    const u = store.get().profile.chesscom, A = ctx.analysis;
+    const p = linked(), u = p?.user, A = ctx.analysis;
     if (A || u) {
       const av = store.get().profile.avatar;
       mount($('#gtop', root), html`<header class="gx-bar">
         <div class="gx-me">${av ? html`<img src="${av}" alt="" referrerpolicy="no-referrer">` : html`<span>${(A?.src.user || u || '?').slice(0, 1).toUpperCase()}</span>`}
-          <div><h1 class="h2">${A?.sample ? 'Sample games' : (A?.src.user || u)}</h1><p class="muted small">${A ? A.sample ? 'Made-up demo data' : 'Your recent games' : 'Chess.com'}</p></div></div>
+          <div><h1 class="h2">${A?.sample ? 'Sample games' : (A?.src.user || u)}</h1><p class="muted small">${A ? A.sample ? 'Made-up demo data' : 'Your recent games' : p.name}</p></div></div>
         <div class="row">
           <button class="btn sm" data-act="refresh" ${u && !A?.sample ? '' : 'hidden'}>${icon('refresh', 15)} Refresh</button>
           <button class="btn sm" data-act="pgnopen">${icon('upload', 15)} PGN</button>
@@ -74,11 +68,12 @@ export function gamesView(root) {
         <h1 class="h1">See your openings in your own games</h1>
         <p class="lede">Find the opening moves that cost you games, then fix them.</p>
         <form id="uform" class="gx-form">
-          <label class="gx-field">${chesscomMark()}<input id="uname" type="text" autocomplete="off" spellcheck="false" placeholder="Chess.com username or link" aria-label="Chess.com username or profile link"></label>
+          ${sitePick()}
+          <label class="gx-field"><input id="uname" type="text" autocomplete="off" spellcheck="false"></label>
           <button class="btn primary lg" type="submit">Show my games ${icon('right', 16)}</button>
         </form>
-        <p class="muted small">No password needed. Chess.com games are public.</p>
-        <button class="gx-drop" type="button" data-act="pick" id="dropzone">${icon('upload', 22)}<span><b>Drop a PGN file here</b><small>From Lichess or Chess.com</small></span></button>
+        <p class="muted small">No password needed. We only read public games.</p>
+        <button class="gx-drop" type="button" data-act="pick" id="dropzone">${icon('upload', 22)}<span><b>Drop a PGN file here</b><small>From any chess site</small></span></button>
         <button class="linkbtn" data-act="sample">Or try it with sample games ${icon('right', 13)}</button>
       </div>
       <div class="gx-art" aria-hidden="true">${fan()}</div>
@@ -88,6 +83,7 @@ export function gamesView(root) {
       <div>${icon('layers', 22)}<b>Every move you play</b></div>
       <div>${icon('chart', 22)}<b>Your results by opening</b></div>
     </section>`);
+    picked = bindSitePick($('#uform', root));
     if (matchMedia('(pointer: fine)').matches) $('#uname', root)?.focus();
   }
 
@@ -99,31 +95,28 @@ export function gamesView(root) {
     if (!A.allCount) return status(html`<div class="notice">${icon('alert', 16)} No games found for <b>${user || 'that player'}</b>. The username must match the White or Black name in the games.</div>`);
     status(''); ui.tab = 'report'; ui.tree = { color: 'w', sans: [] }; top(); results(root);
   };
-  async function load(u) {
-    status(html`<div class="gx-load"><div class="loading-bar"><i></i></div><p class="muted small">Fetching ${u}'s games from Chess.com…</p></div>${skeleton()}`);
+  async function load() {
+    const { user: u, name, api } = linked();
+    status(html`<div class="gx-load"><div class="loading-bar"><i></i></div><p class="muted small">Fetching ${u}'s games from ${name}…</p></div>${skeleton()}`);
     try {
       const max = store.get().pro ? PRO_GAMES : FREE_GAMES;
-      const pgn = await fetchRecentGames(u, { max, onProgress: n => { const b = $('.gx-load i', root); if (b) b.style.width = Math.min(100, n / max * 100) + '%'; } });
+      const pgn = await api.fetchRecentGames(u, { max, onProgress: n => { const b = $('.gx-load i', root); if (b) b.style.width = Math.min(100, n / max * 100) + '%'; } });
       if (!pgn) status(html`<div class="notice">No standard games found for <b>${u}</b>.</div>`); else await run(pgn, u, false);
     } catch (err) {
-      status(html`<div class="notice gx-err">${icon('alert', 16)} <span>${err instanceof ChessComError && err.code !== 'network' ? err.message : 'Could not reach Chess.com. Check your connection and try again, or use a PGN file.'}</span>
+      status(html`<div class="notice gx-err">${icon('alert', 16)} <span>${err instanceof SiteError && err.code !== 'network' ? err.message : `Could not reach ${name}. Check your connection and try again, or use a PGN file.`}</span>
         <span class="row"><button class="btn sm" data-act="retry">Try again</button><button class="btn sm" data-act="pick">${icon('upload', 14)} Use a PGN file</button><button class="btn sm" data-act="sample">Sample games</button></span></div>`);
     }
   }
-  const connect = u => {
-    u = cleanUsername(u); if (!u) return;
-    if (store.get().profile.chesscom !== u) { store.update(x => { x.profile.chesscom = u; x.profile.avatar = ''; }); fetchAvatar(u); }
-    ctx.analysis = null; top(); load(u);
-  };
-  const readFile = f => f && f.text().then(t => { const u = store.get().profile.chesscom || inferUserName(t); run(t, u, false); });
+  const connect = ({ site, user: u }) => { if (!u) return; connectSite(site, u); ctx.analysis = null; top(); load(); };
+  const readFile = f => f && f.text().then(t => { const u = linked()?.user || inferUserName(t); run(t, u, false); });
 
-  root.addEventListener('submit', e => { if (e.target.id === 'uform') { e.preventDefault(); connect($('#uname', root).value); } });
+  root.addEventListener('submit', e => { if (e.target.id === 'uform') { e.preventDefault(); connect(picked()); } });
   on(root, 'click', '[data-act]', async (e, el) => {
     const a = el.dataset.act;
     if (a === 'sample') { const pgn = await (await fetch('content/samples/sample-games.pgn')).text(); run(pgn, 'sample_player', true); }
     if (a === 'pick' || a === 'pgnopen') $('#pgnfile', root).click();
-    if (a === 'retry' || a === 'refresh') load(store.get().profile.chesscom);
-    if (a === 'change') { ctx.analysis = null; store.update(x => { x.profile.chesscom = ''; x.profile.avatar = ''; }); mount($('#results', root), ''); status(''); top(); }
+    if (a === 'retry' || a === 'refresh') load();
+    if (a === 'change') { ctx.analysis = null; disconnect(); mount($('#results', root), ''); status(''); top(); }
   });
   $('#pgnfile', root).addEventListener('change', e => readFile(e.target.files[0]));
   // Drag a PGN file anywhere on the page.
@@ -136,9 +129,14 @@ export function gamesView(root) {
 
   top();
   if (ctx.analysis) results(root);
-  else if (user) load(user);
+  else if (user) load();
 }
 
+/** The game on the site it was played on. Chess.com writes the address in Link, Lichess in Site. */
+function gameLink(h) {
+  const at = [h.Link, h.Site].find(x => /^https:\/\/((www\.)?chess\.com|lichess\.org)\//.test(x || ''));
+  return at ? html`<a class="btn" href="${at}" target="_blank" rel="noopener">Open on ${SITES[at.includes('lichess.org') ? 'lichess' : 'chesscom'].name}</a>` : '';
+}
 /** The most frequent player name in a PGN, so a dropped file works without typing a username. */
 function inferUserName(pgn) {
   const n = new Map();
@@ -429,7 +427,7 @@ function openGame(out, A, g, fixes, nextOf, open) {
       <div class="row gv-acts">
         ${f ? html`<button class="btn primary lg" data-gv="try">${icon('target', 17)} Practise this</button>` : cover ? html`<a class="btn primary" href="#opening-${cover.opening.id}">${icon('book', 16)} ${cover.opening.name}</a>` : ''}
         <button class="btn" data-gv="next">Next game ${icon('right', 16)}</button>
-        ${g.headers.Link && /^https:\/\/(www\.)?chess\.com\//.test(g.headers.Link) ? html`<a class="btn" href="${g.headers.Link}" target="_blank" rel="noopener">Open on Chess.com</a>` : ''}
+        ${gameLink(g.headers)}
       </div>
     </div></section>`);
   const evb = createEvalBar($('#gvev', box), g.color), bd = createBoard($('#gvb', box), { orient: g.color, onSet: x => evb.set(x) });

@@ -2,7 +2,7 @@
  * Loads the opening catalog in the browser: content/all.json, one file with every opening (made by scripts/build-site.mjs).
  * The Node validator and tests read the same JSON files from disk.
  */
-import { buildOpening, buildBook } from './repertoire.js';
+import { lazyOpening, buildBook } from './repertoire.js';
 
 export async function loadCatalog(base = 'content') {
   const r = await fetch(`${base}/all.json`);
@@ -11,9 +11,22 @@ export async function loadCatalog(base = 'content') {
 }
 
 export function makeCatalog(openings) {
-  const built = openings.map(o => buildOpening(o));
+  const built = openings.map(lazyOpening);
   const byId = new Map(built.map(b => [b.opening.id, b]));
-  return { built, byId, books: { w: buildBook(built, 'w'), b: buildBook(built, 'b') } };
+  return { built, byId, books: booksOf(built) };
+}
+
+/** The books of both colours, made when they are first used: My games, the Explorer and lessons need them, Home does not. */
+export function booksOf(built) {
+  const made = {}, get = c => (made[c] ||= buildBook(built, c));
+  return { get w() { return get('w'); }, get b() { return get('b'); } };
+}
+
+/** Builds the courses one at a time while the browser has nothing else to do, so the first click on one is instant. */
+export function warmUp(catalog) {
+  const todo = catalog.built.slice(), idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
+  const next = () => { const b = todo.shift(); if (b) { void b.lines; idle(next); } };
+  idle(next);
 }
 
 /** Puts the Pro lessons from the server in place of their locked stand-ins. rows: [{ id, data: [line] }] */

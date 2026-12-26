@@ -120,6 +120,21 @@ $$ select greatest(3, ceil(n * 0.2)::integer) $$;
 create or replace function public.lb_down(n integer) returns integer language sql immutable set search_path = '' as
 $$ select case when n >= 10 then n - floor(n * 0.2)::integer + 1 end $$;
 
+-- Practice bots. They fill a league up to 15 places, so there is always somebody to beat, and leave as real players come in.
+-- The app marks every one of them as a bot. They are worked out from the week and the league, not stored: each trains on
+-- some days, at some hour, and stronger leagues have busier bots.
+create or replace function public.lb_bots(w date, l integer, real_players integer, upto timestamp) returns table (name text, level integer, points integer)
+language sql stable set search_path = '' as $$
+  with bots as (
+    select b.name, row_number() over (order by md5(w::text || l || b.name)) as i from unnest(array['Gambit Gus', 'Rookie Rita', 'Captain Castle', 'Zugzwang Zoe', 'Bishop Bea', 'Fork Frankie',
+      'Endgame Ed', 'Skewer Sue', 'Tempo Tim', 'Pin Pete', 'Stalemate Steve', 'Blitz Betty', 'Passed Pawn Paul', 'Luft Lucy', 'Fianchetto Finn', 'Knightmare Nell', 'Queenside Quinn', 'Tactic Tara',
+      'Hanging Hank', 'Outpost Otto', 'Promo Priya', 'Checkmate Chen', 'Sicilian Sal', 'Desperado Dee']) as b(name)),
+  days as (
+    select b.name, d, ('x' || substr(md5(w::text || l || b.name || d), 1, 6))::bit(24)::integer as h from bots b, generate_series(0, 6) d where b.i <= greatest(0, 15 - real_players))
+  select d.name, 1 + ('x' || substr(md5(d.name || l), 1, 6))::bit(24)::integer % (4 * l),
+    coalesce(sum(case when h % 10 >= 3 then (1 + (h / 10) % (3 + l)) * 10 end) filter (where w + d.d + make_interval(hours => 6 + (h / 1000) % 17) <= upto), 0)::integer
+    from days d group by d.name $$;
+
 -- Opens this week's row. The place in the last week someone played decides whether they move up or down a rank.
 create or replace function public.lb_roll(uid uuid) returns void
 language plpgsql security definer set search_path = '' as $$
@@ -132,6 +147,8 @@ begin
     select count(*) filter (where p.points > last.points) + 1, count(*) into place, n
       from public.week_points p join public.players q using (user_id)
       where p.week = last.week and p.league = last.league and p.points > 0 and not q.hidden;
+    select place + count(*) filter (where b.points > last.points), n + count(*) into place, n
+      from public.lb_bots(last.week, last.league, n, (last.week + 7)::timestamp) b where b.points > 0;
     if place <= public.lb_up(n) and last.points >= 50 then l := least(8, l + 1);
     elsif place >= public.lb_down(n) then l := greatest(2, l - 1); end if;
     update public.players set league = l where user_id = uid;
@@ -176,11 +193,15 @@ begin
   if uid is not null then perform public.lb_roll(uid); select * into mine from public.players where user_id = uid; end if;
   l := coalesce(least(8, greatest(2, p_league)), mine.league,
     (select p.league from public.week_points p where p.week = w and p.points > 0 group by p.league order by count(*) desc, p.league desc limit 1), 2);
-  with r as (
-    select q.user_id, q.name, q.level, q.streak, p.points, rank() over (order by p.points desc) as place, count(*) over () as total
-      from public.week_points p join public.players q using (user_id) where p.week = w and p.league = l and p.points > 0 and not q.hidden)
+  with people as (
+    select q.user_id, q.name, q.level, q.streak, p.points
+      from public.week_points p join public.players q using (user_id) where p.week = w and p.league = l and p.points > 0 and not q.hidden),
+  everyone as (
+    select people.*, false as bot from people
+    union all select null, b.name, b.level, 0, b.points, true from public.lb_bots(w, l, (select count(*)::integer from people), now() at time zone 'utc') b where b.points > 0),
+  r as (select e.*, rank() over (order by e.points desc) as place, count(*) over () as total from everyone e)
   select coalesce(max(total), 0),
-    jsonb_agg(jsonb_build_object('place', place, 'name', name, 'level', level, 'streak', streak, 'points', points, 'me', user_id = uid) order by place, name) filter (where place <= 50),
+    jsonb_agg(jsonb_build_object('place', place, 'name', name, 'level', level, 'streak', streak, 'points', points, 'me', coalesce(user_id = uid, false), 'bot', bot) order by place, name) filter (where place <= 50),
     (jsonb_agg(jsonb_build_object('place', place, 'points', points)) filter (where user_id = uid)) -> 0
     into n, rows, me from r;
   select jsonb_agg(x order by x.at desc) into feed from (
@@ -213,7 +234,7 @@ end $$;
 create or replace function public.lb_leave() returns void
 language sql security definer set search_path = '' as $$ delete from public.players where user_id = auth.uid() $$;
 
-revoke all on function public.lb_week(), public.lb_up(integer), public.lb_down(integer), public.lb_roll(uuid), public.lb_join(text), public.lb_save(date, integer, integer, integer),
+revoke all on function public.lb_week(), public.lb_up(integer), public.lb_down(integer), public.lb_bots(date, integer, integer, timestamp), public.lb_roll(uuid), public.lb_join(text), public.lb_save(date, integer, integer, integer),
   public.lb_board(integer), public.lb_post(text), public.lb_cheer(bigint), public.lb_leave() from public, anon, authenticated;
 grant execute on function public.lb_board(integer) to anon, authenticated;
 grant execute on function public.lb_join(text), public.lb_save(date, integer, integer, integer), public.lb_post(text), public.lb_cheer(bigint), public.lb_leave() to authenticated;

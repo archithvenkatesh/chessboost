@@ -47,7 +47,7 @@ Priority order, top first. Each item has acceptance criteria so any person or ag
 
 ## Decisions
 
-- **No framework or build step for now** (v0.1). The app is small enough, and agents can edit plain modules safely. Revisit when there is a backend and more than about 15 views.
+- **No framework, and no build step while developing**. The source is plain modules that agents can edit safely and `npm start` serves as they are. Only the deploy packs them into one script and one stylesheet (`scripts/build-site.mjs`), because sixty small files were slow on phones.
 - **British spelling** in course content and UI.
 - **Content as JSON, one file per course**, validated in CI.
 

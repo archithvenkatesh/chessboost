@@ -25,7 +25,7 @@ function benefits(n) {
   return [
     ['layers', 'Every sideline', 'Every anti-Sicilian, gambit and offbeat reply, so you are never on your own after move 5.'],
     ['bolt', 'Spar your whole repertoire', 'Mixed rounds across every line and opening you know, the way a real opponent plays.'],
-    ['chart', 'More of your games analysed', 'A much bigger sample of your Chess.com games, so repeated mistakes stand out clearly.'],
+    ['chart', 'More of your games analysed', 'A much bigger sample of your games, so repeated mistakes stand out clearly.'],
     ['target', 'Play every mistake again', 'Free shows your top ones. Pro turns every mistake into a position you can play from, sidelines included.'],
   ];
 }
@@ -48,8 +48,8 @@ function compare() {
     <tbody>${ROWS.map(([l, f, p]) => html`<tr><td>${l}</td><td>${cell(f)}</td><td class="pro-col">${cell(p)}</td></tr>`)}</tbody></table>`;
 }
 
-const BUTTON = BILLING.on ? 'Start 7-day free trial' : 'Unlock Pro for free';
-const SMALL = BILLING.on ? 'Free for 7 days, then the price above. Cancel any time before then and you pay nothing.' : 'Everything in Pro is free while ChessDart is new. No card needed.';
+const BUTTON = BILLING.on ? 'Start 3-day free trial' : 'Unlock Pro for free';
+const SMALL = BILLING.on ? 'Free for 3 days, then the price above. Cancel any time before then and you pay nothing.' : 'Everything in Pro is free while ChessDart is new. No card needed.';
 
 /** The one place where Pro starts. Without billing it opens Pro here; with billing it leaves for Stripe. */
 export async function getPro(btn, done) {
@@ -105,7 +105,7 @@ export function bindPeriod(root) {
 
 export function proView(root) {
   const n = numbers(), pro = store.get().pro, plan = cloud.plan, thanks = location.hash === '#pro-thanks';
-  const freeList = ['The main lines of every opening', 'Every move explained', 'Common mistakes refuted on the board', 'Spaced-repetition review', 'Opening report from your recent Chess.com games', 'Play on against the computer'];
+  const freeList = ['The main lines of every opening', 'Every move explained', 'Common mistakes refuted on the board', 'Spaced-repetition review', 'Opening report from your recent games', 'Play on against the computer'];
   const proList = ['Every line, sideline and trap', 'Spar your whole repertoire', 'Opening report from far more of your games', 'Every game mistake, playable again', 'New lines as they are added'];
   mount(root, html`<div class="page pro-page">
     <header class="pro-hero2"><span class="pro-badge">${icon('crown', 15)} ChessDart Pro</span><h1 class="h1">Know every line, not just the main one.</h1>

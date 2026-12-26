@@ -1,6 +1,6 @@
 # Architecture
 
-ChessDart is a static single-page app written in plain ES modules. There is no build step: the browser loads `index.html`, which imports `src/main.js`. Content is JSON fetched at startup.
+ChessDart is a static single-page app written in plain ES modules. While developing there is no build step: the browser loads `index.html`, which imports `src/main.js`. The deploy packs script and styles into one file each (`scripts/build-site.mjs`). Content is JSON fetched at startup; a course is only replayed into positions when it is first looked at (`lazyOpening()`), which keeps the start fast.
 
 ## Layers
 
@@ -94,4 +94,4 @@ store.js ◄──► cloud.js ◄──► Supabase (auth + public.progress), o
 
 - Progress is local to the browser until a Supabase project is configured (`docs/ACCOUNTS.md`).
 - Database courses are only as deep as the explorer data (positions with 50+ games in the sample month).
-- The Chess.com API is called from the browser. It allows cross-origin requests, but sandboxed previews block outside requests, so the import only works on a real domain.
+- The Chess.com and Lichess APIs are called from the browser (`src/core/chesscom.js`, `src/core/lichess.js`). They allow cross-origin requests, but sandboxed previews block outside requests, so the import only works on a real domain.

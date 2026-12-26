@@ -155,7 +155,7 @@ class Chess {
     if (m.flags.includes('e')) b[m.to + (us === 'w' ? -8 : 8)] = null;
     if (m.flags.includes('k')) { b[m.to - 1] = b[m.to + 1]; b[m.to + 1] = null; }
     if (m.flags.includes('q')) { b[m.to + 1] = b[m.to - 2]; b[m.to - 2] = null; }
-    const strip = (chars) => { this.castle = this.castle.split('').filter(c => !chars.includes(c)).join(''); };
+    const strip = (chars) => { if (this.castle) for (const c of chars) this.castle = this.castle.replace(c, ''); };
     if (m.piece === 'K') strip('KQ');
     if (m.piece === 'k') strip('kq');
     for (const s of [m.from, m.to]) {
@@ -228,7 +228,13 @@ class Chess {
     if (typeof x === 'string') {
       const clean = t => t.replace(/[+#!?]/g, '').replace(/0/g, 'O').replace(/=/, '');
       const want = clean(x.trim());
-      for (const c of legal) { if (clean(this.san(c, legal)) === want) { m = c; break; } }
+      // Nearly always the text names one piece and one square: then only that move needs its SAN written out.
+      const q = /^([NBRQK])?([a-h])?([1-8])?x?([a-h][1-8])([QRBN])?$/.exec(want);
+      if (q) {
+        const to = parseSq(q[4]), near = legal.filter(c => c.to === to && c.piece.toUpperCase() === (q[1] || 'P') && (c.promo || '').toUpperCase() === (q[5] || '') && (!q[2] || FILES[fileOf(c.from)] === q[2]) && (!q[3] || String(rankOf(c.from) + 1) === q[3]));
+        if (near.length === 1 && clean(this.san(near[0], legal)) === want) m = near[0];
+      }
+      if (!m) for (const c of legal) { if (clean(this.san(c, legal)) === want) { m = c; break; } }
       if (!m) { // tolerate over-disambiguation like "Ngf3" or a missing "x"
         const w = want.replace('x', '');
         const mm = /^([NBRQK])([a-h])?([1-8])?([a-h][1-8])$/.exec(w);

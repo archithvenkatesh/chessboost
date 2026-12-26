@@ -5,7 +5,9 @@
 import * as store from '../core/store.js';
 import { html, mount, on, $ } from './dom.js';
 import { icon } from './icons.js';
-import { brand, logo, chesscomMark } from './logo.js';
+import { brand, logo, siteMark, bothMarks } from './logo.js';
+import { linked, connect } from '../core/sites.js';
+import { sitePick, bindSitePick } from './sitepick.js';
 import { openingBadge } from './badge.js';
 import { ctx, allBuilt } from '../app.js';
 import { pieceSrc } from './pieces.js';
@@ -25,7 +27,7 @@ export function levelLine(s) {
 }
 
 export function renderTopbar(el) {
-  const s = store.get(), streak = store.streak(), today = xpOn(s, store.today()), user = s.profile.chesscom;
+  const s = store.get(), streak = store.streak(), today = xpOn(s, store.today()), me = linked(s), user = me?.user;
   const done = today >= DAILY_GOAL;
   mount(el, html`
     <a class="brand tb-brand" href="#home" aria-label="ChessDart home">${brand()}</a>
@@ -34,13 +36,13 @@ export function renderTopbar(el) {
       <a class="tb-stat streak ${streak ? 'on' : ''}" href="#train" title="${streak ? `${streak}-day streak` : 'Train today to start a streak'}">${icon('flame', 18)}<b>${streak}</b></a>
       ${today > 0 ? html`<a class="tb-stat goal ${done ? 'done' : ''}" href="#train" title="Today: ${today} of ${DAILY_GOAL} XP">${ring(today, DAILY_GOAL)}<b>${Math.min(today, DAILY_GOAL)}</b></a>` : ''}
       <div class="tb-profile">
-        <button class="avatar-btn" aria-haspopup="menu" aria-expanded="false" id="pbtn" aria-label="${user ? `Chess.com: ${user}` : 'Connect Chess.com'}">
-          ${s.profile.avatar ? html`<img src="${s.profile.avatar}" alt="" referrerpolicy="no-referrer">` : user ? html`<span class="avatar">${user.slice(0, 1).toUpperCase()}</span>` : chesscomMark(18)}
-          <span class="pname">${user || 'Connect Chess.com'}</span>${icon('down', 15)}
+        <button class="avatar-btn" aria-haspopup="menu" aria-expanded="false" id="pbtn" aria-label="${user ? `${me.name}: ${user}` : 'Connect Chess.com or Lichess'}">
+          ${s.profile.avatar ? html`<img src="${s.profile.avatar}" alt="" referrerpolicy="no-referrer">` : user ? html`<span class="avatar">${user.slice(0, 1).toUpperCase()}</span>` : bothMarks(16)}
+          <span class="pname">${user || 'Connect'}</span>${icon('down', 15)}
         </button>
         <div class="pmenu" role="menu" hidden id="pmenu">
-          ${user ? html`<div class="pm-head"><div class="pm-link">${logo()}${icon('link', 18)}${chesscomMark(24)}</div><b>${user}</b><span>Connected to Chess.com</span></div>` : html`<div class="pm-head"><div class="pm-link">${logo()}${icon('link', 18)}${chesscomMark(24)}</div><b>Connect Chess.com</b><span>Enter your Chess.com username. We read your public games to find where you leave your openings. No password needed.</span></div>`}
-          <form class="pm-form" id="pform"><input id="puser" type="text" placeholder="Chess.com username" value="${user}" autocomplete="off" spellcheck="false" aria-label="Chess.com username"><button class="btn sm primary">${user ? 'Save' : 'Connect'}</button></form>
+          <div class="pm-head"><div class="pm-link">${logo()}${icon('link', 18)}${user ? siteMark(me.site, 24) : bothMarks(24)}</div>${user ? html`<b>${user}</b><span>Connected to ${me.name}</span>` : html`<b>Connect your games</b><span>We read your public games to find where you leave your openings. No password needed.</span>`}</div>
+          <form class="pm-form" id="pform">${sitePick()}<input id="puser" type="text" value="${user || ''}" autocomplete="off" spellcheck="false"><button class="btn sm primary">${user ? 'Save' : 'Connect'}</button></form>
           <a role="menuitem" href="#games">${icon('chart', 17)} My games</a>
           <a role="menuitem" href="#train">${icon('target', 17)} Train</a>
           <a role="menuitem" href="#leaderboard">${icon('trophy', 17)} Leaderboard</a>
@@ -56,24 +58,9 @@ export function renderTopbar(el) {
   btn.onclick = () => { if (menu.hidden) { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.addEventListener('pointerdown', out, true); } else close(); };
   menu.addEventListener('click', e => { if (e.target.closest('a')) close(); });
   menu.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); btn.focus(); } });
-  $('#pform', el).onsubmit = e => {
-    e.preventDefault();
-    const u = $('#puser', el).value.trim();
-    close();
-    store.update(x => { x.profile.chesscom = u; x.profile.avatar = ''; });
-    if (u) fetchAvatar(u);
-  };
+  const picked = bindSitePick($('#pform', el));
+  $('#pform', el).onsubmit = e => { e.preventDefault(); const { site, user: u } = picked(); document.activeElement?.blur(); close(); /* the bar is not redrawn while it has the focus */ connect(site, u); };
   bindSearch(el);
-}
-
-/** Loads the Chess.com avatar once. Fails quietly (sandboxed previews block the request). */
-export async function fetchAvatar(user) {
-  try {
-    const r = await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(user.toLowerCase())}`);
-    if (!r.ok) return;
-    const j = await r.json();
-    if (j.avatar && store.get().profile.chesscom === user) store.update(x => { x.profile.avatar = j.avatar; });
-  } catch { /* offline or blocked: keep the initial */ }
 }
 
 /** Courses first (name before line names), then named openings from the Explorer. */

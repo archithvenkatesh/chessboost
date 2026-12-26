@@ -130,8 +130,10 @@ The page must hold still while someone types or plays. Rules, checked in part by
 
 ## Leaderboard
 
-- The idea is a chessboard: everyone starts as a pawn on the 2nd rank, the best of each week move up one rank, and the 8th rank makes a queen. Keep new features inside that picture.
-- Points are the week's XP (`src/core/xp.js`). The rules (who moves, daily ceiling, names) live in `supabase/setup.sql`; `src/core/board.js` only reads and saves.
-- Joining is a choice. Only the chosen name, points, level, streak and posted achievements are public. Posts are known achievements, never free text.
-- Never fill the board with invented players. An empty rank says so and invites people in.
+- Weekly leagues, Bronze to Diamond (`leagueBadge()` in `src/ui/glyphs.js`). The best three (or the top fifth) move up, the last fifth of a league moves down. The coloured lines in the list show where that happens.
+- A league always has 15 places. Practice bots fill the empty ones and leave as people join. **A bot always carries the "Bot" tag** and the note under the list; never show an invented player as a person, and never invent posts, reviews or visitor numbers.
+- Points are the week's XP (`src/core/xp.js`). The rules live in `supabase/setup.sql`; `src/core/board.js` only reads and saves. Changing the SQL file does nothing until it is run in the database.
+- Joining is a choice. Only the chosen name, league, points, level, streak and posted achievements are public. Posts are known achievements, never free text.
+- "This week" on Home (`src/ui/league.js`) shows the race and the opening of the week, the same one for everybody.
 - Sharing (`src/ui/share.js`) draws a picture in the browser. Logos of other services only mark the buttons that lead there.
+- Chess.com and Lichess stand side by side wherever a player connects (`src/ui/sitepick.js`); one is connected at a time (`src/core/sites.js`).

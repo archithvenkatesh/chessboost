@@ -52,7 +52,7 @@ progress and Pro rows go with it. Someone with a running Pro plan has to cancel 
 ## Leaderboard
 
 `setup.sql` also creates `players`, `week_points`, `posts` and `cheers`. The app reaches them only through the `lb_` functions.
-Until the file has been run again, the page says that the first week starts soon. To hide a rude name, open
+`lb_bots` works out the practice bots; they are not stored. To hide a rude name, open
 **Table Editor > players** and set `hidden` to true. Points come from the browser, so the database caps them per day;
 someone determined can still cheat within that ceiling. A fully safe score would need every move checked on a server.
 

@@ -3,6 +3,7 @@
  * (the last move of its intro, e.g. the bishop of 3.Bc4 for the Italian) and that move.
  */
 import { Chess } from '../core/engine.js';
+import { introOf } from '../core/repertoire.js';
 import { pieceSrc } from './pieces.js';
 import { raw } from './dom.js';
 
@@ -10,9 +11,9 @@ const cache = new Map();
 export function signature(built) {
   const id = built.opening.id;
   if (cache.has(id)) return cache.get(id);
-  const n = Math.max(1, built.opening.intro || 4), plies = built.lines[0].plies;
+  const { plies } = introOf(built.opening);
   // the last intro move made by the student's side
-  let i = Math.min(n, plies.length) - 1;
+  let i = plies.length - 1;
   while (i > 0 && plies[i].by !== built.opening.side) i--;
   const p = plies[i], c = new Chess(p.fen), piece = c.b[sqIndex(p.uci.slice(0, 2))];
   const out = { san: p.san, piece, moveNo: Math.floor(i / 2) + 1, black: i % 2 === 1 };
