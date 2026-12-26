@@ -121,8 +121,9 @@ export function leaderboardView(root, tab = 'week') {
     $('.dboard', out)?.classList.toggle('pick', !!dart);
     if (dart) { dart.classList.add('on'); el.classList.add('on'); }
   };
-  root.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') pick(e.target.closest('.lb-main .lb-row')); });
-  on(root, 'click', '.lb-main .lb-row', (e, el) => { if (e.pointerType === 'mouse') return; const was = el.classList.contains('on'); pick(was ? null : el); if (!was) $('.lg-head', out).scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+  const hovers = matchMedia('(hover: hover)').matches; // phones send mouse events of their own after a tap
+  root.addEventListener('pointerover', e => { if (hovers) pick(e.target.closest('.lb-main .lb-row')); });
+  on(root, 'click', '.lb-main .lb-row', (e, el) => { if (hovers && e.pointerType !== 'touch') return; const was = el.classList.contains('on'); pick(was ? null : el); if (!was) $('.lg-head', out).scrollIntoView({ block: 'center', behavior: 'smooth' }); });
   on(root, 'click', '[data-league]', (e, el) => { look = +el.dataset.league; load(); });
   on(root, 'click', '[data-cheer]', (e, el) => did(el, () => board.cheer(+el.dataset.cheer)));
   on(root, 'click', '[data-post]', (e, el) => did(el, () => board.post(el.dataset.post)));
